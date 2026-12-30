@@ -98,7 +98,7 @@ Each entry pins an external or local input by cryptographic hash and locator so 
 - `rivals[]`:
   - `id`, `gloss`, `excluded_by` (list of conjunctions of claim IDs), `note`, `provenance_refs`, `extensions`
 - `evidence[]`:
-  - `id`, `kind` (`run`, `code`, `proof`, `paper`, `document`, `observation`, `stress`, `other`), `source_ref` (optional ref into `sources`), `source`, `anchor`, `supports`, `limits`, `extensions`
+  - `id`, `kind` (`run`, `code`, `proof`, `paper`, `document`, `broadcast`, `observation`, `stress`, `other`), `source_ref` (optional ref into `sources`), `source`, `anchor`, `supports`, `limits`, `extensions`
 - `witnesses[]` (**typed witnesses**):
   - `id` (unique ID)
   - `kind`: `"executable_check" | "proof" | "derivation" | "empirical_source" | "countermodel" | "example_partition"`
