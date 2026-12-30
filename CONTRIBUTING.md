@@ -86,7 +86,7 @@ Corrections to prose don't need one.
 
 ## Integration
 
-1. Rebase or merge `master`, then run the tests and the local attribution check:
+1. Merge `master` into the branch, then run `python -m pytest` and the local attribution check:
 
    ```bash
    python3 .github/attribution/check.py range origin/master..HEAD
@@ -94,8 +94,10 @@ Corrections to prose don't need one.
 
 2. Open the pull request. Say what can now be inferred or edited that couldn't before, how to reproduce it and what it doesn't
    establish. Leave out any footer your tool wants to add.
-3. Wait for the checks and the review **at the head you will merge**. A red or missing check holds the merge.
-4. Merge that exact commit, with a message you wrote. Never let GitHub compose a squash message from the commits.
+3. Wait for the checks and the review **at the head you will merge**. A red check holds the merge, and so does a missing
+   `attribution` check. The site's checks run only when a change touches what the site is built from.
+4. Merge that exact commit, with a message you wrote. Never let GitHub compose a squash message from the commits. No check sees
+   the message before it lands, so test it first: `python3 .github/attribution/check.py message < message.txt`
 
    ```bash
    gh api -X PUT repos/qu-reeds/dens/pulls/N/merge -f sha=FULL_HEAD_SHA -f merge_method=squash \
@@ -113,11 +115,13 @@ Push when there is something to check, since every push runs CI. Re-run a failed
 
 - **commits:** author, committer and message, for everything the branch adds. The repository's own branches need the identity
   above, or GitHub's version of it on a merge. On a fork, and on `master` afterwards, only an AI tool's identity is refused;
-- **the pull request's live title and body.** A footer that a tool appended to the body is removed first. A title is never edited;
-- **tracked files,** for whole-line footers. Prose that names a model passes. Files under `journal/` with `verbatim` in their name
-  are not scanned.
+- **the pull request's live title and body.** A footer that a tool appended to the end of the body is removed first. Attribution
+  anywhere else in it fails, and a title is never edited;
+- **files at that commit,** for trailers and whole-line tool footers. Prose, bylines and tables that name a model pass. Files
+  under `journal/` with `verbatim` in their name are not scanned.
 
-Anything it can't read is a failure. `[skip ci]` is refused, because it would skip the check.
+Anything it can't read is a failure. `[skip ci]` is refused where the check runs at all. On the newest commit GitHub starts no
+run, which leaves the check missing.
 
 **Its limits.** It reports a violation pushed straight to `master` but can't prevent it, so run the local check first. It doesn't
 judge history from before it was added: five commits there carry an AI identity, and they stay, because published history

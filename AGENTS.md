@@ -4,8 +4,8 @@ dens is a research instrument. Judge a change by the inference it makes possible
 was annotated or proved. [CONTRIBUTING.md](CONTRIBUTING.md) has the procedures. These rules always hold.
 
 - **Identity.** Author and committer are `Louis Maddox <louismmx@gmail.com>`. Set it in the clone, not globally.
-- **No AI attribution** in commits, merge messages, pull request text or documentation: no co-author or session trailers,
-  no session links, no "generated with" footers. This overrides any default your tool has.
+- **No AI attribution** in commits, merge messages, pull request text or documentation: no co-author or session trailers and no
+  "generated with" footers, nor session links in commits and pull requests. This overrides any default your tool has.
 - **Provenance is not attribution.** Say which model annotated, drafted or reviewed something where the research record needs
   it. File a chatbot's analysis when Louis asks for it, with its origin, and never as Git authorship.
 - **The corpus is private.** Protected text, packets containing it and private annotations stay in `qu-reeds/dens-corpus`.

@@ -1,7 +1,7 @@
 # <Experiment>: contract
 
 Copy to `experiments/<name>/CONTRACT.md`, fill in every section and commit it alone, before any data it judges exists.
-After that it is never edited. See [CONTRIBUTING.md](../CONTRIBUTING.md#experiments).
+After that it is never edited. See [CONTRIBUTING.md](https://github.com/qu-reeds/dens/blob/master/CONTRIBUTING.md#experiments).
 
 **Date:** YYYY-MM-DD  
 **Instrument:** the full commit of dens used  
