@@ -2,11 +2,11 @@
 
 > The counter reached 8, so the lamp lit.
 
-Does the word “so” give a reason we can check? We’ll record what this sentence says, run the little program it describes and compare the two. The [example files](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/examples/lamp>) let you replay every annotation offline. For your own text, use a fresh directory and replace each example decision.
+Does the word “so” give a reason we can check? We’ll record what this sentence says, run the little program it describes and compare the two. The [example files](<https://github.com/qu-reeds/dens/tree/2530a7e3a66af868aef5cfc710eba81638da9172/examples/lamp>) let you replay every annotation offline. For your own text, use a fresh directory and replace each example decision.
 
 ## Install from the checkout
 
-Use a POSIX shell and Python 3.11 or newer. The editable install keeps the [runbook](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/runbook>) beside the code that reads it. The command line has no runtime dependencies.
+Use a POSIX shell and Python 3.11 or newer. The editable install keeps the [runbook](<https://github.com/qu-reeds/dens/tree/2530a7e3a66af868aef5cfc710eba81638da9172/runbook>) beside the code that reads it. The command line has no runtime dependencies.
 
 ```bash
 git clone https://github.com/qu-reeds/dens.git
@@ -37,7 +37,7 @@ dens packet discourse work/lamp > work/discourse.md
 
 ## 2\. Get the discourse graph
 
-**dens assembles a prompt.** Open `work/discourse.md`. It contains the [eRST instructions](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/runbook/discourse.md>), relation inventory, output format and numbered passage. No model has been called.
+**dens assembles a prompt.** Open `work/discourse.md`. It contains the [eRST instructions](<https://github.com/qu-reeds/dens/blob/2530a7e3a66af868aef5cfc710eba81638da9172/runbook/discourse.md>), relation inventory, output format and numbered passage. No model has been called.
 
 ```text
 [1] e1: The counter reached 8,
@@ -77,11 +77,11 @@ dens check-d work/lamp work/D.a.json &&
   cp work/D.a.json work/lamp/D.json
 ```
 
-That copy adopts one reading for this tutorial. In a study, obtain a second independent response, check it too, then run `dens agree work/D.a.json work/D.b.json --list`. Keep both first submissions. Resolve differences using the [adjudication rules](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/runbook/README.md#adjudication>) and write the final `D.json` with reasons.
+That copy adopts one reading for this tutorial. In a study, obtain a second independent response, check it too, then run `dens agree work/D.a.json work/D.b.json --list`. Keep both first submissions. Resolve differences using the [adjudication rules](<https://github.com/qu-reeds/dens/blob/2530a7e3a66af868aef5cfc710eba81638da9172/runbook/README.md#adjudication>) and write the final `D.json` with reasons.
 
 ## 3\. Ground the account
 
-**You check independent sources.** Work without D. Read [circuit.py](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/examples/lamp/circuit.py>) and run it.
+**You check independent sources.** Work without D. Read [circuit.py](<https://github.com/qu-reeds/dens/blob/2530a7e3a66af868aef5cfc710eba81638da9172/examples/lamp/circuit.py>) and run it.
 
 ```bash
 python examples/lamp/circuit.py
@@ -96,13 +96,13 @@ print(count, lit)
 
 The output `8 True` establishes the two observations. To check the connection, look at the assignment `lit = count >= 8`. That rule explains why the lamp is on in this simulation. The output alone could equally come from a lamp that is always on.
 
-Write three files following the [grounding guide](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/runbook/ground.md>). These copies supply the worked decisions.
+Write three files following the [grounding guide](<https://github.com/qu-reeds/dens/blob/2530a7e3a66af868aef5cfc710eba81638da9172/runbook/ground.md>). These copies supply the worked decisions.
 
 | File | Decision in this example |
 | --- | --- |
-| [audience.json](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/examples/lamp/audience.json>) | The observer has no prior claims or rules about this circuit. |
-| [U.json](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/examples/lamp/U.json>) | Claims `count` and `lamp` are joined by a verified mechanism `switch`. Cite the code, location and scope. |
-| [Q.json](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/examples/lamp/Q.json>) | Freeze “Why did the lamp light?” before mapping. The goal is the relation `switch`, so naming the outcome alone won’t answer it. |
+| [audience.json](<https://github.com/qu-reeds/dens/blob/2530a7e3a66af868aef5cfc710eba81638da9172/examples/lamp/audience.json>) | The observer has no prior claims or rules about this circuit. |
+| [U.json](<https://github.com/qu-reeds/dens/blob/2530a7e3a66af868aef5cfc710eba81638da9172/examples/lamp/U.json>) | Claims `count` and `lamp` are joined by a verified mechanism `switch`. Cite the code, location and scope. |
+| [Q.json](<https://github.com/qu-reeds/dens/blob/2530a7e3a66af868aef5cfc710eba81638da9172/examples/lamp/Q.json>) | Freeze “Why did the lamp light?” before mapping. The goal is the relation `switch`, so naming the outcome alone won’t answer it. |
 
 > [!NOTE]
 >
@@ -161,7 +161,7 @@ Validation checks the layers present. An `ok` here still leaves the map to do. F
 
 ## 4\. Map wording to evidence
 
-**An annotator reads the map packet.** Save their JSON as `M.a.json` in the case. In the [worked map](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/examples/lamp/M.json>), `e1` states `count`, `e2` states `lamp`, and the edge `r1` states `switch`. This treats “so” as explicitly crediting the count. The sentence never tells us exactly where the threshold is.
+**An annotator reads the map packet.** Save their JSON as `M.a.json` in the case. In the [worked map](<https://github.com/qu-reeds/dens/blob/2530a7e3a66af868aef5cfc710eba81638da9172/examples/lamp/M.json>), `e1` states `count`, `e2` states `lamp`, and the edge `r1` states `switch`. This treats “so” as explicitly crediting the count. The sentence never tells us exactly where the threshold is.
 
 ```json
 {
