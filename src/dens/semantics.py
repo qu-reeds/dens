@@ -1,0 +1,893 @@
+"""Pluggable deterministic effect semantics, objective evaluation, cross-scene reach and rendering comparison.
+
+Reader state K(t) / Gamma(t) is NEVER stored inside `dens.project.v1`. Every evaluator in this module
+computes derived quantities deterministically from the persisted artifact and tags its output with
+`schema_version: "dens.analysis.v1"` and `derived: true`.
+
+External research lines (such as witness-dependent inferential capability or bounded-focus discourse
+accessibility) plug in by implementing `EffectSemantics` and registering via `register(...)` or the
+`dens.semantics` Python entry-point group, reading their own namespaced `extensions` slots plus core
+D/U/M/Q fields without modifying the core artifact format.
+"""
+from __future__ import annotations
+
+import importlib.metadata
+from typing import Any, Protocol, runtime_checkable
+
+from . import disclose, erst, ground, inventory as I, measures
+from .artifact import (
+    ANALYSIS_VERSION,
+    _discourse_to_legacy,
+    _unit_to_legacy,
+    canonical_hash,
+    get_audience,
+    get_rendering,
+    to_case,
+)
+from .model import Case, CaseError
+
+EPISTEMIC_LIMITS = (
+    "Derived quantities are computed deterministically from the supplied domain model (U), "
+    "correspondence (M), discourse graph (D), audience prior and objectives. They do not establish "
+    "human comprehension, verify the truth of ungrounded claims, or define a universal density score."
+)
+
+
+@runtime_checkable
+class EffectSemantics(Protocol):
+    id: str
+    version: str
+    description: str
+    capabilities: tuple[str, ...]
+
+    def evaluate(
+        self,
+        project: dict[str, Any],
+        rendering_id: str | None = None,
+        *,
+        audience_id: str | None = None,
+        schedule: str | None = None,
+        options: dict[str, Any] | None = None,
+    ) -> dict[str, Any]: ...
+
+
+_REGISTRY: dict[str, EffectSemantics] = {}
+_ENTRYPOINTS_LOADED = False
+
+
+def register(semantics: EffectSemantics) -> None:
+    """Register an effect semantics evaluator by its `id`."""
+    _REGISTRY[semantics.id] = semantics
+
+
+def unregister(semantics_id: str) -> None:
+    _REGISTRY.pop(semantics_id, None)
+
+
+def _load_entry_points() -> None:
+    global _ENTRYPOINTS_LOADED
+    if _ENTRYPOINTS_LOADED:
+        return
+    _ENTRYPOINTS_LOADED = True
+    try:
+        eps = importlib.metadata.entry_points(group="dens.semantics")
+    except Exception:
+        return
+    for ep in eps:
+        try:
+            obj = ep.load()
+            sem = obj() if isinstance(obj, type) else obj
+            if isinstance(sem, EffectSemantics):
+                _REGISTRY.setdefault(sem.id, sem)
+        except Exception:
+            continue
+
+
+def get(semantics_id: str = "closure.v1") -> EffectSemantics:
+    _load_entry_points()
+    if semantics_id not in _REGISTRY:
+        raise CaseError(f"unknown effect semantics {semantics_id!r}; available: {sorted(_REGISTRY)}")
+    return _REGISTRY[semantics_id]
+
+
+def list_semantics() -> list[dict[str, Any]]:
+    _load_entry_points()
+    return [
+        {
+            "id": s.id,
+            "version": s.version,
+            "description": s.description,
+            "capabilities": list(s.capabilities),
+        }
+        for _, s in sorted(_REGISTRY.items())
+    ]
+
+
+# --- Annotated-evidence summary (strictly separated from derived quantities) ---------------------
+
+
+def annotated_evidence_summary(project: dict[str, Any], rendering: dict[str, Any]) -> dict[str, Any]:
+    dom = project.get("domain") or {}
+    disc = rendering.get("discourse") or {}
+    d_primary = disc.get("primary") or {}
+    corr = rendering.get("correspondence") or {}
+    m_primary = corr.get("primary") or {}
+    edus = [u for u in rendering.get("units", []) if u.get("kind", "edu") == "edu"]
+    return {
+        "project_id": project["project"]["id"],
+        "rendering_id": rendering["id"],
+        "rights": rendering.get("rights") or project["project"]["rights"],
+        "sources_count": len(project.get("sources", [])),
+        "domain_completeness": dom.get("completeness", "unannotated"),
+        "claims_count": len(dom.get("claims", [])),
+        "relations_count": len(dom.get("relations", [])),
+        "rivals_count": len(dom.get("rivals", [])),
+        "evidence_count": len(dom.get("evidence", [])),
+        "witnesses_count": len(dom.get("witnesses", [])),
+        "questions_count": len((project.get("objectives") or {}).get("questions", [])),
+        "authorial_objectives_count": len((project.get("objectives") or {}).get("authorial", [])),
+        "scenes_count": len(rendering.get("scenes", [])),
+        "units_count": len(rendering.get("units", [])),
+        "edus_count": len(edus),
+        "discourse_status": disc.get("status", "unannotated"),
+        "discourse_scope": d_primary.get("scope") if d_primary else None,
+        "discourse_relations_count": len(d_primary.get("relations", [])),
+        "discourse_secondary_count": len(d_primary.get("secondary", [])),
+        "discourse_signals_count": len(d_primary.get("signals", [])),
+        "discourse_drafts": sorted((disc.get("drafts") or {}).keys()),
+        "correspondence_status": corr.get("status", "unannotated"),
+        "correspondence_entries_count": len(m_primary.get("entries", [])),
+        "correspondence_drafts": sorted((corr.get("drafts") or {}).keys()),
+        "cross_links_count": len(rendering.get("cross_links", [])),
+        "provenance_records_count": len(project.get("provenance", [])),
+    }
+
+
+def _make_receipt(
+    project: dict[str, Any],
+    rendering: dict[str, Any],
+    *,
+    semantics: EffectSemantics,
+    audience_id: str,
+    schedule: str | None,
+    options: dict[str, Any],
+    derived_quantities: dict[str, Any],
+) -> dict[str, Any]:
+    return {
+        "schema_version": ANALYSIS_VERSION,
+        "derived": True,
+        "project_id": project["project"]["id"],
+        "project_digest": canonical_hash(project),
+        "rendering_id": rendering["id"],
+        "audience_id": audience_id,
+        "schedule": schedule or "order",
+        "semantics": {
+            "id": semantics.id,
+            "version": semantics.version,
+            "options": options,
+        },
+        "annotated_evidence": annotated_evidence_summary(project, rendering),
+        "derived_quantities": derived_quantities,
+        "epistemic_limits": EPISTEMIC_LIMITS,
+    }
+
+
+# --- Helpers: per-scene discourse audit, cross-scene reach, authorial objectives -----------------
+
+
+def _per_scene_discourse_audit(project: dict[str, Any], rendering: dict[str, Any], case: Case) -> list[dict[str, Any]]:
+    """Audit per-scene eRST edges when a multi-scene rendering uses `scope='per_scene'`."""
+    disc = (rendering.get("discourse") or {}).get("primary")
+    if not disc or disc.get("scope", "rendering") != "per_scene" or not case.U or not case.M:
+        return []
+    scenes_by_id = {s["id"]: s for s in rendering.get("scenes", [])}
+    units_by_id = {u["id"]: u for u in rendering.get("units", [])}
+    out = []
+    scene_ids = sorted({r.get("scene_id") for r in disc.get("relations", []) if r.get("scene_id")})
+    for sid in scene_ids:
+        sc = scenes_by_id.get(sid)
+        if not sc:
+            continue
+        sc_units = [_unit_to_legacy(units_by_id[uid]) for uid in sc.get("unit_ids", []) if uid in units_by_id]
+        sc_d = _discourse_to_legacy(disc, scene_id=sid)
+        sc_edge_ids = {e["id"] for e in [*sc_d["relations"], *sc_d["secondary"]]}
+        sc_unit_set = set(sc.get("unit_ids", []))
+        sc_map = [
+            m for m in case.M["map"]
+            if m.get("edge") in sc_edge_ids
+            or (m.get("at") and set(m["at"]) <= sc_unit_set)
+            or m.get("act") == "omits"
+        ]
+        sub = object.__new__(Case)
+        sub.path = case.path
+        sub.id = f"{rendering['id']}:{sid}"
+        sub.meta = {"id": sub.id, "units": sc_units}
+        sub.units = sc_units
+        sub.audience = case.audience
+        sub.D = sc_d
+        sub.U = case.U
+        sub.M = {"map": sc_map}
+        sub.Q = case.Q
+        sub.acts = case.acts
+        sub._index()
+        rows = disclose.audit(sub)
+        out.append({
+            "scene_id": sid,
+            "edus": len(sub.edus),
+            "relations": len(sc_d["relations"]),
+            "secondary": len(sc_d["secondary"]),
+            "signals": len(sc_d["signals"]),
+            "audit": rows,
+        })
+    return out
+
+
+def _evaluate_cross_links(
+    rendering: dict[str, Any],
+    timeline_states: list[disclose.State] | None,
+    schedule_order: list[str],
+) -> dict[str, Any]:
+    links = rendering.get("cross_links", [])
+    if not links:
+        return {"count": 0, "links": [], "median_lag_s": None, "max_lag_s": None, "by_kind": {}}
+    units_by_id = {u["id"]: u for u in rendering.get("units", [])}
+    scenes_by_id = {s["id"]: s for s in rendering.get("scenes", [])}
+    ord_idx = {uid: i for i, uid in enumerate(schedule_order)}
+    state_by_unit = {s.unit: s for s in (timeline_states or [])[1:]}
+
+    rows = []
+    lags_s: list[float] = []
+    by_kind: dict[str, int] = {}
+
+    for xl in links:
+        kind = xl["kind"]
+        by_kind[kind] = by_kind.get(kind, 0) + 1
+        f_units = xl.get("from_units") or (scenes_by_id.get(xl.get("from_scene"), {}).get("unit_ids", [])[:1])
+        t_units = xl.get("to_units") or (scenes_by_id.get(xl.get("to_scene"), {}).get("unit_ids", [])[-1:])
+
+        f_idx = max((ord_idx[u] for u in f_units if u in ord_idx), default=None)
+        t_idx = max((ord_idx[u] for u in t_units if u in ord_idx), default=None)
+        lag_units = (t_idx - f_idx) if (f_idx is not None and t_idx is not None) else None
+
+        # Compute timecode lag when timed
+        f_t = max(((units_by_id[u].get("timecode") or {}).get("t_start") for u in f_units if u in units_by_id and (units_by_id[u].get("timecode") or {}).get("t_start") is not None), default=None)
+        t_t = max(((units_by_id[u].get("timecode") or {}).get("t_start") for u in t_units if u in units_by_id and (units_by_id[u].get("timecode") or {}).get("t_start") is not None), default=None)
+        if f_t is None and xl.get("from_scene") in scenes_by_id:
+            f_t = scenes_by_id[xl["from_scene"]].get("t_start")
+        if t_t is None and xl.get("to_scene") in scenes_by_id:
+            t_t = scenes_by_id[xl["to_scene"]].get("t_start")
+        lag_s = round(t_t - f_t, 2) if (f_t is not None and t_t is not None) else None
+        if lag_s is not None:
+            lags_s.append(lag_s)
+
+        # Check whether target state has warranted/disclosed u_refs
+        u_refs = list(xl.get("u_refs", []))
+        target_unit = t_units[-1] if t_units else None
+        target_state = state_by_unit.get(target_unit) if target_unit else (timeline_states[-1] if timeline_states else None)
+        reached = []
+        missing = []
+        if target_state is not None:
+            for x in u_refs:
+                if x in target_state.warranted or x in target_state.rels:
+                    reached.append(x)
+                else:
+                    missing.append(x)
+
+        rows.append({
+            "id": xl["id"],
+            "kind": kind,
+            "from_scene": xl.get("from_scene"),
+            "to_scene": xl.get("to_scene"),
+            "from_units": f_units,
+            "to_units": t_units,
+            "lag_units": lag_units,
+            "lag_s": lag_s,
+            "direction": "forward" if (lag_units is None or lag_units >= 0) else "inverted",
+            "signal_basis": xl.get("signal_basis", "unstated"),
+            "uncertainty": xl.get("uncertainty", "certain"),
+            "u_refs": u_refs,
+            "u_reached_at_target": reached,
+            "u_missing_at_target": missing,
+        })
+
+    lags_sorted = sorted(lags_s)
+    return {
+        "count": len(rows),
+        "by_kind": by_kind,
+        "forward_count": sum(1 for r in rows if r["direction"] == "forward"),
+        "inverted_count": sum(1 for r in rows if r["direction"] == "inverted"),
+        "median_lag_s": lags_sorted[len(lags_sorted) // 2] if lags_sorted else None,
+        "max_lag_s": max(lags_sorted) if lags_sorted else None,
+        "links": rows,
+    }
+
+
+def evaluate_objectives(
+    project: dict[str, Any],
+    *,
+    final_charitable: disclose.State | None,
+    final_strict: disclose.State | None,
+    reveals_list: list[dict[str, Any]],
+    audit_rows: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Deterministically evaluate every authorial objective declared in `objectives.authorial`."""
+    out = []
+    retro_by_claim: dict[str, float] = {}
+    for rv in reveals_list:
+        for c, lag in (rv.get("retro") or {}).items():
+            retro_by_claim[c] = max(retro_by_claim.get(c, 0.0), lag)
+
+    for obj in (project.get("objectives") or {}).get("authorial", []):
+        kind = obj["kind"]
+        mode = obj.get("mode", "charitable")
+        st = final_strict if mode == "strict" else final_charitable
+        tg = obj.get("targets") or {}
+        if st is None:
+            out.append({
+                "id": obj["id"],
+                "kind": kind,
+                "mode": mode,
+                "priority": obj.get("priority", "required"),
+                "satisfied": False,
+                "reasons": ["rendering has no evaluated domain/correspondence state"],
+            })
+            continue
+
+        reasons: list[str] = []
+        if kind in ("answer_question", "preserve_capability"):
+            for qid in tg.get("questions", []):
+                ans = st.answers.get(qid)
+                if ans != "licensed":
+                    reasons.append(f"question {qid} is {ans} (expected licensed)")
+            for cid in tg.get("claims", []):
+                if cid not in st.warranted:
+                    reasons.append(f"claim {cid} is not warranted")
+            for rid in tg.get("relations", []):
+                if rid not in st.rels:
+                    reasons.append(f"relation {rid} is not disclosed")
+            for vid in tg.get("rivals", []):
+                if vid in st.live:
+                    reasons.append(f"rival {vid} is still live")
+            for fid in tg.get("forbid", []):
+                if fid in st.apparent or fid in st.rels:
+                    reasons.append(f"forbidden element {fid} is disclosed or apparent")
+        elif kind == "explain_known":
+            for cid in tg.get("claims", []):
+                if cid not in st.explained:
+                    reasons.append(f"claim {cid} has no accessible explanatory relation")
+            for rid in tg.get("relations", []):
+                if rid not in st.rels:
+                    reasons.append(f"explanatory relation {rid} is not disclosed")
+        elif kind == "distinguish_rivals":
+            for vid in tg.get("rivals", []):
+                if vid in st.live:
+                    reasons.append(f"rival {vid} is not excluded")
+        elif kind == "delayed_reveal":
+            min_lag = obj.get("min_retro_lag") or 0.0
+            for cid in tg.get("claims", []):
+                if cid not in retro_by_claim:
+                    reasons.append(f"claim {cid} was not retrospectively explained")
+                elif retro_by_claim[cid] < min_lag:
+                    reasons.append(f"claim {cid} retrospective lag {retro_by_claim[cid]} < {min_lag}")
+        elif kind == "qualify_scope":
+            target_rels = set(tg.get("relations", []))
+            for row in audit_rows:
+                if row.get("overstated") and (not target_rels or set(row.get("u", [])) & target_rels):
+                    reasons.append(f"edge {row['edge']} overstates qualified relation(s) {row['u']}")
+        elif kind == "avoid_misleading":
+            for qid, ans in st.answers.items():
+                if ans in ("misled", "conflicted") and (not tg.get("questions") or qid in tg["questions"]):
+                    reasons.append(f"question {qid} is {ans}")
+            for fid in tg.get("forbid", []):
+                if fid in st.apparent or fid in st.rels:
+                    reasons.append(f"misleading element {fid} became apparent/disclosed")
+            for row in audit_rows:
+                if row.get("presented") and row.get("verdict") in ("mistyped", "unsupported", "contradicted"):
+                    if not tg.get("forbid") or set(row.get("u", [])) & set(tg["forbid"]):
+                        reasons.append(f"edge {row['edge']} has counterfeit verdict {row['verdict']} ({row['u']})")
+
+        out.append({
+            "id": obj["id"],
+            "kind": kind,
+            "mode": mode,
+            "priority": obj.get("priority", "required"),
+            "satisfied": not reasons,
+            "reasons": reasons,
+        })
+    return out
+
+
+# --- Built-in Semantics 1: `closure.v1` ----------------------------------------------------------
+
+
+class ClosureSemantics:
+    """Default `dens` semantics: forward closure over disclosed claims and U relations (strict + charitable)."""
+
+    id = "closure.v1"
+    version = "1.0"
+    description = "Forward-closure disclosure semantics matching dens.disclose and dens.measures (strict and charitable)."
+    capabilities = ("timeline", "audit", "profile", "leverage", "bridges", "objectives", "cross_scene")
+
+    def evaluate(
+        self,
+        project: dict[str, Any],
+        rendering_id: str | None = None,
+        *,
+        audience_id: str | None = None,
+        schedule: str | None = None,
+        options: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        opts = dict(options or {})
+        threshold = opts.get("threshold", I.WARRANTED)
+        annotator = opts.get("annotator")
+        include_timeline = opts.get("include_timeline", True)
+
+        rend = get_rendering(project, rendering_id)
+        aud = get_audience(project, audience_id, rend)
+        case = to_case(project, rend["id"], annotator=annotator, audience_id=aud["id"], schedule=schedule)
+
+        disc_cfg = rend.get("disclosure") or {}
+        if schedule:
+            order_ids = list((disc_cfg.get("custom_schedules") or {})[schedule])
+        else:
+            order_ids = list(disc_cfg.get("order") or [u["id"] for u in rend.get("units", [])])
+
+        derived: dict[str, Any] = {
+            "surface": {k: round(v, 3) for k, v in measures.surface(case).items()},
+        }
+
+        T_char: list[disclose.State] | None = None
+        T_strict: list[disclose.State] | None = None
+        audit_rows: list[dict[str, Any]] = []
+        rv_rows: list[dict[str, Any]] = []
+
+        if case.U and case.M:
+            T_char = disclose.timeline(case, threshold, acts=I.DISCLOSING)
+            T_strict = disclose.timeline(case, threshold, acts=I.STRICT)
+            prof = measures.profile(case, threshold)
+            audit_rows = disclose.audit(case)
+            rv_rows = measures.reveals(case, threshold)
+            lev = measures.leverage(case, threshold)
+            br = measures.bridges(case, threshold)
+            derived.update({
+                "linkage": prof["linkage"],
+                "manifest": prof["manifest"],
+                "answers_charitable": T_char[-1].answers,
+                "answers_strict": T_strict[-1].answers,
+                "explained_charitable": dict(T_char[-1].explained),
+                "explained_strict": dict(T_strict[-1].explained),
+                "rivals_live_charitable": list(T_char[-1].live),
+                "rivals_live_strict": list(T_strict[-1].live),
+                "leverage": lev,
+                "bridges": br,
+                "audit": audit_rows,
+                "reveals": rv_rows,
+                "peak": prof["peak"],
+            })
+            if include_timeline:
+                derived["timeline"] = [
+                    {
+                        "unit": s.unit,
+                        "pos": s.pos,
+                        "new": sorted(s.new),
+                        "warranted_count": len(s.warranted),
+                        "rels_count": len(s.rels),
+                        "answers": dict(s.answers),
+                        "explained": dict(s.explained),
+                        "live_rivals": list(s.live),
+                    }
+                    for s in T_char
+                ]
+
+        # Per-scene eRST audit if episode uses scope='per_scene'
+        per_scene = _per_scene_discourse_audit(project, rend, case)
+        if per_scene:
+            derived["per_scene_discourse"] = per_scene
+            all_scene_audit = [row for sc in per_scene for row in sc["audit"]]
+            if not audit_rows:
+                audit_rows = all_scene_audit
+
+        derived["objectives"] = evaluate_objectives(
+            project,
+            final_charitable=T_char[-1] if T_char else None,
+            final_strict=T_strict[-1] if T_strict else None,
+            reveals_list=rv_rows,
+            audit_rows=audit_rows,
+        )
+        derived["cross_scene"] = _evaluate_cross_links(rend, T_char, order_ids)
+
+        return _make_receipt(
+            project,
+            rend,
+            semantics=self,
+            audience_id=aud["id"],
+            schedule=schedule,
+            options={"threshold": threshold, "annotator": annotator},
+            derived_quantities=derived,
+        )
+
+
+# --- Built-in Semantics 2: `scoped-witness.v1` (PR #3-compatible) -------------------------------
+
+
+class ScopedWitnessSemantics:
+    """PR #3-compatible scoped evidence & height-bounded witness semantics directly on `dens.project.v1`.
+
+    Tracks accepted facts (`depths`), offered rules, accessible explanatory witnesses (`heights`),
+    explicit assumption/evidence denials (`blocked`), and `how_true` witness enrichments at fixed
+    accepted facts, without duplicating Lean proofs.
+    """
+
+    id = "scoped-witness.v1"
+    version = "1.0"
+    description = "Scoped-certificate, height-bounded witness accessibility semantics (PR #3 compatible)."
+    capabilities = ("scoped_evidence", "height_budget", "how_true_enrichment", "blocked_diagnostics")
+
+    def evaluate(
+        self,
+        project: dict[str, Any],
+        rendering_id: str | None = None,
+        *,
+        audience_id: str | None = None,
+        schedule: str | None = None,
+        options: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        opts = dict(options or {})
+        budget = int(opts.get("budget", 3))
+        if budget < 0:
+            raise CaseError("negative reasoning budget")
+        strict = bool(opts.get("strict", False))
+        assume = opts.get("assume", ())
+        withhold = set(opts.get("withhold", ()))
+        annotator = opts.get("annotator")
+
+        rend = get_rendering(project, rendering_id)
+        aud = get_audience(project, audience_id, rend)
+        case = to_case(project, rend["id"], annotator=annotator, audience_id=aud["id"], schedule=schedule)
+        if not case.U or not case.M:
+            raise CaseError(f"rendering {rend['id']!r}: scoped-witness.v1 requires domain (U) and correspondence (M)")
+
+        claims, rules = ground.index(case.U)
+        all_sources = {e["id"] for e in case.U.get("evidence", [])}
+        scoped = {
+            x for x, c in (claims | rules).items()
+            if c["status"] in {"conditional", "modelled"} or bool(c.get("conditions"))
+        }
+        assumed = scoped if assume == "all" else set(assume)
+        if assumed - scoped:
+            raise CaseError(f"unknown assumption key(s): {sorted(assumed - scoped)}")
+        if withhold - all_sources:
+            raise CaseError(f"unknown evidence key(s): {sorted(withhold - all_sources)}")
+        active_sources = all_sources - withhold
+
+        def _denial(rec: dict[str, Any]) -> str | None:
+            if rec["status"] not in {"verified", "supported", "modelled", "conditional"}:
+                return rec["status"]
+            evs = rec.get("evidence", [])
+            if not evs or (set(evs) - active_sources):
+                return "missing evidence"
+            if rec["id"] in scoped and rec["id"] not in assumed:
+                return "missing assumption"
+            return None
+
+        denied: dict[str, str] = {}
+        for cid, c in claims.items():
+            if reason := _denial(c):
+                denied[cid] = reason
+        for rid, r in rules.items():
+            if reason := _denial(r):
+                denied[rid] = reason
+            else:
+                bad_deps = sorted(({r["conclusion"]} | set(r["premises"])) & set(denied))
+                if bad_deps:
+                    denied[rid] = "unavailable certificate: " + ", ".join(bad_deps)
+
+        acts = I.STRICT if strict else I.DISCLOSING
+        order_ids = [u["id"] for u in case.units]
+        at: dict[str, list[str]] = {}
+        for m in case.M["map"]:
+            if m["act"] in acts:
+                anc = disclose.anchor(case, m, order_ids)
+                if anc is not None:
+                    at.setdefault(anc, []).extend(m.get("u", []))
+
+        def _search(given_set: set[str], offered_set: set[str]) -> tuple[dict[str, int], dict[str, int]]:
+            depths = dict.fromkeys(sorted(given_set), 0)
+            witnesses: dict[str, int] = {}
+            pending = set(offered_set) - set(denied)
+            for h in range(1, budget + 1):
+                ready = []
+                for rid in sorted(pending):
+                    r = rules[rid]
+                    reqs = set(r["premises"]) | ({r["conclusion"]} if r["type"] != "entails" else set())
+                    if reqs <= depths.keys():
+                        ready.append(rid)
+                if not ready:
+                    break
+                for rid in ready:
+                    witnesses[rid] = h
+                    depths.setdefault(rules[rid]["conclusion"], h)
+                    pending.remove(rid)
+            return depths, witnesses
+
+        frames = [("prior", -1, [*aud.get("claims", []), *aud.get("relations", [])])]
+        for idx, uid in enumerate(order_ids):
+            frames.append((uid, case.position(uid), at.get(uid, [])))
+
+        given: set[str] = set()
+        offered: set[str] = set()
+        prev_accepted: set[str] = set()
+        prev_witnesses: set[str] = set()
+        trace = []
+        how_true_events = []
+
+        questions = (case.Q or {}).get("questions", [])
+        for unit_id, pos, ids in frames:
+            blocked_here: dict[str, str] = {}
+            for x in ids:
+                if x in denied:
+                    blocked_here[x] = denied[x]
+                elif x in claims:
+                    given.add(x)
+                elif x in rules:
+                    offered.add(x)
+            depths, wits = _search(given, offered)
+            accepted = set(depths)
+            new_wits = sorted(set(wits) - prev_witnesses)
+            # "How true" enrichment: new explanatory witness for a claim ALREADY accepted before this frame
+            enriched_known = [
+                {"rule": rid, "conclusion": rules[rid]["conclusion"], "kind": rules[rid]["type"], "height": wits[rid]}
+                for rid in new_wits
+                if rules[rid]["type"] in I.EXPLANATORY and rules[rid]["conclusion"] in prev_accepted
+            ]
+            if enriched_known:
+                how_true_events.append({"unit": unit_id, "pos": pos, "enrichments": enriched_known})
+
+            available = accepted | set(wits)
+            q_status = {}
+            for q in questions:
+                ok = all(
+                    any(x in available for x in g) if isinstance(g, list) else g in available
+                    for g in q["goal"]
+                )
+                q_status[q["id"]] = "licensed" if ok else "open"
+
+            trace.append({
+                "unit": unit_id,
+                "pos": pos,
+                "disclosed": sorted(set(ids)),
+                "depths": depths,
+                "witnesses": wits,
+                "new_witnesses": new_wits,
+                "blocked": blocked_here,
+                "answers": q_status,
+            })
+            prev_accepted = accepted
+            prev_witnesses = set(wits)
+
+        final = trace[-1]
+        derived = {
+            "budget": budget,
+            "strict": strict,
+            "assumed": sorted(assumed),
+            "withheld": sorted(withhold),
+            "scoped_elements": sorted(scoped),
+            "answers_charitable": final["answers"] if not strict else {},
+            "answers_strict": final["answers"] if strict else {},
+            "answers": final["answers"],
+            "accepted_claims": sorted(final["depths"]),
+            "accessible_witnesses": final["witnesses"],
+            "how_true_enrichments": how_true_events,
+            "blocked_summary": {k: v for row in trace for k, v in row["blocked"].items()},
+            "trace": trace,
+        }
+        return _make_receipt(
+            project,
+            rend,
+            semantics=self,
+            audience_id=aud["id"],
+            schedule=schedule,
+            options={"budget": budget, "strict": strict, "assume": sorted(assumed), "withhold": sorted(withhold)},
+            derived_quantities=derived,
+        )
+
+
+register(ClosureSemantics())
+register(ScopedWitnessSemantics())
+
+
+# --- Public evaluation & zero-LLM rendering comparison -------------------------------------------
+
+
+def evaluate_rendering(
+    project: dict[str, Any],
+    rendering_id: str | None = None,
+    *,
+    semantics_id: str = "closure.v1",
+    audience_id: str | None = None,
+    schedule: str | None = None,
+    options: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    sem = get(semantics_id)
+    return sem.evaluate(project, rendering_id, audience_id=audience_id, schedule=schedule, options=options)
+
+
+def compare_renderings(
+    project: dict[str, Any],
+    rendering_a: str,
+    rendering_b: str,
+    *,
+    semantics_id: str = "closure.v1",
+    audience_id: str | None = None,
+    schedule_a: str | None = None,
+    schedule_b: str | None = None,
+    options: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Deterministically compare two renderings (or two schedules of one rendering) with zero LLM calls."""
+    eval_a = evaluate_rendering(
+        project, rendering_a, semantics_id=semantics_id, audience_id=audience_id, schedule=schedule_a, options=options
+    )
+    eval_b = evaluate_rendering(
+        project, rendering_b, semantics_id=semantics_id, audience_id=audience_id, schedule=schedule_b, options=options
+    )
+    da, db = eval_a["derived_quantities"], eval_b["derived_quantities"]
+
+    ans_a = da.get("answers_charitable") or da.get("answers") or {}
+    ans_b = db.get("answers_charitable") or db.get("answers") or {}
+    strict_a = da.get("answers_strict") or {}
+    strict_b = db.get("answers_strict") or {}
+
+    all_qs = sorted(set(ans_a) | set(ans_b))
+    q_transitions = {
+        q: {"from": ans_a.get(q), "to": ans_b.get(q)}
+        for q in all_qs
+        if ans_a.get(q) != ans_b.get(q)
+    }
+
+    exp_a = set((da.get("explained_charitable") or {}).keys())
+    exp_b = set((db.get("explained_charitable") or {}).keys())
+    riv_a = set(da.get("rivals_live_charitable") or [])
+    riv_b = set(db.get("rivals_live_charitable") or [])
+
+    link_a, link_b = da.get("linkage") or {}, db.get("linkage") or {}
+    linkage_diff = {
+        k: link_b.get(k, 0) - link_a.get(k, 0)
+        for k in ("presented", "warranted", "conditional", "counterfeit", "overstated", "implied_false")
+        if k in link_a or k in link_b
+    }
+
+    # Authorial objectives & preserve_capability check
+    obj_a = {o["id"]: o for o in da.get("objectives", [])}
+    obj_b = {o["id"]: o for o in db.get("objectives", [])}
+    objective_diff = {
+        "newly_satisfied": sorted(oid for oid in obj_b if obj_b[oid]["satisfied"] and not obj_a.get(oid, {}).get("satisfied")),
+        "regressed": sorted(oid for oid in obj_b if not obj_b[oid]["satisfied"] and obj_a.get(oid, {}).get("satisfied")),
+        "preserved_capability_broken": sorted(
+            oid for oid in obj_b
+            if obj_b[oid]["kind"] == "preserve_capability" and not obj_b[oid]["satisfied"]
+        ),
+        "still_unsatisfied": sorted(oid for oid in obj_b if not obj_b[oid]["satisfied"] and not obj_a.get(oid, {}).get("satisfied")),
+    }
+
+    # Cross-scene comparison (if present)
+    cs_a, cs_b = da.get("cross_scene") or {}, db.get("cross_scene") or {}
+    cross_scene_diff = {}
+    if cs_a.get("count") or cs_b.get("count"):
+        cross_scene_diff = {
+            "forward_delta": cs_b.get("forward_count", 0) - cs_a.get("forward_count", 0),
+            "inverted_delta": cs_b.get("inverted_count", 0) - cs_a.get("inverted_count", 0),
+            "median_lag_s_a": cs_a.get("median_lag_s"),
+            "median_lag_s_b": cs_b.get("median_lag_s"),
+        }
+
+    # Witness enrichment diff (for scoped-witness.v1 or witness-aware plugins)
+    wit_diff = {}
+    if "accessible_witnesses" in da or "accessible_witnesses" in db:
+        wa = set((da.get("accessible_witnesses") or {}).keys())
+        wb = set((db.get("accessible_witnesses") or {}).keys())
+        wit_diff = {
+            "gained_witnesses": sorted(wb - wa),
+            "lost_witnesses": sorted(wa - wb),
+            "how_true_count_a": len(da.get("how_true_enrichments", [])),
+            "how_true_count_b": len(db.get("how_true_enrichments", [])),
+        }
+
+    return {
+        "schema_version": ANALYSIS_VERSION,
+        "derived": True,
+        "kind": "rendering_comparison",
+        "project_id": project["project"]["id"],
+        "project_digest": canonical_hash(project),
+        "semantics": eval_a["semantics"],
+        "from_rendering": rendering_a,
+        "to_rendering": rendering_b,
+        "from_schedule": schedule_a or "order",
+        "to_schedule": schedule_b or "order",
+        "audience_id": eval_a["audience_id"],
+        "derived_quantities": {
+            "questions": {
+                "gained": sorted(q for q in all_qs if ans_b.get(q) == "licensed" and ans_a.get(q) != "licensed"),
+                "lost": sorted(q for q in all_qs if ans_a.get(q) == "licensed" and ans_b.get(q) != "licensed"),
+                "newly_misled": sorted(q for q in all_qs if ans_b.get(q) in ("misled", "conflicted") and ans_a.get(q) not in ("misled", "conflicted")),
+                "resolved_misled": sorted(q for q in all_qs if ans_a.get(q) in ("misled", "conflicted") and ans_b.get(q) not in ("misled", "conflicted")),
+                "still_open": sorted(q for q in all_qs if ans_b.get(q) == "open"),
+                "still_implicit": sorted(q for q in all_qs if ans_b.get(q) == "licensed" and strict_b.get(q) == "open"),
+                "transitions": q_transitions,
+            },
+            "explanations": {
+                "gained": sorted(exp_b - exp_a),
+                "lost": sorted(exp_a - exp_b),
+                "retro_delta": (db.get("manifest") or {}).get("retro", 0) - (da.get("manifest") or {}).get("retro", 0),
+            },
+            "rivals": {
+                "newly_excluded": sorted(riv_a - riv_b),
+                "reopened": sorted(riv_b - riv_a),
+                "still_live": sorted(riv_b),
+            },
+            "linkage_diff": linkage_diff,
+            "objective_diff": objective_diff,
+            "cross_scene_diff": cross_scene_diff,
+            "witness_diff": wit_diff,
+            "summary_a": da.get("manifest") or {"accepted": len(da.get("accepted_claims", [])), "witnesses": len(da.get("accessible_witnesses", {}))},
+            "summary_b": db.get("manifest") or {"accepted": len(db.get("accepted_claims", [])), "witnesses": len(db.get("accessible_witnesses", {}))},
+        },
+        "epistemic_limits": EPISTEMIC_LIMITS,
+    }
+
+
+def compare_sequence(
+    project: dict[str, Any],
+    rendering_ids: list[str] | None = None,
+    *,
+    semantics_id: str = "closure.v1",
+    audience_id: str | None = None,
+    options: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Deterministically evaluate and step-compare a sequence of renderings in one project."""
+    rids = list(rendering_ids or [r["id"] for r in project.get("renderings", [])])
+    if not rids:
+        raise CaseError("no renderings to compare")
+    evals = {
+        rid: evaluate_rendering(project, rid, semantics_id=semantics_id, audience_id=audience_id, options=options)
+        for rid in rids
+    }
+    steps = [
+        compare_renderings(project, a, b, semantics_id=semantics_id, audience_id=audience_id, options=options)
+        for a, b in zip(rids, rids[1:])
+    ]
+    rows = []
+    for rid in rids:
+        dq = evals[rid]["derived_quantities"]
+        man = dq.get("manifest") or {}
+        lnk = dq.get("linkage") or {}
+        rows.append({
+            "rendering": rid,
+            "edus": evals[rid]["annotated_evidence"]["edus_count"],
+            "licensed": man.get("licensed"),
+            "licensed_strict": man.get("licensed_strict"),
+            "misled": man.get("misled"),
+            "explained": man.get("explained"),
+            "counterfeit": lnk.get("counterfeit"),
+            "overstated": lnk.get("overstated"),
+            "objectives_passed": sum(1 for o in dq.get("objectives", []) if o["satisfied"]),
+            "objectives_total": len(dq.get("objectives", [])),
+        })
+    return {
+        "schema_version": ANALYSIS_VERSION,
+        "derived": True,
+        "kind": "sequence_comparison",
+        "project_id": project["project"]["id"],
+        "project_digest": canonical_hash(project),
+        "semantics": evals[rids[0]]["semantics"],
+        "renderings": rids,
+        "matrix": rows,
+        "steps": [
+            {
+                "from": s["from_rendering"],
+                "to": s["to_rendering"],
+                **s["derived_quantities"],
+            }
+            for s in steps
+        ],
+        "epistemic_limits": EPISTEMIC_LIMITS,
+    }

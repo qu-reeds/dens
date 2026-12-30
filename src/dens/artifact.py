@@ -419,9 +419,9 @@ def to_case(
 
     c = object.__new__(Case)
     c.path = Path(".")
-    c.id = rendering["id"]
+    c.id = rendering.get("legacy_case_id") or rendering["id"]
     c.meta = {
-        "id": rendering["id"],
+        "id": c.id,
         "title": rendering.get("title", rendering["id"]),
         "situation": rendering.get("situation", ""),
         "units": ordered_units,
