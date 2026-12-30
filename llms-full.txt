@@ -466,4 +466,16 @@ Read the [preregistration](<https://github.com/qu-reeds/dens/blob/master/docs/PR
 | [Parser evaluation](<https://github.com/qu-reeds/dens/blob/master/docs/PARSERS.md>) | Why automatic drafts still need review. The best tested parser scored .52 on full labelled structure given correct segmentation. |
 | [Replication instructions](<https://github.com/qu-reeds/dens/blob/master/docs/EXTENDING.md#rerun-the-experiments>) | External dependencies, source checkouts and witnesses |
 
+Essays written for a general reader are on the [blog](<https://qu-reeds.github.io/dens/blog/index.md>). They argue from this record and link back to it.
+
 Explore the [experiments](<https://github.com/qu-reeds/dens/tree/master/experiments>) by question. The [parser](<https://github.com/qu-reeds/dens/tree/master/experiments/parser_eval>) and [connective](<https://github.com/qu-reeds/dens/tree/master/experiments/signals_eval>) evaluations use GUM. The [series analysis](<https://github.com/qu-reeds/dens/tree/master/experiments/series>) needs protected sources. The [robustness checks](<https://github.com/qu-reeds/dens/tree/master/experiments/pilot>), [blinded readers](<https://github.com/qu-reeds/dens/tree/master/experiments/readers>) and [construction drafts](<https://github.com/qu-reeds/dens/tree/master/experiments/construct>) address different limits of the pilot.
+
+# Blog
+
+# Blog
+
+Finished essays about what makes connections in writing visible, and what dens has found so far. Each one argues a single point for a general reader and links to the research record it rests on.
+
+Work in progress lives elsewhere. The [research journal](<https://qu-reeds.github.io/dens/research/#journal-and-proposals>) keeps dated conjectures, negative results and competing interpretations as they were written, and later entries revise earlier ones.
+
+No essays have been published yet. The [research record](<https://qu-reeds.github.io/dens/research/index.md>) is open to read in the meantime.

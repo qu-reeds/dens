@@ -12,3 +12,7 @@ dens compares eRST discourse graphs with evidence-backed claims and relations fo
 - [Cases](<https://qu-reeds.github.io/dens/cases/index.md>): Run the Wend, mibz2 and Blue Planet III cases and interpret their limits.
 - [Model](<https://qu-reeds.github.io/dens/model/index.md>): How discourse, evidence, the map and audience determine what follows at each unit.
 - [Research](<https://qu-reeds.github.io/dens/research/index.md>): The research brief, dated journal, pilot findings, methods, experiments and annotation runbook.
+
+## Blog
+
+- [Blog](<https://qu-reeds.github.io/dens/blog/index.md>): Finished essays on inferential density, each linked to the dated research record behind it.
