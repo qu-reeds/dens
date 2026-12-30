@@ -1,0 +1,130 @@
+{
+ "annotator": "S2",
+ "map": [
+  {
+   "id": "m1",
+   "at": ["e1"],
+   "act": "asks",
+   "u": ["c_same"],
+   "note": "The question names the possible shared path. The naming scheme is identified later."
+  },
+  {
+   "id": "m2",
+   "at": ["e1", "e2", "e4", "e5", "e6"],
+   "act": "states",
+   "u": ["c_same"],
+   "note": "Of the two reported answers, 'sometimes' is the one explained by the fixed name and a possible shared pickup month."
+  },
+  {"id": "m3", "at": ["e5"], "act": "states", "u": ["p_fixed"]},
+  {
+   "id": "m4",
+   "at": ["e6"],
+   "act": "states",
+   "u": ["p_mix"],
+   "note": "The text says two files can share a pickup month. It leaves the different input months to e12."
+  },
+  {
+   "id": "m5",
+   "at": ["e1", "e2", "e5", "e6"],
+   "act": "implies",
+   "u": ["c_free"],
+   "note": "The files can share a pickup month but need not. If they always shared it, the fixed name would always give a shared path."
+  },
+  {
+   "id": "m6",
+   "at": ["e1", "e2", "e4", "e5", "e6"],
+   "act": "states",
+   "u": ["R_same"],
+   "note": "‘The reason’ presents the two facts as the explanation of 'sometimes'. The missing connection in e9 is a criticism of the tutorial."
+  },
+  {
+   "id": "m7",
+   "at": ["e1", "e4", "e5", "e6"],
+   "act": "implies",
+   "u": ["c_when", "R_when"],
+   "note": "For the fixed name, the paths coincide exactly when the pickup months coincide because that month is the only varying part of the name."
+  },
+  {
+   "id": "m8",
+   "at": ["e10", "e11", "e12"],
+   "act": "states",
+   "u": ["p_example"],
+   "note": "The passage describes the returned example without showing particular months or a literal path."
+  },
+  {"id": "m9", "at": ["e1", "e2", "e13", "e14"], "act": "states", "u": ["p_field"]},
+  {"id": "m10", "at": ["e11", "e13", "e14"], "act": "states", "u": ["c_omit"], "note": "‘The rest’ includes the returned example."},
+  {
+   "id": "m11",
+   "at": ["e10", "e11", "e12", "e13", "e14"],
+   "act": "states",
+   "u": ["R_drop"],
+   "note": "The text identifies the example as the extra part of the result, then describes the selection of .same and the loss of the rest as one operation."
+  },
+  {
+   "id": "m12",
+   "at": [],
+   "act": "omits",
+   "u": ["p_two", "p_pub", "c_never", "R_never", "c_rule", "R_rule"],
+   "note": "The different input months in one example do not establish a guarantee. The passage reports 'never' without identifying the naming scheme that gives that answer or generalising to other sources."
+  },
+  {
+   "id": "m13",
+   "at": [],
+   "act": "omits",
+   "u": ["p_replace", "c_over", "R_over", "c_pickup", "R_pickup", "w_pickup"],
+   "note": "A path collision is discussed without specifying what a subsequent write does."
+  },
+  {
+   "id": "m14",
+   "at": [],
+   "act": "omits",
+   "u": ["p_descr", "c_declared", "R_declared", "w_sees", "p_stray", "p_counts"],
+   "note": "The passage does not say how the comparison works or give trip data."
+  },
+  {
+   "id": "m15",
+   "at": [],
+   "act": "omits",
+   "u": ["p_pair", "p_early", "p_last", "c_tie", "c_origin", "R_tie", "R_origin", "w_tie"],
+   "note": "There is no comparison of the two runs or their surviving rows."
+  },
+  {
+   "id": "m16",
+   "at": [],
+   "act": "omits",
+   "u": ["p_map", "c_limit", "R_limit", "w_learning"],
+   "note": "The passage does not discuss checking a rewrite."
+  },
+  {
+   "id": "m17",
+   "at": [],
+   "act": "omits",
+   "u": [
+    "s_usual",
+    "s_climb",
+    "s_case",
+    "s_lay",
+    "s_many",
+    "s_used",
+    "s_ten",
+    "s_half",
+    "s_oxy",
+    "s_open",
+    "s_old",
+    "w_only",
+    "s_current",
+    "s_vent",
+    "s_fast",
+    "p_late",
+    "T_half",
+    "T_site",
+    "T_used",
+    "T_oxy",
+    "T_only",
+    "T_fig"
+   ],
+   "note": "The passage does not discuss the summit or the film."
+  }
+ ],
+ "graph": {"file": "D.json", "sha256": "54e603540cdbd8f0dad650ae140c6c61708eda15c3ca65b4e9b9f737c9190479", "edges": {}}
+}

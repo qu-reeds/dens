@@ -1,0 +1,123 @@
+{
+  "audience_id": "writer",
+  "derived": true,
+  "derived_quantities": {
+    "cross_scene_diff": {},
+    "explanations": {
+      "gained": [],
+      "lost": [],
+      "retro_delta": -1
+    },
+    "linkage_diff": {
+      "conditional": 0,
+      "counterfeit": 0,
+      "implied_false": 0,
+      "overstated": 0,
+      "presented": 0,
+      "warranted": 0
+    },
+    "objective_diff": {
+      "newly_satisfied": [],
+      "preserved_capability_regressed": [],
+      "preserved_capability_unsatisfied": [],
+      "regressed": [
+        "wait_c_same"
+      ],
+      "still_unsatisfied": []
+    },
+    "questions": {
+      "gained": [],
+      "lost": [],
+      "newly_misled": [],
+      "resolved_misled": [],
+      "still_implicit": [],
+      "still_open": [],
+      "transitions": {}
+    },
+    "rivals": {
+      "newly_excluded": [],
+      "reopened": [],
+      "still_live": [
+        "v_current",
+        "v_safe",
+        "v_style",
+        "v_terrain"
+      ]
+    },
+    "summary_a": {
+      "explained": 14,
+      "gain": 20,
+      "gain_per_100_words": 0.93,
+      "licensed": 6,
+      "licensed_strict": 6,
+      "misled": 0,
+      "misled_strict": 0,
+      "prior": 0,
+      "questions": 6,
+      "retro": 6,
+      "rivals_excluded": 5,
+      "rivals_live": [
+        "v_current",
+        "v_terrain",
+        "v_safe",
+        "v_style"
+      ]
+    },
+    "summary_b": {
+      "explained": 14,
+      "gain": 20,
+      "gain_per_100_words": 0.93,
+      "licensed": 6,
+      "licensed_strict": 6,
+      "misled": 0,
+      "misled_strict": 0,
+      "prior": 0,
+      "questions": 6,
+      "retro": 5,
+      "rivals_excluded": 5,
+      "rivals_live": [
+        "v_current",
+        "v_terrain",
+        "v_safe",
+        "v_style"
+      ]
+    },
+    "witness_diff": {}
+  },
+  "epistemic_limits": "Derived quantities are computed deterministically from the supplied domain model (U), correspondence (M), discourse graph (D), audience prior and objectives. They do not establish human comprehension, verify the truth of ungrounded claims, or define a universal density score.",
+  "from_rendering": "v3",
+  "from_schedule": "order",
+  "graphs": {
+    "from": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "c7523fedb70f5d23d5ccd3866efa4f9c69ed0e3abce786068cfcd35b7cb77daa"
+      }
+    ],
+    "to": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "c7523fedb70f5d23d5ccd3866efa4f9c69ed0e3abce786068cfcd35b7cb77daa"
+      }
+    ]
+  },
+  "kind": "rendering_comparison",
+  "project_digest": "7a3b8a1abbe5380b81e30d36bd06e5afe07de49cc9760f9a3e56e746e2ecd906",
+  "project_id": "what-sometimes-leaves-out",
+  "schema_version": "dens.analysis.v1",
+  "semantics": {
+    "id": "closure.v1",
+    "options": {
+      "annotator": null,
+      "map_annotator": null,
+      "threshold": "conditional"
+    },
+    "version": "1.0"
+  },
+  "to_rendering": "v3",
+  "to_schedule": "early"
+}

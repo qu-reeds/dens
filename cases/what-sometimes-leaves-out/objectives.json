@@ -1,0 +1,130 @@
+[
+ {
+  "op": "upsert_objective",
+  "objective": {
+   "id": "keep_q_site",
+   "kind": "preserve_capability",
+   "targets": {
+    "questions": [
+     "q_site"
+    ]
+   }
+  }
+ },
+ {
+  "op": "upsert_objective",
+  "objective": {
+   "id": "keep_q_current",
+   "kind": "preserve_capability",
+   "targets": {
+    "questions": [
+     "q_current"
+    ]
+   }
+  }
+ },
+ {
+  "op": "upsert_objective",
+  "objective": {
+   "id": "keep_q_origin",
+   "kind": "preserve_capability",
+   "targets": {
+    "questions": [
+     "q_origin"
+    ]
+   }
+  }
+ },
+ {
+  "op": "upsert_objective",
+  "objective": {
+   "id": "keep_q_collision",
+   "kind": "preserve_capability",
+   "targets": {
+    "questions": [
+     "q_collision"
+    ]
+   }
+  }
+ },
+ {
+  "op": "upsert_objective",
+  "objective": {
+   "id": "keep_q_limit",
+   "kind": "preserve_capability",
+   "targets": {
+    "questions": [
+     "q_limit"
+    ]
+   }
+  }
+ },
+ {
+  "op": "upsert_objective",
+  "objective": {
+   "id": "keep_q_transfer",
+   "kind": "preserve_capability",
+   "targets": {
+    "questions": [
+     "q_transfer"
+    ]
+   }
+  }
+ },
+ {
+  "op": "upsert_objective",
+  "objective": {
+   "id": "wait_c_same",
+   "kind": "delayed_reveal",
+   "targets": {
+    "claims": [
+     "c_same"
+    ]
+   }
+  }
+ },
+ {
+  "op": "upsert_objective",
+  "objective": {
+   "id": "wait_s_used",
+   "kind": "delayed_reveal",
+   "targets": {
+    "claims": [
+     "s_used"
+    ]
+   }
+  }
+ },
+ {
+  "op": "upsert_objective",
+  "objective": {
+   "id": "scope",
+   "kind": "qualify_scope",
+   "targets": {
+    "relations": [
+     "T_site",
+     "T_oxy",
+     "T_fig",
+     "T_half"
+    ]
+   }
+  }
+ },
+ {
+  "op": "upsert_objective",
+  "objective": {
+   "id": "errors",
+   "kind": "avoid_misleading",
+   "targets": {
+    "forbid": [
+     "w_learning",
+     "w_tie",
+     "w_pickup",
+     "T_only",
+     "w_only",
+     "w_sees"
+    ]
+   }
+  }
+ }
+]

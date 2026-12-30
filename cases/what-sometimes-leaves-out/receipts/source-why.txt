@@ -1,0 +1,30 @@
+
+q_site open: How could the later mechanism bear on repeated use of the summit?
+  T_site NOT disclosed: laying where eggs develop faster is why this site is used
+
+q_current open: What does reconsidering the obstacle add?
+  T_oxy NOT disclosed: the strong currents she swims against also bring oxygen to the eggs and carry waste away
+
+q_origin open: What can distinguish the faults after count and date fail?
+  R_origin NOT disclosed: The early join keeps January’s row and replacement keeps February’s.
+  R_tie NOT disclosed: Each surviving row has the same date.
+
+q_collision licensed: Why can two different files write one path, and what did the display discard?
+  R_same disclosed: the path depends on the pickup month alone, and two files can have a pickup month in common, so both can be given one path
+  R_drop disclosed: Selecting the verdict omits the example.
+
+q_limit open: What can the check establish about a rewrite?
+  R_limit NOT disclosed: A check on supplied tags cannot establish learning.
+
+q_transfer open: In a single year, two warehouse exports feed one delivery month. What property must a safe part name have?
+  R_rule NOT disclosed: published months must differ and pickup months need not, so only the first can keep names apart
+
+q_site would be licensed by adding {T_site, s_fast}
+
+q_current would be licensed by adding {T_oxy, s_current}
+
+q_origin would be licensed by adding nothing in U at this threshold
+
+q_limit would be licensed by adding {R_limit, p_map}
+
+q_transfer would be licensed by adding {R_rule, p_two}

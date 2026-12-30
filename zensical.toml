@@ -19,6 +19,7 @@ nav = [
   { "Cases" = [
     "cases.md",
     { "Wend tutorial" = "cases/wend-catch.md" },
+    { "The first essay" = "cases/what-sometimes-leaves-out.md" },
     { "mibz2 post 9" = "cases/mibz2-post9.md" },
     { "mibz2 post 14" = "cases/mibz2-time.md" },
     { "Blue Planet III" = "cases/blue-planet-iii.md" },
@@ -28,6 +29,7 @@ nav = [
   # Newest first, after the index: { "Short title" = "blog/YYYY-MM-DD-slug.md" }
   { "Blog" = [
     "blog/index.md",
+    { "What ‘sometimes’ leaves out" = "blog/2026-12-30-what-sometimes-leaves-out.md" },
   ] },
 ]
 repo_name = "qu-reeds/dens"
@@ -124,6 +126,7 @@ markdown_description = "dens compares eRST discourse graphs with evidence-backed
   { "construct.md" = "Plan a passage, verify tagged prose and commission an independent reading." },
   { "cases.md" = "Run the Wend, mibz2 and Blue Planet III cases and interpret their limits." },
   { "cases/wend-catch.md" = "Inspect the eRST tree and grounded graph of the Wend taxi tutorial section." },
+  { "cases/what-sometimes-leaves-out.md" = "Compare the Wend research passage and the essay about keeping a witness." },
   { "cases/mibz2-post9.md" = "Inspect the eRST trees of nine versions of mibz2 post 9 and the grounded graph they share." },
   { "cases/mibz2-time.md" = "Inspect the eRST trees of three drafts of mibz2 post 14 and the grounded graph they share." },
   { "cases/blue-planet-iii.md" = "Inspect the public eRST structure of three documentary sequences, with the narration withheld." },
@@ -132,4 +135,5 @@ markdown_description = "dens compares eRST discourse graphs with evidence-backed
 ]
 "Blog" = [
   { "blog/index.md" = "Finished essays on inferential density, each linked to the dated research record behind it." },
+  { "blog/2026-12-30-what-sometimes-leaves-out.md" = "Keeping the example behind a verdict gives a writer the choice of explaining it immediately or saving it for a reveal." },
 ]

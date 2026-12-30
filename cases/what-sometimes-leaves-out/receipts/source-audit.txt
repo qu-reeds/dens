@@ -1,0 +1,3 @@
+e1+e2+e4+e5+e6 (no relation in D)       warranted     R_same                   ‘The reason’ presents the two facts as the explanation of 'sometimes'. The missing connection in e9 is a criticism of the tutorial.
+e1+e4+e5+e6 (no relation in D)       warranted     implied only R_when,c_when            For the fixed name, the paths coincide exactly when the pickup months coincide because that month is the only varying part of the name.
+e10+e11+e12+e13+e14 (no relation in D)       warranted     R_drop                   The text identifies the example as the extra part of the result, then describes the selection of .same and the loss of the rest as one operation.

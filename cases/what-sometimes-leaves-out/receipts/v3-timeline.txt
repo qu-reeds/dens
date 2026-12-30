@@ -1,0 +1,156 @@
+prior: no question licensed
+
+    e6 e6
+        + c_omit [verified] The example is discarded in this display.
+
+   e13 e13
+        + p_stray [verified] February's file holds a trip picked up in January
+
+   e20 e20
+        + p_descr [verified] wend compares descriptions of paths, before any data is read
+        rival excluded: v_data
+
+   e22 e22
+        + p_field [verified] The tutorial prints only the equality verdict from that comparison.
+
+   e24 e24
+        + c_same [verified] with the fixed name, two input files can be given one path to write
+
+   e31 e31
+        + p_example [verified] The result pairs distinct file bindings with one common output path.
+        rival excluded: v_empty
+
+   e33 e33
+        + R_drop [verified] Selecting the verdict omits the example.
+        explains c_omit, first shown 27 units earlier
+
+   e37 e37
+        + s_climb [supported] A female ascends the seamount.
+        + s_current [supported] strong currents run over the slope and the summit
+
+   e38 e38
+        + s_usual [supported] white skates mostly live near the sea floor, about a kilometre deeper than the summit
+
+   e41 e41
+        + s_case [supported] she is carrying an egg case
+
+   e43 e43
+        + s_lay [supported] she lays it at the summit
+
+   e47 e47
+        + s_many [modelled] about two million egg cases lie on the summit (the estimate is 1.84 ± 3.23 million)
+        rival excluded: v_once
+
+   e48 e48
+        + s_old [supported] most of the egg cases are old: about one in twenty is new
+
+   e49 e49
+        + T_used [supported] so many cases can't be one female's
+        + s_used [supported] many females have laid here, over a long time
+
+   e55 e55
+        + p_late [supported] The film presents the accumulation before it offers the incubation mechanism.
+
+   e57 e57
+        + s_vent [supported] around the vents the water is about a degree warmer than the rest of the summit
+
+   e58 e58
+        + T_half [modelled] embryos grow faster in warmer water
+        + T_site [conditional] laying where eggs develop faster is why this site is used
+        + s_fast [modelled] the young grow faster in the vents' warmer water
+        explains s_fast
+        explains s_used, first shown 9 units earlier
+        now licensed: q_site
+
+   e71 e71
+        + s_ten [modelled] The model estimates about ten years in ambient water at the nursery.
+
+   e72 e72
+        + s_half [modelled] in the vents' warmest water it would take about half as long
+
+   e73 e73
+        + T_fig [modelled] a degree of warming, by Hoff's equation, turns about ten years into about five and a half
+        explains s_half, first shown 1 units earlier
+
+   e75 e75
+        + T_oxy [conditional] the strong currents she swims against also bring oxygen to the eggs and carry waste away
+        + s_oxy [conditional] the currents over the summit bring oxygen to the eggs
+        explains s_oxy
+        now licensed: q_current
+
+   e78 e78
+        + s_open [supported] other features of the summit might explain the choice as well, and have not been ruled out
+
+  e123 e123
+        + p_map [verified] The comparison depends on supplied annotations.
+
+  e131 e131
+        + R_limit [verified] A check on supplied tags cannot establish learning.
+        + c_limit [verified] The check establishes coverage under assumptions only.
+        explains c_limit
+        now licensed: q_limit
+
+  e136 e136
+        + c_free [verified] the two files may have a pickup month in common, or not
+        + p_mix [verified] files published for different months can hold trips from the same pickup month
+
+  e143 e143
+        + R_same [verified] the path depends on the pickup month alone, and two files can have a pickup month in common, so both can be given one path
+
+  e144 e144
+        + p_fixed [verified] with the fixed name, the path a part is written to contains the pickup month and nothing about the input file
+        explains c_same, first shown 120 units earlier
+        now licensed: q_collision
+
+  e146 e146
+        + R_when [verified] nothing else in the path varies
+        + c_when [verified] they collide exactly when they hold trips from the same pickup month
+        explains c_when
+        rival excluded: v_order
+
+  e147 e147
+        + p_replace [verified] writing a file to a path that has one replaces it
+
+  e148 e148
+        + R_over [verified] the second write to a shared path replaces the first
+        + c_over [verified] one file's part can overwrite the other's
+        + p_last [verified] A replacing write leaves only the second contribution for a later join.
+        explains c_over
+
+  e152 e152
+        + R_pickup [verified] two files can have the same pickup month, so they could still get one name
+
+  e153 e153
+        + c_rule [supported] a part's name prevents overwriting only if it contains something that must differ between two input files
+
+  e154 e154
+        + p_two [verified] two different input files were always published for different months
+
+  e155 e155
+        + R_never [verified] the published month is part of the path and differs between the two files, so the paths differ
+        + R_rule [supported] published months must differ and pickup months need not, so only the first can keep names apart
+        + p_pub [verified] in the good version, the path also contains the month the input file was published for
+        explains c_rule, first shown 2 units earlier
+        now licensed: q_transfer
+
+  e170 e170
+        + p_early [verified] An early join captures only the first contribution.
+
+  e179 e179
+        + p_counts [verified] The uncut February counts are three, two and one in the correct, early and replacing runs.
+
+  e181 e181
+        + p_pair [verified] Restrict the input to one 31 January trip per source, January first.
+
+    x1 x1
+        + R_origin [verified] The early join keeps January’s row and replacement keeps February’s.
+        + R_tie [verified] Each surviving row has the same date.
+        + c_origin [verified] Recording the surviving source distinguishes these two faults.
+        + c_tie [verified] Both faults leave one trip on the same date.
+        explains c_origin
+        explains c_tie
+        now licensed: q_origin
+        rival excluded: v_date
+
+end: q_site licensed, q_current licensed, q_origin licensed, q_collision licensed, q_limit licensed, q_transfer licensed
+rivals still live: v_current, v_terrain, v_safe, v_style

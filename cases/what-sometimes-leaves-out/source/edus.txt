@@ -1,0 +1,14 @@
+It asks whether two files can write one path,
+prints `'sometimes'` and `'never'`,
+and then says in words what `'sometimes'` and `'never'` mean.
+The reason is one step long:
+the fixed name is made from the pickup month and nothing about the input file,
+and two files can share a pickup month.
+Both facts are nearby,
+one of them given as a note on how the question was set up.
+Nothing joins them to the answer.
+`relate_runs` returns more than `'sometimes'`.
+It also returns an example of the collision:
+the shared path, and the two different input months that lead to it.
+The tutorial takes `.same`
+and drops the rest.

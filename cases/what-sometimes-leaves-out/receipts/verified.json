@@ -1,0 +1,24 @@
+{
+ "ok": true,
+ "errors": [],
+ "warnings": [],
+ "answers": {"q_site": "licensed", "q_current": "licensed", "q_origin": "licensed", "q_collision": "licensed", "q_limit": "licensed", "q_transfer": "licensed"},
+ "when": {"q_site": "e34", "q_current": "e45", "q_origin": "e89", "q_collision": "e74", "q_limit": "e65", "q_transfer": "e78"},
+ "explained": {
+  "c_omit": "R_drop",
+  "c_limit": "R_limit",
+  "c_never": "R_never",
+  "c_origin": "R_origin",
+  "c_over": "R_over",
+  "c_pickup": "R_pickup",
+  "c_rule": "R_rule",
+  "c_same": "R_same",
+  "c_tie": "R_tie",
+  "s_half": "T_fig",
+  "s_fast": "T_half",
+  "s_oxy": "T_oxy",
+  "s_used": "T_site"
+ },
+ "units": 93,
+ "words": 869
+}

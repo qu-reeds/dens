@@ -1,0 +1,105 @@
+{
+ "id": "source",
+ "units": [
+  {
+   "id": "e1",
+   "kind": "edu",
+   "n": 9,
+   "sha256": "e88516ff514b2ea41262c869cb71b1b7c3719365490a4d75ba9cc0a60ff6f116",
+   "text": "It asks whether two files can write one path,"
+  },
+  {
+   "id": "e2",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "b91b680b51c5542173cb25efbceeda9c0b51bdf3c306020de1baa93d7626b6a4",
+   "text": "prints `'sometimes'` and `'never'`,"
+  },
+  {
+   "id": "e3",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "4acc046bbffea188e5c441dd822ca47ee07fd84f64f9b92bf3116f5e6b63b08f",
+   "text": "and then says in words what `'sometimes'` and `'never'` mean."
+  },
+  {
+   "id": "e4",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "e7cea65782ec7a2ebbc39b26779c5cd62048bccbe242eaef10b216211d801575",
+   "text": "The reason is one step long:"
+  },
+  {
+   "id": "e5",
+   "kind": "edu",
+   "n": 15,
+   "sha256": "90ea3b980717bdb37163ba54086f6192222b05a4e0651264127e893468161759",
+   "text": "the fixed name is made from the pickup month and nothing about the input file,"
+  },
+  {
+   "id": "e6",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "fa2e2e877710451d8256ae06c675d7688d8fb28d6885b8b8e8472685d1627278",
+   "text": "and two files can share a pickup month."
+  },
+  {
+   "id": "e7",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "877a84719daf20efaebfe6fe09d87d751ada4f33e30bd8429e6df4a0307f07eb",
+   "text": "Both facts are nearby,"
+  },
+  {
+   "id": "e8",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "db4af6dc55c00d5a18e1f50c2dc7314b42afce90694fc01a5c9bc03af817b9fc",
+   "text": "one of them given as a note on how the question was set up."
+  },
+  {
+   "id": "e9",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "1a1012ebb56a3c7895a2084614cf74b192a5558d69998e25c0b603f602aab5f9",
+   "text": "Nothing joins them to the answer."
+  },
+  {
+   "id": "e10",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "61b78d8c9f7e96f5b227f4e20407e3f2a06a98fa9aabd3d8ee794ea02258572f",
+   "text": "`relate_runs` returns more than `'sometimes'`."
+  },
+  {
+   "id": "e11",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "98dc015b9b1c95a3bfb7fa114aafe739cacfe52de3d25d27deb8b364e55a66d2",
+   "text": "It also returns an example of the collision:"
+  },
+  {
+   "id": "e12",
+   "kind": "edu",
+   "n": 13,
+   "sha256": "78e25db0b4ec3a102424fb235a9718662c39ace8b60d7cb4814ba7861985b814",
+   "text": "the shared path, and the two different input months that lead to it."
+  },
+  {
+   "id": "e13",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "b497603ffacc723810f89906757d91f414e05e2ab1374e04b60b5b7561cf4f10",
+   "text": "The tutorial takes `.same`"
+  },
+  {
+   "id": "e14",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "dd6e6707bfb34825f2b7c6c708882e9f12cbd26bdc566e660a7a59023743e1bf",
+   "text": "and drops the rest."
+  }
+ ],
+ "title": "The missing reason in Wend",
+ "situation": "A passage from the public findings about a tutorial for programmers."
+}

@@ -8,5 +8,5 @@ Finished essays about what makes connections in writing visible, and what dens h
 Work in progress lives elsewhere. The [research journal](../research.md#journal-and-proposals) keeps dated conjectures, negative results and competing interpretations as they were written, and later entries revise earlier ones.
 
 <div class="post-list">
-<p class="post-none">No essays have been published yet. The <a href="../research.md">research record</a> is open to read in the meantime.</p>
+<a class="post-card" href="2026-12-30-what-sometimes-leaves-out.md"><time class="post-card-date" datetime="2026-12-30">30 December 2026</time><span class="post-card-title">What ‘sometimes’ leaves out</span><span class="post-card-dek">Keeping the example behind a verdict gives a writer the choice of explaining it immediately or saving it for a reveal.</span></a>
 </div>

@@ -1,0 +1,22 @@
+prior: no question licensed
+
+    e5 e5
+        + p_fixed [verified] with the fixed name, the path a part is written to contains the pickup month and nothing about the input file
+
+    e6 e6
+        + R_same [verified] the path depends on the pickup month alone, and two files can have a pickup month in common, so both can be given one path
+        + c_same [verified] with the fixed name, two input files can be given one path to write
+        + p_mix [verified] files published for different months can hold trips from the same pickup month
+
+   e12 e12
+        + p_example [verified] The result pairs distinct file bindings with one common output path.
+        rival excluded: v_empty
+
+   e14 e14
+        + R_drop [verified] Selecting the verdict omits the example.
+        + c_omit [verified] The example is discarded in this display.
+        + p_field [verified] The tutorial prints only the equality verdict from that comparison.
+        explains c_omit
+
+end: q_site open, q_current open, q_origin open, q_collision open, q_limit open, q_transfer open
+rivals still live: v_data, v_order, v_once, v_current, v_terrain, v_safe, v_date, v_style
