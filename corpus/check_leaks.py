@@ -8,7 +8,7 @@
 
 It fails closed. A missing, incomplete or altered corpus is exit 2, and so is a file it can't read. A leak is exit 1.
 A leak is a run of six words shared with a protected source (dens.redact), read across line breaks, markup and
-escapes, or any text at all in a protected case's units and signals, however short.
+escapes, or any unit, signal or other text field in a protected case, however short.
 
 It can't see a paraphrase, a translation, pictures or sound, a run of under six words elsewhere, or a pull
 request's title and body.
@@ -23,6 +23,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -57,6 +58,11 @@ def bank(corpus):
             raise Unreadable(f"the corpus is missing {s['file']}: {e.strerror}") from e
         if hashlib.sha256(data).hexdigest() != s["sha256"]:
             raise Unreadable(f"{s['file']} in the corpus is not the version in corpus/manifest.json")
+    listed = {s["file"] for s in sources}
+    for kind in ("*/*.srt", "*/*.txt", "*/*.scenes.md"):  # what corpus_grams reads
+        for f in Path(corpus).glob(kind):
+            if f.relative_to(corpus).as_posix() not in listed:
+                raise Unreadable(f"{f.relative_to(corpus)} is in the corpus and not in corpus/manifest.json")
     return corpus_grams(corpus, N)
 
 
@@ -67,6 +73,8 @@ def readings(text):
     plain = html.unescape(re.sub(r"\\[nrt]", " ", plain))
     yield re.sub(r"<[^>]*>", " ", plain)
     yield re.sub(r"<[^>]*>|[*_`]|\u00ad|\u200b", "", plain)
+    yield unquote(re.sub(r"\]\([^)]*\)|\[\^[^\]]*\]|<[^>]*>|[*_`\[]", "", plain))  # links and footnote marks
+    yield re.sub(r"<[^>]*>", " ", unquote(plain))
 
 
 def runs(text, protected):
@@ -108,19 +116,23 @@ def blobs(names):
             yield name, out[end + 1:at - 1]
 
 
+def tree(revision, *paths):
+    """{object: path} for the files of a commit"""
+    entries = [e.split("\t", 1) for e in git("ls-tree", "-r", "-z", "--full-tree", revision, "--", *paths).decode().split("\0") if e]
+    return {meta.split()[2]: path for meta, path in entries if meta.split()[1] == "blob"}
+
+
 def committed(revisions):
-    """[(name, bytes)]: the files of HEAD, then what the range adds, deleted since or not"""
-    names = {}
-    for entry in filter(None, git("ls-tree", "-r", "-z", "--full-tree", "HEAD").decode().split("\0")):
-        meta, path = entry.split("\t", 1)
-        if meta.split()[1] == "blob":
-            names.setdefault(meta.split()[2], path)
+    """[(path, bytes, note)]: the files of HEAD, then what the range adds, deleted since or not"""
+    now = tree("HEAD")
+    for path, data in blobs(now):
+        yield path, data, ""
     if revisions:
-        for line in git("rev-list", "--objects", "--no-object-names", revisions, "--").decode().split():
-            names.setdefault(line, f"an earlier version of a file, git object {line[:12]}")
         for commit in git("rev-list", revisions, "--").decode().split():
-            yield f"the message of commit {commit[:12]}", git("show", "-s", "--format=%B", commit)
-    yield from blobs(names)
+            yield f"the message of commit {commit[:12]}", git("show", "-s", "--format=%B", commit), ""
+        objects = (line.split(" ", 1) for line in git("rev-list", "--objects", revisions, "--").decode().splitlines())
+        for path, data in blobs({o[0]: o[1] for o in objects if len(o) == 2 and o[1] and o[0] not in now}):
+            yield path, data, " (an earlier version)"
 
 
 def built(folder):
@@ -128,37 +140,51 @@ def built(folder):
     files = [p for p in sorted(root.rglob("*")) if p.is_file()]
     if not files:
         raise Unreadable(f"nothing to check in {folder}")
-    return ((f"{root.name}/{p.relative_to(root)}", p.read_bytes()) for p in files)
+    return ((f"{root.name}/{p.relative_to(root)}", p.read_bytes(), "") for p in files)
 
 
-def bare(name, data):
-    """Text in the units or signals of a protected case, which must have none."""
-    if not name.startswith("cases/") or not name.endswith(".json"):
-        return False
+def is_protected(data):
+    case = json.loads(data)
+    return (case.get("source") or {}).get("repo") == "qu-reeds/dens-corpus" or str(case.get("rights", "")).startswith("protected")
+
+
+def bare(path, data):
+    """Does this file of a protected case hold its words? Only the questions, which are ours, may have text."""
+    if not path.endswith(".json"):
+        return path.endswith((".txt", ".md", ".srt", ".vtt"))
+
+    def text(o):
+        if isinstance(o, dict):
+            return any(k == "text" and isinstance(v, str) or text(v) for k, v in o.items())
+        return isinstance(o, list) and any(map(text, o))
+
     obj = json.loads(data)
-    if not isinstance(obj, dict):
-        return False
-    return any("text" in item for key in ("units", "signals") for item in obj.get(key, []) if isinstance(item, dict))
+    if isinstance(obj, dict):
+        if any(not isinstance(item, dict) for key in ("units", "signals") for item in obj.get(key, [])):
+            return True
+        obj = {k: v for k, v in obj.items() if k != "questions"}
+    return text(obj)
 
 
 def problems(corpus, revisions=None, folders=(), show=False):
     if revisions and git("rev-parse", "--is-shallow-repository").strip() != b"false":
         raise Unreadable("a shallow clone hides commits: fetch the full history")
     protected = bank(corpus)
-    allow = {phrase for _, phrase in json.loads((ROOT / "corpus/leak-allow.json").read_text(encoding="utf8"))["allow"]}
-    head = dict(committed(None))
-    private = {n.rpartition("/")[0] for n, d in head.items() if n.startswith("cases/") and n.endswith("/case.json")
-               and (json.loads(d).get("source") or {}).get("repo") == "qu-reeds/dens-corpus"}
-    found, count = [], 0
-    for source in [committed(revisions), *map(built, folders)]:
-        for name, data in source:
-            count += 1
-            hits = {h for h in runs(decode(name, data), protected) if h not in allow}
-            if hits:
-                found.append(f"{name}: {len(hits)} run(s) of protected text" + (": " + " | ".join(sorted(hits)) if show else ""))
-            if name.rpartition("/")[0] in private and (name.endswith("/edus.txt") or bare(name, data)):
-                found.append(f"{name}: a protected case holds the text of its units or signals")
-    return count, found
+    allow = {tuple(a) for a in json.loads((ROOT / "corpus/leak-allow.json").read_text(encoding="utf8"))["allow"]}
+    sources = [item for source in [committed(revisions), *map(built, folders)] for item in source]
+    # A case is protected if any version of it was, the one before the range included
+    cases = [(p, d) for p, d, _ in sources if p.startswith("cases/") and p.endswith("/case.json")]
+    if revisions:
+        cases += [(p, d) for p, d in blobs(tree(revisions.partition("..")[0], "cases")) if p.endswith("/case.json")]
+    private = tuple({p.rpartition("/")[0] + "/" for p, d in cases if is_protected(d)})
+    found = []
+    for path, data, note in sources:
+        hits = {h for h in runs(decode(path, data), protected) if (path, h) not in allow}
+        if hits:
+            found.append(f"{path}{note}: {len(hits)} run(s) of protected text" + (": " + " | ".join(sorted(hits)) if show else ""))
+        if private and path.startswith(private) and bare(path, data):
+            found.append(f"{path}{note}: a protected case holds its own text")
+    return len(sources), found
 
 
 def main(argv=None):

@@ -73,6 +73,8 @@ def test_clean(world):
     "Every **winter** the _whole_ bay turns white",
     json.dumps({"a": "Every winter\nthe whole bay turns white"}),
     json.dumps(SAID.split()),
+    "Every [winter](https://example.org/a) the[^1] whole [bay](b.md) turns white",
+    "https://example.org/#:~:text=Every%20winter%20the%20whole%20bay%20turns%20white",
 ])
 def test_a_leak_is_found_and_not_repeated(world, text):
     world.commit(page=text)
@@ -108,15 +110,49 @@ def test_a_built_site_is_checked(world):
     {"cases/x/case.json": json.dumps({**CASE, "units": [{"id": "e1", "text": "It sinks."}]})},
     {"cases/x/D.json": json.dumps({"signals": [{"id": "g1", "text": "so"}]})},
     {"cases/x/edus.txt": "It sinks."},
+    {"cases/x/prose.md": "It sinks."},
+    {"cases/x/case.json": json.dumps({**CASE, "units": ["It sinks."]})},
+    {"cases/x/V.json": json.dumps({"nodes": [{"text": "It sinks."}]})},
 ])
 def test_short_text_in_a_protected_case_is_found(world, change):
     world.commit(**change)
     assert world.check() == 1 and "sinks" not in world.out
 
 
-def test_a_coincidence_can_be_allowed(world):
-    world.commit(page=SAID, **{"corpus/leak-allow.json": json.dumps({"allow": [["docs/page.md", SAID.lower()]]})})
+def test_short_text_stays_found_once_removed(world):
+    world.commit(**{"cases/x/case.json": json.dumps({**CASE, "units": [{"id": "e1", "text": "It sinks."}]})})
+    world.git("revert", "--no-edit", "HEAD")
     assert world.check() == 0
+    assert world.check("--range", "base..HEAD") == 1 and "earlier version" in world.out
+
+
+def test_a_case_cannot_stop_being_protected(world):
+    world.commit(**{"cases/x/case.json": json.dumps({"units": [{"id": "e1", "text": "It sinks."}]})})
+    assert world.check("--range", "base..HEAD") == 1
+
+
+def test_questions_may_have_text(world):
+    world.commit(**{"cases/x/Q.json": json.dumps({"questions": [{"id": "q", "text": "Why does it sink?"}]})})
+    assert world.check("--range", "base..HEAD") == 0
+
+
+def test_a_replaced_picture_passes(world):
+    world.commit(**{"docs/a.png": b"\xff\x01"})
+    world.commit(**{"docs/a.png": b"\xff\x02"})
+    assert world.check("--range", "base..HEAD") == 0
+
+
+def test_an_unlisted_source_fails(world):
+    (world.corpus / "x/b.txt").write_text("new")
+    assert world.check() == 2
+
+
+def test_a_coincidence_can_be_allowed(world):
+    world.commit(page=SAID, **{"corpus/leak-allow.json": json.dumps({
+        "allow": [[name, SAID.lower()] for name in ("docs/page.md", "corpus/leak-allow.json")]})})
+    assert world.check() == 0
+    world.commit(**{"docs/other.md": SAID})
+    assert world.check() == 1
 
 
 def test_it_fails_closed(world):

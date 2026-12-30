@@ -1,19 +1,19 @@
-# No protected corpus text in the public repository (CONTRIBUTING.md, "Protected text"). It runs on
-# every change, since any file could hold some. The built site is checked in site.yml, before it is
-# uploaded. The log names files, never the words.
+# No protected corpus text in the public repository (CONTRIBUTING.md, "Protected text"). A branch is
+# public once it is pushed, so this runs on every push rather than on pull requests, and the result
+# shows on the pull request's head. A fork can't read the corpus: its pull requests get no such check.
+# The built site is checked in site.yml, before it is uploaded. The log names files, never the words.
 name: Leakage
 
 on:
-  pull_request:
   push:
-    branches: [master]
+    branches-ignore: [gh-pages]
 
 permissions:
   contents: read
 
 concurrency:
-  group: leakage-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: true
+  group: leakage-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
 jobs:
   leakage:
@@ -22,7 +22,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/corpus
@@ -30,5 +29,5 @@ jobs:
           key: ${{ secrets.DENS_CORPUS_KEY }}
       - name: Refuse protected text in files, earlier versions and messages
         env:
-          BASE: ${{ github.event_name == 'pull_request' && format('refs/remotes/origin/{0}', github.event.pull_request.base.ref) || github.event.before }}
+          BASE: ${{ github.ref == 'refs/heads/master' && github.event.before || 'refs/remotes/origin/master' }}
         run: python3 corpus/check_leaks.py --corpus .corpus --range "$BASE..HEAD"

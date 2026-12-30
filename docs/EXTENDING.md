@@ -54,12 +54,13 @@ dens units --srt $DENS_CORPUS/blue-planet-iii/s01e05.en.srt --start 32:06 --end 
     --case $DENS_CORPUS/annotations/my-scene      # cue times are kept, and the words are checked against the cues
 
 dens publish $DENS_CORPUS/annotations/my-scene cases/my-scene     # ids, times, lengths, hashes and structure; no text
-dens leakcheck . --corpus $DENS_CORPUS --allow corpus/leak-allow.json
+python3 corpus/check_leaks.py --range origin/master..HEAD         # before every push; reads $DENS_CORPUS
 ```
 
 Annotate in the private corpus and publish from there. `publish` drops the text and the words of every signal, and withholds
-any note that shares four consecutive words with the text. `leakcheck` looks for any run of six in the whole repository, and
-the test suite runs it when `DENS_CORPUS` is set.
+any note that shares four consecutive words with the text. [check_leaks.py](../corpus/check_leaks.py) looks for any
+run of six in the whole repository, and CI runs it on every push. With `DENS_CORPUS` set, the test suite also runs `dens leakcheck`,
+which reads line by line and prints the words it finds.
 
 ## A whole episode, quickly
 

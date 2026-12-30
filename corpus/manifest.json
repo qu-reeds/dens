@@ -91,6 +91,36 @@
     {
      "repo": "qu-reeds/dens-corpus",
      "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e01.en.txt",
+     "sha256": "8e5ab3814d8f356c0a4d91b6ec66fc165d2404230c6b128a6fc3f6b1a5449fce"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e02.en.txt",
+     "sha256": "4f1e8e13b09d2de5af7260c97398cd84c0b1c89ee2ebb7056dd51844320b86e0"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e03.en.txt",
+     "sha256": "90926000be4c89755cbb781e846e47399a2ec46dcf325c4433c52876a965c738"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e04.en.txt",
+     "sha256": "101dd778d42d96f723ea2a96aca02d8e64f47c16f4f18b187fae1b6e65d4086f"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e05.en.txt",
+     "sha256": "fc4bf9d74329301439a63a913de780969d5c21b2a308469118f1603acf91bd16"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
      "file": "blue-planet-iii/s01e01.scenes.md",
      "sha256": "608f242d8cc86bf35fe3f56f56780aa265eccbce754d75df784d4f11113cf49e"
     },

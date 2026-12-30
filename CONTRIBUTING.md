@@ -73,14 +73,16 @@ corpus checked out beside this repository, run this before every push that touch
 python3 corpus/check_leaks.py --corpus ../dens-corpus --range origin/master..HEAD          # add `site` after a site build
 ```
 
-CI runs it on every pull request and push, and again on the built site before anything is published. It reads whole files, across
+CI runs it on every push to any branch, and again on the built site before anything is published. It reads whole files, across
 line breaks and markup, and every version and message the commits add. It names the file and never the words. To see them, add
 `--show`, and never paste that in public. **It fails closed:** with the corpus missing, incomplete or altered, nothing passes and
-the site isn't published. A pull request from a fork can't read the corpus, so a maintainer brings it onto a branch here.
+the site isn't published. So does adding a source to the corpus without listing it in `corpus/manifest.json`. A pull request from a
+fork can't read the corpus, so a maintainer brings it onto a branch here.
 
-It finds shared runs of six words, and any text in a protected case's units. It can't see a paraphrase, a picture or a pull
-request's description, so read those yourself. A coincidence goes in `corpus/leak-allow.json`, after someone has looked at it.
-If protected text reaches a public branch, tell Louis at once. Deleting it in a later commit doesn't remove it.
+It finds shared runs of six words, and any text of its own in a protected case. It can't see a paraphrase, a picture or a pull
+request's description, so read those yourself. A coincidence goes in `corpus/leak-allow.json`, with its file, after someone has looked at it.
+CI reads the corpus with a read-only deploy key, the `DENS_CORPUS_KEY` secret. Anyone who can push here can use it, so give push
+access only to people who may read the corpus. If protected text reaches a public branch, tell Louis at once. Deleting it in a later commit doesn't remove it.
 
 ## Review
 
