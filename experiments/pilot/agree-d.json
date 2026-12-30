@@ -1,0 +1,110 @@
+{
+ "bp3-e05-skate": {
+  "fine": {"S": 0.884, "N": 0.744, "R": 0.605, "F": 0.605},
+  "coarse": {"S": 0.884, "N": 0.744, "R": 0.744, "F": 0.698},
+  "secondary_span": {"f1": 0.0, "a": 2, "b": 1, "both": 0},
+  "secondary_full": {"f1": 0.0, "a": 2, "b": 1, "both": 0},
+  "signals": {"f1": 0.7, "a": 49, "b": 31, "both": 28},
+  "dm": {"f1": 1.0, "a": 14, "b": 14, "both": 14},
+  "inferential_spans": {"f1": 0.5, "a": 4, "b": 4, "both": 2}
+ },
+ "bp3-e03-eelpout": {
+  "fine": {"S": 1.0, "N": 0.9, "R": 0.867, "F": 0.867},
+  "coarse": {"S": 1.0, "N": 0.9, "R": 0.9, "F": 0.9},
+  "secondary_span": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "secondary_full": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "signals": {"f1": 0.692, "a": 32, "b": 20, "both": 18},
+  "dm": {"f1": 0.923, "a": 7, "b": 6, "both": 6},
+  "inferential_spans": {"f1": 0.857, "a": 4, "b": 3, "both": 3}
+ },
+ "bp3-e01-clownfish": {
+  "fine": {"S": 0.839, "N": 0.742, "R": 0.645, "F": 0.645},
+  "coarse": {"S": 0.839, "N": 0.742, "R": 0.71, "F": 0.677},
+  "secondary_span": {"f1": 0.0, "a": 1, "b": 1, "both": 0},
+  "secondary_full": {"f1": 0.0, "a": 1, "b": 1, "both": 0},
+  "signals": {"f1": 0.78, "a": 35, "b": 24, "both": 23},
+  "dm": {"f1": 1.0, "a": 12, "b": 12, "both": 12},
+  "inferential_spans": {"f1": 0.769, "a": 6, "b": 7, "both": 5}
+ },
+ "wend-catch": {
+  "fine": {"S": 0.957, "N": 0.891, "R": 0.87, "F": 0.87},
+  "coarse": {"S": 0.957, "N": 0.891, "R": 0.891, "F": 0.891},
+  "secondary_span": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "secondary_full": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "signals": {"f1": 0.871, "a": 51, "b": 50, "both": 44},
+  "dm": {"f1": 1.0, "a": 15, "b": 15, "both": 15},
+  "inferential_spans": {"f1": 1.0, "a": 9, "b": 9, "both": 9}
+ },
+ "mibz2-v054": {
+  "fine": {"S": 1.0, "N": 1.0, "R": 1.0, "F": 1.0},
+  "coarse": {"S": 1.0, "N": 1.0, "R": 1.0, "F": 1.0},
+  "secondary_span": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "secondary_full": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "signals": {"f1": 1.0, "a": 4, "b": 4, "both": 4},
+  "dm": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "inferential_spans": {"f1": null, "a": 0, "b": 0, "both": 0}
+ },
+ "mibz2-v062": {
+  "fine": {"S": 1.0, "N": 1.0, "R": 1.0, "F": 1.0},
+  "coarse": {"S": 1.0, "N": 1.0, "R": 1.0, "F": 1.0},
+  "secondary_span": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "secondary_full": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "signals": {"f1": 0.8, "a": 5, "b": 5, "both": 4},
+  "dm": {"f1": 1.0, "a": 1, "b": 1, "both": 1},
+  "inferential_spans": {"f1": 1.0, "a": 1, "b": 1, "both": 1}
+ },
+ "mibz2-v050": {
+  "fine": {"S": 1.0, "N": 1.0, "R": 1.0, "F": 1.0},
+  "coarse": {"S": 1.0, "N": 1.0, "R": 1.0, "F": 1.0},
+  "secondary_span": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "secondary_full": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "signals": {"f1": 0.75, "a": 4, "b": 4, "both": 3},
+  "dm": {"f1": 1.0, "a": 1, "b": 1, "both": 1},
+  "inferential_spans": {"f1": null, "a": 0, "b": 0, "both": 0}
+ },
+ "mibz2-v060": {
+  "fine": {"S": 1.0, "N": 1.0, "R": 1.0, "F": 1.0},
+  "coarse": {"S": 1.0, "N": 1.0, "R": 1.0, "F": 1.0},
+  "secondary_span": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "secondary_full": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "signals": {"f1": 0.833, "a": 6, "b": 6, "both": 5},
+  "dm": {"f1": 1.0, "a": 2, "b": 2, "both": 2},
+  "inferential_spans": {"f1": 1.0, "a": 1, "b": 1, "both": 1}
+ },
+ "mibz2-v058": {
+  "fine": {"S": 1.0, "N": 1.0, "R": 1.0, "F": 1.0},
+  "coarse": {"S": 1.0, "N": 1.0, "R": 1.0, "F": 1.0},
+  "secondary_span": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "secondary_full": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "signals": {"f1": 0.8, "a": 5, "b": 5, "both": 4},
+  "dm": {"f1": 1.0, "a": 1, "b": 1, "both": 1},
+  "inferential_spans": {"f1": null, "a": 0, "b": 0, "both": 0}
+ },
+ "mibz2-v056": {
+  "fine": {"S": 1.0, "N": 1.0, "R": 1.0, "F": 1.0},
+  "coarse": {"S": 1.0, "N": 1.0, "R": 1.0, "F": 1.0},
+  "secondary_span": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "secondary_full": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "signals": {"f1": 0.769, "a": 7, "b": 6, "both": 5},
+  "dm": {"f1": 1.0, "a": 1, "b": 1, "both": 1},
+  "inferential_spans": {"f1": null, "a": 0, "b": 0, "both": 0}
+ },
+ "mibz2-v053": {
+  "fine": {"S": 1.0, "N": 1.0, "R": 1.0, "F": 1.0},
+  "coarse": {"S": 1.0, "N": 1.0, "R": 1.0, "F": 1.0},
+  "secondary_span": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "secondary_full": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "signals": {"f1": 1.0, "a": 4, "b": 4, "both": 4},
+  "dm": {"f1": 1.0, "a": 1, "b": 1, "both": 1},
+  "inferential_spans": {"f1": 1.0, "a": 1, "b": 1, "both": 1}
+ },
+ "mibz2-v051b": {
+  "fine": {"S": 1.0, "N": 0.75, "R": 0.75, "F": 0.75},
+  "coarse": {"S": 1.0, "N": 0.75, "R": 0.75, "F": 0.75},
+  "secondary_span": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "secondary_full": {"f1": null, "a": 0, "b": 0, "both": 0},
+  "signals": {"f1": 1.0, "a": 4, "b": 4, "both": 4},
+  "dm": {"f1": 1.0, "a": 1, "b": 1, "both": 1},
+  "inferential_spans": {"f1": 1.0, "a": 1, "b": 1, "both": 1}
+ }
+}

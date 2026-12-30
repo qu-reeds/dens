@@ -1,0 +1,22 @@
+{"answers": [
+{"id": "q_same", "answer": "Because the part name is fixed as part-0.csv and does not include the published month, so every input file writes to the same month=01/part-0.csv path for the same pickup month.", "basis": "text"},
+{"id": "q_loss", "answer": "Each later write replaces the file under that name, so the earlier trips are silently lost. No error is raised.", "basis": "text"},
+{"id": "q_never", "answer": "The excerpt does not state the result behind 'never'. What it does show is that the part name includes the published month (from-YYYY-MM.csv), so different input files give different names.", "basis": "guess"},
+{"id": "q_pickup", "answer": "No. Two input files can both hold trips picked up in the same month, so both would write a part named part-01.csv into month=01 and overwrite each other.", "basis": "text"},
+{"id": "q_all", "answer": "It covers all months, not just the three. The text says partition leaves year and month blank because it may write to any month, and a blank stands for any value.", "basis": "text"},
+{"id": "q_needs", "answer": "Any input file may hold trips picked up in January, and you cannot tell which months a file holds until you open it. So January's directory is not known to be complete until every file has been split.", "basis": "text"},
+{"id": "q_march", "answer": "Because the check cannot know which pickup months March's file holds before opening it, so it may write to any month, January included. In this example March's file happens to hold none, but the description still allows it.", "basis": "text"},
+{"id": "q_early", "answer": "It joins January's directory before the later input files are split. February's file's January trip then arrives after January's output is written, so it is never included.", "basis": "text"},
+{"id": "q_miss", "answer": "In the nine-trip example, January's output would have 3 trips instead of 4, the one late trip from February's file missing. With the real green taxi files it would have 56,549 instead of 56,555.", "basis": "text"},
+{"id": "q_declared", "answer": "Probably not. The text says wend works from a description of the paths each step reads and writes, and that your own code still does the reading and writing, so the checks only see the description, not what the code actually writes.", "basis": "text"},
+{"id": "p_what", "answer": "The text does not say. The first eight posts never define a first-return word, so I cannot tell what it contains.", "basis": "guess"},
+{"id": "p_return", "answer": "The text does not say what the walk returns to, since the first eight posts do not mention a first return.", "basis": "guess"},
+{"id": "p_name", "answer": "The text does not explain the name. The first eight posts do not use the term, so I cannot say why it is called a first return.", "basis": "guess"},
+{"id": "p_origin", "answer": "The text does not say. Nothing in the first eight posts shows whether the term is specific to this library or used more widely.", "basis": "guess"},
+{"id": "p_hop", "answer": "A shortcut through a thick run jumps over every row in the run, and a thick run is 17 or more identical characters. Since those characters are identical, one hop can emit several bytes.", "basis": "text"},
+{"id": "p_layout", "answer": "Probably yes. The bytes a hop writes are the same whatever the storage layout, but two arrays would mean two separate memory reads per hop instead of one. This is inferred, since the thread does not describe the layout.", "basis": "prior"},
+{"id": "p_pack", "answer": "Packing both into one 32-bit integer keeps each table entry small, so the table is smaller, and one memory read fetches the whole entry. The thread stresses a smaller table and fewer memory waits.", "basis": "text"},
+{"id": "p_wait", "answer": "The thread says pointer chasing makes the CPU wait on memory when the table does not fit in cache. A smaller table and a single read per hop mean fewer cache misses and fewer waits.", "basis": "text"},
+{"id": "p_dict", "answer": "This is not in the text. From general knowledge, a short numeric code can index a separate dictionary of words, which keeps each table entry small enough to pack into 32 bits, while a full word would not fit.", "basis": "prior"},
+{"id": "p_real", "answer": "The text does not give a typical byte count per hop. It says thick runs are 5% of runs but 87% of rows, and that the small table keeps entries only for thin runs, but it does not quantify the hops.", "basis": "guess"}
+]}

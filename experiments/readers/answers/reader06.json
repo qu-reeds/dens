@@ -1,0 +1,22 @@
+{"answers": [
+{"id": "q_same", "answer": "The part name is fixed (part-0.csv) and does not include the published month, so every input file writes to the same month=01/part-0.csv path for a given pickup month.", "basis": "text"},
+{"id": "q_loss", "answer": "The later file's part replaces the earlier one at the same path, so the earlier file's trips for that pickup month are lost without an error. Only the late trips survive.", "basis": "text"},
+{"id": "q_never", "answer": "The published month is in the path, and two different input files always differ in published year or month, so their paths can never be the same.", "basis": "text"},
+{"id": "q_pickup", "answer": "No. Two input files can both hold trips picked up in the same month, so naming parts by pickup month alone would still give them the same path and one would overwrite the other.", "basis": "text"},
+{"id": "q_all", "answer": "No, it covers every possible month. The text says the 'never' result holds for all possible values, not only the three in the example, because the two runs differ on the published year or month.", "basis": "text"},
+{"id": "q_needs", "answer": "Each partition step may write a part into any month's directory, including January's, and compact reads January's whole directory. So any of the three partitions could add to January before it is joined.", "basis": "text"},
+{"id": "q_march", "answer": "partition leaves year and month blank, so wend assumes it may write to any month, including January. The March file could hold a January trip, so its partition step must finish before January is joined.", "basis": "text"},
+{"id": "q_early", "answer": "It joins January's directory before the February and March files are split. Their January trips arrive after January's output was written, so those trips are missing from it.", "basis": "text"},
+{"id": "q_miss", "answer": "It would be short: in the nine-trip example, January's output would hold 3 trips instead of 4, missing the one from February's file. With the real green-taxi files it would hold 56,549 trips instead of 56,555, missing the six late trips.", "basis": "text"},
+{"id": "q_declared", "answer": "No. The checks work only from the paths each step declares, and the text says your own code still does the reading and writing. If the code writes to a different path, the declared description is wrong and wend will not see it.", "basis": "text"},
+{"id": "p_what", "answer": "It holds the bytes written from a retained row until the walk first reaches a retained row again.", "basis": "text"},
+{"id": "p_return", "answer": "It returns to the next retained row, the first retained row the walk reaches again after the starting one.", "basis": "text"},
+{"id": "p_name", "answer": "The word ends at the first retained row the walk reaches again, so it covers the bytes up to that first return.", "basis": "text"},
+{"id": "p_origin", "answer": "The thread does not say whether the term comes from mibz2 or is used elsewhere. It only says mibz2 uses it.", "basis": "guess"},
+{"id": "p_hop", "answer": "Each retained row's table entry already holds the shortcut through the thick runs in between, so a single lookup gives the whole word and the next retained row, and so writes several bytes at once.", "basis": "text"},
+{"id": "p_layout", "answer": "The word would still be written in one hop, since the bytes come from the walk, not from how the values are stored. But each hop would need two separate memory reads instead of one, which is slower.", "basis": "text"},
+{"id": "p_pack", "answer": "Packing both into one 32-bit integer lets each hop fetch the next row and the word code in a single memory read, so the table stays small and each hop needs one lookup.", "basis": "text"},
+{"id": "p_wait", "answer": "Each hop is a memory lookup that the CPU must wait for. Packing into one integer means one fetch per hop, and a hop writes several bytes, so there are fewer waiting lookups overall.", "basis": "text"},
+{"id": "p_dict", "answer": "The thread implies that a small code fits in the 32-bit integer alongside the row index, while the word itself would not. It does not state this directly.", "basis": "text"},
+{"id": "p_real", "answer": "The thread does not give any measurement of bytes per hop on real data, so it cannot be answered from the text.", "basis": "guess"}
+]}

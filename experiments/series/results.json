@@ -1,0 +1,893 @@
+{
+ "sequences": 103,
+ "totals": {
+  "explained": 76,
+  "hedged_explained": 25,
+  "level_behaviour": 48,
+  "level_ecosystem": 48,
+  "level_evolutionary": 2,
+  "level_human": 42,
+  "level_molecular": 7,
+  "level_physical": 51,
+  "level_physiology": 32,
+  "level_population": 13,
+  "reveal_none": 24,
+  "reveal_prospective": 13,
+  "reveal_retrospective": 42,
+  "reveal_simultaneous": 25,
+  "strength_0": 14,
+  "strength_1": 14,
+  "strength_2": 41,
+  "strength_3": 26,
+  "strength_4": 9,
+  "tinbergen_adaptive": 42,
+  "tinbergen_development": 4,
+  "tinbergen_evolution": 2,
+  "tinbergen_mechanism": 42,
+  "tinbergen_none": 47,
+  "verb_causes": 143,
+  "verb_enables": 108,
+  "verb_evolved-for": 2,
+  "verb_prevents": 29,
+  "verb_requires": 10
+ },
+ "why_connectives_per_100_words": {
+  "strength 3-4": 0.46,
+  "strength 0-1": 0.4
+ },
+ "strength 3-4 with at most one why-connective": "26/35",
+ "links_per_100_words": {
+  "strength 3-4": 2.55,
+  "strength 0-1": 0.83
+ },
+ "spearman_with_strength": {
+  "why_dm_per_100_words": {
+   "rho": 0.187,
+   "p": 0.0556
+  },
+  "all_dm_per_100_words": {
+   "rho": 0.067,
+   "p": 0.4801
+  },
+  "why_dm_count": {
+   "rho": 0.271,
+   "p": 0.006
+  },
+  "words": {
+   "rho": 0.533,
+   "p": 0.0002
+  }
+ },
+ "spearman_with_links_per_100_words": {
+  "why_dm_per_100_words": {
+   "rho": -0.084,
+   "p": 0.3975
+  }
+ },
+ "rows": [
+  {
+   "id": "e01s01",
+   "words": 96,
+   "dm": 4,
+   "why_dm": 0,
+   "strength": 0,
+   "links": 0
+  },
+  {
+   "id": "e01s02",
+   "words": 247,
+   "dm": 8,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 2
+  },
+  {
+   "id": "e01s03",
+   "words": 55,
+   "dm": 1,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 1
+  },
+  {
+   "id": "e01s04",
+   "words": 245,
+   "dm": 4,
+   "why_dm": 0,
+   "strength": 3,
+   "links": 4
+  },
+  {
+   "id": "e01s05",
+   "words": 101,
+   "dm": 1,
+   "why_dm": 0,
+   "strength": 3,
+   "links": 4
+  },
+  {
+   "id": "e01s06",
+   "words": 229,
+   "dm": 11,
+   "why_dm": 0,
+   "strength": 3,
+   "links": 4
+  },
+  {
+   "id": "e01s07",
+   "words": 170,
+   "dm": 5,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 3
+  },
+  {
+   "id": "e01s08",
+   "words": 148,
+   "dm": 5,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 1
+  },
+  {
+   "id": "e01s09",
+   "words": 180,
+   "dm": 8,
+   "why_dm": 0,
+   "strength": 3,
+   "links": 5
+  },
+  {
+   "id": "e01s10",
+   "words": 53,
+   "dm": 2,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 1
+  },
+  {
+   "id": "e01s11",
+   "words": 136,
+   "dm": 3,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 2
+  },
+  {
+   "id": "e01s12",
+   "words": 39,
+   "dm": 0,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 1
+  },
+  {
+   "id": "e01s13",
+   "words": 167,
+   "dm": 10,
+   "why_dm": 1,
+   "strength": 2,
+   "links": 3
+  },
+  {
+   "id": "e01s14",
+   "words": 48,
+   "dm": 0,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 1
+  },
+  {
+   "id": "e01s15",
+   "words": 216,
+   "dm": 11,
+   "why_dm": 1,
+   "strength": 4,
+   "links": 7
+  },
+  {
+   "id": "e01s16",
+   "words": 75,
+   "dm": 5,
+   "why_dm": 2,
+   "strength": 2,
+   "links": 1
+  },
+  {
+   "id": "e01s17",
+   "words": 716,
+   "dm": 20,
+   "why_dm": 3,
+   "strength": 2,
+   "links": 3
+  },
+  {
+   "id": "e01s18",
+   "words": 45,
+   "dm": 1,
+   "why_dm": 0,
+   "strength": 0,
+   "links": 0
+  },
+  {
+   "id": "e02s01",
+   "words": 89,
+   "dm": 2,
+   "why_dm": 0,
+   "strength": 0,
+   "links": 0
+  },
+  {
+   "id": "e02s02",
+   "words": 272,
+   "dm": 9,
+   "why_dm": 0,
+   "strength": 3,
+   "links": 5
+  },
+  {
+   "id": "e02s03",
+   "words": 172,
+   "dm": 5,
+   "why_dm": 1,
+   "strength": 3,
+   "links": 4
+  },
+  {
+   "id": "e02s04",
+   "words": 78,
+   "dm": 1,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 2
+  },
+  {
+   "id": "e02s05",
+   "words": 120,
+   "dm": 5,
+   "why_dm": 0,
+   "strength": 3,
+   "links": 3
+  },
+  {
+   "id": "e02s06",
+   "words": 198,
+   "dm": 10,
+   "why_dm": 1,
+   "strength": 2,
+   "links": 2
+  },
+  {
+   "id": "e02s07",
+   "words": 104,
+   "dm": 2,
+   "why_dm": 0,
+   "strength": 3,
+   "links": 3
+  },
+  {
+   "id": "e02s08",
+   "words": 183,
+   "dm": 3,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 3
+  },
+  {
+   "id": "e02s09",
+   "words": 262,
+   "dm": 8,
+   "why_dm": 1,
+   "strength": 3,
+   "links": 4
+  },
+  {
+   "id": "e02s10",
+   "words": 164,
+   "dm": 4,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 2
+  },
+  {
+   "id": "e02s11",
+   "words": 194,
+   "dm": 11,
+   "why_dm": 1,
+   "strength": 2,
+   "links": 2
+  },
+  {
+   "id": "e02s12",
+   "words": 34,
+   "dm": 2,
+   "why_dm": 1,
+   "strength": 0,
+   "links": 0
+  },
+  {
+   "id": "e02s13",
+   "words": 134,
+   "dm": 3,
+   "why_dm": 0,
+   "strength": 1,
+   "links": 1
+  },
+  {
+   "id": "e02s14",
+   "words": 636,
+   "dm": 23,
+   "why_dm": 6,
+   "strength": 2,
+   "links": 4
+  },
+  {
+   "id": "e02s15",
+   "words": 39,
+   "dm": 1,
+   "why_dm": 0,
+   "strength": 0,
+   "links": 0
+  },
+  {
+   "id": "e03s01",
+   "words": 57,
+   "dm": 1,
+   "why_dm": 0,
+   "strength": 1,
+   "links": 1
+  },
+  {
+   "id": "e03s02",
+   "words": 195,
+   "dm": 8,
+   "why_dm": 1,
+   "strength": 2,
+   "links": 2
+  },
+  {
+   "id": "e03s03",
+   "words": 193,
+   "dm": 7,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 2
+  },
+  {
+   "id": "e03s04",
+   "words": 72,
+   "dm": 2,
+   "why_dm": 1,
+   "strength": 3,
+   "links": 4
+  },
+  {
+   "id": "e03s05",
+   "words": 273,
+   "dm": 12,
+   "why_dm": 0,
+   "strength": 4,
+   "links": 6
+  },
+  {
+   "id": "e03s06",
+   "words": 62,
+   "dm": 1,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 1
+  },
+  {
+   "id": "e03s07",
+   "words": 200,
+   "dm": 7,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 4
+  },
+  {
+   "id": "e03s08",
+   "words": 303,
+   "dm": 10,
+   "why_dm": 2,
+   "strength": 4,
+   "links": 7
+  },
+  {
+   "id": "e03s09",
+   "words": 221,
+   "dm": 9,
+   "why_dm": 1,
+   "strength": 3,
+   "links": 3
+  },
+  {
+   "id": "e03s10",
+   "words": 256,
+   "dm": 15,
+   "why_dm": 1,
+   "strength": 3,
+   "links": 6
+  },
+  {
+   "id": "e03s11",
+   "words": 135,
+   "dm": 7,
+   "why_dm": 0,
+   "strength": 3,
+   "links": 3
+  },
+  {
+   "id": "e03s13",
+   "words": 647,
+   "dm": 24,
+   "why_dm": 7,
+   "strength": 3,
+   "links": 6
+  },
+  {
+   "id": "e03s14",
+   "words": 35,
+   "dm": 1,
+   "why_dm": 0,
+   "strength": 0,
+   "links": 0
+  },
+  {
+   "id": "e04s01",
+   "words": 41,
+   "dm": 1,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 1
+  },
+  {
+   "id": "e04s02",
+   "words": 68,
+   "dm": 2,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 2
+  },
+  {
+   "id": "e04s03",
+   "words": 258,
+   "dm": 8,
+   "why_dm": 0,
+   "strength": 3,
+   "links": 5
+  },
+  {
+   "id": "e04s04",
+   "words": 339,
+   "dm": 13,
+   "why_dm": 1,
+   "strength": 3,
+   "links": 6
+  },
+  {
+   "id": "e04s05",
+   "words": 231,
+   "dm": 5,
+   "why_dm": 0,
+   "strength": 3,
+   "links": 5
+  },
+  {
+   "id": "e04s06",
+   "words": 32,
+   "dm": 0,
+   "why_dm": 0,
+   "strength": 1,
+   "links": 1
+  },
+  {
+   "id": "e04s07",
+   "words": 140,
+   "dm": 5,
+   "why_dm": 1,
+   "strength": 3,
+   "links": 4
+  },
+  {
+   "id": "e04s08",
+   "words": 98,
+   "dm": 5,
+   "why_dm": 1,
+   "strength": 3,
+   "links": 5
+  },
+  {
+   "id": "e04s09",
+   "words": 139,
+   "dm": 3,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 5
+  },
+  {
+   "id": "e04s10",
+   "words": 51,
+   "dm": 3,
+   "why_dm": 1,
+   "strength": 2,
+   "links": 2
+  },
+  {
+   "id": "e04s11",
+   "words": 197,
+   "dm": 5,
+   "why_dm": 0,
+   "strength": 4,
+   "links": 5
+  },
+  {
+   "id": "e04s12",
+   "words": 187,
+   "dm": 5,
+   "why_dm": 1,
+   "strength": 4,
+   "links": 6
+  },
+  {
+   "id": "e04s13",
+   "words": 204,
+   "dm": 8,
+   "why_dm": 1,
+   "strength": 3,
+   "links": 4
+  },
+  {
+   "id": "e04s14",
+   "words": 53,
+   "dm": 2,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 2
+  },
+  {
+   "id": "e04s15",
+   "words": 798,
+   "dm": 25,
+   "why_dm": 6,
+   "strength": 2,
+   "links": 3
+  },
+  {
+   "id": "e04s16",
+   "words": 50,
+   "dm": 1,
+   "why_dm": 0,
+   "strength": 0,
+   "links": 0
+  },
+  {
+   "id": "e05s01",
+   "words": 186,
+   "dm": 9,
+   "why_dm": 1,
+   "strength": 0,
+   "links": 0
+  },
+  {
+   "id": "e05s02",
+   "words": 143,
+   "dm": 6,
+   "why_dm": 1,
+   "strength": 0,
+   "links": 0
+  },
+  {
+   "id": "e05s03",
+   "words": 43,
+   "dm": 0,
+   "why_dm": 0,
+   "strength": 1,
+   "links": 1
+  },
+  {
+   "id": "e05s04",
+   "words": 341,
+   "dm": 13,
+   "why_dm": 1,
+   "strength": 3,
+   "links": 9
+  },
+  {
+   "id": "e05s05",
+   "words": 105,
+   "dm": 5,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 3
+  },
+  {
+   "id": "e05s06",
+   "words": 118,
+   "dm": 5,
+   "why_dm": 0,
+   "strength": 3,
+   "links": 4
+  },
+  {
+   "id": "e05s07",
+   "words": 136,
+   "dm": 3,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 4
+  },
+  {
+   "id": "e05s08",
+   "words": 255,
+   "dm": 8,
+   "why_dm": 1,
+   "strength": 2,
+   "links": 3
+  },
+  {
+   "id": "e05s09",
+   "words": 124,
+   "dm": 5,
+   "why_dm": 1,
+   "strength": 1,
+   "links": 1
+  },
+  {
+   "id": "e05s10",
+   "words": 141,
+   "dm": 4,
+   "why_dm": 1,
+   "strength": 2,
+   "links": 1
+  },
+  {
+   "id": "e05s11",
+   "words": 84,
+   "dm": 1,
+   "why_dm": 0,
+   "strength": 4,
+   "links": 6
+  },
+  {
+   "id": "e05s12",
+   "words": 191,
+   "dm": 9,
+   "why_dm": 3,
+   "strength": 3,
+   "links": 6
+  },
+  {
+   "id": "e05s13",
+   "words": 55,
+   "dm": 3,
+   "why_dm": 0,
+   "strength": 1,
+   "links": 1
+  },
+  {
+   "id": "e05s14",
+   "words": 334,
+   "dm": 13,
+   "why_dm": 2,
+   "strength": 4,
+   "links": 5
+  },
+  {
+   "id": "e05s15",
+   "words": 73,
+   "dm": 1,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 2
+  },
+  {
+   "id": "e05s16",
+   "words": 89,
+   "dm": 5,
+   "why_dm": 0,
+   "strength": 1,
+   "links": 2
+  },
+  {
+   "id": "e05s17",
+   "words": 82,
+   "dm": 6,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 2
+  },
+  {
+   "id": "e05s18",
+   "words": 50,
+   "dm": 3,
+   "why_dm": 0,
+   "strength": 1,
+   "links": 1
+  },
+  {
+   "id": "e05s19",
+   "words": 432,
+   "dm": 12,
+   "why_dm": 2,
+   "strength": 3,
+   "links": 6
+  },
+  {
+   "id": "e05s20",
+   "words": 46,
+   "dm": 3,
+   "why_dm": 1,
+   "strength": 0,
+   "links": 0
+  },
+  {
+   "id": "e05s21",
+   "words": 643,
+   "dm": 13,
+   "why_dm": 2,
+   "strength": 1,
+   "links": 2
+  },
+  {
+   "id": "e05s22",
+   "words": 77,
+   "dm": 1,
+   "why_dm": 0,
+   "strength": 0,
+   "links": 0
+  },
+  {
+   "id": "e06s01",
+   "words": 90,
+   "dm": 3,
+   "why_dm": 0,
+   "strength": 0,
+   "links": 0
+  },
+  {
+   "id": "e06s02",
+   "words": 155,
+   "dm": 9,
+   "why_dm": 3,
+   "strength": 2,
+   "links": 3
+  },
+  {
+   "id": "e06s03",
+   "words": 384,
+   "dm": 16,
+   "why_dm": 5,
+   "strength": 3,
+   "links": 5
+  },
+  {
+   "id": "e06s04",
+   "words": 304,
+   "dm": 9,
+   "why_dm": 1,
+   "strength": 2,
+   "links": 3
+  },
+  {
+   "id": "e06s05",
+   "words": 360,
+   "dm": 10,
+   "why_dm": 0,
+   "strength": 2,
+   "links": 3
+  },
+  {
+   "id": "e06s06",
+   "words": 84,
+   "dm": 4,
+   "why_dm": 0,
+   "strength": 1,
+   "links": 1
+  },
+  {
+   "id": "e06s07",
+   "words": 327,
+   "dm": 8,
+   "why_dm": 1,
+   "strength": 2,
+   "links": 3
+  },
+  {
+   "id": "e06s08",
+   "words": 300,
+   "dm": 6,
+   "why_dm": 1,
+   "strength": 2,
+   "links": 3
+  },
+  {
+   "id": "e06s09",
+   "words": 230,
+   "dm": 5,
+   "why_dm": 0,
+   "strength": 1,
+   "links": 1
+  },
+  {
+   "id": "e06s10",
+   "words": 590,
+   "dm": 16,
+   "why_dm": 3,
+   "strength": 2,
+   "links": 5
+  },
+  {
+   "id": "e06s11",
+   "words": 586,
+   "dm": 18,
+   "why_dm": 7,
+   "strength": 4,
+   "links": 7
+  },
+  {
+   "id": "e06s12",
+   "words": 98,
+   "dm": 4,
+   "why_dm": 1,
+   "strength": 1,
+   "links": 1
+  },
+  {
+   "id": "e06s13",
+   "words": 195,
+   "dm": 8,
+   "why_dm": 2,
+   "strength": 4,
+   "links": 6
+  },
+  {
+   "id": "e06s14",
+   "words": 73,
+   "dm": 2,
+   "why_dm": 1,
+   "strength": 2,
+   "links": 2
+  },
+  {
+   "id": "e06s15",
+   "words": 300,
+   "dm": 11,
+   "why_dm": 4,
+   "strength": 3,
+   "links": 5
+  },
+  {
+   "id": "e06s16",
+   "words": 42,
+   "dm": 2,
+   "why_dm": 0,
+   "strength": 1,
+   "links": 1
+  },
+  {
+   "id": "e06s17",
+   "words": 492,
+   "dm": 18,
+   "why_dm": 4,
+   "strength": 2,
+   "links": 4
+  },
+  {
+   "id": "e06s18",
+   "words": 42,
+   "dm": 4,
+   "why_dm": 1,
+   "strength": 1,
+   "links": 1
+  },
+  {
+   "id": "e06s19",
+   "words": 31,
+   "dm": 0,
+   "why_dm": 0,
+   "strength": 0,
+   "links": 0
+  }
+ ]
+}

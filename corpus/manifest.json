@@ -1,0 +1,134 @@
+{
+ "what": "Every source the pilot used, pinned. Protected sources are named and hashed here, and kept in the private corpus.",
+ "settings": {
+  "wend-tutorial": {
+   "role": "the motivating negative example",
+   "rights": "public, by Louis Maddox",
+   "sources": [
+    {
+     "repo": "lmmx/wend",
+     "commit": "9fbaeceb69704ddaeddbb6c42bc8b6e945fa4b2b",
+     "file": "docs/site/tutorial/taxi-dataset.md",
+     "sha256": "6c112f303513735e891b89765a7a804e4191fc4928cde918f3460e8e2cf8aa82",
+     "lines": "220-295",
+     "why": "the text as published when the complaint was made, 28 December 2026"
+    },
+    {
+     "repo": "lmmx/wend",
+     "commit": "f00a97413d0799e3a3f01c717287f0e278856d81",
+     "file": "src/wend/_runs.py",
+     "sha256": "c70d09c37afabb2b9fbd8f4e5b55144f545f0a1b0a6d5c43697e1831e814f6c4",
+     "why": "the implementation the tutorial names"
+    },
+    {
+     "repo": "lmmx/wend",
+     "commit": "f00a97413d0799e3a3f01c717287f0e278856d81",
+     "file": "docs/SEMANTICS.md",
+     "sha256": "78f707339ca4cd4e48dfd00e66ac231c680ac259e21e0bcab9945eb0741bcecb"
+    }
+   ]
+  },
+  "mibz2-thread": {
+   "role": "revision and the articulation of an algorithm",
+   "rights": "public, by Louis Maddox; the drafting record was published by him",
+   "sources": [
+    {
+     "repo": "lmmx/mibz2",
+     "commit": "29ce1ebc829a26a770188988df7dc0b1af9ec30c",
+     "file": "research/explainer-film/SOCIAL.md",
+     "sha256": "ffe822ceb8818bc215ffdab0d7a130a371254a85b4b4573b074248b974fddc2c",
+     "why": "the posts as they went out"
+    },
+    {
+     "repo": "lmmx/mibz2",
+     "commit": "cd9d5c51fcde14a1a34f096ae3f1b96729369d67",
+     "file": "research/explainer-film/SOCIAL-DRAFTING.md",
+     "sha256": "cc9f9ceffdb701c47a2b4335890c2b6cbe4f8b00730a38e1864d4ebb91bf9497",
+     "why": "146 messages, Louis and ChatGPT"
+    }
+   ]
+  },
+  "blue-planet-iii": {
+   "role": "documentary explanation, all six episodes",
+   "rights": "protected; qu-reeds/dens-corpus, private",
+   "sources": [
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e01.en.srt",
+     "sha256": "624eb8bdcc2fa15ef0bf85988ca534f242b35d21b0458e8fe9b2a0f810f91fdf"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e02.en.srt",
+     "sha256": "28bad8ee0f5655de1efe8f3c1cc6585fb7f94916d7d34ebb1a0387761daacf44"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e03.en.srt",
+     "sha256": "4703fcb85a0b4eebad529d3175380c4a5f4d97f35d00cb33d26b30348c1f9b5e"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e04.en.srt",
+     "sha256": "4f09c470bb6effb0dcf12b4ff6bce938c14d14fdba74ddf6ba9f124814dcd790"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e05.en.srt",
+     "sha256": "c8dbe24b845ace9cc2278a136c0aced0e574f59ae6a76e4ccbae1a52ff490325"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e06.en.srt",
+     "sha256": "f93c4cf364eb9e1a614c9d5ef7f64d43d470dd68ae30f57077ddb50f6b79cbf9"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e01.scenes.md",
+     "sha256": "608f242d8cc86bf35fe3f56f56780aa265eccbce754d75df784d4f11113cf49e"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e02.scenes.md",
+     "sha256": "9801b4b33d716fe95108a9336eb05496061c43f3c78938aafb1f39e732e7a111"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e03.scenes.md",
+     "sha256": "6c99fa4add80d7c2d1a337f522552be6f2a80f1ca579a552e3f5124d97f7e2c6"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e04.scenes.md",
+     "sha256": "50de047c8f0933db3bd1f75ce0df550f7b05c1f4c1728da91dbb825b4f5f6e37"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e05.scenes.md",
+     "sha256": "be89e6d8b90dad8e259eba6e51241f4c5bb2caa08359f8616eb1297d748ddf34"
+    },
+    {
+     "repo": "qu-reeds/dens-corpus",
+     "commit": "a692caa017bbb83472329ed9785bbc4d1f8ce8fe",
+     "file": "blue-planet-iii/s01e06.scenes.md",
+     "sha256": "c1beeb385f1db6248d64989d85e50aa69baf7f3a3fb6c45afeab8f297188b442"
+    }
+   ]
+  }
+ },
+ "tools": {
+  "gum": {"repo": "amir-zeldes/gum", "commit": "1d999e5a0327ecb83015007774f6a9be23ecbc41", "used_for": "parser and connective evaluation"},
+  "parser": {"package": "isanlp_rst", "model": "tchewik/isanlp_rst_v3, gumrrg", "used_for": "parser evaluation and drafts"}
+ }
+}
