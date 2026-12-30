@@ -50,6 +50,14 @@ def test_filled_template_passes(tmp_path, monkeypatch):
     assert problems(tmp_path, monkeypatch) == []
 
 
+def test_brackets_and_curly_quotes_pass(tmp_path, monkeypatch):
+    code = ("Body.", '```python\nedges = [["a", "b"], ["b", "c"]]\n```')
+    assert problems(tmp_path, monkeypatch, post=code) == []
+    quoted = ("closes the other", "“closes” the other")
+    card = CARD.replace(*quoted)
+    assert problems(tmp_path / "quoted", monkeypatch, post=quoted, card=card) == []
+
+
 @pytest.mark.parametrize(
     "change, expected",
     [
@@ -59,6 +67,8 @@ def test_filled_template_passes(tmp_path, monkeypatch):
         ({"post": ('date: "2027-01-04"', 'date: "2027-01-05"')}, "front-matter date"),
         ({"post": (">4 January 2027<", ">5 January 2027<")}, "does not show the date"),
         ({"post": ("journal/README.md", "README.md")}, "research record"),
+        ({"post": ("- [Journal](https://github.com/qu-reeds/dens/blob/master/journal/README.md)", "<!-- [Journal](https://github.com/qu-reeds/dens/blob/master/journal/README.md) -->")}, "research record"),
+        ({"card": CARD + CARD}, "more than one card"),
         ({"card": ""}, "no card"),
         ({"card": CARD.replace("closes", "opens")}, "card dek"),
         ({"card": CARD.replace("switch", "bulb")}, "card title"),

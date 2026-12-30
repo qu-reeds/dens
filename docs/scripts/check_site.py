@@ -190,6 +190,7 @@ CARD = re.compile(
     r'<span class="post-card-title">(?P<title>.*?)</span>'
     r'<span class="post-card-dek">(?P<dek>.*?)</span></a>'
 )
+PLACEHOLDER = re.compile(r"\[\[[A-Z][A-Za-z -]*\]\]")
 # Where the research record lives; a post must link to at least one file of it.
 RECORD = re.compile(
     r"https://github\.com/qu-reeds/dens/(?:blob|tree)/[^/]+/"
@@ -200,7 +201,7 @@ RECORD = re.compile(
 def check_post(post, card, problems):
     """One post against docs/blog-template.md and its index card."""
     where, text = f"blog/{post.name}", post.read_text()
-    if "[[" in text:
+    if PLACEHOLDER.search(text):
         problems.append(f"{where}: a template placeholder ([[...]]) is left")
     named = re.fullmatch(r"(\d{4}-\d\d-\d\d)-[a-z0-9-]+\.md", post.name)
     try:
@@ -225,7 +226,8 @@ def check_post(post, card, problems):
         problems.append(f"{where}: the front-matter date is not the file name's {date}")
     if f'<time datetime="{date}">{shown}</time>\n{{: .post-meta }}' not in text:
         problems.append(f"{where}: the header does not show the date {shown}")
-    record = re.search(r'<div class="post-record" markdown>(.*?)</div>', text, re.S)
+    seen = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    record = re.search(r'<div class="post-record" markdown>(.*?)</div>', seen, re.S)
     if not record or not RECORD.search(record.group(1)):
         problems.append(f"{where}: no link to the research record in its post-record block")
 
@@ -249,6 +251,10 @@ def check_posts(config, problems):
     if len(cards) != index.count('class="post-card"'):
         problems.append("blog/index.md: a card is not in the form docs/SITE.md gives")
     by_post = {card["post"]: card for card in cards}
+    if len(by_post) != len(cards):
+        problems.append("blog/index.md: a post has more than one card")
+    for post in sorted(set(blog.rglob("*.md")) - set(blog.glob("*.md"))):
+        problems.append(f"{post.relative_to(blog.parent).as_posix()}: posts go directly in blog/")
     for post in posts:
         check_post(post, by_post.get(post.name), problems)
     if posts and "post-none" in index:

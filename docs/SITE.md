@@ -33,10 +33,10 @@ The [blog](site/blog/index.md) holds finished essays for a general reader. The [
 
 To add a post:
 
-1. Copy [blog-template.md](blog-template.md) to `docs/site/blog/YYYY-MM-DD-slug.md`, using the publication date, and replace every `[[placeholder]]`. The dek is one or two sentences on a single line and is repeated as the description.
+1. Copy [blog-template.md](blog-template.md) to `docs/site/blog/YYYY-MM-DD-slug.md`, using the publication date, and replace every `[[placeholder]]`. The dek is one or two sentences on a single line and is repeated as the description. Titles and deks are plain text without Markdown. Use curly quotation marks in them, because a straight `"` ends the front-matter value.
 2. Add its card at the top of the list in `docs/site/blog/index.md`, on one line in the form below. Remove the `post-none` line when adding the first post.
 3. List it under `Blog` in both `project.nav` (newest first) and `project.plugins.llmstxt.sections` of [zensical.toml](../zensical.toml).
-4. Run `just docs-check`, which checks the dates, titles, deks, order and record links against each other, then `just docs-look`.
+4. Run `just docs-check`, which checks the dates, titles, deks, order and record links against each other. Commit, then run `just docs-look`, which looks only at committed changes.
 
 ```html
 <a class="post-card" href="YYYY-MM-DD-slug.md"><time class="post-card-date" datetime="YYYY-MM-DD">D Month YYYY</time><span class="post-card-title">Title</span><span class="post-card-dek">Dek</span></a>
