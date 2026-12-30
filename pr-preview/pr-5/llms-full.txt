@@ -1,0 +1,481 @@
+# dens
+
+> Compare the connections in a passage with the evidence behind them.
+
+dens compares eRST discourse graphs with evidence-backed claims and relations for a declared audience.
+
+# Documentation
+
+Research instrument for discourse
+
+# Does that really *follow?*
+
+**dens** compares what a text connects with what the evidence supports. Trace inferences, spot missing reasons and plan clearer explanations.
+
+[Analyse a text →](<https://qu-reeds.github.io/dens/pr-preview/pr-5/getting-started/index.md>) [Explore cases](<https://qu-reeds.github.io/dens/pr-preview/pr-5/cases/index.md>)
+
+Compare drafts of mibz2 post 9
+
+mibz2 · Post 9 v053 v062
+
+“Pack two values into 32 bits, *so* each hop writes a whole word.”
+
+Packing Whole word **causal-result***×*
+
+**Contradicted** Even unpacked, a hop writes the whole word. Packing saves space.
+
+“Pack two values into 32 bits, *so* more entries fit in cache.”
+
+Packing Cache fit **causal-result***✓*
+
+**Warranted** Smaller entries let the same cache hold more of them.
+
+Adapted from the pilot · Switch drafts to compare
+
+## From text to analysis
+
+### Cut the text
+
+**You** mark one clause per line. `dens units` checks the source and numbers the units.
+
+[Segment a passage →](<https://qu-reeds.github.io/dens/pr-preview/pr-5/getting-started/#1-cut-the-passage>)
+
+### Annotate discourse
+
+`dens packet discourse` writes the eRST prompt. **An LLM or person** returns JSON. `dens check-d` checks it.
+
+[Inspect the packet →](<https://qu-reeds.github.io/dens/pr-preview/pr-5/getting-started/#2-get-the-discourse-graph>)
+
+### Ground and map
+
+**You** check sources and set questions. **Annotators** map the text to evidence. `dens validate` checks the files.
+
+[Build the account →](<https://qu-reeds.github.io/dens/pr-preview/pr-5/getting-started/#3-ground-the-account>)
+
+### Trace the result
+
+**dens** computes link verdicts, a timeline and answers with `audit`, `timeline`, `why`, `profile` and `stress`.
+
+[Run the analysis →](<https://qu-reeds.github.io/dens/pr-preview/pr-5/getting-started/#5-run-the-analysis>)
+
+## Try a case
+
+After [installation](<https://qu-reeds.github.io/dens/pr-preview/pr-5/getting-started/#install-from-the-checkout>), reproduce the two verdicts above. Look for `contradicted` and `warranted` on the first lines.
+
+```bash
+dens audit cases/mibz2-post9/v053
+dens audit cases/mibz2-post9/v062
+```
+
+## Beyond the first passage
+
+- [Construct a passage](<https://qu-reeds.github.io/dens/pr-preview/pr-5/construct/index.md>) — plan from evidence, verify a tagged draft and get an independent reading.
+- [Understand the model](<https://qu-reeds.github.io/dens/pr-preview/pr-5/model/index.md>) — see how two graphs and a map determine what a reader could infer.
+- [Read the research](<https://qu-reeds.github.io/dens/pr-preview/pr-5/research/index.md>) — follow the journal, methods and pilot findings. So far, all experimental readers were language models.
+
+# Analyse a new text
+
+> The counter reached 8, so the lamp lit.
+
+Does the word “so” give a reason we can check? We’ll record what this sentence says, run the little program it describes and compare the two. The [example files](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/examples/lamp>) let you replay every annotation offline. For your own text, use a fresh directory and replace each example decision.
+
+## Install from the checkout
+
+Use a POSIX shell and Python 3.11 or newer. The editable install keeps the [runbook](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/runbook>) beside the code that reads it. The command line has no runtime dependencies.
+
+```bash
+git clone https://github.com/qu-reeds/dens.git
+cd dens
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+```
+
+Already have a checkout? Run the last three commands from its root. To try a complete case first, run `dens audit cases/mibz2-post9/v053`.
+
+## 1\. Cut the passage
+
+**You choose the boundaries.** Save the original. Put each elementary discourse unit (EDU) on its own line, keeping punctuation. Usually that’s one clause, including a relative clause with its own verb. Keep a phrase like “at noon” with its clause. Put code or output inside triple backticks to count it as an exhibit.
+
+```bash
+mkdir -p work/lamp
+printf '%s\n' 'The counter reached 8, so the lamp lit.' > work/source.txt
+printf '%s\n' 'The counter reached 8,' 'so the lamp lit.' > work/lamp/edus.txt
+```
+
+**dens checks and numbers the units.** It checks that each occurs in the source ignoring whitespace. Review order and coverage yourself. The command writes `work/lamp/case.json` with IDs, lengths, hashes and text.
+
+```bash
+dens units --source work/source.txt --edus work/lamp/edus.txt --case work/lamp
+dens packet discourse work/lamp > work/discourse.md
+```
+
+## 2\. Get the discourse graph
+
+**dens assembles a prompt.** Open `work/discourse.md`. It contains the [eRST instructions](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/runbook/discourse.md>), relation inventory, output format and numbered passage. No model has been called.
+
+```text
+[1] e1: The counter reached 8,
+[2] e2: so the lamp lit.
+```
+
+**A person or LLM reads the text.** Give only this packet to a fresh session authorised to see it. Save the returned JSON object without Markdown fences as `work/D.a.json`. The annotator records a causal result even if the circuit later disproves it. In this reading, the first clause is the nucleus, the second the satellite and “so” signals their relation.
+
+> [!NOTE]
+>
+> **See the complete D.json response**
+>
+> ```json
+> {
+>   "annotator": "worked example",
+>   "relations": [
+>     {"id": "r1", "rel": "causal-result", "nucleus": [1, 1], "satellite": [2, 2]}
+>   ],
+>   "secondary": [],
+>   "signals": [
+>     {"id": "g1", "on": "r1", "type": "dm", "subtype": "dm", "edu": "e2", "text": "so"}
+>   ],
+>   "notes": []
+> }
+> ```
+
+**Replay only** — use this line instead of obtaining a response.
+
+```bash
+cp examples/lamp/D.json work/D.a.json
+```
+
+**dens checks the response.** Expect `ok`. A malformed tree or misplaced signal needs correction by the annotator. Rerun the check before proceeding.
+
+```bash
+dens check-d work/lamp work/D.a.json &&
+  cp work/D.a.json work/lamp/D.json
+```
+
+That copy adopts one reading for this tutorial. In a study, obtain a second independent response, check it too, then run `dens agree work/D.a.json work/D.b.json --list`. Keep both first submissions. Resolve differences using the [adjudication rules](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/runbook/README.md#adjudication>) and write the final `D.json` with reasons.
+
+## 3\. Ground the account
+
+**You check independent sources.** Work without D. Read [circuit.py](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/examples/lamp/circuit.py>) and run it.
+
+```bash
+python examples/lamp/circuit.py
+```
+
+```python
+"""A toy indicator, completely specified here. No hardware is involved."""
+count = 8
+lit = count >= 8
+print(count, lit)
+```
+
+The output `8 True` establishes the two observations. To check the connection, look at the assignment `lit = count >= 8`. That rule explains why the lamp is on in this simulation. The output alone could equally come from a lamp that is always on.
+
+Write three files following the [grounding guide](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/runbook/ground.md>). These copies supply the worked decisions.
+
+| File | Decision in this example |
+| --- | --- |
+| [audience.json](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/examples/lamp/audience.json>) | The observer has no prior claims or rules about this circuit. |
+| [U.json](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/examples/lamp/U.json>) | Claims `count` and `lamp` are joined by a verified mechanism `switch`. Cite the code, location and scope. |
+| [Q.json](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/examples/lamp/Q.json>) | Freeze “Why did the lamp light?” before mapping. The goal is the relation `switch`, so naming the outcome alone won’t answer it. |
+
+> [!NOTE]
+>
+> **Inspect the audience, evidence and question files**
+>
+> **audience.json**
+>
+> ```json
+> {
+>   "id": "observer",
+>   "description": "Understands counters and lamps, knows nothing about this circuit.",
+>   "claims": [],
+>   "relations": []
+> }
+> ```
+>
+> **U.json**
+>
+> ```json
+> {
+>   "claims": [
+>     {"id": "count", "gloss": "The counter reads 8.", "kind": "fact", "status": "verified", "evidence": ["run"]},
+>     {"id": "lamp", "gloss": "The lamp is on.", "kind": "fact", "status": "verified", "evidence": ["run"]}
+>   ],
+>   "relations": [
+>     {"id": "switch", "gloss": "The count of 8 turns the lamp on.", "type": "mechanism",
+>      "premises": ["count"], "conclusion": "lamp", "status": "verified", "evidence": ["run"]}
+>   ],
+>   "rivals": [],
+>   "evidence": [
+>     {"id": "run", "kind": "code", "source": "examples/lamp/circuit.py", "anchor": "lines 2–4",
+>      "supports": "The only assignment to lit tests count >= 8. The run prints 8 True.",
+>      "limits": "Only this simulated indicator."}
+>   ]
+> }
+> ```
+>
+> **Q.json**
+>
+> ```json
+> {
+>   "questions": [
+>     {"id": "why", "text": "Why did the lamp light?", "kind": "why", "goal": ["switch"],
+>      "answer": "The count of 8 turned it on.", "wrong": []}
+>   ]
+> }
+> ```
+
+```bash
+cp examples/lamp/audience.json examples/lamp/U.json examples/lamp/Q.json work/lamp/
+dens validate work/lamp
+dens packet map work/lamp > work/map.md
+```
+
+Validation checks the layers present. An `ok` here still leaves the map to do. For a study include rival explanations, wrong answers and transfer questions. Keep the same audience, U and Q across comparable drafts.
+
+## 4\. Map wording to evidence
+
+**An annotator reads the map packet.** Save their JSON as `M.a.json` in the case. In the [worked map](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/examples/lamp/M.json>), `e1` states `count`, `e2` states `lamp`, and the edge `r1` states `switch`. This treats “so” as explicitly crediting the count. The sentence never tells us exactly where the threshold is.
+
+```json
+{
+  "annotator": "worked example",
+  "map": [
+    {"id": "m1", "at": ["e1"], "act": "states", "u": ["count"]},
+    {"id": "m2", "at": ["e2"], "act": "states", "u": ["lamp"]},
+    {"id": "m3", "edge": "r1", "act": "states", "u": ["switch"]}
+  ]
+}
+```
+
+**For the replay**, adopt the sample map and check the complete case. Look for `2 EDUs  DUMQ text`.
+
+```bash
+cp examples/lamp/M.json work/lamp/M.json
+dens validate work/lamp
+```
+
+**For a study**, before finalising M, inspect unmapped dependencies once. Record evidence-based additions in U’s `gap_pass`, then generate `dens packet review work/lamp > work/review.md`. A fresh reviewer sees the evidence and discourse without the first map. Save `M.b.json`, compare with `dens agree-m work/lamp/M.a.json work/lamp/M.b.json`, record review changes, adjudicate into `M.json` and validate again.
+
+## 5\. Run the analysis
+
+**dens computes the verdict and the timeline.** It trusts the supplied evidence and annotations. Validation cannot establish their truth.
+
+```bash
+dens audit work/lamp
+dens timeline work/lamp
+dens why work/lamp why
+dens profile work/lamp
+dens stress work/lamp
+```
+
+- **audit** reports `r1 causal-result warranted switch`. The mechanism fits the presented link.
+- **timeline** starts with no licensed question. At `e2` it reports `explains lamp` and `now licensed: why`.
+- **why** traces the answer to the disclosed switch relation. The last argument is the question ID.
+- **profile** shows 1/1 licensed, also 1 under the strict reading. Add `--json` for the full record.
+- **stress** removes `switch` in its drop test. Both the answer and the explanation disappear.
+
+Next, [compare two real drafts](<https://qu-reeds.github.io/dens/pr-preview/pr-5/cases/index.md>) or [write from a graph](<https://qu-reeds.github.io/dens/pr-preview/pr-5/construct/index.md>). The [model](<https://qu-reeds.github.io/dens/pr-preview/pr-5/model/index.md>) explains what counts as disclosed.
+
+# Write from a graph
+
+Start with a grounded account, an audience and frozen questions. The planner works from these before any prose exists. Try the full loop with the Wend tutorial.
+
+## Choose what to disclose
+
+```bash
+dens plan cases/wend-catch
+dens plan cases/wend-catch --questions q_same q_never
+dens plan cases/wend-catch --policy reveal --explain c_same
+```
+
+The default direct plan places prerequisites first. A reveal can show an outcome before supplying its reason. Read the proposed moves as obligations for a writer. A **leave** move reserves a question for the reader to answer independently. A connective suggestion gives you a wording option.
+
+## Write and verify
+
+Tag every line with the IDs it carries. Use `{}` for a line that carries nothing. For example, `{c_same R_same} so both can be given one path,` commits the writer to expressing both a claim and its reason. Inspect the [first draft](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/experiments/construct/wend-catch.dens.md>) and [revision](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/experiments/construct/wend-catch.v2.dens.md>).
+
+```bash
+mkdir -p work
+draft=experiments/construct/wend-catch.v2.dens.md
+dens verify cases/wend-catch "$draft" --planned
+dens plain "$draft" > work/revision.txt
+```
+
+`--planned` recomputes the default plan. Pass the same `--questions` if you selected a subset. Check a custom reveal order separately. Verification catches missing planned relations, premature dependencies, unsupported connective use and open goals. Read the warnings even when `"ok": true`. The revision answers three questions the plan left for transfer.
+
+## Commission a fresh reading
+
+**The checker trusts your tags.** Hand only the stripped prose to someone who has never seen them. Segment it again, build a new discourse packet and repeat the [analysis workflow](<https://qu-reeds.github.io/dens/pr-preview/pr-5/getting-started/index.md>) against the frozen U, audience and Q. Keep each version’s D and M separate. Compare the independent map with your intended disclosures, revise and repeat.
+
+```bash
+dens profile cases/wend-catch cases/wend-catch/built cases/wend-catch/built2
+```
+
+| Version | Words | Licensed | Strict |
+| --- | ---: | ---: | ---: |
+| Original | 310 | 8/10 | 3/10 |
+| First construction | 416 | 10/10 | 8/10 |
+| Revision | 485 | 10/10 | 10/10 |
+
+Seven of the first draft’s 41 tags were only implied on independent reading. The revision makes more reasons explicit and is longer. These are the questions used to plan it, so this demonstrates coverage of the plan. Whether people learn more remains open. See the [pilot record](<https://qu-reeds.github.io/dens/pr-preview/pr-5/research/index.md>).
+
+# Read the cases
+
+The [public case folders](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/cases>) let you start with the analysis. Run these commands from an [installed checkout](<https://qu-reeds.github.io/dens/pr-preview/pr-5/getting-started/#install-from-the-checkout>).
+
+```bash
+dens validate cases
+dens profile cases
+```
+
+Validation lists 18 folders. Fifteen have both graphs and a map. Two constructed passages have maps without discourse graphs, and one documentary case has only discourse. Profiles require U and M, so the last one drops out. Use `dens profile cases --json` to inspect every measure.
+
+## mibz2 · One word, two verdicts
+
+```bash
+dens audit cases/mibz2-post9/v053
+dens audit cases/mibz2-post9/v062
+```
+
+Read the first row of each audit. Both drafts pack a dictionary code and a row index into 32 bits. What follows “so” changes.
+
+| Draft | Claimed effect | Audit |
+| --- | --- | --- |
+| [v053](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/cases/mibz2-post9/v053>) | Each hop writes a whole word | r3 · contradicted · X\_enable |
+| [v062](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/cases/mibz2-post9/v062>) | More entries fit in cache | r4 · warranted · R\_fit |
+
+Both halves of the first claim are true. The [witness](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/cases/mibz2-post9/witness.py>) produces the same bytes unpacked. A hop writes a whole word because each entry represents a whole journey between retained rows. Packing saves space.
+
+[Post 9](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/cases/mibz2-post9>) has eight text versions plus a version with film. Three of seven revisions lost a connection. [Post 14](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/cases/mibz2-time>) compares three drafts about why ten times fewer hops needn’t mean ten times the speed. The published draft introduces two misleading readings. A separate [ledger](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/cases/mibz2-thread/ledger.json>) traces 69 claims and 59 links across all 18 published posts.
+
+## Wend · A missing reason
+
+```bash
+dens timeline cases/wend-catch
+dens timeline cases/wend-catch --strict
+dens why cases/wend-catch q_pickup
+```
+
+The [taxi tutorial](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/cases/wend-catch>) gives the tool’s verdict about overwriting. To recover why two files can collide, join two facts. The name depends only on pickup month and two files can share that month. Later the tutorial gives the reason for delaying a join explicitly. Across the section, crediting implications licenses eight of ten answers. Requiring statements or exhibits leaves three. Compare [two constructed versions](<https://qu-reeds.github.io/dens/pr-preview/pr-5/construct/index.md>).
+
+## Blue Planet III · Delayed explanations
+
+```bash
+dens timeline cases/bp3-e05-skate
+dens why cases/bp3-e01-clownfish
+dens sequences series/blue-planet-iii/s01e05.a.json --summary
+```
+
+The skate sequence eventually supplies one mechanism for several observations. Three rivals remain live. The clownfish sequence leaves a missing premise between coral and anemone bleaching. The eelpout sequence has no independent grounding, so only D is available. The [series inventory](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/series/README.md>) uses a lighter protocol across 104 sequences in six episodes.
+
+### Keep the words private
+
+The public records retain IDs, timing, lengths, hashes and structure. Documentary narration and text-bearing annotations stay in the private corpus. The commands above work without it. A discourse packet needs the words and cannot be regenerated from a redacted case alone.
+
+For authorised work, annotate inside the private checkout. Keep prompts, responses and exports there too. Follow the [publication procedure](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/docs/EXTENDING.md#subtitles-and-protected-text>). Use `dens publish` into a fresh directory, inspect the redaction and run `dens leakcheck` against the protected sources before sharing. Never point the site build at the corpus.
+
+# What follows from the text?
+
+A false “because” still tells us how a writer is connecting two clauses. To ask whether the connection holds, dens keeps two graphs and an explicit map between them.
+
+## Two graphs and a map
+
+**D · Discourse.** [Enhanced Rhetorical Structure Theory](<https://aclanthology.org/2025.cl-1.3/>) represents the text as a primary tree over spans of elementary discourse units, additional secondary edges and signals such as “so”. Relations can connect a nucleus and satellite or several equally central parts. This layer records what the wording presents.
+
+**U · Grounded account.** A directed hypergraph has claims as vertices. Each relation *r* takes a nonempty set of premises *Pᵣ* together to one conclusion *cᵣ*. A type such as `mechanism` or `evidences` specifies how. Evidence records identify the source, location, support and limits. A cause licenses a forward inference. Inferring it from an effect requires a separate evidential argument.
+
+**M · Map.** An annotation connects units or a discourse edge to one or more elements of U. It records what the passage states, exhibits, implies, asks or omits. A connection takes effect at the last unit it needs. A link within one unit can count even without a D edge.
+
+## Compute K(t)
+
+Fix the audience’s prior claims and relations, and the questions Q. At position *t*, add everything stated, exhibited or implied through that unit to the prior. Call the resulting claims *Gₜ* and relations *Rₜ*. The strict reading excludes implications. For a chosen evidence threshold, discard inputs weaker than that threshold.
+
+The claims available to the reader are the **least fixed point** of this rule.
+
+S₀ = Gₜ  
+Sᵢ₊₁ = Sᵢ ∪ { cᵣ | r ∈ Rₜ, Pᵣ ⊆ Sᵢ }
+
+Repeat until nothing changes. A cycle without a starting premise supplies nothing. A derivation is only as strong as its weakest premise or relation. If two paths reach a claim, keep the stronger derivation. The [closure implementation](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/src/dens/ground.py>) orders statuses from strongest to weakest.
+
+1. verified
+2. supported
+3. modelled
+4. conditional (default cutoff)
+5. hypothesis
+6. unsupported
+7. contradicted
+
+Together with the available relations, question states, explanations and surviving rivals, this gives **K(t)**, what the passage offers at that point. In the [lamp example](<https://qu-reeds.github.io/dens/pr-preview/pr-5/getting-started/index.md>), the count alone is available at the first unit. At the second, the map adds the lamp and the mechanism. The reader can now answer why. Removing the mechanism leaves the observation intact.
+
+## Test a question
+
+A claim goal needs the claim in the closure. A relation goal needs the relation itself and **all** its premises. Each goal must pass, with any one member sufficient inside an alternatives list. A second closure admits even bad links to detect specified wrong beliefs.
+
+| Goal met | Wrong belief available | Result |
+| --- | --- | --- |
+| Yes | No | Licensed |
+| No | Yes | Misled |
+| Yes | Yes | Conflicted |
+| No | No | Open |
+
+A disclosed outcome counts as explained when a qualifying explanatory relation and its premises account for it. If that happens later, the delay measures retrospective explanation. A rival remains live until all claims in at least one of its exclusion sets are available.
+
+## Audit a connection
+
+The [correspondence rules](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/src/dens/inventory.py>) compare the relation presented in D with the mapped type and status in U. A causal result backed by a supported mechanism can be warranted. A mere co-occurrence cannot supply that mechanism. The audit counts mistyped, unsupported and contradicted links as counterfeit and tracks unhedged conditional links separately.
+
+The audit and the question test answer different questions. A conditional relation can contribute to an answer at the default threshold while still needing a hedge. Try varying one assumption at a time.
+
+```bash
+dens timeline cases/bp3-e05-skate --threshold supported
+dens timeline cases/bp3-e05-skate --strict
+```
+
+Density is relative to an audience, evidence and questions. A profile separates surface counts, linkage, answerability and the effect of removing a relation. There is no single score or prediction of human understanding. See the [technical methodology](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/docs/METHODOLOGY.md>) and [limits of the pilot](<https://qu-reeds.github.io/dens/pr-preview/pr-5/research/index.md>).
+
+# Research record
+
+The project began with a question about reveals. What changes when a passage lets us connect several things we’ve already seen? The [instrument](<https://qu-reeds.github.io/dens/pr-preview/pr-5/model/index.md>) measures the connections on offer. The experience of a reveal remains an open question.
+
+## Journal and proposals
+
+- **29 December 2026** · [Manifest density](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/journal/2026-12-29-manifest-density.md>) preserves the originating brief, hypotheses and research plan.
+- **30 December 2026** · [Inferential effects and “how true”](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/journal/2026-12-30-inferential-effects.md>) proposes a type-and-effect calculus. This is a research direction. The executable currently uses evidence statuses and forward closure.
+- [Dated journal index](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/journal/README.md>) follows the evolving programme. The separate [pilot journal](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/docs/JOURNAL.md>) records implementation changes, reviewer corrections and unresolved questions.
+
+## Evidence from the pilot
+
+Read the [preregistration](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/docs/PREREGISTRATION.md>) alongside the [complete findings](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/docs/FINDINGS.md>). The [case guide](<https://qu-reeds.github.io/dens/pr-preview/pr-5/cases/index.md>) gives commands for inspecting individual results.
+
+**A false reason travelled.** All three model readers shown post 9’s false “so” repeated the error. None of the other nine did. The annotators and experimental readers were language models. There has been no human annotation or reader trial. Shared training also limits what agreement between sessions can establish.
+
+**A prediction failed.** On Wend the readers scored 1.83 out of 2 without the passage. That ceiling leaves the experiment unable to show whether the constructed version helps. The questions used to plan a passage also favour a construction evaluated against them.
+
+**Surface counts missed explanations.** Across 103 documentary sequences the length-controlled rank correlation between causal connective count and explanation strength was ρ = −.03 (p = .77). This was an ordinal series study, distinct from the full case analyses. The skate reveal did not delay answers unusually far under random reordering.
+
+**Annotations matter.** Reviewers found errors in the grounded accounts. Across fifteen texts the annotators agreed on no secondary edges. No finding depends on those edges. Scores for unrelated topics with different questions cannot be ranked as if they shared a scale.
+
+## Methods and replication
+
+| Resource | What to use it for |
+| --- | --- |
+| [Technical methodology](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/docs/METHODOLOGY.md>) | Layer definitions, correspondence rules, measures and stress tests |
+| [Annotation runbook](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/runbook/README.md>) | Blinding, individual prompts, gap pass, review and adjudication |
+| [Parser evaluation](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/docs/PARSERS.md>) | Why automatic drafts still need review. The best tested parser scored .52 on full labelled structure given correct segmentation. |
+| [Replication instructions](<https://github.com/qu-reeds/dens/blob/9173e7a37cab0ba61afe18bb2befe96a586e21d4/docs/EXTENDING.md#rerun-the-experiments>) | External dependencies, source checkouts and witnesses |
+
+Essays written for a general reader are on the [blog](<https://qu-reeds.github.io/dens/pr-preview/pr-5/blog/index.md>). They argue from this record and link back to it.
+
+Explore the [experiments](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/experiments>) by question. The [parser](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/experiments/parser_eval>) and [connective](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/experiments/signals_eval>) evaluations use GUM. The [series analysis](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/experiments/series>) needs protected sources. The [robustness checks](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/experiments/pilot>), [blinded readers](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/experiments/readers>) and [construction drafts](<https://github.com/qu-reeds/dens/tree/9173e7a37cab0ba61afe18bb2befe96a586e21d4/experiments/construct>) address different limits of the pilot.
+
+# Blog
+
+# Blog
+
+Finished essays about what makes connections in writing visible, and what dens has found so far. Each one argues a single point for a general reader and links to the research record it rests on.
+
+Work in progress lives elsewhere. The [research journal](<https://qu-reeds.github.io/dens/pr-preview/pr-5/research/#journal-and-proposals>) keeps dated conjectures, negative results and competing interpretations as they were written, and later entries revise earlier ones.
+
+No essays have been published yet. The [research record](<https://qu-reeds.github.io/dens/pr-preview/pr-5/research/index.md>) is open to read in the meantime.

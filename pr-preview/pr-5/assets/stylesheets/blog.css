@@ -1,0 +1,65 @@
+/* The blog (blog/*.md): a post's header, the index's cards and a post's closing links to
+   the research record. Adapted from lmmx/upigz's blog.css; colours are extra.css's. */
+.md-typeset .post-hero {
+  margin: 0 0 2rem;
+  padding: 1.5rem 1.6rem 1.3rem;
+  border-bottom: 4px solid var(--md-primary-fg-color);
+  border-radius: .7rem;
+  background: var(--paper);
+}
+.md-typeset .post-kicker { margin: 0 0 .7rem; font-size: .72rem; font-weight: 600; }
+.md-typeset .post-hero h1 { margin: 0; text-wrap: balance; }
+.md-typeset .post-hero h1 .headerlink { display: none; }
+.md-typeset .post-dek {
+  max-width: 34rem;
+  margin: .9rem 0 0;
+  color: var(--md-default-fg-color--light);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.md-typeset .post-meta { margin: 1.1rem 0 0; }
+.md-typeset .post-meta, .post-card-date {
+  color: var(--md-default-fg-color--light);
+  font-size: .68rem;
+}
+
+/* The index: one card per essay, newest first. */
+.md-typeset .post-list { display: grid; gap: 1rem; margin: 1.6rem 0; }
+.md-typeset .post-card {
+  display: grid;
+  gap: .35rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+.md-typeset .post-card:hover .post-card-title { text-decoration: underline; text-decoration-thickness: 1px; }
+.md-typeset .post-card:hover, .md-typeset .post-card:focus-visible {
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-default-fg-color);
+}
+.post-card-title {
+  color: var(--ink);
+  font: 520 1.25rem/1.2 Newsreader, Georgia, serif;
+  letter-spacing: -.02em;
+}
+.post-card-dek { color: var(--md-default-fg-color--light); font-size: .78rem; line-height: 1.5; }
+.md-typeset .post-none {
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border: 1px dashed var(--line);
+  border-radius: .7rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .post-record {
+  margin-top: 2.5rem;
+  padding-top: .2rem;
+  border-top: 1px solid var(--line);
+  font-size: .76rem;
+}
+.md-typeset .post-record h2 { margin-top: 1rem; font-size: 1.15rem; }
+@media (max-width: 44em) {
+  .md-typeset .post-hero { padding: 1.1rem 1rem; }
+}
