@@ -34,7 +34,7 @@ GITHUB = ("GitHub", "noreply@github.com")  # commits a merge or a web edit, neve
 AI = (
     r"(?:(?:openai|google|github|anthropic)\s+)?"
     r"(?:claude|chatgpt|gpt|codex|copilot|gemini|antigravity|cursor|devin|aider|(?:google-labs-)?jules|opus|sonnet|haiku)"
-    r"(?:[\s-](?:code|cli|agent|ai|chat|opus|sonnet|haiku|fable|pro|flash))*(?:[\s-]?v?\d[\w.-]*)?(?:\s*\[bot\])?"
+    r"(?:[\s-](?:code|cli|agent|ai|chat|codex|opus|sonnet|haiku|fable|pro|flash|v?\d[\w.-]*))*(?:\s*\[bot\]|:[\w.-]+|\s*\([^)]*\))?"
 )
 AI_NAME = re.compile(rf"{AI}|openai|anthropic", re.I)
 BOT = r"[\w-]*(?:claude|codex|copilot|cursor|devin|gemini|jules)[\w-]*\[bot\]"
@@ -103,8 +103,9 @@ def message_problems(text):
 def strip(body):
     """The body without the footer at its end. Attribution anywhere else stays, and fails the check."""
     kept, found = body.splitlines(), False
-    while kept and (kept[-1].strip() in ("", "---") or attributed(kept[-1])):
-        found |= attributed(kept.pop())
+    tail = lambda line: footer(line) or bool(re.fullmatch(r"\s*https?://\S+\s*", line) and SESSION.search(line))
+    while kept and (kept[-1].strip() in ("", "---") or tail(kept[-1])):
+        found |= tail(kept.pop())
     return "\n".join(kept) + ("\n" if kept else "") if found else body
 
 

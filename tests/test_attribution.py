@@ -37,6 +37,10 @@ FOOTERS = [
     "Co-authored-by: google-labs-jules[bot] <1+google-labs-jules[bot]@users.noreply.github.com>",
     "Signed-off-by: Claude <c@example.org>",
     "Codex-Session: 0123",
+    "Co-authored-by: Gemini 3 Pro <a@example.org>",
+    "Co-authored-by: GPT-5.2 Codex <a@example.org>",
+    "Co-Authored-By: Claude Opus 4.5 (1M context) <x@example.org>",
+    "Assisted-by: Claude:claude-opus-4",
 ]
 PROVENANCE = [
     "*Origin: Claude chat, asked at 10:07am, Wednesday 30 December 2026. Filed unedited.*",
@@ -95,6 +99,9 @@ class Text(unittest.TestCase):
         self.assertEqual(check.strip(body), body)
         self.assertEqual(check.strip(body + "\n" + FOOTERS[4]), body)
         self.assertTrue(check.text_problems(body))
+        for last in (f"Why.\n\nIt began in {SESSION} and this explains the negative result.", f"One line, following {SESSION}, with the command."):
+            self.assertEqual(check.strip(last), last)
+            self.assertTrue(check.text_problems(last))
 
 
 class Identity(unittest.TestCase):
