@@ -28,10 +28,10 @@ entry stands for the whole journey between two rows. It would do so unpacked, an
 "so" is false and the second is true.
 
 ```
-$ dens audit cases/mibz2-post9/v053
-r3    causal-result    contradicted    X_enable    'so' makes the packing the reason
+$ dens audit cases/mibz2-post9/v053            # first lines
+r3       causal-result    contradicted    X_enable    'so' makes the packing the reason
 $ dens audit cases/mibz2-post9/v062
-r4    causal-result    warranted       R_fit
+r4       causal-result    warranted       R_fit
 ```
 
 Three language-model readers were given the first draft and nine were given another draft or none. All three repeated the

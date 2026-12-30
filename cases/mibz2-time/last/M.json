@@ -1,16 +1,10 @@
 {
+ "annotator": "adjudicated: a, with the reviewer's reading wherever a test in map.md decides it",
  "map": [
   {"id": "m1", "at": ["e1"], "act": "states", "u": ["c_not10"]},
   {"id": "m2", "at": ["e2"], "act": "states", "u": ["c_build"], "note": "'can go', so not always"},
   {"id": "m3", "at": ["e2"], "act": "implies", "u": ["c_vary"], "note": "'can' says that it is not always so"},
   {"id": "m4", "at": ["e3"], "act": "states", "u": ["c_use"], "note": "if 'the walk' is taken to include writing the words, as in the earlier posts"},
-  {
-   "id": "m5",
-   "at": ["e3"],
-   "act": "implies",
-   "u": ["w_walk"],
-   "note": "taken at its word, 'on the walk' is following the links only, which took half of the 26%"
-  },
   {
    "id": "m6",
    "edge": "r2",
@@ -23,9 +17,9 @@
   {
    "id": "m8",
    "at": ["e4", "e5"],
-   "act": "implies",
+   "act": "states",
    "u": ["w_allids"],
-   "note": "'random IDs' names the whole kind, and only statement IDs were counted"
+   "note": "'random IDs' names the whole kind, and only statement IDs were counted (map.md, test 2)"
   },
   {"id": "m9", "at": ["e6"], "act": "states", "u": ["c_prose", "c_full", "c_32"]},
   {
@@ -60,5 +54,13 @@
   {"id": "m14", "act": "omits", "u": ["R_more", "c_more"], "note": "'+' adds the two costs and does not compare them"},
   {"id": "m15", "act": "omits", "u": ["c_rest", "R_rest"], "note": "the other 45% is not mentioned"},
   {"id": "m16", "act": "omits", "u": ["c_block"], "note": "'we interleave ... instead' does not say what the choice is made for"}
- ]
+ ],
+ "changed": ["w_walk: left out, since a walk is made of hops, which write (test 1, wrong readings)", "w_allids: states (test 2)"],
+ "reviewer_differs": {
+  "R_costs": ["implies", "states"],
+  "c_hard": ["-", "implies"],
+  "c_slow": ["-", "implies"],
+  "c_vary": ["implies", "omits"],
+  "p_tenth": ["-", "states"]
+ }
 }

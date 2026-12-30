@@ -1,0 +1,177 @@
+{
+ "map": [
+  {
+   "id": "m1",
+   "at": [
+    "e1",
+    "e2"
+   ],
+   "act": "states",
+   "u": [
+    "c_build"
+   ],
+   "note": "'On Wikidata, building shortcuts took 29% of CPU cycles'; the version and the single thread come in e2."
+  },
+  {
+   "id": "m2",
+   "at": [
+    "e2"
+   ],
+   "act": "states",
+   "u": [
+    "c_use"
+   ],
+   "note": "'26% to follow them and write the words (v0.5.33, 1 thread)': both parts are named, so w_walk is ruled out."
+  },
+  {
+   "id": "m3",
+   "edge": "r1",
+   "act": "states",
+   "u": [
+    "R_more",
+    "c_more"
+   ],
+   "hedged": true,
+   "note": "'29% ... vs 26%' sets the two costs against each other, and which is larger cannot be missed. 'On Wikidata' and '(v0.5.33, 1 thread)' are the limits U gives for it."
+  },
+  {
+   "id": "m4",
+   "at": [
+    "e2"
+   ],
+   "act": "implies",
+   "u": [
+    "c_vary"
+   ],
+   "note": "Missing sentence: 'other thread counts give other shares'. '(v0.5.33, 1 thread)' ties the figures to one set-up and names the thing that matters. How the output is stored is not mentioned, and the text does not say that the shares do change."
+  },
+  {
+   "id": "m5",
+   "at": [
+    "e3"
+   ],
+   "act": "states",
+   "u": [
+    "c_block"
+   ],
+   "note": "'mibz2 chooses per block.'"
+  },
+  {
+   "id": "m6",
+   "at": [
+    "e4"
+   ],
+   "act": "states",
+   "u": [
+    "c_prose"
+   ],
+   "note": "'In prose the runs are often so short'. The figure is dropped; 'often' stands for 'most'."
+  },
+  {
+   "id": "m7",
+   "at": [
+    "e5"
+   ],
+   "act": "states",
+   "u": [
+    "c_slow",
+    "c_32"
+   ],
+   "note": "'it's cheaper to interleave 32 walks over the full table': cheaper than the shortcuts of e1-e2, the only other method in the post."
+  },
+  {
+   "id": "m8",
+   "edge": "r2",
+   "act": "states",
+   "u": [
+    "R_slow"
+   ],
+   "note": "'so short it's cheaper to ...' gives the short runs as the cause. The step between (these rows must still be visited) is the audience's own."
+  },
+  {
+   "id": "m9",
+   "at": [
+    "e3",
+    "e4",
+    "e5"
+   ],
+   "act": "implies",
+   "u": [
+    "c_full",
+    "R_choice"
+   ],
+   "note": "Missing sentence: 'so for those blocks it walks the full table'. The text says that mibz2 chooses and which is cheaper, not that it takes the cheaper one."
+  },
+  {
+   "id": "m10",
+   "at": [
+    "e3",
+    "e4",
+    "e5"
+   ],
+   "act": "implies",
+   "u": [
+    "R_rule"
+   ],
+   "hedged": true,
+   "note": "Follows with c_full: the runs are short, so the choice falls on the full table. 'often' limits it to some prose."
+  },
+  {
+   "id": "m11",
+   "at": [
+    "e3",
+    "e4",
+    "e5"
+   ],
+   "act": "implies",
+   "u": [
+    "R_block"
+   ],
+   "note": "Missing sentence: 'because the shortcuts pay on some blocks and not on others'. A case where the other method is cheaper follows straight after 'chooses per block', with no word that makes it the reason."
+  },
+  {
+   "id": "m12",
+   "act": "omits",
+   "u": [
+    "c_not10",
+    "R_costs"
+   ],
+   "note": "Nothing in the post mentions ten times, the number of hops or the gain. The cost of building is given, but the question it would answer is never raised."
+  },
+  {
+   "id": "m13",
+   "act": "omits",
+   "u": [
+    "c_rest",
+    "R_rest"
+   ],
+   "note": "The other 45% is not mentioned."
+  },
+  {
+   "id": "m14",
+   "act": "omits",
+   "u": [
+    "c_ids",
+    "R_hard",
+    "c_hard"
+   ],
+   "note": "The post says nothing about IDs."
+  }
+ ],
+ "review": {
+  "u_problems": [
+   "c_use is compound: a total (using the shortcuts took 26%) and its make-up (following links and writing words). A text that says only 'to use them' or 'on the walk' gives the first half, but q_walk asks for the second, so its goal can be met by a text that never says the 26% pays for two things.",
+   "c_vary is compound: it names two causes of change (number of threads, how the output is stored). A text can bring the reader to one and not the other, or only to 'it varies'.",
+   "R_hard and c_hard: that statement IDs hold 62% of the one-row runs does not entail that most letters of an ID are in short runs. That needs the share of ID letters in short runs, which no claim in U gives. 'entails' looks too strong.",
+   "Missing: 'every full Wikidata block takes the shortcuts'. The answer to q_where rests on it as much as on c_block, but it is only in ev_census, so c_block alone counts as answering.",
+   "Missing: a contradicted claim that all prose goes to the full table. The conditions of R_rule say some prose blocks stay under the limit, so an unqualified 'as in prose, we ...' overstates and U has nothing to map it to.",
+   "X_ids and w_ids32 are one mistake recorded twice (the link and its conclusion), so a count of false elements doubles it."
+  ],
+  "closest_calls": [
+   "c_vary at e2 as implies. The other choice was omits: naming a condition says that the figures may not hold elsewhere, not that they are known to change.",
+   "c_full at e3-e5 as implies. The other choice was states, since 'chooses' and 'cheaper' leave little doubt what it does.",
+   "R_block at e3-e5 as implies. The other choice was omits, because D has only an elaboration there and the text gives no reason for choosing by block."
+  ],
+  "against": "The measures will probably show a clean text with no false element. The case for the opposite: it is clean partly because it leaves things out. It never says that the gain is less than tenfold, so a reader coming from post 13 with '900,000 steps to 90,000 hops' may keep the belief that decoding is ten times faster, and will not see why the cost of building is being reported. The two halves are not joined, 'cheaper' does not say than what, and all questions on IDs stay open."
+ }
+}

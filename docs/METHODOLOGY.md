@@ -110,7 +110,8 @@ The same graph runs the other way.
 2. Someone writes the prose, tagging each line with what it is meant to carry: `{c_same R_same} so both can be given one path,`
 3. `dens verify` holds the prose to the graph. It fails if a planned relation is never carried, if a line leans on something not
    yet available, if a connective joins lines whose tags hold no relation, if something contradicted is said, or if a
-   chosen question is still open. It warns about conditional links with no hedge.
+   chosen question is still open. It warns about conditional links with no hedge, and about a transfer question that the plan left
+   to the reader and the text answers.
 4. Editing or reordering is checked by running it again.
 
 **What `verify` can't do is read.** It trusts the tags. A line tagged with a relation it doesn't express will pass. The guard is

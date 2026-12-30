@@ -7,7 +7,7 @@ from pathlib import Path
 
 from . import agree, construct, disclose, erst, ground, inventory as I, measures, packets, redact, sequences, signals, stress
 from .ingest import marked, missing, srt, timed_units
-from .model import Case, dumps, read, write
+from .model import Case, CaseError, dumps, read, write
 
 
 def cases(paths):
@@ -299,7 +299,10 @@ def main(argv=None):
     add("leakcheck", cmd_leakcheck, "look for protected text in public files", (("public",), {"nargs": "?", "default": "."}),
         (("--corpus",), {}), (("-n",), {"type": int, "default": 6}), (("--allow",), {}))
     a = p.parse_args(argv)
-    a.fn(a)
+    try:
+        a.fn(a)
+    except CaseError as e:
+        sys.exit(str(e))
 
 
 if __name__ == "__main__":

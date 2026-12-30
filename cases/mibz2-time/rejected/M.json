@@ -1,4 +1,5 @@
 {
+ "annotator": "adjudicated: a, with the reviewer's reading wherever a test in map.md decides it",
  "map": [
   {"id": "m1", "at": ["e1"], "act": "states", "u": ["c_not10"]},
   {"id": "m2", "at": ["e2"], "act": "states", "u": ["c_build"]},
@@ -27,17 +28,20 @@
    "u": ["c_full", "c_32"],
    "note": "if 'instead' means instead of shortcuts, what is left is the full table; the text does not name it"
   },
-  {
-   "id": "m8",
-   "at": ["e6"],
-   "act": "implies",
-   "u": ["w_32"],
-   "note": "post 13 has 12 walks on the shortcuts, so '32 walks instead' can be read as 32 in place of 12"
-  },
   {"id": "m9", "act": "omits", "u": ["c_vary"], "note": "the test is not described, and nothing hints that the shares change"},
   {"id": "m10", "act": "omits", "u": ["c_rest", "R_rest"], "note": "the other 45% is not mentioned"},
   {"id": "m11", "act": "omits", "u": ["R_hard", "c_hard"], "note": "it does not say why one-row runs matter"},
   {"id": "m12", "act": "omits", "u": ["c_prose", "R_slow", "c_slow"], "note": "no reason is given for prose"},
   {"id": "m13", "act": "omits", "u": ["c_block"], "note": "'often' is all there is about how the choice is made"}
- ]
+ ],
+ "changed": ["w_32: left out; possible, not the readier reading (test 1, wrong readings)"],
+ "reviewer_differs": {
+  "R_choice": ["-", "implies"],
+  "R_costs": ["implies", "states"],
+  "R_hard": ["omits", "implies"],
+  "c_hard": ["omits", "implies"],
+  "c_more": ["-", "states"],
+  "c_slow": ["omits", "implies"],
+  "p_tenth": ["-", "states"]
+ }
 }

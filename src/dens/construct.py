@@ -242,6 +242,9 @@ def verify(text, U, audience, questions=(), planned=None, threshold=I.WARRANTED)
     if planned:
         got = {x for u in units for x in u["u"]}
         err += [f"planned element {x} is not in the text" for x in planned["elements"] if x not in got]
+        kind = {q["id"]: q.get("kind") for q in questions}
+        warn += [f"{m['question']}: the plan leaves this to the reader, and the text answers it ({x})" for m in planned["moves"]
+                 if m["act"] == "leave" and kind[m["question"]] in ("transfer", "limit") for x in m["u"] if x in C and x in got]
     return {"ok": not err, "errors": err, "warnings": warn, "answers": s.answers,
             "when": {q["id"]: next((units[i - 1]["id"] if i else "prior" for i, h in enumerate(hist) if h[q["id"]] == "licensed"), None) for q in questions},
             "explained": s.explained, "units": len(units), "words": sum(len(u["text"].split()) for u in units if u["kind"] == "edu")}

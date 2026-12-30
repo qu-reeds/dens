@@ -1,4 +1,5 @@
 {
+ "annotator": "adjudicated: a, with the reviewer's reading wherever a test in map.md decides it",
  "map": [
   {"id": "m1", "at": ["e1"], "act": "states", "u": ["c_build"]},
   {"id": "m2", "at": ["e2"], "act": "states", "u": ["c_use"], "note": "it names both halves: following the links and writing the words"},
@@ -25,5 +26,7 @@
   {"id": "m11", "act": "omits", "u": ["c_not10", "R_costs"], "note": "it never says that ten times fewer hops is not ten times faster"},
   {"id": "m12", "act": "omits", "u": ["c_rest", "R_rest"], "note": "the other 45% is not mentioned"},
   {"id": "m13", "act": "omits", "u": ["c_ids", "R_hard"], "note": "nothing about IDs"}
- ]
+ ],
+ "changed": [],
+ "reviewer_differs": {"R_rule": ["-", "implies"], "c_more": ["-", "states"]}
 }

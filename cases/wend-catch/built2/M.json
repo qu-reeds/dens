@@ -1,0 +1,587 @@
+{
+ "map": [
+  {
+   "id": "m1",
+   "at": [
+    "x1"
+   ],
+   "act": "exhibits",
+   "u": [
+    "p_fixed",
+    "p_pub",
+    "c_same"
+   ],
+   "note": "two rows for two input files: the fixed name is the same path twice; the other name carries 2024-01 and 2024-02"
+  },
+  {
+   "id": "m2",
+   "at": [
+    "e3"
+   ],
+   "act": "states",
+   "u": [
+    "p_fixed"
+   ]
+  },
+  {
+   "id": "m3",
+   "at": [
+    "e4"
+   ],
+   "act": "states",
+   "u": [
+    "p_mix"
+   ],
+   "note": "'published for different months' is not said here; it is only 'two files'"
+  },
+  {
+   "id": "m4",
+   "at": [
+    "e5"
+   ],
+   "act": "states",
+   "u": [
+    "c_same"
+   ]
+  },
+  {
+   "id": "m5",
+   "at": [
+    "e3",
+    "e4",
+    "e5"
+   ],
+   "act": "states",
+   "u": [
+    "R_same"
+   ],
+   "note": "'so' joins the shared pickup month to the one path, straight after what the fixed name contains. The premise c_free is not part of this statement; it comes at e11"
+  },
+  {
+   "id": "m6",
+   "at": [
+    "e6"
+   ],
+   "act": "states",
+   "u": [
+    "p_replace",
+    "c_over"
+   ],
+   "note": "one clause does for both: the replacing is said of this path and not as a general fact about writing files. That trips are lost is not said"
+  },
+  {
+   "id": "m7",
+   "at": [
+    "e5",
+    "e6"
+   ],
+   "act": "states",
+   "u": [
+    "R_over"
+   ],
+   "note": "'the second part written there replaces the first': 'there' is the shared path, so the clause ties the replacing to the sharing. The connective is only 'and'"
+  },
+  {
+   "id": "m8",
+   "at": [
+    "e7"
+   ],
+   "act": "states",
+   "u": [
+    "p_pub",
+    "p_two"
+   ],
+   "note": "'which is different for every file'"
+  },
+  {
+   "id": "m9",
+   "at": [
+    "e8"
+   ],
+   "act": "states",
+   "u": [
+    "c_never"
+   ]
+  },
+  {
+   "id": "m10",
+   "at": [
+    "e7",
+    "e8"
+   ],
+   "act": "states",
+   "u": [
+    "R_never"
+   ],
+   "note": "'So' at the head of e8; both premises are in e7"
+  },
+  {
+   "id": "m11",
+   "at": [
+    "e9"
+   ],
+   "act": "states",
+   "u": [
+    "p_descr"
+   ],
+   "note": "'works this out from the descriptions'; 'before any data is read' is not said until e30"
+  },
+  {
+   "id": "m12",
+   "at": [
+    "x2"
+   ],
+   "act": "exhibits",
+   "u": [
+    "c_same",
+    "c_never"
+   ],
+   "note": "'sometimes' and 'never'"
+  },
+  {
+   "id": "m13",
+   "at": [
+    "e11"
+   ],
+   "act": "states",
+   "u": [
+    "c_free"
+   ]
+  },
+  {
+   "id": "m14",
+   "at": [
+    "e11"
+   ],
+   "act": "states",
+   "u": [
+    "R_free"
+   ],
+   "note": "'It says nothing about the pickup month, so that may be the same or not'"
+  },
+  {
+   "id": "m15",
+   "at": [
+    "e11"
+   ],
+   "act": "implies",
+   "u": [
+    "p_unsaid"
+   ],
+   "note": "only the case of the pickup month is said. Missing sentence: a blank the question doesn't mention can take any value"
+  },
+  {
+   "id": "m16",
+   "at": [
+    "e12"
+   ],
+   "act": "states",
+   "u": [
+    "c_when"
+   ],
+   "note": "'when they share a pickup month, and not otherwise'"
+  },
+  {
+   "id": "m17",
+   "at": [
+    "e3",
+    "e12"
+   ],
+   "act": "implies",
+   "u": [
+    "R_when"
+   ],
+   "note": "e12 says that with the fixed name the pickup month 'settles it' and not why. Missing sentence: because nothing else in the fixed name varies. The reader has it from e3, nine units back, and 'with the fixed name' points there"
+  },
+  {
+   "id": "m18",
+   "at": [
+    "e14"
+   ],
+   "act": "states",
+   "u": [
+    "c_all"
+   ],
+   "note": "the condition (ordinary values of builtin types) is dropped; 'every month there could be' stays inside it"
+  },
+  {
+   "id": "m19",
+   "at": [
+    "e13",
+    "e14"
+   ],
+   "act": "states",
+   "u": [
+    "R_all"
+   ],
+   "note": "'The months are still blanks in these descriptions, so...'. That the answer comes from the descriptions is e9"
+  },
+  {
+   "id": "m20",
+   "at": [
+    "e15"
+   ],
+   "act": "states",
+   "u": [
+    "p_two",
+    "p_mix"
+   ],
+   "note": "'Published months must differ and pickup months needn't'"
+  },
+  {
+   "id": "m21",
+   "at": [
+    "e15"
+   ],
+   "act": "implies",
+   "u": [
+    "c_rule"
+   ],
+   "note": "said of the two months only: 'only the published month can keep the names apart'. Missing sentence: a name is safe only if it holds something that must differ between files"
+  },
+  {
+   "id": "m22",
+   "at": [
+    "e15"
+   ],
+   "act": "implies",
+   "u": [
+    "R_rule"
+   ],
+   "note": "'so' joins both premises to the conclusion about the two months. The step to the general rule, which is U's conclusion, is left to the reader. The words do match U's gloss for the relation, which is narrower than its conclusion"
+  },
+  {
+   "id": "m23",
+   "at": [
+    "e16"
+   ],
+   "act": "states",
+   "u": [
+    "c_pickup"
+   ],
+   "note": "'would still write to one path'; overwriting is not named again"
+  },
+  {
+   "id": "m24",
+   "at": [
+    "e15",
+    "e16"
+   ],
+   "act": "states",
+   "u": [
+    "R_pickup"
+   ],
+   "note": "the reason is inside the sentence: named after the pickup month, 'two files with January trips would still write to one path'. The premise c_rule is there only as e15's two-month version, and nothing but order and 'still' joins it to e16"
+  },
+  {
+   "id": "m25",
+   "at": [
+    "e17"
+   ],
+   "act": "states",
+   "u": [
+    "p_descr",
+    "c_declared"
+   ]
+  },
+  {
+   "id": "m26",
+   "at": [
+    "e17"
+   ],
+   "act": "states",
+   "u": [
+    "R_declared"
+   ],
+   "note": "'compares what you described, so it won't notice'"
+  },
+  {
+   "id": "m27",
+   "at": [
+    "e22"
+   ],
+   "act": "states",
+   "u": [
+    "p_blank"
+   ],
+   "note": "the reason (the months aren't known until the file is opened) is not said; e21's 'blanks that are known in advance' suggests it"
+  },
+  {
+   "id": "m28",
+   "at": [
+    "e23"
+   ],
+   "act": "states",
+   "u": [
+    "c_root",
+    "c_nowait"
+   ]
+  },
+  {
+   "id": "m29",
+   "at": [
+    "e23"
+   ],
+   "act": "states",
+   "u": [
+    "R_root"
+   ],
+   "note": "'is there already, so no step has to wait'"
+  },
+  {
+   "id": "m30",
+   "at": [
+    "e24"
+   ],
+   "act": "asks",
+   "u": [
+    "c_needs"
+   ]
+  },
+  {
+   "id": "m31",
+   "at": [
+    "x4"
+   ],
+   "act": "exhibits",
+   "u": [
+    "c_needs"
+   ]
+  },
+  {
+   "id": "m32",
+   "at": [
+    "e25"
+   ],
+   "act": "states",
+   "u": [
+    "c_needs"
+   ],
+   "note": "as the answer to e24"
+  },
+  {
+   "id": "m33",
+   "at": [
+    "e26"
+   ],
+   "act": "states",
+   "u": [
+    "p_dir"
+   ]
+  },
+  {
+   "id": "m34",
+   "at": [
+    "e28"
+   ],
+   "act": "states",
+   "u": [
+    "c_may"
+   ]
+  },
+  {
+   "id": "m35",
+   "at": [
+    "e22",
+    "e27",
+    "e28"
+   ],
+   "act": "states",
+   "u": [
+    "R_may"
+   ],
+   "note": "two joins, both in words: e22's colon takes the blank month, with shared=False, to 'February's file can write to January'; 'and so' takes 'may write inside any month's directory' to 'any of the three may add to January'. e27 does not name the blank again"
+  },
+  {
+   "id": "m36",
+   "at": [
+    "e29"
+   ],
+   "act": "states",
+   "u": [
+    "c_needs"
+   ]
+  },
+  {
+   "id": "m37",
+   "at": [
+    "e26",
+    "e28",
+    "e29"
+   ],
+   "act": "states",
+   "u": [
+    "R_needs"
+   ],
+   "note": "'The join would miss whatever came later, so it has to wait for all of them'; 'whatever came later' picks up what may be added to the directory it reads"
+  },
+  {
+   "id": "m38",
+   "at": [
+    "e30"
+   ],
+   "act": "states",
+   "u": [
+    "c_march"
+   ],
+   "note": "'because it could hold January trips. This one doesn't'"
+  },
+  {
+   "id": "m39",
+   "at": [
+    "e30"
+   ],
+   "act": "states",
+   "u": [
+    "p_descr"
+   ],
+   "note": "'never opens the file' gives the half that e9 and e17 leave out"
+  },
+  {
+   "id": "m40",
+   "at": [
+    "e30"
+   ],
+   "act": "states",
+   "u": [
+    "R_march"
+   ],
+   "note": "'This one doesn't, but wend goes by what a step may write and never opens the file'. The blank month, which is why the step may write to January, is not named here; that is e22"
+  },
+  {
+   "id": "m41",
+   "at": [
+    "e32"
+   ],
+   "act": "states",
+   "u": [
+    "c_order"
+   ],
+   "note": "said as 'wend doesn't see the month-by-month loop unless you show it'; that the descriptions have no place for an order is not put in those words"
+  },
+  {
+   "id": "m42",
+   "at": [
+    "e32"
+   ],
+   "act": "states",
+   "u": [
+    "c_tell"
+   ]
+  },
+  {
+   "id": "m43",
+   "at": [
+    "e32"
+   ],
+   "act": "states",
+   "u": [
+    "R_tell"
+   ],
+   "note": "'doesn't see ... unless you show it, so write down its order'"
+  },
+  {
+   "id": "m44",
+   "at": [
+    "x5"
+   ],
+   "act": "exhibits",
+   "u": [
+    "p_loop",
+    "c_late"
+   ],
+   "note": "the comprehension gives the loop's order; the output lists the two splits that come after the join"
+  },
+  {
+   "id": "m45",
+   "at": [
+    "e33"
+   ],
+   "act": "states",
+   "u": [
+    "c_late"
+   ]
+  },
+  {
+   "id": "m46",
+   "at": [
+    "e34"
+   ],
+   "act": "states",
+   "u": [
+    "c_early"
+   ]
+  },
+  {
+   "id": "m47",
+   "at": [
+    "e33",
+    "e34"
+   ],
+   "act": "states",
+   "u": [
+    "R_early"
+   ],
+   "note": "'January's join needs both, so the loop runs it too early'"
+  },
+  {
+   "id": "m48",
+   "at": [
+    "e35"
+   ],
+   "act": "states",
+   "u": [
+    "p_stray",
+    "c_miss"
+   ],
+   "note": "'one trip short'; the counts (3, not 4) are not given"
+  },
+  {
+   "id": "m49",
+   "at": [
+    "e34",
+    "e35"
+   ],
+   "act": "states",
+   "u": [
+    "R_miss"
+   ],
+   "note": "'would arrive after January's output was written, so the output would be one trip short'"
+  },
+  {
+   "id": "m50",
+   "act": "omits",
+   "u": [
+    "c_right"
+   ],
+   "note": "nothing asks whether leaving the pickup month open is the right question to put. e4 and e15 would prove it; no words raise it"
+  },
+  {
+   "id": "m51",
+   "act": "omits",
+   "u": [
+    "R_right"
+   ],
+   "note": "e4 and e15 say pickup months can be shared, e11 says the question leaves them open, and nothing joins the one to the other as its justification"
+  }
+ ],
+ "review": {
+  "u_problems": [
+   "R_rule: its gloss ('only the first can keep names apart') is about the two months, and its conclusion c_rule is about any name. A text can say the gloss word for word, as e15 does, and not say the conclusion.",
+   "R_same: c_free should not be a premise. It is about what the question leaves open, and p_mix already gives what the entailment needs. The text has the whole reason at e5, but q_same cannot be licensed before c_free at e11.",
+   "R_all: the gloss rests on the months being left blank, and no premise says so. p_descr says only that descriptions are compared. p_blank, or a claim that both months are blank in the two names compared, is missing.",
+   "R_may: it needs shared=False as well as p_blank. If the runs shared one pickup month, a blank would not let the three files write to different months. The step in between, 'each split may write into any month's directory' (e27), is in the gloss and is not a claim.",
+   "R_needs: missing the premise the text uses in e29, that a join does not pick up what arrives after it. Without it, reading a directory that others add to does not mean having to wait.",
+   "c_same, c_when and c_never leave out that both runs use one dataset (Same('lake'), e10). 'Exactly when' is false without it.",
+   "R_pickup: c_rule is not needed, and the gloss doesn't use it. p_mix and a name with only the pickup month in it are enough.",
+   "p_replace and c_over are hard to tell apart in a text that says it once, of this path. The loss of the first file's trips, which is in q_loss's answer, is not a claim in U.",
+   "Compound: p_blank (blank, and why), c_declared (knows only what is described, and does not notice), c_march (listed because it might, and whether or not it does), p_descr (compares descriptions, and before any data is read)."
+  ],
+  "closest_calls": [
+   "R_rule with c_rule at e15, recorded as implies. The other choice is states for both: e15 is U's gloss almost word for word, and 'only' with 'must' and 'needn't' comes near the general rule. I held to implies because the words stop at these two months.",
+   "R_when at e3+e12, recorded as implies. The other choice is states, taking 'with the fixed name that settles it' to say already that the path depends on the pickup month alone.",
+   "R_pickup at e15+e16, recorded as states. The other choice is implies: the shared pickup month is inside the subject of the sentence and not given as a reason, and no connective joins e16 to e15."
+  ],
+  "against": "The measures will probably show nearly every relation stated and every question licensed, and that may say more about the match between text and questions than about explaining. The three questions meant to go beyond the text are answered in it almost in their own words: e16 has q_pickup's own example, part-01.csv; e30 says March's file has no January trips and is listed anyway; e17 is q_declared with its answer. A reader can get them right by finding the sentence, so right answers would not show that anything was understood. Where a reader would need something to carry away, the text stops at the case: e15 says only the published month can keep the names apart, never that a name needs something that must differ between files, and read literally it rules out other names that would work. Most of the premises are ones the audience is assumed to remember, so what the text adds is conclusions joined by 'so', twelve of them in 36 units, each given once. Several lean on something said well before and not named again: e12 says the pickup month 'settles it' and not why; e27 says a split may write to any month and does not say that this is because its month is blank; e30 gives March's place on the list to what the file could hold, then to what the step may write, without tying either to the blank. A reader who has lost e3 or e22 gets assertions there. It never says that overwriting loses trips, and it calls the early join 'the first mistake' after a whole section on the overwriting."
+ }
+}

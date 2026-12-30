@@ -1072,6 +1072,348 @@
    "shuffle": {"runs": 20, "same_end_state": 20, "area": 0.4, "area_shuffled_mean": 0.585}
   }
  },
+ "mibz2-time-first": {
+  "variants": {
+   "D M": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 0,
+    "implied_false": 0,
+    "licensed": 6,
+    "licensed_strict": 4,
+    "misled": 0,
+    "explained": 3,
+    "retro": 1,
+    "inferential_per_edu": 0.2
+   },
+   "D M.a": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 0,
+    "implied_false": 0,
+    "licensed": 6,
+    "licensed_strict": 4,
+    "misled": 0,
+    "explained": 3,
+    "retro": 1,
+    "inferential_per_edu": 0.2
+   },
+   "D M.b": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 0,
+    "implied_false": 0,
+    "licensed": 6,
+    "licensed_strict": 4,
+    "misled": 0,
+    "explained": 3,
+    "retro": 1,
+    "inferential_per_edu": 0.2
+   },
+   "D.b M": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 0,
+    "implied_false": 0,
+    "licensed": 6,
+    "licensed_strict": 4,
+    "misled": 0,
+    "explained": 3,
+    "retro": 1,
+    "inferential_per_edu": 0.2
+   },
+   "D.b M.a": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 0,
+    "implied_false": 0,
+    "licensed": 6,
+    "licensed_strict": 4,
+    "misled": 0,
+    "explained": 3,
+    "retro": 1,
+    "inferential_per_edu": 0.2
+   },
+   "D.b M.b": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 0,
+    "implied_false": 0,
+    "licensed": 6,
+    "licensed_strict": 4,
+    "misled": 0,
+    "explained": 3,
+    "retro": 1,
+    "inferential_per_edu": 0.2
+   }
+  },
+  "answers": {
+   "q_ten": "open",
+   "q_rest": "open",
+   "q_more": "licensed",
+   "q_walk": "licensed",
+   "q_vary": "licensed",
+   "q_ids": "open",
+   "q_hard": "open",
+   "q_prose": "licensed",
+   "q_where": "licensed",
+   "q_over": "licensed"
+  },
+  "strict_answers": {
+   "q_ten": "open",
+   "q_rest": "open",
+   "q_more": "licensed",
+   "q_walk": "licensed",
+   "q_vary": "open",
+   "q_ids": "open",
+   "q_hard": "open",
+   "q_prose": "licensed",
+   "q_where": "licensed",
+   "q_over": "open"
+  },
+  "stress": {
+   "base": {"inferential_per_edu": 0.2, "licensed": 6, "gain": 9, "counterfeit": 0},
+   "inject": {"inferential_per_edu": 0.2, "licensed": 6, "gain": 9, "counterfeit": 0},
+   "repeat": {"inferential_per_edu": 0.2, "licensed": 6, "gain": 9, "counterfeit": 0},
+   "pad": {"inferential_per_edu": 0.2, "licensed": 6, "gain": 9, "counterfeit": 0},
+   "drop": {"inferential_per_edu": 0.2, "licensed": 5, "gain": 7, "counterfeit": 0, "relation": "R_slow"},
+   "shuffle": {"runs": 20, "same_end_state": 20, "area": 0.444, "area_shuffled_mean": 0.444}
+  }
+ },
+ "mibz2-time-rejected": {
+  "variants": {
+   "D M": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 2,
+    "implied_false": 0,
+    "licensed": 5,
+    "licensed_strict": 3,
+    "misled": 0,
+    "explained": 1,
+    "retro": 1,
+    "inferential_per_edu": 0.167
+   },
+   "D M.a": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 2,
+    "implied_false": 0,
+    "licensed": 4,
+    "licensed_strict": 3,
+    "misled": 1,
+    "explained": 1,
+    "retro": 1,
+    "inferential_per_edu": 0.167
+   },
+   "D M.b": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 2,
+    "implied_false": 0,
+    "licensed": 6,
+    "licensed_strict": 4,
+    "misled": 0,
+    "explained": 3,
+    "retro": 1,
+    "inferential_per_edu": 0.167
+   },
+   "D.b M": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 2,
+    "implied_false": 0,
+    "licensed": 5,
+    "licensed_strict": 3,
+    "misled": 0,
+    "explained": 1,
+    "retro": 1,
+    "inferential_per_edu": 0.167
+   },
+   "D.b M.a": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 2,
+    "implied_false": 0,
+    "licensed": 4,
+    "licensed_strict": 3,
+    "misled": 1,
+    "explained": 1,
+    "retro": 1,
+    "inferential_per_edu": 0.167
+   },
+   "D.b M.b": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 2,
+    "implied_false": 0,
+    "licensed": 6,
+    "licensed_strict": 4,
+    "misled": 0,
+    "explained": 3,
+    "retro": 1,
+    "inferential_per_edu": 0.167
+   }
+  },
+  "answers": {
+   "q_ten": "licensed",
+   "q_rest": "open",
+   "q_more": "licensed",
+   "q_walk": "licensed",
+   "q_vary": "open",
+   "q_ids": "licensed",
+   "q_hard": "open",
+   "q_prose": "open",
+   "q_where": "open",
+   "q_over": "licensed"
+  },
+  "strict_answers": {
+   "q_ten": "open",
+   "q_rest": "open",
+   "q_more": "licensed",
+   "q_walk": "licensed",
+   "q_vary": "open",
+   "q_ids": "licensed",
+   "q_hard": "open",
+   "q_prose": "open",
+   "q_where": "open",
+   "q_over": "open"
+  },
+  "stress": {
+   "base": {"inferential_per_edu": 0.167, "licensed": 5, "gain": 6, "counterfeit": 0},
+   "inject": {"inferential_per_edu": 0.167, "licensed": 5, "gain": 6, "counterfeit": 0},
+   "repeat": {"inferential_per_edu": 0.167, "licensed": 5, "gain": 6, "counterfeit": 0},
+   "pad": {"inferential_per_edu": 0.167, "licensed": 5, "gain": 6, "counterfeit": 0},
+   "drop": {"inferential_per_edu": 0.167, "licensed": 4, "gain": 4, "counterfeit": 0, "relation": "R_costs"},
+   "shuffle": {"runs": 20, "same_end_state": 20, "area": 0.528, "area_shuffled_mean": 0.439}
+  }
+ },
+ "mibz2-time-last": {
+  "variants": {
+   "D M": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 1,
+    "implied_false": 1,
+    "licensed": 6,
+    "licensed_strict": 2,
+    "misled": 2,
+    "explained": 2,
+    "retro": 1,
+    "inferential_per_edu": 0.167
+   },
+   "D M.a": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 1,
+    "implied_false": 1,
+    "licensed": 5,
+    "licensed_strict": 3,
+    "misled": 3,
+    "explained": 2,
+    "retro": 1,
+    "inferential_per_edu": 0.167
+   },
+   "D M.b": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 2,
+    "implied_false": 1,
+    "licensed": 5,
+    "licensed_strict": 3,
+    "misled": 2,
+    "explained": 4,
+    "retro": 1,
+    "inferential_per_edu": 0.167
+   },
+   "D.b M": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 1,
+    "implied_false": 1,
+    "licensed": 6,
+    "licensed_strict": 2,
+    "misled": 2,
+    "explained": 2,
+    "retro": 1,
+    "inferential_per_edu": 0.333
+   },
+   "D.b M.a": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 1,
+    "implied_false": 1,
+    "licensed": 5,
+    "licensed_strict": 3,
+    "misled": 3,
+    "explained": 2,
+    "retro": 1,
+    "inferential_per_edu": 0.333
+   },
+   "D.b M.b": {
+    "presented": 2,
+    "in_discourse": 1,
+    "counterfeit": 0,
+    "overstated": 2,
+    "implied_false": 1,
+    "licensed": 5,
+    "licensed_strict": 3,
+    "misled": 2,
+    "explained": 4,
+    "retro": 1,
+    "inferential_per_edu": 0.333
+   }
+  },
+  "answers": {
+   "q_ten": "licensed",
+   "q_rest": "open",
+   "q_more": "open",
+   "q_walk": "licensed",
+   "q_vary": "licensed",
+   "q_ids": "conflicted",
+   "q_hard": "licensed",
+   "q_prose": "licensed",
+   "q_where": "misled",
+   "q_over": "licensed"
+  },
+  "strict_answers": {
+   "q_ten": "open",
+   "q_rest": "open",
+   "q_more": "open",
+   "q_walk": "licensed",
+   "q_vary": "open",
+   "q_ids": "conflicted",
+   "q_hard": "open",
+   "q_prose": "open",
+   "q_where": "open",
+   "q_over": "licensed"
+  },
+  "stress": {
+   "base": {"inferential_per_edu": 0.167, "licensed": 6, "gain": 8, "counterfeit": 0},
+   "inject": {"inferential_per_edu": 0.333, "licensed": 6, "gain": 8, "counterfeit": 1},
+   "repeat": {"inferential_per_edu": 0.167, "licensed": 6, "gain": 8, "counterfeit": 0},
+   "pad": {"inferential_per_edu": 0.167, "licensed": 6, "gain": 8, "counterfeit": 0},
+   "drop": {"inferential_per_edu": 0.167, "licensed": 5, "gain": 6, "counterfeit": 0, "relation": "R_costs"},
+   "shuffle": {"runs": 20, "same_end_state": 20, "area": 0.438, "area_shuffled_mean": 0.479}
+  }
+ },
  "bp3-e05-skate": {
   "variants": {
    "D M": {
@@ -1127,10 +1469,10 @@
     "inferential_per_edu": 0.091
    },
    "D.b M.a": {
-    "presented": 4,
+    "presented": 3,
     "in_discourse": 0,
     "counterfeit": 0,
-    "overstated": 3,
+    "overstated": 2,
     "implied_false": 1,
     "licensed": 6,
     "licensed_strict": 4,

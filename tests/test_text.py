@@ -5,7 +5,7 @@ import sys
 
 import pytest
 
-from dens import construct, redact
+from dens import construct, redact, inventory
 from dens.agree import discourse, kappa, mapping
 from dens.cli import problems
 from dens.ingest import marked, missing, srt, timed_units
@@ -96,6 +96,14 @@ def test_redaction_keeps_no_text():
     assert "secret" not in json.dumps([redact.redact_case(meta), redact.redact_D(D)])
 
 
+def test_answering_a_question_left_to_the_reader_is_noticed(toy):
+    toy.Q["questions"] = [{"id": "q", "text": "?", "kind": "transfer", "goal": ["sinks"]}]
+    plan = construct.plan(toy.U, toy.audience, toy.Q["questions"])
+    prose = "{freeze} The sea freezes.\n{no_salt} Ice holds no salt,\n{R1 salty R2} so the water below is saltier and will move.\n"
+    held, told = (construct.verify(prose + end, toy.U, toy.audience, toy.Q["questions"], plan) for end in ("", "{sinks} It sinks.\n"))
+    assert held["ok"] and told["ok"] and not held["warnings"] and any("leaves this to the reader" in w for w in told["warnings"])
+
+
 def test_versions_share_the_world_and_not_the_reading(tmp_path):
     (tmp_path / "v1").mkdir()
     for name in ("U", "Q", "D", "M"):
@@ -130,6 +138,17 @@ def test_committed_cases_are_valid(path):
 @pytest.mark.parametrize("path", sorted((ROOT / "cases").rglob("witness.json")), ids=lambda p: p.parent.name)
 def test_every_executable_witness_passed(path):
     assert all(json.loads(path.read_text())["checks"].values())
+
+
+def test_the_thread_ledger_is_anchored():
+    L = json.loads((ROOT / "cases/mibz2-thread/ledger.json").read_text())
+    items = [i for p in L["posts"] for i in p["items"]]
+    assert len(L["posts"]) == 18 and len({i["id"] for i in items}) == len(items)
+    for i in [*items, *L["omissions"]]:
+        assert i["anchors"] and all({"file", "lines", "shows"} <= set(a) for a in i["anchors"])
+    for i in items:
+        assert i["status"] in inventory.STATUS and (i["kind"] == "claim" or i["type"] in inventory.U_TYPES and i["from"] and i["to"])
+        assert i.get("note") or i["status"] in ("verified", "supported")
 
 
 def test_the_banana_witness_reruns():

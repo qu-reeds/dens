@@ -69,7 +69,8 @@ class Case:
             if (base / name).exists():
                 return read(base / name)
         if default == "required":
-            raise CaseError(f"{self.path}: no {name}")
+            held = sorted(p.parent.name for p in self.path.glob("*/case.json"))
+            raise CaseError(f"{self.path}: no {name}" + (f". It holds several versions; name one: {', '.join(held)}" if held else ""))
         return default
 
     def _resolve_text(self, corpus):

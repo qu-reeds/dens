@@ -92,5 +92,6 @@ Then treat the result as a new text, and have it mapped by someone who hasn't se
 | Strength against connectives, all episodes | `experiments/series/surface_vs_strength.py` (needs the corpus) |
 | Robustness to the annotator, and stress tests | `experiments/pilot/robustness.py CASE...` |
 | Blinded readers | `experiments/readers/build.py`, `grade.py` |
-| The two executable witnesses | `cases/wend-catch/witness.py` (Python 3.14, wend 0.6.1), `cases/mibz2-post9/witness.py` |
+| The witnesses | `cases/wend-catch/witness.py` (Python 3.14, wend 0.6.1), `cases/mibz2-post9/witness.py`, `cases/mibz2-time/witness.py MIBZ2` |
+| The published thread, claim by claim | `cases/mibz2-thread/check.py MIBZ2` (a checkout of mibz2) |
 | Tests | `python -m pytest` |

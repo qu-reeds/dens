@@ -3,7 +3,7 @@
   {"id": "r1", "rel": "adversative-contrast", "parts": [[1, 1], [2, 2]]},
   {"id": "r2", "rel": "causal-cause", "nucleus": [5, 5], "satellite": [4, 4]},
   {"id": "r3", "rel": "elaboration-additional", "nucleus": [3, 3], "satellite": [4, 5]},
-  {"id": "r4", "rel": "joint-other", "parts": [[1, 2], [3, 5]]}
+  {"id": "r4", "rel": "joint-other", "parts": [[1, 2], [3, 5]], "alt": ["context-background"]}
  ],
  "secondary": [],
  "signals": [

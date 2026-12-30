@@ -1,0 +1,198 @@
+{
+ "map": [
+  {
+   "id": "m1",
+   "at": [
+    "e1"
+   ],
+   "act": "states",
+   "u": [
+    "c_not10",
+    "p_tenth"
+   ],
+   "note": "'10x fewer hops isn't 10x faster'. Wikidata and decoding are not named; the audience has the tenfold figure from post 13."
+  },
+  {
+   "id": "m2",
+   "at": [
+    "e2"
+   ],
+   "act": "states",
+   "u": [
+    "c_build"
+   ],
+   "note": "'29% of CPU cycles can go on their setup': 'their' is the hops, whose setup is the building of the shortcuts. Dropped: Wikidata, one thread, the version. 'can' loosens the figure."
+  },
+  {
+   "id": "m3",
+   "at": [
+    "e3"
+   ],
+   "act": "states",
+   "u": [
+    "c_use"
+   ],
+   "note": "'+ 26% on the walk'. 'the walk' stands for using the shortcuts: this audience knows that a walk is made of hops and that a hop follows one link and writes one word. Dropped: that the 26% has these two parts. For the same reason w_walk is not recorded: 'the walk' could be taken as following links only, but the reader's own definition of a hop makes the whole hop the readier reading."
+  },
+  {
+   "id": "m4",
+   "edge": "r2",
+   "act": "states",
+   "u": [
+    "R_costs"
+   ],
+   "hedged": false,
+   "note": "The two costs are given as the grounds for 'isn't 10x faster'. No connective, but 'their' ties e2 to e1 and nothing else explains why e2 follows. 'can go' hedges the figure, not the link."
+  },
+  {
+   "id": "m5",
+   "at": [
+    "e4",
+    "e5"
+   ],
+   "act": "states",
+   "u": [
+    "c_ids"
+   ],
+   "note": "'random IDs made up 5% of the text but 62% of 1-row runs', in 6 Wikidata blocks. The name is wrong in scope: the figures are for statement IDs."
+  },
+  {
+   "id": "m6",
+   "at": [
+    "e4",
+    "e5"
+   ],
+   "act": "states",
+   "u": [
+    "w_allids"
+   ],
+   "note": "'random IDs made up 5% of the text': dropping 'statement' makes the sentence give the share of random IDs as such. Nothing tells the reader that there are other kinds or that they are left out."
+  },
+  {
+   "id": "m7",
+   "at": [
+    "e4",
+    "e5"
+   ],
+   "act": "implies",
+   "u": [
+    "c_hard",
+    "R_hard"
+   ],
+   "note": "Missing sentence: 'so the letters of IDs must still be visited'. The audience knows that rows in short runs are kept, and '1-row runs' is the short run at its shortest. The text does not say it."
+  },
+  {
+   "id": "m8",
+   "at": [
+    "e6"
+   ],
+   "act": "states",
+   "u": [
+    "c_prose"
+   ],
+   "note": "'short runs, as in prose'. The figure (over 40 rows in 100) and 'most' are dropped."
+  },
+  {
+   "id": "m9",
+   "at": [
+    "e6"
+   ],
+   "act": "states",
+   "u": [
+    "c_full",
+    "c_32"
+   ],
+   "note": "'as in prose, we interleave 32 walks over the full table instead'. 'most' is dropped, so it reads as all prose."
+  },
+  {
+   "id": "m10",
+   "at": [
+    "e6"
+   ],
+   "act": "states",
+   "u": [
+    "R_rule"
+   ],
+   "hedged": false,
+   "note": "'With short runs, as in prose, we ...' makes the short runs what sends prose to the full table. Said flatly: no limit, no 'often'."
+  },
+  {
+   "id": "m11",
+   "at": [
+    "e2",
+    "e6"
+   ],
+   "act": "implies",
+   "u": [
+    "c_slow",
+    "R_slow",
+    "R_choice"
+   ],
+   "note": "Missing sentence: 'because with so many short runs the shortcuts do not repay their setup'. The audience knows that rows in short runs are kept, e2 gives the setup cost, and 'With short runs ... instead' asks for the reason. The text never says slower or cheaper."
+  },
+  {
+   "id": "m12",
+   "at": [
+    "e4",
+    "e5",
+    "e6"
+   ],
+   "act": "implies",
+   "u": [
+    "w_ids32",
+    "X_ids"
+   ],
+   "note": "'random IDs made up ... 62% of 1-row runs. With short runs, as in prose, we interleave 32 walks over the full table instead.' A one-row run is a short run, the condition 'With short runs' is general, and 'as in prose' gives an example, not a limit. The ID figures have just been given, and this is the use the post makes of them. Nothing says that the choice is made for a whole block or that Wikidata stays with the shortcuts."
+  },
+  {
+   "id": "m13",
+   "act": "omits",
+   "u": [
+    "c_more",
+    "R_more"
+   ],
+   "note": "Both figures are there, but '+' adds them up. Nothing raises which is larger."
+  },
+  {
+   "id": "m14",
+   "act": "omits",
+   "u": [
+    "c_rest",
+    "R_rest"
+   ],
+   "note": "29% + 26% leaves 45%, but nothing says what it went on or that the shortcuts leave it alone."
+  },
+  {
+   "id": "m15",
+   "act": "omits",
+   "u": [
+    "c_vary"
+   ],
+   "note": "'can go' lets the figure vary, but not with what. Threads and output are not mentioned, nor that this was one test."
+  },
+  {
+   "id": "m16",
+   "act": "omits",
+   "u": [
+    "c_block"
+   ],
+   "note": "Nothing says the choice is made for a whole block; 'With short runs' suggests it is made by run."
+  }
+ ],
+ "review": {
+  "u_problems": [
+   "c_use is compound: a total (using the shortcuts took 26%) and its make-up (following links and writing words). A text that says only 'to use them' or 'on the walk' gives the first half, but q_walk asks for the second, so its goal can be met by a text that never says the 26% pays for two things.",
+   "c_vary is compound: it names two causes of change (number of threads, how the output is stored). A text can bring the reader to one and not the other, or only to 'it varies'.",
+   "R_hard and c_hard: that statement IDs hold 62% of the one-row runs does not entail that most letters of an ID are in short runs. That needs the share of ID letters in short runs, which no claim in U gives. 'entails' looks too strong.",
+   "Missing: 'every full Wikidata block takes the shortcuts'. The answer to q_where rests on it as much as on c_block, but it is only in ev_census, so c_block alone counts as answering.",
+   "Missing: a contradicted claim that all prose goes to the full table. The conditions of R_rule say some prose blocks stay under the limit, so an unqualified 'as in prose, we ...' overstates and U has nothing to map it to.",
+   "X_ids and w_ids32 are one mistake recorded twice (the link and its conclusion), so a count of false elements doubles it."
+  ],
+  "closest_calls": [
+   "w_ids32 and X_ids at e4-e6 as implies. The other choice was to leave them out, because 'as in prose' sets prose against Wikidata and the audience saw a Wikidata block take the shortcuts in post 13. I kept them because 'With short runs' is general and comes straight after '1-row runs'.",
+   "c_use at e3 as states, with w_walk left out. The other choices were implies for c_use, since a careful reader could miss that writing words is included, or w_walk as implies.",
+   "c_more as omits. The other choice was implies, because 29 and 26 stand side by side; '+' asks for a sum and not a comparison."
+  ],
+  "against": "The measures will probably show a text that misleads on the IDs. The case for the opposite: it is the most connected of texts for its size. It says why ten times fewer hops is not ten times faster, says that short runs are what sends prose to the full table, and names that table. A reader who takes 'as in prose' as the limit of the last sentence, and recalls from post 13 that Wikidata takes the shortcuts, is not misled about where the 32 walks are used, and 'random IDs' for 'statement IDs' changes nothing they would do."
+ }
+}
