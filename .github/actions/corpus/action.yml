@@ -1,0 +1,23 @@
+name: Fetch the private corpus
+description: Check out qu-reeds/dens-corpus into .corpus with its read-only deploy key, or fail
+inputs:
+  key:
+    description: The DENS_CORPUS_KEY secret
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        KEY: ${{ inputs.key }}
+      run: |
+        if [ -z "$KEY" ]; then
+          echo "::error::DENS_CORPUS_KEY is not available here, so protected text can't be checked for. See CONTRIBUTING.md, Protected text."
+          exit 1
+        fi
+    - uses: actions/checkout@v5
+      with:
+        repository: qu-reeds/dens-corpus
+        ssh-key: ${{ inputs.key }}
+        path: .corpus
+        persist-credentials: false

@@ -8,9 +8,11 @@ on:
   pull_request:
     types: [opened, reopened, synchronize, closed]
     paths:
+      - ".github/actions/corpus/**"
       - ".github/workflows/site.yml"
       - ".just/docs.just"
       - "Justfile"
+      - "corpus/**"
       - "docs/**"
       - "examples/lamp/**"
       - "journal/**"
@@ -76,6 +78,14 @@ jobs:
           uv run --no-project -p 3.13 python docs/scripts/check_site.py
           uv run --no-project -p 3.13 python docs/scripts/check_render.py
           uv run --no-project -p 3.13 python docs/scripts/check_example.py
+      # Last before the upload, so that nothing with protected text is ever published.
+      # Without the key, on a fork or before it is set, this fails and nothing is.
+      - name: Fetch the private corpus
+        uses: ./.github/actions/corpus
+        with:
+          key: ${{ secrets.DENS_CORPUS_KEY }}
+      - name: Refuse protected text in the site
+        run: python3 corpus/check_leaks.py --corpus .corpus site
       - uses: actions/upload-artifact@v4
         with:
           name: site

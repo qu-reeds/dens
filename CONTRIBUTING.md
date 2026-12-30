@@ -67,14 +67,20 @@ committed together with later work, so Git can't show they came first. This proc
 
 Documentary narration, subtitles, transcripts, packets that contain them and private annotations live only in the private corpus.
 Annotate there and publish the text-free half with `dens publish` ([how](docs/EXTENDING.md#subtitles-and-protected-text)). With the
-corpus checked out, run this before pushing anything that touches those cases or the site:
+corpus checked out beside this repository, run this before every push that touches those cases, the site or a finding about them:
 
 ```bash
-DENS_CORPUS=../dens-corpus dens leakcheck . --allow corpus/leak-allow.json
+python3 corpus/check_leaks.py --corpus ../dens-corpus --range origin/master..HEAD          # add `site` after a site build
 ```
 
-It prints the words it finds, so never paste its output in public. If protected text reaches a public branch, tell Louis at once.
-Deleting it in a later commit doesn't remove it.
+CI runs it on every pull request and push, and again on the built site before anything is published. It reads whole files, across
+line breaks and markup, and every version and message the commits add. It names the file and never the words. To see them, add
+`--show`, and never paste that in public. **It fails closed:** with the corpus missing, incomplete or altered, nothing passes and
+the site isn't published. A pull request from a fork can't read the corpus, so a maintainer brings it onto a branch here.
+
+It finds shared runs of six words, and any text in a protected case's units. It can't see a paraphrase, a picture or a pull
+request's description, so read those yourself. A coincidence goes in `corpus/leak-allow.json`, after someone has looked at it.
+If protected text reaches a public branch, tell Louis at once. Deleting it in a later commit doesn't remove it.
 
 ## Review
 
@@ -99,7 +105,7 @@ Corrections to prose don't need one.
 2. Open the pull request. Say what can now be inferred or edited that couldn't before, how to reproduce it and what it doesn't
    establish. Leave out any footer your tool wants to add.
 3. Wait for the checks and the review **at the head you will merge**. A red check holds the merge, and so does a missing
-   `attribution` check. The others start only when a change touches what they read (below).
+   `attribution` or `leakage` check. The others start only when a change touches what they read (below).
 4. Merge that exact commit, with a message you wrote. Never let GitHub compose a squash message from the commits. No check sees
    the message before it lands, so test it first: `python3 .github/attribution/check.py message < message.txt`
 
@@ -115,8 +121,9 @@ Push when there is something to check, since every push runs CI. Re-run a failed
 | Check | What it runs | When |
 |---|---|---|
 | [Attribution](.github/workflows/attribution.yml) | identities, trailers and footers | always |
+| [Leakage](.github/workflows/leakage.yml) | protected text in files, versions and messages | always |
 | [Checks](.github/workflows/checks.yml) | contracts and the whole of `tests/`. Where `formal/` exists: the Lean build with no warnings, its axiom audit, the comparison with Python and the generated files | code, cases, experiments, proofs or tests change |
-| [Documentation site](.github/workflows/site.yml) | the strict build, links and walkthrough, then a preview | what the site is built from changes |
+| [Documentation site](.github/workflows/site.yml) | the strict build, links and walkthrough, protected text in the result, then a preview | what the site is built from changes |
 
 A branch that conflicts with `master` gets no run of its own. Ask for one at any commit, and link it in the pull request, since GitHub
 won't show it there:
