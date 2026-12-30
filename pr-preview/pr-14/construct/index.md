@@ -14,7 +14,7 @@ The default direct plan places prerequisites first. A reveal can show an outcome
 
 ## Write and verify
 
-Tag every line with the IDs it carries. Use `{}` for a line that carries nothing. For example, `{c_same R_same} so both can be given one path,` commits the writer to expressing both a claim and its reason. Inspect the [first draft](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/experiments/construct/wend-catch.dens.md>) and [revision](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/experiments/construct/wend-catch.v2.dens.md>).
+Tag every line with the IDs it carries. Use `{}` for a line that carries nothing. For example, `{c_same R_same} so both can be given one path,` commits the writer to expressing both a claim and its reason. Inspect the [first draft](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/experiments/construct/wend-catch.dens.md>) and [revision](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/experiments/construct/wend-catch.v2.dens.md>).
 
 ```bash
 mkdir -p work

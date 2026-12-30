@@ -49,7 +49,7 @@
 [dir] .md-typeset .erst .erst-tree details > ul:last-child { border-left: 1px solid var(--line); margin-left: .3rem; padding-left: .8rem; }
 .md-typeset .erst-tree .erst-edu { line-height: 1.5; padding: .2rem 0 .2rem 1rem; }
 .md-typeset .erst-edu samp { background: none; color: var(--ink); font: 450 1rem/1.42 var(--reading); padding: 0; }
-.md-typeset .erst-edu mark { background: var(--md-accent-fg-color--transparent); color: var(--ink); text-decoration: underline; text-decoration-color: var(--oxide); }
+.md-typeset .erst-edu mark { background: var(--md-accent-fg-color--transparent); color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent-ink); }
 .erst-rel { font-weight: 700; }
 .erst-role {
   color: var(--md-default-fg-color--light);
@@ -83,8 +83,8 @@
 .grounded svg marker path { fill: var(--md-default-fg-color--light); stroke: none; }
 .grounded svg rect { fill: var(--md-default-bg-color); stroke: var(--ink); }
 .grounded svg .relation rect { fill: var(--paper); stroke: var(--line-strong); }
-.grounded svg .weak rect { stroke: var(--oxide); stroke-dasharray: 4 3; }
-.grounded svg path.weak { stroke: var(--oxide); stroke-dasharray: 4 3; }
+.grounded svg .weak rect { stroke: var(--accent-ink); stroke-dasharray: 4 3; }
+.grounded svg path.weak { stroke: var(--accent-ink); stroke-dasharray: 4 3; }
 .grounded svg path.return { stroke-width: 1.8; }
 .grounded svg text { fill: var(--ink); font: 11px var(--md-code-font), monospace; stroke: none; text-anchor: middle; }
 [dir] .md-typeset .grounded > details > ul { list-style: none; margin: .2rem 0 .8rem; padding: 0; }
@@ -92,7 +92,7 @@
 .grounded-link { display: block; margin-top: .15rem; }
 .grounded-if { color: var(--md-default-fg-color--light); }
 .grounded-kind { color: var(--md-default-fg-color--light); }
-.grounded-weak { color: var(--oxide); font-size: .64rem; }
+.grounded-weak { color: var(--accent-ink); font-size: .64rem; }
 .status {
   color: var(--quiet);
   font-size: .61rem;
@@ -101,7 +101,7 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
-.status-hypothesis, .status-unsupported, .status-contradicted { color: var(--oxide); }
+.status-hypothesis, .status-unsupported, .status-contradicted { color: var(--accent-ink); }
 .md-typeset .grounded-map { border-collapse: collapse; font-size: .7rem; width: 100%; }
 .md-typeset .grounded-map :is(th, td) { border-bottom: 1px solid var(--line); padding: .4rem .6rem .4rem 0; text-align: left; vertical-align: top; }
 .md-typeset .grounded-map td:last-child { min-width: 11rem; }

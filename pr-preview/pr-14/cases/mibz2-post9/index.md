@@ -37,7 +37,7 @@ Compare what follows “so” in [v053](<#v053>) and [v062](<#v062-published-wor
     - part 2 of 2 e4 <mark>is called</mark> a “first-return word”
   - nucleus e5 mibz2 can pack both the index of the next retained row and a dictionary code for <mark>the corresponding word</mark> into a single 32-bit integer
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v050/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v050/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v050/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v050/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v050/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v050/D.b.json>)
 
 ## v051b, pasted alternative
 
@@ -75,7 +75,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
       - nucleus e4 <mark>The words</mark> go in a dictionary,
       - satellite e5 <mark>since</mark> lots of rows share the same one
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v051b/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v051b/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v051b/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v051b/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v051b/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v051b/D.b.json>)
 
 ## v053
 
@@ -112,7 +112,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
     - nucleus e4 mibz2 can pack the next retained row’s index and a dictionary code for <mark>the word</mark> into one 32-bit integer,
     - satellite e5 <mark>so</mark> each hop writes a whole word
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v053/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v053/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v053/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v053/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v053/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v053/D.b.json>)
 
 ## v054
 
@@ -149,7 +149,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
     - nucleus e4 Each hop now gives us a whole <mark>word</mark>.
     - satellite e5 mibz2 can pack the next retained row’s index and a dictionary code for <mark>the word</mark> into 32 bits
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v054/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v054/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v054/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v054/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v054/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v054/D.b.json>)
 
 ## v056
 
@@ -200,7 +200,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
       - satellite e6 <mark>we’ve written along the way</mark>
     - part 2 of 2 e7 <mark>is called</mark> a “<mark>first-return</mark> word”
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v056/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v056/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v056/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v056/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v056/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v056/D.b.json>)
 
 ## v058
 
@@ -242,7 +242,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
       - part 2 of 2 e5 <mark>form</mark> a “first-return word”
   - nucleus e6 mibz2 can pack the next retained row’s index and a dictionary code for <mark>the word</mark> into a single 32-bit integer
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v058/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v058/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v058/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v058/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v058/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v058/D.b.json>)
 
 ## v060
 
@@ -291,7 +291,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
     - nucleus e6 mibz2 can pack the next row’s index and a dictionary code for <mark>the word</mark> into 32 bits
     - satellite e7 <mark>so</mark> more entries fit in cache
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v060/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v060/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v060/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v060/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v060/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v060/D.b.json>)
 
 ## v062, published wording
 
@@ -334,7 +334,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
     - nucleus e5 mibz2 can pack <mark>its</mark> dictionary code and the next row’s index into 32 bits
     - satellite e6 <mark>so</mark> more entries fit in cache
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v062/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v062/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v062/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v062/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v062/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v062/D.b.json>)
 
 ## As published, with film
 
@@ -385,7 +385,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
   Starting from gold row 14, a dot follows the lines through the ribbons, writing “a banana,” before it reaches another gold row, row 2. A caption reads “A first-return word: the text from one gold row to the next.” This becomes a table entry: row 14, go to row 2, write “a banana,”. A second entry is much shorter: from row 2, go to row 13 and write a single space.
   ```
 
-Records: [one annotator](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/posted-with-film/D.json>)
+Records: [one annotator](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/posted-with-film/D.json>)
 
 ## Grounded graph
 
@@ -450,7 +450,7 @@ Boxes are claims and rounded labels are relations. Lines run from premises to co
 - `ev_lit81` document: lmmx/mibz2@29ce1ebc82:docs/journal/2026-11-27-explore/w4-v3-mlp-layout-probe.md ('81.58% 1B literals'). Supports: 26.57 million hops over 233 blocks. Limits: the blocks this decoder is used for.
 - `ev_post6` document: lmmx/mibz2@29ce1ebc82:research/explainer-film/SOCIAL.md (posts 4, 6 and 8). Supports: what a reader who followed the thread has been told.
 
-Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/audience.json>). The first also keeps the annotators’ gap and review notes
+Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/audience.json>). The first also keeps the annotators’ gap and review notes
 
 ## What each version conveys
 
@@ -470,7 +470,7 @@ Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af
 - [`c_code`](<#mibz2-post9-c_code>): first annotator states, reviewer implies
 - [`c_hop`](<#mibz2-post9-c_hop>): first annotator omits, reviewer implies
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v050/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v050/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v050/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v050/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v050/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v050/M.b.json>)
 
 ### Map of v051b
 
@@ -489,7 +489,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
 
 - [`c_hop`](<#mibz2-post9-c_hop>): first annotator no entry, reviewer implies
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v051b/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v051b/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v051b/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v051b/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v051b/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v051b/M.b.json>)
 
 ### Map of v053
 
@@ -509,7 +509,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
 - [`R_hop`](<#mibz2-post9-R_hop>): first annotator omits, reviewer implies
 - [`c_code`](<#mibz2-post9-c_code>): first annotator states, reviewer implies
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v053/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v053/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v053/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v053/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v053/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v053/M.b.json>)
 
 ### Map of v054
 
@@ -527,7 +527,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
 
 - [`c_code`](<#mibz2-post9-c_code>): first annotator states, reviewer implies
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v054/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v054/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v054/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v054/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v054/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v054/M.b.json>)
 
 ### Map of v056
 
@@ -539,7 +539,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
 | [e5](<#mibz2-post9-v056-e5>), [e6](<#mibz2-post9-v056-e6>) | states | [`c_word`](<#mibz2-post9-c_word>) |  |
 | nowhere | omits | [`c_entry`](<#mibz2-post9-c_entry>), [`c_code`](<#mibz2-post9-c_code>), [`c_pack`](<#mibz2-post9-c_pack>), [`c_hop`](<#mibz2-post9-c_hop>), [`R_hop`](<#mibz2-post9-R_hop>), [`c_term`](<#mibz2-post9-c_term>), [`c_fit`](<#mibz2-post9-c_fit>), [`R_why`](<#mibz2-post9-R_why>), [`c_share`](<#mibz2-post9-c_share>) | the table entry has gone |
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v056/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v056/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v056/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v056/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v056/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v056/M.b.json>)
 
 ### Map of v058
 
@@ -558,7 +558,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
 - [`c_code`](<#mibz2-post9-c_code>): first annotator states, reviewer implies
 - [`c_hop`](<#mibz2-post9-c_hop>): first annotator omits, reviewer implies
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v058/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v058/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v058/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v058/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v058/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v058/M.b.json>)
 
 ### Map of v060
 
@@ -583,7 +583,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
 - [`c_hop`](<#mibz2-post9-c_hop>): first annotator omits, reviewer implies
 - [`c_layout`](<#mibz2-post9-c_layout>): first annotator no entry, reviewer implies
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v060/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v060/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v060/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v060/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v060/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v060/M.b.json>)
 
 ### Map of v062
 
@@ -607,7 +607,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
 - [`c_hop`](<#mibz2-post9-c_hop>): first annotator omits, reviewer implies
 - [`c_layout`](<#mibz2-post9-c_layout>): first annotator no entry, reviewer implies
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v062/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v062/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/v062/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v062/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v062/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/v062/M.b.json>)
 
 ### Map of the version with film
 
@@ -626,4 +626,4 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5
 | [x1](<#mibz2-post9-posted-with-film-x1>) | implies | [`R_hop`](<#mibz2-post9-R_hop>) | the entry shown says 'go to row 2, write "a banana,"' |
 | nowhere | omits | [`c_name`](<#mibz2-post9-c_name>), [`R_name`](<#mibz2-post9-R_name>), [`c_share`](<#mibz2-post9-c_share>), [`c_load`](<#mibz2-post9-c_load>) |  |
 
-Records: [one annotator](<https://github.com/qu-reeds/dens/blob/469c020ecd8e8af7f5daa0189836b1685fb2d746/cases/mibz2-post9/posted-with-film/M.json>)
+Records: [one annotator](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/mibz2-post9/posted-with-film/M.json>)
