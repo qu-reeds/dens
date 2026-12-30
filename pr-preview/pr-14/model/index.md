@@ -19,7 +19,7 @@ The claims available to the reader are the **least fixed point** of this rule.
 S₀ = Gₜ  
 Sᵢ₊₁ = Sᵢ ∪ { cᵣ | r ∈ Rₜ, Pᵣ ⊆ Sᵢ }
 
-Repeat until nothing changes. A cycle without a starting premise supplies nothing. A derivation is only as strong as its weakest premise or relation. If two paths reach a claim, keep the stronger derivation. The [closure implementation](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/src/dens/ground.py>) orders statuses from strongest to weakest.
+Repeat until nothing changes. A cycle without a starting premise supplies nothing. A derivation is only as strong as its weakest premise or relation. If two paths reach a claim, keep the stronger derivation. The [closure implementation](<https://github.com/qu-reeds/dens/blob/1a4033ec5a75f0c250115a392ca7cee5c9b35dcd/src/dens/ground.py>) orders statuses from strongest to weakest.
 
 1. verified
 2. supported
@@ -46,7 +46,7 @@ A disclosed outcome counts as explained when a qualifying explanatory relation a
 
 ## Audit a connection
 
-The [correspondence rules](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/src/dens/inventory.py>) compare the relation presented in D with the mapped type and status in U. A causal result backed by a supported mechanism can be warranted. A mere co-occurrence cannot supply that mechanism. The audit counts mistyped, unsupported and contradicted links as counterfeit and tracks unhedged conditional links separately.
+The [correspondence rules](<https://github.com/qu-reeds/dens/blob/1a4033ec5a75f0c250115a392ca7cee5c9b35dcd/src/dens/inventory.py>) compare the relation presented in D with the mapped type and status in U. A causal result backed by a supported mechanism can be warranted. A mere co-occurrence cannot supply that mechanism. The audit counts mistyped, unsupported and contradicted links as counterfeit and tracks unhedged conditional links separately.
 
 The audit and the question test answer different questions. A conditional relation can contribute to an answer at the default threshold while still needing a hedge. Try varying one assumption at a time.
 
@@ -55,4 +55,4 @@ dens timeline cases/bp3-e05-skate --threshold supported
 dens timeline cases/bp3-e05-skate --strict
 ```
 
-Density is relative to an audience, evidence and questions. A profile separates surface counts, linkage, answerability and the effect of removing a relation. There is no single score or prediction of human understanding. See the [technical methodology](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/docs/METHODOLOGY.md>) and [limits of the pilot](<https://qu-reeds.github.io/dens/pr-preview/pr-14/research/index.md>).
+Density is relative to an audience, evidence and questions. A profile separates surface counts, linkage, answerability and the effect of removing a relation. There is no single score or prediction of human understanding. See the [technical methodology](<https://github.com/qu-reeds/dens/blob/1a4033ec5a75f0c250115a392ca7cee5c9b35dcd/docs/METHODOLOGY.md>) and [limits of the pilot](<https://qu-reeds.github.io/dens/pr-preview/pr-14/research/index.md>).
