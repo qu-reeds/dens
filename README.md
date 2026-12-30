@@ -14,7 +14,71 @@ From the two it works out what a reader could infer at each point, which "so" ha
 out, and which rival explanations are still standing. The same graph can be run the other way, to plan a passage and check
 that a draft carries what it was meant to.
 
-## An example
+## Analyse a new text
+
+Use Python 3.11+ and an **editable** install so packet generation can find the checkout’s [runbook](runbook/README.md).
+Start at the repository root. [Full walkthrough](docs/site/getting-started/index.md) · [Construction](docs/site/construct.md) · [Research journal](journal/README.md)
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+```
+
+**You segment the text.** Keep the original and put one elementary discourse unit (usually a clause) per line.
+**dens** checks that each unit occurs in the source, writes numbered units to `case.json` and assembles a self-contained eRST prompt.
+
+```bash
+mkdir -p work/lamp
+printf '%s\n' 'The counter reached 8, so the lamp lit.' > work/source.txt
+printf '%s\n' 'The counter reached 8,' 'so the lamp lit.' > work/lamp/edus.txt
+dens units --source work/source.txt --edus work/lamp/edus.txt --case work/lamp
+dens packet discourse work/lamp > work/discourse.md
+```
+
+**A person or LLM annotates.** Give only `work/discourse.md` to a fresh session. Save its bare JSON as `work/D.a.json`.
+For an offline replay, the first line below supplies an example answer. Skip that line for a real response.
+**dens** checks structure and signals. Repair errors before adopting the graph.
+
+```bash
+cp examples/lamp/D.json work/D.a.json
+dens check-d work/lamp work/D.a.json
+cp work/D.a.json work/lamp/D.json
+```
+
+**You ground and map.** Check the [toy circuit](examples/lamp/circuit.py) independently. Record the audience, claims,
+relations and evidence (`U`), then freeze questions (`Q`). Give the generated map packet to an annotator to
+link units and discourse edges to U (`M`). The copies below replay those choices for this sentence only.
+
+```bash
+python examples/lamp/circuit.py
+cp examples/lamp/audience.json examples/lamp/U.json examples/lamp/Q.json work/lamp/
+dens validate work/lamp
+dens packet map work/lamp > work/map.md
+cp examples/lamp/M.json work/lamp/M.json
+dens validate work/lamp
+```
+
+**dens computes the results.** The audit reports `r1 causal-result warranted switch`. At the second unit
+the question becomes licensed. Dropping the relation in the stress test loses that answer.
+
+```bash
+dens audit work/lamp
+dens timeline work/lamp
+dens why work/lamp why
+dens profile work/lamp
+dens stress work/lamp
+```
+
+For your own passage use a fresh directory and replace **all** sample annotations. For research, collect two independent
+D files, check each, run `dens agree` before adjudication, and get a blind map review after the gap pass.
+Follow the [annotation protocol](runbook/README.md). Keep protected text and packets private.
+
+To write from a graph, run `dens plan cases/wend-catch`, tag a draft, then run
+`dens verify cases/wend-catch experiments/construct/wend-catch.v2.dens.md --planned` on the supplied example.
+Strip tags with `dens plain` and have another annotator analyse the prose independently. Verification trusts the tags.
+
+## Two drafts from the pilot
 
 Two drafts of one social post about a decompression library, from [the pilot](docs/FINDINGS.md):
 
@@ -36,19 +100,6 @@ r4       causal-result    warranted       R_fit
 
 Three language-model readers were given the first draft and nine were given another draft or none. All three repeated the
 false reason. None of the nine did.
-
-## Start
-
-```bash
-pip install -e '.[test]'              # Python 3.11+, no dependencies
-dens profile cases                    # every measure, every case
-dens timeline cases/wend-catch        # what becomes available to a reader, and when
-dens why cases/wend-catch q_pickup    # what one unanswered question lacks
-dens plan cases/wend-catch            # what to say, and in what order
-python -m pytest
-```
-
-To analyse another text, see **[docs/EXTENDING.md](docs/EXTENDING.md)**.
 
 ## What is here
 
