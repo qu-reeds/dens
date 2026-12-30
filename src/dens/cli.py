@@ -300,7 +300,7 @@ def cmd_project_validate(a):
 
 def cmd_project_export(a):
     proj = artifact.load_project(a.project)
-    written = artifact.export_legacy_case(proj, a.out, rendering_id=a.rendering)
+    written = artifact.export_legacy_case(proj, a.out, rendering_id=a.rendering, scene_id=a.scene)
     print(f"exported {len(written)} file(s) to {a.out}")
 
 
@@ -399,8 +399,11 @@ def cmd_project_compare(a):
     if cs:
         print(f"  cross-scene     : forward={cs.get('forward_delta', 0):+d}, inverted={cs.get('inverted_delta', 0):+d}")
     od = dq.get("objective_diff") or {}
-    if od.get("preserved_capability_broken"):
-        print("  CAPABILITY LOST :", ", ".join(od["preserved_capability_broken"]))
+    if od.get("preserved_capability_regressed"):
+        print("  CAPABILITY LOST :", ", ".join(od["preserved_capability_regressed"]))
+    pre_unmet = [x for x in od.get("preserved_capability_unsatisfied", []) if x not in set(od.get("preserved_capability_regressed", []))]
+    if pre_unmet:
+        print("  capability unmet:", ", ".join(pre_unmet))
     if od.get("newly_satisfied"):
         print("  objectives won  :", ", ".join(od["newly_satisfied"]))
 
@@ -561,7 +564,7 @@ def main(argv=None):
     add("validate", cmd_project_validate, "validate a dens.project.v1 artifact",
         (("project",), {}), (("--strict",), {"action": "store_true"}), (("--allow-private-text",), {"action": "store_true"}), parent=psub)
     add("export", cmd_project_export, "export a dens.project.v1 artifact back to legacy D/U/M/Q layout",
-        (("project",), {}), (("--out",), {"required": True}), (("--rendering",), {}), parent=psub)
+        (("project",), {}), (("--out",), {"required": True}), (("--rendering",), {}), (("--scene",), {}), parent=psub)
     add("rs4", cmd_project_rs4, "export eRST discourse graph from a project rendering or scene to rs4",
         (("project",), {}), (("--rendering",), {}), (("--scene",), {}), (("--annotator",), {}), parent=psub)
     add("redact", cmd_project_redact, "strip protected text into a public artifact and private sidecar",

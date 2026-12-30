@@ -20,6 +20,7 @@ from . import agree, erst, ingest, inventory as I, packets, parsers, sequences, 
 from .artifact import (
     _legacy_discourse_to_v1,
     _legacy_map_to_v1,
+    _portable_path,
     canonical_dumps,
     canonical_hash,
     load_project,
@@ -207,7 +208,7 @@ def init_workspace(
         "rights": "protected" if protected else "public",
         "repo": repo,
         "commit": commit,
-        "path": rel_path or str(src),
+        "path": rel_path or _portable_path(src),
         "uri": None,
         "sha256": src_sha,
         "language": "en",
@@ -248,7 +249,7 @@ def init_workspace(
             "rights": "protected" if (protected and sp.suffix.lower() != ".json") else "public",
             "repo": repo,
             "commit": commit,
-            "path": str(sp),
+            "path": _portable_path(sp),
             "uri": None,
             "sha256": hashlib.sha256(sp.read_bytes()).hexdigest(),
             "language": "en",
@@ -754,7 +755,7 @@ def ingest_stage(
     if isinstance(payload, (str, Path)):
         src_path = Path(payload)
         raw = read(src_path)
-        input_ref = [{"ref": str(src_path), "sha256": sha(src_path.read_text(encoding="utf-8"))}]
+        input_ref = [{"ref": _portable_path(src_path), "sha256": sha(src_path.read_text(encoding="utf-8"))}]
     else:
         raw = copy.deepcopy(payload)
         input_ref = [{"ref": f"inline:{stage}:{annotator}", "sha256": canonical_hash(raw)}]
@@ -879,7 +880,7 @@ def ingest_stage(
         tmp_proj["domain"] = copy.deepcopy(dom["v1_domain"])
         tmp_proj["audiences"] = copy.deepcopy(dom["v1_audiences"])
         tmp_proj["objectives"] = copy.deepcopy(dom["v1_objectives"])
-        d_graphs = _collect_discourse_graphs(ws, manifest, u_data, preferred=annotator)
+        d_graphs = _collect_discourse_graphs(ws, manifest, u_data, preferred="adjudicated", fallback=annotator)
         tmp_proj["renderings"] = [{
             "id": manifest["rendering_id"],
             "title": manifest["title"],
@@ -1023,24 +1024,28 @@ def _collect_discourse_graphs(
     u_data: dict[str, Any],
     *,
     preferred: str | None = None,
+    fallback: str | None = None,
 ) -> dict[str, Any]:
-    """Assemble primary and draft discourse graphs from persisted stage 03 files (rendering or per-scene)."""
+    """Assemble primary and draft discourse graphs from persisted stage 03 files (rendering or per-scene).
+
+    Reads `annotator` and `scene_id` from inside the persisted stage JSON rather than splitting
+    filenames on dots, so annotator IDs such as `gpt-5.4` or `claude-opus-4.6` are preserved intact.
+    """
     stages_dir = ws / "stages"
     scenes = u_data.get("scenes") or []
     drafts: dict[str, Any] = {}
     primary: dict[str, Any] | None = None
+    target_primary = preferred or "adjudicated"
 
     if scenes:
-        # Per-scene discourse files: 03_discourse.<scene_id>.<ann>.json
         per_ann: dict[str, list[dict[str, Any]]] = {}
-        for f in sorted(stages_dir.glob("03_discourse.*.*.json")):
-            if f.name.endswith(".packet.md"):
-                continue
-            parts = f.name[:-5].split(".")  # ["03_discourse", scene_id, ann]
-            if len(parts) != 3:
-                continue
-            _, sid, ann = parts
+        for f in sorted(stages_dir.glob("03_discourse.*.json")):
             obj = read(f)
+            if obj.get("stage") != "discourse" or not obj.get("scene_id"):
+                continue
+            ann = obj.get("annotator")
+            if not ann:
+                continue
             per_ann.setdefault(ann, []).append(obj["v1_graph"])
 
         def _merge_scene_graphs(graphs: list[dict[str, Any]], ann_name: str) -> dict[str, Any]:
@@ -1056,25 +1061,30 @@ def _collect_discourse_graphs(
 
         for ann, gs in sorted(per_ann.items()):
             merged = _merge_scene_graphs(gs, ann)
-            if ann == (preferred or "adjudicated"):
+            if ann == target_primary:
                 primary = merged
             else:
                 drafts[ann] = merged
-        if primary is None and drafts:
+        if primary is None and fallback and fallback in drafts:
+            primary = copy.deepcopy(drafts[fallback])
+        elif primary is None and drafts:
             first_key = next(iter(drafts))
             primary = copy.deepcopy(drafts[first_key])
     else:
         for f in sorted(stages_dir.glob("03_discourse.*.json")):
-            parts = f.name[:-5].split(".")  # ["03_discourse", ann]
-            if len(parts) != 2:
-                continue
-            ann = parts[1]
             obj = read(f)
-            if ann == (preferred or "adjudicated"):
+            if obj.get("stage") != "discourse" or obj.get("scene_id"):
+                continue
+            ann = obj.get("annotator")
+            if not ann:
+                continue
+            if ann == target_primary:
                 primary = obj["v1_graph"]
             else:
                 drafts[ann] = obj["v1_graph"]
-        if primary is None and drafts:
+        if primary is None and fallback and fallback in drafts:
+            primary = copy.deepcopy(drafts[fallback])
+        elif primary is None and drafts:
             first_key = next(iter(drafts))
             primary = copy.deepcopy(drafts[first_key])
 
@@ -1131,12 +1141,14 @@ def assemble_project(
     else:
         d_status = "unannotated"
 
-    # Correspondence (M)
+    # Correspondence (M) — read annotator from JSON payload so dotted IDs work
     m_primary = None
     m_drafts: dict[str, Any] = {}
     for mf in sorted((ws / "stages").glob("05_map.*.json")):
-        ann = mf.name[:-5].split(".")[1]
         obj = read(mf)
+        if obj.get("stage") != "map":
+            continue
+        ann = obj.get("annotator") or mf.name[len("05_map."):-5]
         if ann == (map_annotator or "adjudicated"):
             m_primary = obj["v1_map"]
         else:
@@ -1206,8 +1218,14 @@ def assemble_project(
     }
     proj["renderings"] = [rendering]
 
-    # Attach provenance ledger from pipeline history
+    # Attach deterministic provenance ledger from pipeline history.
+    # Runtime timing/RSS stay in workspace `manifest.json` so identical pipeline runs
+    # with a fixed timestamp yield byte-for-byte identical project digests.
     for h in manifest["history"]:
+        det_metrics = {
+            k: v for k, v in (h.get("metrics") or {}).items()
+            if k not in ("elapsed_ms", "peak_rss_kb")
+        }
         proj["provenance"].append(new_provenance(
             h["id"],
             h["stage"],
@@ -1221,7 +1239,7 @@ def assemble_project(
             inputs=h.get("inputs", []),
             target=h.get("target"),
             agreement=h.get("agreement"),
-            metrics=h.get("metrics"),
+            metrics=det_metrics,
             notes=h.get("notes"),
             timestamp=h["timestamp"],
         ))
@@ -1300,7 +1318,7 @@ def analyze_workspace(
         status="validated",
         elapsed_ms=elapsed_ms,
         actor={"kind": "tool", "id": f"dens.semantics.{semantics_id}", "model": None, "tool": "dens.pipeline.analyze_workspace"},
-        inputs=[{"ref": str(proj_file), "sha256": receipt["project_digest"]}],
+        inputs=[{"ref": _portable_path(proj_file, ws), "sha256": receipt["project_digest"]}],
         summary={"semantics": semantics_id, "project_digest": receipt["project_digest"]},
         timestamp=timestamp,
     )

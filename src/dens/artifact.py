@@ -34,6 +34,8 @@ SOURCE_KINDS = {
     "code", "witness_script", "transcript", "url", "other",
 }
 COMPLETENESS = {"unannotated", "machine_draft", "draft", "partial", "complete", "adjudicated"}
+DOMAIN_COMPLETENESS = {"unannotated", "draft", "partial", "complete", "adjudicated"}
+CORRESPONDENCE_COMPLETENESS = {"unannotated", "draft", "partial", "complete", "adjudicated"}
 UNCERTAINTY = {"certain", "tentative", "ambiguous", "indeterminate", "unassessed"}
 CLAIM_KINDS = {"fact", "observation", "derived", "assumption"}
 EVIDENCE_KINDS = {"run", "code", "proof", "paper", "document", "broadcast", "observation", "stress", "other"}
@@ -64,6 +66,20 @@ PROVENANCE_STAGES = {
 }
 
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _portable_path(path: Path, base: Path | None = None) -> str:
+    """Return a clean portable POSIX relative path (never embedding machine-specific /home/... prefixes)."""
+    resolved = path.resolve()
+    for anchor in (base.resolve() if base else None, _REPO_ROOT, Path.cwd().resolve()):
+        if anchor is None:
+            continue
+        try:
+            return resolved.relative_to(anchor).as_posix()
+        except ValueError:
+            continue
+    return path.name
 
 
 def utc_now() -> str:
@@ -215,10 +231,29 @@ def get_audience(project: dict[str, Any], audience_id: str | None = None, render
 
 
 def _is_protected(project: dict[str, Any], rendering: dict[str, Any] | None = None) -> bool:
-    p_rights = project.get("project", {}).get("rights", {})
+    p_rights = project.get("project", {}).get("rights") or {}
     if p_rights.get("status") == "protected":
         return True
     if rendering and (rendering.get("rights") or {}).get("status") == "protected":
+        return True
+    sources = project.get("sources", [])
+    if rendering and rendering.get("source_ref"):
+        for src in sources:
+            if src.get("id") == rendering["source_ref"] and src.get("rights") == "protected":
+                return True
+    if any(src.get("rights") == "protected" for src in sources):
+        return True
+    return False
+
+
+def _must_withhold_text(project: dict[str, Any], rendering: dict[str, Any] | None = None) -> bool:
+    """True whenever public validation must refuse inline unit/signal text."""
+    if _is_protected(project, rendering):
+        return True
+    p_rights = project.get("project", {}).get("rights") or {}
+    if p_rights.get("text_policy") == "withheld":
+        return True
+    if rendering and (rendering.get("rights") or {}).get("text_policy") == "withheld":
         return True
     return False
 
@@ -291,46 +326,46 @@ def _discourse_to_legacy(
     if not graph:
         return None
 
-    def _remap(unit_list: list[str] | None, fallback: list[int]) -> list[int]:
+    def _remap(unit_list: list[str] | None, fallback: Any) -> list[int]:
         if edu_ordinal_by_id is not None and unit_list:
             ords = [edu_ordinal_by_id[uid] for uid in unit_list if uid in edu_ordinal_by_id]
             if ords:
                 return [min(ords), max(ords)]
-        return list(fallback)
+        return list(fallback) if isinstance(fallback, (list, tuple)) else []
 
     rels = []
     for r in graph.get("relations", []):
         if scene_id is not None and r.get("scene_id") != scene_id:
             continue
-        item: dict[str, Any] = {"id": r["id"], "rel": r["rel"]}
+        item: dict[str, Any] = {"id": r.get("id", "?"), "rel": r.get("rel")}
         if "parts" in r and r["parts"] is not None:
             p_units = r.get("parts_units") or [None] * len(r["parts"])
             item["parts"] = [_remap(u_list, p) for u_list, p in zip(p_units, r["parts"])]
         else:
-            item["nucleus"] = _remap(r.get("nucleus_units"), r["nucleus"])
-            item["satellite"] = _remap(r.get("satellite_units"), r["satellite"])
+            item["nucleus"] = _remap(r.get("nucleus_units"), r.get("nucleus"))
+            item["satellite"] = _remap(r.get("satellite_units"), r.get("satellite"))
         rels.append(item)
     secs = []
     for e in graph.get("secondary", []):
         if scene_id is not None and e.get("scene_id") != scene_id:
             continue
         secs.append({
-            "id": e["id"],
-            "rel": e["rel"],
-            "source": _remap(e.get("source_units"), e["source"]),
-            "target": _remap(e.get("target_units"), e["target"]),
+            "id": e.get("id", "?"),
+            "rel": e.get("rel"),
+            "source": _remap(e.get("source_units"), e.get("source")),
+            "target": _remap(e.get("target_units"), e.get("target")),
         })
     valid_edge_ids = {r["id"] for r in rels} | {e["id"] for e in secs}
     sigs = []
     for s in graph.get("signals", []):
-        if scene_id is not None and s["on"] not in valid_edge_ids:
+        if scene_id is not None and s.get("on") not in valid_edge_ids:
             continue
         sig: dict[str, Any] = {
-            "id": s["id"],
-            "on": s["on"],
-            "type": s["type"],
-            "subtype": s["subtype"],
-            "edu": s["unit_id"],
+            "id": s.get("id", "?"),
+            "on": s.get("on"),
+            "type": s.get("type"),
+            "subtype": s.get("subtype"),
+            "edu": s.get("unit_id"),
         }
         sp = s.get("span") or {}
         if sp.get("char_start") is not None and sp.get("char_end") is not None:
@@ -375,6 +410,9 @@ def _correspondence_to_legacy(cmap: dict[str, Any] | None) -> dict[str, Any] | N
     out["map"] = entries
     if cmap.get("reviewer_differs"):
         out["reviewer_differs"] = copy.deepcopy(cmap["reviewer_differs"])
+    # Restore any lossless legacy top-level extras (e.g. `changed`, `review`)
+    for k, v in (cmap.get("legacy_extra") or {}).items():
+        out[k] = copy.deepcopy(v)
     return out
 
 
@@ -393,6 +431,24 @@ def _unit_to_legacy(u: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def resolve_schedule(rendering: dict[str, Any], schedule: str | None = None) -> tuple[list[str], bool]:
+    """Return `(order_unit_ids, is_custom_order)` for a rendering and optional schedule name.
+
+    `is_custom_order` is True whenever the active schedule differs from canonical unit order
+    (either a named custom schedule or a reordered/abridged `disclosure.order`).
+    """
+    canonical = [u["id"] for u in rendering.get("units", [])]
+    disc_cfg = rendering.get("disclosure") or {}
+    if schedule and schedule != "order":
+        custom = disc_cfg.get("custom_schedules") or {}
+        if schedule not in custom:
+            raise CaseError(f"rendering {rendering['id']!r}: unknown schedule {schedule!r}")
+        order_ids = list(custom[schedule])
+    else:
+        order_ids = list(disc_cfg.get("order") or canonical)
+    return order_ids, (order_ids != canonical)
+
+
 # --- In-memory bridge to legacy Case -------------------------------------------------------------
 
 
@@ -404,20 +460,19 @@ def to_case(
     audience_id: str | None = None,
     schedule: str | None = None,
 ) -> Case:
-    """Project a rendering into an in-memory `dens.model.Case` so existing analyses run directly."""
+    """Project a rendering into an in-memory `dens.model.Case` so existing analyses run directly.
+
+    `c.units` and `c.D` remain in the rendering's canonical order so eRST primary trees stay
+    projective. Custom disclosure orders are passed via `order=` to `disclose.timeline`; when a
+    schedule is abridged (omits some units), `c.M` is filtered to entries whose required units are
+    present in the schedule so evaluation never crashes on omitted units.
+    """
     rendering = get_rendering(project, rendering_id)
     audience = get_audience(project, audience_id, rendering)
 
-    units_by_id = {u["id"]: u for u in rendering.get("units", [])}
-    disc_cfg = rendering.get("disclosure") or {}
-    if schedule and schedule != "order":
-        custom = disc_cfg.get("custom_schedules") or {}
-        if schedule not in custom:
-            raise CaseError(f"rendering {rendering['id']!r}: unknown schedule {schedule!r}")
-        order_ids = custom[schedule]
-    else:
-        order_ids = disc_cfg.get("order") or [u["id"] for u in rendering.get("units", [])]
-    ordered_units = [_unit_to_legacy(units_by_id[uid]) for uid in order_ids if uid in units_by_id]
+    canonical_units = [_unit_to_legacy(u) for u in rendering.get("units", [])]
+    order_ids, _ = resolve_schedule(rendering, schedule)
+    active_unit_set = set(order_ids)
 
     disc_layer = rendering.get("discourse") or {}
     if annotator:
@@ -435,6 +490,7 @@ def to_case(
     has_u = bool(dom.get("claims") or dom.get("relations"))
     objs = project.get("objectives") or {}
     qs = objs.get("questions") or []
+    disc_cfg = rendering.get("disclosure") or {}
 
     c = object.__new__(Case)
     c.path = Path(".")
@@ -443,28 +499,45 @@ def to_case(
         "id": c.id,
         "title": rendering.get("title", rendering["id"]),
         "situation": rendering.get("situation", ""),
-        "units": ordered_units,
+        "units": canonical_units,
     }
     if _is_protected(project, rendering):
         c.meta["rights"] = (project["project"]["rights"].get("notice") or "protected: text only in the private corpus")
-    c.units = ordered_units
+    c.units = canonical_units
     c.audience = {
         "id": audience.get("id", "default"),
         "description": audience.get("description", ""),
         "claims": list(audience.get("claims", [])),
         "relations": list(audience.get("relations", [])),
     }
-    edu_ord_by_id = {
-        u["id"]: idx
-        for idx, u in enumerate([x for x in ordered_units if x.get("kind", "edu") == "edu"], 1)
-    }
+    canonical_edus = [x for x in canonical_units if x.get("kind", "edu") == "edu"]
+    edu_ord_by_id = {u["id"]: idx for idx, u in enumerate(canonical_edus, 1)}
     if graph:
-        use_map = edu_ord_by_id if (graph.get("scope", "rendering") == "per_scene" or schedule is not None) else None
+        use_map = edu_ord_by_id if graph.get("scope", "rendering") == "per_scene" else None
         c.D = _discourse_to_legacy(graph, edu_ordinal_by_id=use_map)
     else:
         c.D = None
     c.U = _domain_u(project) if has_u else None
     c.M = _correspondence_to_legacy(cmap)
+    # If the active schedule is abridged (omits some units), drop correspondence entries requiring omitted units
+    if c.M is not None and active_unit_set < {u["id"] for u in canonical_units}:
+        edge_map = {e["id"]: e for e in [*(c.D or {}).get("relations", []), *(c.D or {}).get("secondary", [])]}
+        kept = []
+        for entry in c.M["map"]:
+            if entry["act"] == "omits":
+                kept.append(entry)
+            elif "edge" in entry and entry["edge"] in edge_map:
+                e = edge_map[entry["edge"]]
+                a, b = erst.extent(e) if ("parts" in e or "nucleus" in e) else (
+                    min(e["source"][0], e["target"][0]), max(e["source"][1], e["target"][1])
+                )
+                req = {u["id"] for u in canonical_edus[a - 1:b]}
+                if req <= active_unit_set:
+                    kept.append(entry)
+            elif entry.get("at"):
+                if set(entry["at"]) <= active_unit_set:
+                    kept.append(entry)
+        c.M["map"] = kept
     c.Q = {"questions": copy.deepcopy(qs), **({"frozen": objs["frozen_at"]} if objs.get("frozen_at") else {})} if qs else None
     c.acts = I.STRICT if disc_cfg.get("policy") == "strict" else None
     c._index()
@@ -490,8 +563,8 @@ def _validate_discourse_graph(
 ) -> list[str]:
     bad: list[str] = []
     units = rendering.get("units", [])
-    unit_by_id = {u["id"]: u for u in units}
-    all_edus = [u for u in units if u.get("kind", "edu") == "edu"]
+    unit_by_id = {u["id"]: u for u in units if u.get("id")}
+    all_edus = [u for u in units if u.get("id") and u.get("kind", "edu") == "edu"]
     scope = graph.get("scope", "rendering")
     if scope not in ("rendering", "per_scene"):
         bad.append(f"{label}: invalid scope {scope!r}")
@@ -508,7 +581,7 @@ def _validate_discourse_graph(
                 bad.append(f"{label}: signal {s.get('id')} contains protected text in a withheld artifact")
 
     # Group by scene when scope == "per_scene"
-    scenes_by_id = {sc["id"]: sc for sc in rendering.get("scenes", [])}
+    scenes_by_id = {sc["id"]: sc for sc in rendering.get("scenes", []) if sc.get("id")}
     groups: list[tuple[str | None, list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]] = []
     if scope == "per_scene":
         scene_ids = sorted({r.get("scene_id") for r in rels} | {e.get("scene_id") for e in secs}, key=lambda x: str(x))
@@ -528,23 +601,46 @@ def _validate_discourse_graph(
     for sid, edus, g_rels, g_secs in groups:
         prefix = f"{label}[{sid}]" if sid else label
         n = len(edus)
-        g_ids = {r.get("id") for r in g_rels} | {e.get("id") for e in g_secs}
+        g_ids = {r.get("id") for r in g_rels if r.get("id")} | {e.get("id") for e in g_secs if e.get("id")}
         g_sigs = [s for s in sigs if s.get("on") in g_ids]
 
-        # Run eRST structural check
-        legacy_d = _discourse_to_legacy(
-            {"relations": g_rels, "secondary": g_secs, "signals": g_sigs},
-            scene_id=None,
-        )
-        if legacy_d and (g_rels or g_secs):
-            errs = erst.check(legacy_d, n)
-            if allow_partial:
-                # Partial / machine drafts may omit root attachment across unannotated stretches
-                errs = [
-                    e for e in errs
-                    if "whole text" not in e and "not attached to the tree" not in e
-                ]
-            bad.extend(f"{prefix}: {e}" for e in errs)
+        # Pre-check structural keys on relations & secondary edges before invoking erst.check
+        struct_bad = False
+        for r in g_rels:
+            rid = r.get("id", "?")
+            if "parts" in r and r["parts"] is not None:
+                if not isinstance(r["parts"], list) or any(not isinstance(p, (list, tuple)) or len(p) != 2 for p in r["parts"]):
+                    bad.append(f"{prefix}/{rid}: malformed parts span")
+                    struct_bad = True
+            else:
+                for key in ("nucleus", "satellite"):
+                    sp = r.get(key)
+                    if not isinstance(sp, (list, tuple)) or len(sp) != 2:
+                        bad.append(f"{prefix}/{rid}: missing or malformed {key} span")
+                        struct_bad = True
+        for e in g_secs:
+            eid = e.get("id", "?")
+            for key in ("source", "target"):
+                sp = e.get(key)
+                if not isinstance(sp, (list, tuple)) or len(sp) != 2:
+                    bad.append(f"{prefix}/{eid}: missing or malformed {key} span")
+                    struct_bad = True
+
+        # Run eRST structural check only when spans are well-typed 2-tuples
+        if not struct_bad and (g_rels or g_secs):
+            legacy_d = _discourse_to_legacy(
+                {"relations": g_rels, "secondary": g_secs, "signals": g_sigs},
+                scene_id=None,
+            )
+            if legacy_d:
+                errs = erst.check(legacy_d, n)
+                if allow_partial:
+                    # Partial / machine drafts may omit root attachment across unannotated stretches
+                    errs = [
+                        e for e in errs
+                        if "whole text" not in e and "not attached to the tree" not in e
+                    ]
+                bad.extend(f"{prefix}: {e}" for e in errs)
 
         # Check unit-ID <-> ordinal alignment and uncertainty/alternatives
         for r in g_rels:
@@ -554,18 +650,19 @@ def _validate_discourse_graph(
             edge_ids.add(rid)
             if r.get("uncertainty", "certain") not in UNCERTAINTY:
                 bad.append(f"{prefix}/{rid}: unknown uncertainty {r.get('uncertainty')!r}")
-            if "parts" in r and r["parts"] is not None:
-                if r.get("parts_units") is not None:
-                    expected = [_span_units(edus, p) for p in r["parts"]]
-                    if r["parts_units"] != expected:
-                        bad.append(f"{prefix}/{rid}: parts_units does not match parts ordinal span")
-            else:
-                if r.get("nucleus_units") is not None and r.get("nucleus") is not None:
-                    if r["nucleus_units"] != _span_units(edus, r["nucleus"]):
-                        bad.append(f"{prefix}/{rid}: nucleus_units does not match nucleus ordinal span")
-                if r.get("satellite_units") is not None and r.get("satellite") is not None:
-                    if r["satellite_units"] != _span_units(edus, r["satellite"]):
-                        bad.append(f"{prefix}/{rid}: satellite_units does not match satellite ordinal span")
+            if not struct_bad:
+                if "parts" in r and r["parts"] is not None:
+                    if r.get("parts_units") is not None:
+                        expected = [_span_units(edus, p) for p in r["parts"]]
+                        if r["parts_units"] != expected:
+                            bad.append(f"{prefix}/{rid}: parts_units does not match parts ordinal span")
+                else:
+                    if r.get("nucleus_units") is not None and r.get("nucleus") is not None:
+                        if r["nucleus_units"] != _span_units(edus, r["nucleus"]):
+                            bad.append(f"{prefix}/{rid}: nucleus_units does not match nucleus ordinal span")
+                    if r.get("satellite_units") is not None and r.get("satellite") is not None:
+                        if r["satellite_units"] != _span_units(edus, r["satellite"]):
+                            bad.append(f"{prefix}/{rid}: satellite_units does not match satellite ordinal span")
         for e in g_secs:
             eid = e.get("id", "?")
             if eid in edge_ids:
@@ -573,12 +670,13 @@ def _validate_discourse_graph(
             edge_ids.add(eid)
             if e.get("uncertainty", "certain") not in UNCERTAINTY:
                 bad.append(f"{prefix}/{eid}: unknown uncertainty {e.get('uncertainty')!r}")
-            if e.get("source_units") is not None and e.get("source") is not None:
-                if e["source_units"] != _span_units(edus, e["source"]):
-                    bad.append(f"{prefix}/{eid}: source_units does not match source ordinal span")
-            if e.get("target_units") is not None and e.get("target") is not None:
-                if e["target_units"] != _span_units(edus, e["target"]):
-                    bad.append(f"{prefix}/{eid}: target_units does not match target ordinal span")
+            if not struct_bad:
+                if e.get("source_units") is not None and e.get("source") is not None:
+                    if e["source_units"] != _span_units(edus, e["source"]):
+                        bad.append(f"{prefix}/{eid}: source_units does not match source ordinal span")
+                if e.get("target_units") is not None and e.get("target") is not None:
+                    if e["target_units"] != _span_units(edus, e["target"]):
+                        bad.append(f"{prefix}/{eid}: target_units does not match target ordinal span")
 
     # Validate signals across the graph
     sig_ids: set[str] = set()
@@ -633,8 +731,8 @@ def validate_project(
         bad.append(f"project.rights.status invalid: {rights.get('status')!r}")
     if rights.get("text_policy") not in TEXT_POLICIES:
         bad.append(f"project.rights.text_policy invalid: {rights.get('text_policy')!r}")
-    if rights.get("status") == "protected" and rights.get("text_policy") != "withheld" and not allow_private_text:
-        bad.append("protected project must set text_policy='withheld' in public artifacts")
+    if (_is_protected(project) or rights.get("status") == "protected") and rights.get("text_policy") != "withheld" and not allow_private_text:
+        bad.append("protected project or protected source must set text_policy='withheld' in public artifacts")
     if not isinstance(project.get("extensions", {}), dict):
         bad.append("project-level extensions must be an object")
 
@@ -674,7 +772,7 @@ def validate_project(
     # Domain (U + typed witnesses)
     dom = project.get("domain") or {}
     dom_comp = dom.get("completeness", "unannotated")
-    if dom_comp not in COMPLETENESS:
+    if dom_comp not in DOMAIN_COMPLETENESS:
         bad.append(f"domain.completeness invalid: {dom_comp!r}")
     claims = dom.get("claims", [])
     relations = dom.get("relations", [])
@@ -823,8 +921,8 @@ def validate_project(
             if x not in u_known:
                 bad.append(f"question {qid}: wrong {x!r} not in domain")
             else:
-                st = (claim_by_id.get(x) or rel_by_id[x])["status"]
-                if I.RANK[st] < I.RANK["unsupported"]:
+                st = (claim_by_id.get(x) or rel_by_id[x]).get("status")
+                if st not in I.RANK or I.RANK[st] < I.RANK["unsupported"]:
                     bad.append(f"question {qid}: wrong element {x!r} must be unsupported or contradicted in domain")
 
     ao_ids: set[str] = set()
@@ -874,7 +972,7 @@ def validate_project(
 
     for rend in project.get("renderings", []):
         rid = rend.get("id", "?")
-        protected = _is_protected(project, rend)
+        withhold = _must_withhold_text(project, rend)
         if rend.get("medium", "other") not in MEDIUMS:
             bad.append(f"rendering {rid}: unknown medium {rend.get('medium')!r}")
         if rend.get("source_ref") is not None and rend["source_ref"] not in source_ids:
@@ -910,8 +1008,9 @@ def validate_project(
                 edu_ord += 1
                 if u.get("ordinal") is not None and u["ordinal"] != edu_ord:
                     bad.append(f"rendering {rid}/{uid}: ordinal {u['ordinal']} != expected {edu_ord}")
-            if protected and not allow_private_text and u.get("text") is not None:
-                bad.append(f"rendering {rid}/{uid}: protected unit contains inline text")
+            if withhold and not allow_private_text and u.get("text") is not None:
+                label = "protected" if _is_protected(project, rend) else "withheld"
+                bad.append(f"rendering {rid}/{uid}: {label} unit contains inline text")
             if u.get("text") is not None and u.get("sha256") is not None:
                 if sha(u["text"]) != u["sha256"]:
                     bad.append(f"rendering {rid}/{uid}: text sha256 mismatch")
@@ -950,7 +1049,7 @@ def validate_project(
                     bad.append(f"rendering {rid}/scene {scid}: unknown unit_id {uid!r}")
         for u in rend.get("units", []):
             if u.get("scene_id") is not None and u["scene_id"] not in scene_ids:
-                bad.append(f"rendering {rid}/{u['id']}: unknown scene_id {u['scene_id']!r}")
+                bad.append(f"rendering {rid}/{u.get('id', '?')}: unknown scene_id {u['scene_id']!r}")
 
         # Discourse (D)
         disc = rend.get("discourse") or {}
@@ -965,7 +1064,7 @@ def validate_project(
                     disc["primary"],
                     rend,
                     label=f"rendering {rid}/D.primary",
-                    protected=protected,
+                    protected=withhold,
                     allow_private_text=allow_private_text,
                     allow_partial=d_status in ("partial", "machine_draft", "draft"),
                 )
@@ -981,7 +1080,7 @@ def validate_project(
                         dgraph,
                         rend,
                         label=f"rendering {rid}/D.drafts.{dkey}",
-                        protected=protected,
+                        protected=withhold,
                         allow_private_text=allow_private_text,
                         allow_partial=dkey == "machine" or d_status in ("partial", "machine_draft"),
                     )
@@ -990,7 +1089,7 @@ def validate_project(
         # Correspondence (M)
         corr = rend.get("correspondence") or {}
         m_status = corr.get("status", "unannotated")
-        if m_status not in COMPLETENESS:
+        if m_status not in CORRESPONDENCE_COMPLETENESS:
             bad.append(f"rendering {rid}: invalid correspondence.status {m_status!r}")
 
         def _check_map(cmap: dict[str, Any], mlabel: str, edge_set: set[str], check_coverage: bool) -> None:
@@ -1047,7 +1146,7 @@ def validate_project(
                 d_draft = (disc.get("drafts") or {}).get(mkey)
                 edge_set = primary_edge_ids
                 if d_draft and not primary_edge_ids:
-                    edge_set = {e["id"] for e in [*d_draft.get("relations", []), *d_draft.get("secondary", [])]}
+                    edge_set = {e["id"] for e in [*d_draft.get("relations", []), *d_draft.get("secondary", [])] if e.get("id")}
                 _check_map(mmap, f"rendering {rid}/M.drafts.{mkey}", edge_set, check_coverage=False)
 
         # Disclosure order & custom schedules
@@ -1193,12 +1292,16 @@ def _legacy_map_to_v1(
             "note": m.get("note"),
             "extensions": {},
         })
-    return {
+    legacy_extra = {k: copy.deepcopy(v) for k, v in M.items() if k not in ("annotator", "map", "reviewer_differs")}
+    out: dict[str, Any] = {
         "annotator": annotator or M.get("annotator", "adjudicated"),
         "provenance_ref": provenance_ref,
         "entries": entries,
         "reviewer_differs": copy.deepcopy(M.get("reviewer_differs", {})),
     }
+    if legacy_extra:
+        out["legacy_extra"] = legacy_extra
+    return out
 
 
 def _source_from_meta(src_id: str, meta_source: Any, protected: bool) -> dict[str, Any] | None:
@@ -1334,18 +1437,18 @@ def _migrate_single_rendering(
         pid = f"prov_mig_{rendering_id}_d"
         provenance_list.append(new_provenance(
             pid, "migrate", actor_kind="tool", actor_id="dens.artifact.migrate_case",
-            inputs=[{"ref": str(case_dir / "D.json"), "sha256": sha((case_dir / "D.json").read_text(encoding="utf-8"))}],
+            inputs=[{"ref": _portable_path(case_dir / "D.json"), "sha256": sha((case_dir / "D.json").read_text(encoding="utf-8"))}],
             target={"rendering_id": rendering_id, "scene_id": None, "layer": "discourse.primary"},
             timestamp="2026-12-30T00:00:00Z",
         ))
         d_primary = _legacy_discourse_to_v1(d_raw, edus, annotator="adjudicated", provenance_ref=pid)
     for df in sorted(case_dir.glob("D.*.json")):
-        ann = df.name.split(".")[1]
+        ann = df.name[2:-5]
         d_raw = read(df)
         pid = f"prov_mig_{rendering_id}_d_{ann}"
         provenance_list.append(new_provenance(
             pid, "migrate", actor_kind="tool", actor_id="dens.artifact.migrate_case",
-            inputs=[{"ref": str(df), "sha256": sha(df.read_text(encoding="utf-8"))}],
+            inputs=[{"ref": _portable_path(df), "sha256": sha(df.read_text(encoding="utf-8"))}],
             target={"rendering_id": rendering_id, "scene_id": None, "layer": f"discourse.drafts.{ann}"},
             timestamp="2026-12-30T00:00:00Z",
         ))
@@ -1361,18 +1464,18 @@ def _migrate_single_rendering(
         pid = f"prov_mig_{rendering_id}_m"
         provenance_list.append(new_provenance(
             pid, "migrate", actor_kind="tool", actor_id="dens.artifact.migrate_case",
-            inputs=[{"ref": str(case_dir / "M.json"), "sha256": sha((case_dir / "M.json").read_text(encoding="utf-8"))}],
+            inputs=[{"ref": _portable_path(case_dir / "M.json"), "sha256": sha((case_dir / "M.json").read_text(encoding="utf-8"))}],
             target={"rendering_id": rendering_id, "scene_id": None, "layer": "correspondence.primary"},
             timestamp="2026-12-30T00:00:00Z",
         ))
         m_primary = _legacy_map_to_v1(m_raw, provenance_ref=pid)
     for mf in sorted(case_dir.glob("M.*.json")):
-        ann = mf.name.split(".")[1]
+        ann = mf.name[2:-5]
         m_raw = read(mf)
         pid = f"prov_mig_{rendering_id}_m_{ann}"
         provenance_list.append(new_provenance(
             pid, "migrate", actor_kind="tool", actor_id="dens.artifact.migrate_case",
-            inputs=[{"ref": str(mf), "sha256": sha(mf.read_text(encoding="utf-8"))}],
+            inputs=[{"ref": _portable_path(mf), "sha256": sha(mf.read_text(encoding="utf-8"))}],
             target={"rendering_id": rendering_id, "scene_id": None, "layer": f"correspondence.drafts.{ann}"},
             timestamp="2026-12-30T00:00:00Z",
         ))
@@ -1476,7 +1579,7 @@ def migrate_case(
         u_prov_id = "prov_mig_domain"
         proj["provenance"].append(new_provenance(
             u_prov_id, "migrate", actor_kind="tool", actor_id="dens.artifact.migrate_case",
-            inputs=[{"ref": str(u_path), "sha256": sha(u_path.read_text(encoding="utf-8"))}],
+            inputs=[{"ref": _portable_path(u_path), "sha256": sha(u_path.read_text(encoding="utf-8"))}],
             target={"rendering_id": None, "scene_id": None, "layer": "domain"},
             timestamp="2026-12-30T00:00:00Z",
         ))
@@ -1548,6 +1651,7 @@ def migrate_case(
     if wit_path:
         w_raw = read(wit_path)
         w_script = wit_path.parent / "witness.py"
+        w_script_rel = _portable_path(w_script) if w_script.exists() else None
         w_src_id = None
         if w_script.exists():
             w_src_id = "src_witness_script"
@@ -1557,7 +1661,7 @@ def migrate_case(
                 "rights": "public",
                 "repo": "qu-reeds/dens",
                 "commit": None,
-                "path": str(w_script),
+                "path": w_script_rel,
                 "uri": None,
                 "sha256": sha(w_script.read_text(encoding="utf-8")),
                 "language": "python",
@@ -1592,7 +1696,7 @@ def migrate_case(
             "conditions": None,
             "checks": copy.deepcopy(w_raw.get("checks", {})),
             "facts": copy.deepcopy(w_raw.get("facts", {})),
-            "command": f"python {w_script}" if w_script.exists() else None,
+            "command": f"python {w_script_rel}" if w_script_rel else None,
             "provenance_refs": [],
             "extensions": {},
         })
@@ -1600,17 +1704,18 @@ def migrate_case(
             if x["id"] in supports_u or x["id"] in refutes_u:
                 x["witnesses"].append(wit_id)
 
-    # Audience
+    # Audience (preserving any legacy extra keys such as `where` in extensions.legacy_extra)
     default_aud_id: str | None = None
     if aud_path:
         a_raw = read(aud_path)
         default_aud_id = a_raw.get("id", "default")
+        aud_extra = {k: copy.deepcopy(v) for k, v in a_raw.items() if k not in ("id", "description", "claims", "relations")}
         proj["audiences"].append({
             "id": default_aud_id,
             "description": a_raw.get("description", ""),
             "claims": list(a_raw.get("claims", [])),
             "relations": list(a_raw.get("relations", [])),
-            "extensions": {},
+            "extensions": {"legacy_extra": aud_extra} if aud_extra else {},
         })
 
     # Questions (Q)
@@ -1662,8 +1767,10 @@ def export_legacy_case(
     out_dir: str | Path,
     *,
     rendering_id: str | None = None,
+    scene_id: str | None = None,
 ) -> list[Path]:
-    """Export a `dens.project.v1` artifact back to the legacy D/U/M/Q case directory layout."""
+    """Export a `dens.project.v1` artifact (or a single `scene_id` of a multi-scene rendering)
+    back to the legacy D/U/M/Q case directory layout."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
@@ -1698,12 +1805,15 @@ def export_legacy_case(
         written.append(out / "Q.json")
     if project.get("audiences"):
         aud = project["audiences"][0]
-        write(out / "audience.json", {
+        aud_obj: dict[str, Any] = {
             "id": aud["id"],
             "description": aud.get("description", ""),
             "claims": list(aud.get("claims", [])),
             "relations": list(aud.get("relations", [])),
-        })
+        }
+        for k, v in ((aud.get("extensions") or {}).get("legacy_extra") or {}).items():
+            aud_obj[k] = copy.deepcopy(v)
+        write(out / "audience.json", aud_obj)
         written.append(out / "audience.json")
     exec_wits = [w for w in dom.get("witnesses", []) if w.get("kind") == "executable_check"]
     if exec_wits:
@@ -1714,8 +1824,17 @@ def export_legacy_case(
     for rend in renderings:
         rdir = (out / rend["id"]) if multi else out
         rdir.mkdir(parents=True, exist_ok=True)
+        units_list = rend.get("units", [])
+        if scene_id is not None:
+            sc = next((s for s in rend.get("scenes", []) if s["id"] == scene_id), None)
+            if sc is None:
+                raise CaseError(f"rendering {rend['id']!r}: unknown scene {scene_id!r}")
+            by_id = {u["id"]: u for u in units_list}
+            units_list = [by_id[uid] for uid in sc.get("unit_ids", []) if uid in by_id]
+        unit_id_set = {u["id"] for u in units_list}
+
         meta: dict[str, Any] = {
-            "id": rend.get("legacy_case_id") or rend["id"],
+            "id": f"{rend.get('legacy_case_id') or rend['id']}-{scene_id}" if scene_id else (rend.get("legacy_case_id") or rend["id"]),
             "title": rend.get("title", rend["id"]),
         }
         src_obj = sources_by_id.get(rend.get("source_ref"))
@@ -1734,26 +1853,65 @@ def export_legacy_case(
             meta["situation"] = rend["situation"]
         if (rend.get("rights") or {}).get("notice"):
             meta["rights"] = rend["rights"]["notice"]
-        meta["units"] = [_unit_to_legacy(u) for u in rend.get("units", [])]
+        meta["units"] = [_unit_to_legacy(u) for u in units_list]
         write(rdir / "case.json", meta)
         written.append(rdir / "case.json")
 
         disc = rend.get("discourse") or {}
-        if disc.get("primary") and disc["primary"].get("scope", "rendering") == "rendering":
-            write(rdir / "D.json", _discourse_to_legacy(disc["primary"]))
-            written.append(rdir / "D.json")
+        d_primary = disc.get("primary")
+        exported_edge_ids: set[str] = set()
+        if d_primary and (d_primary.get("scope", "rendering") == "rendering" or scene_id is not None):
+            d_leg = _discourse_to_legacy(d_primary, scene_id=scene_id)
+            if d_leg and (d_leg["relations"] or d_leg["secondary"]):
+                write(rdir / "D.json", d_leg)
+                written.append(rdir / "D.json")
+                exported_edge_ids = {e["id"] for e in [*d_leg["relations"], *d_leg["secondary"]]}
         for ann, dgraph in sorted((disc.get("drafts") or {}).items()):
-            if dgraph and dgraph.get("scope", "rendering") == "rendering":
-                write(rdir / f"D.{ann}.json", _discourse_to_legacy(dgraph))
-                written.append(rdir / f"D.{ann}.json")
+            if dgraph and (dgraph.get("scope", "rendering") == "rendering" or scene_id is not None):
+                d_leg = _discourse_to_legacy(dgraph, scene_id=scene_id)
+                if d_leg and (d_leg["relations"] or d_leg["secondary"]):
+                    write(rdir / f"D.{ann}.json", d_leg)
+                    written.append(rdir / f"D.{ann}.json")
+
+        def _filter_map_for_export(cmap: dict[str, Any]) -> dict[str, Any]:
+            leg = _correspondence_to_legacy(cmap)
+            if scene_id is None and (not d_primary or d_primary.get("scope", "rendering") == "rendering"):
+                return leg
+            # When exporting a single scene or a per_scene rendering without rendering-wide D,
+            # convert unexported edge refs to unit refs if possible, or restrict to scene units.
+            d_edge_units: dict[str, list[str]] = {}
+            if d_primary:
+                for e in d_primary.get("relations", []):
+                    us = [u for p in (e.get("parts_units") or []) for u in p] if "parts_units" in e else [*(e.get("nucleus_units") or []), *(e.get("satellite_units") or [])]
+                    if us:
+                        d_edge_units[e["id"]] = us
+                for e in d_primary.get("secondary", []):
+                    us = [*(e.get("source_units") or []), *(e.get("target_units") or [])]
+                    if us:
+                        d_edge_units[e["id"]] = us
+            filtered = []
+            for entry in leg["map"]:
+                if entry["act"] == "omits":
+                    filtered.append(entry)
+                elif "edge" in entry:
+                    if entry["edge"] in exported_edge_ids:
+                        filtered.append(entry)
+                    elif entry["edge"] in d_edge_units and set(d_edge_units[entry["edge"]]) <= unit_id_set:
+                        e_copy = {k: v for k, v in entry.items() if k != "edge"}
+                        e_copy["at"] = d_edge_units[entry["edge"]]
+                        filtered.append(e_copy)
+                elif entry.get("at") and set(entry["at"]) <= unit_id_set:
+                    filtered.append(entry)
+            leg["map"] = filtered
+            return leg
 
         corr = rend.get("correspondence") or {}
         if corr.get("primary"):
-            write(rdir / "M.json", _correspondence_to_legacy(corr["primary"]))
+            write(rdir / "M.json", _filter_map_for_export(corr["primary"]))
             written.append(rdir / "M.json")
         for ann, mmap in sorted((corr.get("drafts") or {}).items()):
             if mmap:
-                write(rdir / f"M.{ann}.json", _correspondence_to_legacy(mmap))
+                write(rdir / f"M.{ann}.json", _filter_map_for_export(mmap))
                 written.append(rdir / f"M.{ann}.json")
 
     return written
@@ -1788,6 +1946,16 @@ def export_rs4(
 
 # --- Redaction & private text hydration ----------------------------------------------------------
 
+_PROTECTED_STRUCTURAL_KEYS = {
+    "schema_version", "id", "stable_id", "sha256", "timestamp", "status", "text_policy",
+    "kind", "rel", "type", "subtype", "act", "verdict", "uncertainty", "scope",
+    "completeness", "medium", "annotation_depth", "signal_basis", "mode", "priority",
+    "repo", "commit", "path", "uri", "language", "source_ref", "audience_ref",
+    "default_audience_ref", "parent_rendering_id", "provenance_ref", "scene_id",
+    "unit_id", "edge_id", "on", "legacy_case_id", "from_scene", "to_scene",
+    "rendering_id", "layer", "stage", "tool", "model", "version", "policy",
+}
+
 
 def redact_project(
     project: dict[str, Any],
@@ -1797,9 +1965,9 @@ def redact_project(
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Split a full-text project into a text-free public artifact and a private text sidecar.
 
-    The public artifact removes all unit `text` and signal `text`, scrubs strings sharing
-    `scrub_n` consecutive words with the protected text, and enforces `rights.status='protected'`
-    with `text_policy='withheld'`.
+    Removes all unit `text` and signal `text`, scrubs ANY non-structural string anywhere in the
+    public artifact sharing >= `scrub_n` consecutive words with the protected text, and enforces
+    `rights.status='protected'` with `text_policy='withheld'`.
     """
     pub = copy.deepcopy(project)
     sidecar: dict[str, Any] = {
@@ -1838,26 +2006,22 @@ def redact_project(
                 r_side["signals"][gname] = s_map
         sidecar["renderings"][rend["id"]] = r_side
 
-    # Scrub any notes/glosses sharing >= scrub_n consecutive words with the protected text
+    # Scrub EVERY non-structural string across the ENTIRE public project (including project metadata,
+    # sources notes/locators, domain, audiences, objectives, renderings, units.extensions, provenance, extensions).
     bank = redact.grams("\n".join(all_texts), scrub_n) if all_texts else set()
     scrubbed_count = 0
     if bank:
-        def _scrub_walk(x: Any) -> Any:
+        def _scrub_walk(x: Any, key: str | None = None) -> Any:
             nonlocal scrubbed_count
             if isinstance(x, dict):
-                return {k: _scrub_walk(v) for k, v in x.items()}
+                return {k: _scrub_walk(v, k) for k, v in x.items()}
             if isinstance(x, list):
-                return [_scrub_walk(v) for v in x]
-            if isinstance(x, str) and redact.grams(x, scrub_n) & bank:
+                return [_scrub_walk(v, key) for v in x]
+            if isinstance(x, str) and key not in _PROTECTED_STRUCTURAL_KEYS and redact.grams(x, scrub_n) & bank:
                 scrubbed_count += 1
                 return redact.WITHHELD
             return x
-        pub["domain"] = _scrub_walk(pub["domain"])
-        for rend in pub["renderings"]:
-            rend["discourse"] = _scrub_walk(rend["discourse"])
-            rend["correspondence"] = _scrub_walk(rend["correspondence"])
-            rend["cross_links"] = _scrub_walk(rend["cross_links"])
-            rend["scenes"] = _scrub_walk(rend["scenes"])
+        pub = _scrub_walk(pub)
 
     prov_id = f"prov_redact_{len(pub['provenance']) + 1}"
     pub["provenance"].append(new_provenance(
@@ -1874,27 +2038,46 @@ def redact_project(
     return pub, sidecar
 
 
-def hydrate_project(project: dict[str, Any], sidecar: dict[str, Any]) -> dict[str, Any]:
-    """Re-attach private unit/signal text from a `dens.private-text.v1` sidecar, verifying every SHA-256."""
+def hydrate_project(
+    project: dict[str, Any],
+    sidecar: dict[str, Any],
+    *,
+    strict: bool = False,
+    timestamp: str | None = None,
+) -> dict[str, Any]:
+    """Re-attach private unit/signal text from a `dens.private-text.v1` sidecar, verifying project_id and every SHA-256."""
     if sidecar.get("schema_version") != PRIVATE_TEXT_VERSION:
         raise CaseError(f"invalid private text sidecar version: {sidecar.get('schema_version')!r}")
+    if sidecar.get("project_id") != project["project"]["id"]:
+        raise CaseError(
+            f"sidecar project_id {sidecar.get('project_id')!r} does not match project {project['project']['id']!r}"
+        )
     out = copy.deepcopy(project)
     out["project"]["rights"]["text_policy"] = "inline"
+    hydrated_units = 0
+    missing_units = 0
     for rend in out.get("renderings", []):
         r_side = (sidecar.get("renderings") or {}).get(rend["id"])
         if not r_side:
+            if strict:
+                raise CaseError(f"sidecar has no rendering {rend['id']!r}")
             continue
         rend.setdefault("rights", {})["text_policy"] = "inline"
         u_map = r_side.get("units") or {}
         for u in rend.get("units", []):
             rec = u_map.get(u["id"])
             if rec is None:
+                if u.get("text") is None:
+                    missing_units += 1
+                    if strict:
+                        raise CaseError(f"sidecar missing text for {rend['id']}/{u['id']}")
                 continue
             text = rec["text"]
             expected = u.get("sha256") or rec.get("sha256")
             if expected and sha(text) != expected:
                 raise CaseError(f"{rend['id']}/{u['id']}: hydrated text sha256 mismatch")
             u["text"] = text
+            hydrated_units += 1
         sig_maps = r_side.get("signals") or {}
         disc = rend.get("discourse") or {}
         for gname, g in [("primary", disc.get("primary")), *sorted((disc.get("drafts") or {}).items())]:
@@ -1903,6 +2086,19 @@ def hydrate_project(project: dict[str, Any], sidecar: dict[str, Any]) -> dict[st
             for s in g.get("signals", []):
                 if s["id"] in sig_maps[gname]:
                     s["text"] = sig_maps[gname][s["id"]]
+
+    prov_id = f"prov_hydrate_{len(out['provenance']) + 1}"
+    out["provenance"].append(new_provenance(
+        prov_id,
+        "hydrate",
+        actor_kind="tool",
+        actor_id="dens.artifact.hydrate_project",
+        inputs=[{"ref": f"sidecar:{sidecar['project_id']}", "sha256": canonical_hash(sidecar)}],
+        target={"rendering_id": None, "scene_id": None, "layer": "project"},
+        metrics={"hydrated_units": hydrated_units, "missing_units": missing_units},
+        notes=f"Hydrated {hydrated_units} unit(s) with SHA-256 verification ({missing_units} unhydrated).",
+        timestamp=timestamp,
+    ))
     return out
 
 
@@ -1920,12 +2116,39 @@ def _upsert_by_id(items: list[dict[str, Any]], record: dict[str, Any]) -> None:
 
 def _recompute_ordinals(rend: dict[str, Any]) -> None:
     n = 0
+    edu_ord: dict[str, int] = {}
     for u in rend.get("units", []):
         if u.get("kind", "edu") == "edu":
             n += 1
             u["ordinal"] = n
+            edu_ord[u["id"]] = n
         else:
             u["ordinal"] = None
+
+    # Keep rendering-scoped discourse ordinal spans synchronized with stable unit IDs
+    disc = rend.get("discourse") or {}
+    for graph in [disc.get("primary"), *(disc.get("drafts") or {}).values()]:
+        if not graph or graph.get("scope", "rendering") != "rendering":
+            continue
+        def _sync(unit_ids: list[str] | None, fallback: list[int]) -> list[int]:
+            if unit_ids:
+                ords = [edu_ord[uid] for uid in unit_ids if uid in edu_ord]
+                if ords:
+                    return [min(ords), max(ords)]
+            return fallback
+        for r in graph.get("relations", []):
+            if "parts" in r and r["parts"] is not None and r.get("parts_units"):
+                r["parts"] = [_sync(us, p) for us, p in zip(r["parts_units"], r["parts"])]
+            else:
+                if r.get("nucleus_units"):
+                    r["nucleus"] = _sync(r["nucleus_units"], r["nucleus"])
+                if r.get("satellite_units"):
+                    r["satellite"] = _sync(r["satellite_units"], r["satellite"])
+        for e in graph.get("secondary", []):
+            if e.get("source_units"):
+                e["source"] = _sync(e["source_units"], e["source"])
+            if e.get("target_units"):
+                e["target"] = _sync(e["target_units"], e["target"])
 
 
 def apply_update(
@@ -2125,20 +2348,28 @@ def apply_update(
             if target_type == "project":
                 updated.setdefault("extensions", {})[ns] = payload
             elif target_type == "claim":
-                item = next(c for c in updated["domain"]["claims"] if c["id"] == op["id"])
+                item = next((c for c in updated["domain"]["claims"] if c["id"] == op["id"]), None)
+                if item is None:
+                    raise CaseError(f"set_extension: unknown claim {op['id']!r}")
                 item.setdefault("extensions", {})[ns] = payload
             elif target_type == "relation":
-                item = next(r for r in updated["domain"]["relations"] if r["id"] == op["id"])
+                item = next((r for r in updated["domain"]["relations"] if r["id"] == op["id"]), None)
+                if item is None:
+                    raise CaseError(f"set_extension: unknown relation {op['id']!r}")
                 item.setdefault("extensions", {})[ns] = payload
             elif target_type == "witness":
-                item = next(w for w in updated["domain"]["witnesses"] if w["id"] == op["id"])
+                item = next((w for w in updated["domain"]["witnesses"] if w["id"] == op["id"]), None)
+                if item is None:
+                    raise CaseError(f"set_extension: unknown witness {op['id']!r}")
                 item.setdefault("extensions", {})[ns] = payload
             elif target_type == "rendering":
                 rend = get_rendering(updated, op["rendering_id"])
                 rend.setdefault("extensions", {})[ns] = payload
             elif target_type == "unit":
                 rend = get_rendering(updated, op["rendering_id"])
-                u = next(x for x in rend["units"] if x["id"] == op["id"])
+                u = next((x for x in rend["units"] if x["id"] == op["id"]), None)
+                if u is None:
+                    raise CaseError(f"set_extension: unknown unit {op['id']!r} in {rend['id']!r}")
                 u.setdefault("extensions", {})[ns] = payload
             else:
                 raise CaseError(f"set_extension: unknown target {target_type!r}")

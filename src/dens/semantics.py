@@ -22,6 +22,7 @@ from .artifact import (
     canonical_hash,
     get_audience,
     get_rendering,
+    resolve_schedule,
     to_case,
 )
 from .model import Case, CaseError
@@ -226,6 +227,8 @@ def _evaluate_cross_links(
     rendering: dict[str, Any],
     timeline_states: list[disclose.State] | None,
     schedule_order: list[str],
+    *,
+    is_custom_order: bool = False,
 ) -> dict[str, Any]:
     links = rendering.get("cross_links", [])
     if not links:
@@ -249,14 +252,16 @@ def _evaluate_cross_links(
         t_idx = max((ord_idx[u] for u in t_units if u in ord_idx), default=None)
         lag_units = (t_idx - f_idx) if (f_idx is not None and t_idx is not None) else None
 
-        # Compute timecode lag when timed
+        # Compute timecode lag when timed; under a custom reordered schedule, original broadcast
+        # timestamps do not reflect schedule elapsed time, so lag_s is None and broadcast_lag_s is kept separately.
         f_t = max(((units_by_id[u].get("timecode") or {}).get("t_start") for u in f_units if u in units_by_id and (units_by_id[u].get("timecode") or {}).get("t_start") is not None), default=None)
         t_t = max(((units_by_id[u].get("timecode") or {}).get("t_start") for u in t_units if u in units_by_id and (units_by_id[u].get("timecode") or {}).get("t_start") is not None), default=None)
         if f_t is None and xl.get("from_scene") in scenes_by_id:
             f_t = scenes_by_id[xl["from_scene"]].get("t_start")
         if t_t is None and xl.get("to_scene") in scenes_by_id:
             t_t = scenes_by_id[xl["to_scene"]].get("t_start")
-        lag_s = round(t_t - f_t, 2) if (f_t is not None and t_t is not None) else None
+        raw_lag_s = round(t_t - f_t, 2) if (f_t is not None and t_t is not None) else None
+        lag_s = None if is_custom_order else raw_lag_s
         if lag_s is not None:
             lags_s.append(lag_s)
 
@@ -273,7 +278,7 @@ def _evaluate_cross_links(
                 else:
                     missing.append(x)
 
-        rows.append({
+        row: dict[str, Any] = {
             "id": xl["id"],
             "kind": kind,
             "from_scene": xl.get("from_scene"),
@@ -288,7 +293,10 @@ def _evaluate_cross_links(
             "u_refs": u_refs,
             "u_reached_at_target": reached,
             "u_missing_at_target": missing,
-        })
+        }
+        if is_custom_order and raw_lag_s is not None:
+            row["broadcast_lag_s"] = raw_lag_s
+        rows.append(row)
 
     lags_sorted = sorted(lags_s)
     return {
@@ -302,6 +310,42 @@ def _evaluate_cross_links(
     }
 
 
+def _compute_reveals(
+    timeline_states: list[disclose.State],
+    case: Case,
+    order_ids: list[str],
+    is_custom_order: bool,
+) -> list[dict[str, Any]]:
+    """Compute reveal rows from a timeline, keeping retro lag non-negative on custom schedules."""
+    order_pos = {uid: i for i, uid in enumerate(order_ids)}
+    rv_rows = []
+    for a_st, b_st in zip(timeline_states, timeline_states[1:]):
+        ex = {c: r for c, r in b_st.explained.items() if c not in a_st.explained}
+        if is_custom_order:
+            b_idx = order_pos.get(b_st.unit, int(b_st.pos))
+            retro = {
+                c: b_idx - order_pos[b_st.first[c]]
+                for c in ex
+                if b_st.first[c] != b_st.unit and b_st.first[c] in order_pos
+            }
+        else:
+            retro = {
+                c: b_st.pos - case.position(b_st.first[c])
+                for c in ex
+                if b_st.first[c] != b_st.unit
+            }
+        ans = [q for q, v in b_st.answers.items() if v == "licensed" and a_st.answers[q] != "licensed"]
+        lost = [q for q, v in b_st.answers.items() if v in ("misled", "conflicted") and a_st.answers[q] not in ("misled", "conflicted")]
+        gone = [v for v in a_st.live if v not in b_st.live]
+        if ex or ans or lost or gone or b_st.new:
+            rv_rows.append({
+                "unit": b_st.unit, "pos": b_st.pos, "disclosed": sorted(b_st.new),
+                "answers": ans, "misled": lost, "explained": sorted(ex), "retro": retro,
+                "excluded": gone, "per_element": round((len(ans) + len(ex)) / max(len(b_st.new), 1), 2),
+            })
+    return rv_rows
+
+
 def evaluate_objectives(
     project: dict[str, Any],
     *,
@@ -309,24 +353,50 @@ def evaluate_objectives(
     final_strict: disclose.State | None,
     reveals_list: list[dict[str, Any]],
     audit_rows: list[dict[str, Any]],
+    reveals_strict: list[dict[str, Any]] | None = None,
+    strict_map_keys: set[str] | None = None,
+    evaluated_audience_id: str | None = None,
+    audience_resolver: Any | None = None,
 ) -> list[dict[str, Any]]:
     """Deterministically evaluate every authorial objective declared in `objectives.authorial`."""
     out = []
-    retro_by_claim: dict[str, float] = {}
-    for rv in reveals_list:
-        for c, lag in (rv.get("retro") or {}).items():
-            retro_by_claim[c] = max(retro_by_claim.get(c, 0.0), lag)
+
+    def _retro_index(rv_list: list[dict[str, Any]]) -> dict[str, float]:
+        idx: dict[str, float] = {}
+        for rv in rv_list:
+            for c, lag in (rv.get("retro") or {}).items():
+                idx[c] = max(idx.get(c, 0.0), lag)
+        return idx
+
+    default_retro_char = _retro_index(reveals_list)
+    default_retro_strict = _retro_index(reveals_strict if reveals_strict is not None else reveals_list)
 
     for obj in (project.get("objectives") or {}).get("authorial", []):
         kind = obj["kind"]
         mode = obj.get("mode", "charitable")
-        st = final_strict if mode == "strict" else final_charitable
+        obj_aud = obj.get("audience_ref")
+        target_aud = obj_aud or evaluated_audience_id
+
+        st_char = final_charitable
+        st_strict = final_strict
+        retro_char = default_retro_char
+        retro_strict = default_retro_strict
+        if obj_aud and evaluated_audience_id and obj_aud != evaluated_audience_id and audience_resolver is not None:
+            resolved = audience_resolver(obj_aud)
+            if resolved is not None:
+                st_char, st_strict, rv_c, rv_s = resolved
+                retro_char = _retro_index(rv_c)
+                retro_strict = _retro_index(rv_s)
+
+        st = st_strict if mode == "strict" else st_char
+        retro_by_claim = retro_strict if mode == "strict" else retro_char
         tg = obj.get("targets") or {}
         if st is None:
             out.append({
                 "id": obj["id"],
                 "kind": kind,
                 "mode": mode,
+                "audience_id": target_aud,
                 "priority": obj.get("priority", "required"),
                 "satisfied": False,
                 "reasons": ["rendering has no evaluated domain/correspondence state"],
@@ -335,6 +405,8 @@ def evaluate_objectives(
 
         reasons: list[str] = []
         if kind in ("answer_question", "preserve_capability"):
+            if not any(tg.get(k) for k in ("questions", "claims", "relations", "rivals", "forbid")):
+                reasons.append("objective declares no targets")
             for qid in tg.get("questions", []):
                 ans = st.answers.get(qid)
                 if ans != "licensed":
@@ -352,6 +424,8 @@ def evaluate_objectives(
                 if fid in st.apparent or fid in st.rels:
                     reasons.append(f"forbidden element {fid} is disclosed or apparent")
         elif kind == "explain_known":
+            if not (tg.get("claims") or tg.get("relations")):
+                reasons.append("objective declares no targets")
             for cid in tg.get("claims", []):
                 if cid not in st.explained:
                     reasons.append(f"claim {cid} has no accessible explanatory relation")
@@ -359,10 +433,14 @@ def evaluate_objectives(
                 if rid not in st.rels:
                     reasons.append(f"explanatory relation {rid} is not disclosed")
         elif kind == "distinguish_rivals":
+            if not tg.get("rivals"):
+                reasons.append("objective declares no targets")
             for vid in tg.get("rivals", []):
                 if vid in st.live:
                     reasons.append(f"rival {vid} is not excluded")
         elif kind == "delayed_reveal":
+            if not tg.get("claims"):
+                reasons.append("objective declares no targets")
             min_lag = obj.get("min_retro_lag") or 0.0
             for cid in tg.get("claims", []):
                 if cid not in retro_by_claim:
@@ -372,6 +450,8 @@ def evaluate_objectives(
         elif kind == "qualify_scope":
             target_rels = set(tg.get("relations", []))
             for row in audit_rows:
+                if mode == "strict" and strict_map_keys is not None and row.get("edge") not in strict_map_keys:
+                    continue
                 if row.get("overstated") and (not target_rels or set(row.get("u", [])) & target_rels):
                     reasons.append(f"edge {row['edge']} overstates qualified relation(s) {row['u']}")
         elif kind == "avoid_misleading":
@@ -382,7 +462,12 @@ def evaluate_objectives(
                 if fid in st.apparent or fid in st.rels:
                     reasons.append(f"misleading element {fid} became apparent/disclosed")
             for row in audit_rows:
-                if row.get("presented") and row.get("verdict") in ("mistyped", "unsupported", "contradicted"):
+                is_presented = (
+                    (row.get("edge") in strict_map_keys)
+                    if (mode == "strict" and strict_map_keys is not None)
+                    else bool(row.get("presented"))
+                )
+                if is_presented and row.get("verdict") in ("mistyped", "unsupported", "contradicted"):
                     if not tg.get("forbid") or set(row.get("u", [])) & set(tg["forbid"]):
                         reasons.append(f"edge {row['edge']} has counterfeit verdict {row['verdict']} ({row['u']})")
 
@@ -390,6 +475,7 @@ def evaluate_objectives(
             "id": obj["id"],
             "kind": kind,
             "mode": mode,
+            "audience_id": target_aud,
             "priority": obj.get("priority", "required"),
             "satisfied": not reasons,
             "reasons": sorted(reasons),
@@ -425,42 +511,60 @@ class ClosureSemantics:
         rend = get_rendering(project, rendering_id)
         aud = get_audience(project, audience_id, rend)
         case = to_case(project, rend["id"], annotator=annotator, audience_id=aud["id"], schedule=schedule)
+        order_ids, is_custom_order = resolve_schedule(rend, schedule)
+        order_arg = order_ids if is_custom_order else None
 
-        disc_cfg = rend.get("disclosure") or {}
-        if schedule and schedule != "order":
-            order_ids = list((disc_cfg.get("custom_schedules") or {})[schedule])
-        else:
-            order_ids = list(disc_cfg.get("order") or [u["id"] for u in rend.get("units", [])])
+        # Surface measures: for per_scene partial discourse, normalize eRST rates by annotated EDUs
+        raw_surface = measures.surface(case)
+        total_edus = len(case.edus)
+        d_primary = (rend.get("discourse") or {}).get("primary")
+        if d_primary and case.D:
+            if d_primary.get("scope", "rendering") == "per_scene":
+                ann_scenes = {r.get("scene_id") for r in d_primary.get("relations", []) if r.get("scene_id")}
+                units_by_id = {u["id"]: u for u in rend.get("units", [])}
+                ann_edus = sum(
+                    1
+                    for s in rend.get("scenes", [])
+                    if s["id"] in ann_scenes
+                    for uid in s.get("unit_ids", [])
+                    if uid in units_by_id and units_by_id[uid].get("kind", "edu") == "edu"
+                )
+            else:
+                ann_edus = total_edus
+            raw_surface["annotated_discourse_edus"] = ann_edus
+            raw_surface["discourse_coverage_ratio"] = ann_edus / max(total_edus, 1)
+            if ann_edus > 0 and ann_edus != total_edus:
+                E = disclose.edges(case)
+                raw_surface["inferential_per_edu"] = sum(e["rel"] in I.INFERENTIAL for e in E.values()) / ann_edus
+                raw_surface["signals_per_edu"] = len(case.D.get("signals", [])) / ann_edus
+                raw_surface["dm_annotated_per_edu"] = sum(
+                    s["type"] in ("dm", "orphan") for s in case.D.get("signals", [])
+                ) / ann_edus
 
         derived: dict[str, Any] = {
-            "surface": {k: round(v, 3) for k, v in measures.surface(case).items()},
+            "surface": {k: (v if isinstance(v, int) else round(v, 3)) for k, v in raw_surface.items()},
         }
 
         T_char: list[disclose.State] | None = None
         T_strict: list[disclose.State] | None = None
         audit_rows: list[dict[str, Any]] = []
         rv_rows: list[dict[str, Any]] = []
+        rv_rows_strict: list[dict[str, Any]] = []
+        strict_map_keys: set[str] | None = None
 
         if case.U and case.M:
-            T_char = disclose.timeline(case, threshold, acts=I.DISCLOSING)
-            T_strict = disclose.timeline(case, threshold, acts=I.STRICT)
+            T_char = disclose.timeline(case, threshold, order=order_arg, acts=I.DISCLOSING)
+            T_strict = disclose.timeline(case, threshold, order=order_arg, acts=I.STRICT)
             s0, s_end = T_char[0], T_char[-1]
             audit_rows = disclose.audit(case)
+            strict_map_keys = {
+                m.get("edge") or "+".join(m.get("at", []))
+                for m in case.M["map"]
+                if m["act"] in I.STRICT
+            }
 
-            # Compute reveals directly from T_char (same formula as measures.reveals)
-            rv_rows = []
-            for a_st, b_st in zip(T_char, T_char[1:]):
-                ex = {c: r for c, r in b_st.explained.items() if c not in a_st.explained}
-                retro = {c: b_st.pos - case.position(b_st.first[c]) for c in ex if b_st.first[c] != b_st.unit}
-                ans = [q for q, v in b_st.answers.items() if v == "licensed" and a_st.answers[q] != "licensed"]
-                lost = [q for q, v in b_st.answers.items() if v in ("misled", "conflicted") and a_st.answers[q] not in ("misled", "conflicted")]
-                gone = [v for v in a_st.live if v not in b_st.live]
-                if ex or ans or lost or gone or b_st.new:
-                    rv_rows.append({
-                        "unit": b_st.unit, "pos": b_st.pos, "disclosed": sorted(b_st.new),
-                        "answers": ans, "misled": lost, "explained": sorted(ex), "retro": retro,
-                        "excluded": gone, "per_element": round((len(ans) + len(ex)) / max(len(b_st.new), 1), 2),
-                    })
+            rv_rows = _compute_reveals(T_char, case, order_ids, is_custom_order)
+            rv_rows_strict = _compute_reveals(T_strict, case, order_ids, is_custom_order)
 
             # Compute leverage via exact final-state evaluation (identical to measures.leverage, O(U) instead of O(U*N))
             full_gain = measures.gain(s0, s_end)
@@ -479,7 +583,14 @@ class ClosureSemantics:
                 lost.discard(f"why:{x}")
                 lev[x] = sorted(lost)
 
-            br = measures.bridges(case, threshold)
+            # Keep charitable bridges aligned with answers_charitable even when disclosure.policy == "strict"
+            orig_acts = case.acts
+            try:
+                case.acts = I.DISCLOSING
+                br = measures.bridges(case, threshold)
+            finally:
+                case.acts = orig_acts
+
             rows_presented = [r for r in audit_rows if r["presented"]]
             v_counts = {k: sum(r["verdict"] == k for r in rows_presented) for k in [*I.VERDICTS, "unmapped"]}
             claims_presented = sum(v_counts[k] for k in measures.LINKS)
@@ -546,14 +657,38 @@ class ClosureSemantics:
             if not audit_rows:
                 audit_rows = all_scene_audit
 
+        aud_cache: dict[str, tuple[disclose.State, disclose.State, list[dict[str, Any]], list[dict[str, Any]]] | None] = {}
+
+        def _resolve_audience(other_aud_id: str):
+            if other_aud_id in aud_cache:
+                return aud_cache[other_aud_id]
+            if not (case.U and case.M):
+                aud_cache[other_aud_id] = None
+                return None
+            other_case = to_case(project, rend["id"], annotator=annotator, audience_id=other_aud_id, schedule=schedule)
+            tc = disclose.timeline(other_case, threshold, order=order_arg, acts=I.DISCLOSING)
+            ts = disclose.timeline(other_case, threshold, order=order_arg, acts=I.STRICT)
+            res = (
+                tc[-1],
+                ts[-1],
+                _compute_reveals(tc, other_case, order_ids, is_custom_order),
+                _compute_reveals(ts, other_case, order_ids, is_custom_order),
+            )
+            aud_cache[other_aud_id] = res
+            return res
+
         derived["objectives"] = evaluate_objectives(
             project,
             final_charitable=T_char[-1] if T_char else None,
             final_strict=T_strict[-1] if T_strict else None,
             reveals_list=rv_rows,
             audit_rows=audit_rows,
+            reveals_strict=rv_rows_strict,
+            strict_map_keys=strict_map_keys,
+            evaluated_audience_id=aud["id"],
+            audience_resolver=_resolve_audience,
         )
-        derived["cross_scene"] = _evaluate_cross_links(rend, T_char, order_ids)
+        derived["cross_scene"] = _evaluate_cross_links(rend, T_char, order_ids, is_custom_order=is_custom_order)
 
         return _make_receipt(
             project,
@@ -596,8 +731,16 @@ class ScopedWitnessSemantics:
         if budget < 0:
             raise CaseError("negative reasoning budget")
         strict = bool(opts.get("strict", False))
-        assume = opts.get("assume", ())
-        withhold = set(opts.get("withhold", ()))
+        raw_assume = opts.get("assume", ())
+        if raw_assume == "all":
+            assume: Any = "all"
+        elif isinstance(raw_assume, str):
+            assume = [raw_assume]
+        else:
+            assume = list(raw_assume)
+        raw_withhold = opts.get("withhold", ())
+        withhold = {raw_withhold} if isinstance(raw_withhold, str) else set(raw_withhold)
+        include_trace = bool(opts.get("include_trace", True))
         annotator = opts.get("annotator")
 
         rend = get_rendering(project, rendering_id)
@@ -642,11 +785,12 @@ class ScopedWitnessSemantics:
                     denied[rid] = "unavailable certificate: " + ", ".join(bad_deps)
 
         acts = I.STRICT if strict else I.DISCLOSING
-        order_ids = [u["id"] for u in case.units]
+        order_ids, is_custom_order = resolve_schedule(rend, schedule)
+        order_arg = order_ids if is_custom_order else None
         at: dict[str, list[str]] = {}
         for m in case.M["map"]:
             if m["act"] in acts:
-                anc = disclose.anchor(case, m, order_ids)
+                anc = disclose.anchor(case, m, order_arg)
                 if anc is not None:
                     at.setdefault(anc, []).extend(m.get("u", []))
 
@@ -671,7 +815,8 @@ class ScopedWitnessSemantics:
 
         frames = [("prior", -1, [*aud.get("claims", []), *aud.get("relations", [])])]
         for idx, uid in enumerate(order_ids):
-            frames.append((uid, case.position(uid), at.get(uid, [])))
+            pos = idx if is_custom_order else case.position(uid)
+            frames.append((uid, pos, at.get(uid, [])))
 
         given: set[str] = set()
         offered: set[str] = set()
@@ -725,7 +870,7 @@ class ScopedWitnessSemantics:
             prev_witnesses = set(wits)
 
         final = trace[-1]
-        derived = {
+        derived: dict[str, Any] = {
             "budget": budget,
             "strict": strict,
             "assumed": sorted(assumed),
@@ -738,15 +883,23 @@ class ScopedWitnessSemantics:
             "accessible_witnesses": final["witnesses"],
             "how_true_enrichments": how_true_events,
             "blocked_summary": {k: v for row in trace for k, v in row["blocked"].items()},
-            "trace": trace,
+            "trace_length": len(trace),
         }
+        if include_trace:
+            derived["trace"] = trace
         return _make_receipt(
             project,
             rend,
             semantics=self,
             audience_id=aud["id"],
             schedule=schedule,
-            options={"budget": budget, "strict": strict, "assume": sorted(assumed), "withhold": sorted(withhold)},
+            options={
+                "budget": budget,
+                "strict": strict,
+                "assume": sorted(assumed),
+                "withhold": sorted(withhold),
+                "include_trace": include_trace,
+            },
             derived_quantities=derived,
         )
 
@@ -771,24 +924,16 @@ def evaluate_rendering(
     return sem.evaluate(project, rendering_id, audience_id=audience_id, schedule=schedule, options=options)
 
 
-def compare_renderings(
+def _diff_from_evals(
     project: dict[str, Any],
+    eval_a: dict[str, Any],
+    eval_b: dict[str, Any],
     rendering_a: str,
     rendering_b: str,
     *,
-    semantics_id: str = "closure.v1",
-    audience_id: str | None = None,
     schedule_a: str | None = None,
     schedule_b: str | None = None,
-    options: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Deterministically compare two renderings (or two schedules of one rendering) with zero LLM calls."""
-    eval_a = evaluate_rendering(
-        project, rendering_a, semantics_id=semantics_id, audience_id=audience_id, schedule=schedule_a, options=options
-    )
-    eval_b = evaluate_rendering(
-        project, rendering_b, semantics_id=semantics_id, audience_id=audience_id, schedule=schedule_b, options=options
-    )
     da, db = eval_a["derived_quantities"], eval_b["derived_quantities"]
 
     ans_a = da.get("answers_charitable") or da.get("answers") or {}
@@ -815,13 +960,19 @@ def compare_renderings(
         if k in link_a or k in link_b
     }
 
-    # Authorial objectives & preserve_capability check
+    # Authorial objectives & preserve_capability check (distinguish regression from pre-existing failure)
     obj_a = {o["id"]: o for o in da.get("objectives", [])}
     obj_b = {o["id"]: o for o in db.get("objectives", [])}
     objective_diff = {
         "newly_satisfied": sorted(oid for oid in obj_b if obj_b[oid]["satisfied"] and not obj_a.get(oid, {}).get("satisfied")),
         "regressed": sorted(oid for oid in obj_b if not obj_b[oid]["satisfied"] and obj_a.get(oid, {}).get("satisfied")),
-        "preserved_capability_broken": sorted(
+        "preserved_capability_regressed": sorted(
+            oid for oid in obj_b
+            if obj_b[oid]["kind"] == "preserve_capability"
+            and obj_a.get(oid, {}).get("satisfied")
+            and not obj_b[oid]["satisfied"]
+        ),
+        "preserved_capability_unsatisfied": sorted(
             oid for oid in obj_b
             if obj_b[oid]["kind"] == "preserve_capability" and not obj_b[oid]["satisfied"]
         ),
@@ -894,6 +1045,29 @@ def compare_renderings(
     }
 
 
+def compare_renderings(
+    project: dict[str, Any],
+    rendering_a: str,
+    rendering_b: str,
+    *,
+    semantics_id: str = "closure.v1",
+    audience_id: str | None = None,
+    schedule_a: str | None = None,
+    schedule_b: str | None = None,
+    options: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Deterministically compare two renderings (or two schedules of one rendering) with zero LLM calls."""
+    eval_a = evaluate_rendering(
+        project, rendering_a, semantics_id=semantics_id, audience_id=audience_id, schedule=schedule_a, options=options
+    )
+    eval_b = evaluate_rendering(
+        project, rendering_b, semantics_id=semantics_id, audience_id=audience_id, schedule=schedule_b, options=options
+    )
+    return _diff_from_evals(
+        project, eval_a, eval_b, rendering_a, rendering_b, schedule_a=schedule_a, schedule_b=schedule_b
+    )
+
+
 def compare_sequence(
     project: dict[str, Any],
     rendering_ids: list[str] | None = None,
@@ -911,7 +1085,7 @@ def compare_sequence(
         for rid in rids
     }
     steps = [
-        compare_renderings(project, a, b, semantics_id=semantics_id, audience_id=audience_id, options=options)
+        _diff_from_evals(project, evals[a], evals[b], a, b)
         for a, b in zip(rids, rids[1:])
     ]
     rows = []
