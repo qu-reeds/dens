@@ -1,0 +1,19 @@
+{
+ "id": "tutorial-reader",
+ "description": "A Python programmer who has read the tutorial down to this section and remembers it: the two months, the two mistakes and their counts, the three steps, and that wend works from paths alone.",
+ "claims": ["p_two", "p_mix", "p_replace", "p_fixed", "p_pub", "p_blank", "p_dir", "p_loop", "p_descr", "p_unsaid", "p_stray"],
+ "relations": [],
+ "where": {
+  "p_two": "lines 16-20, 127",
+  "p_mix": "14-17, 22-30",
+  "p_replace": "54-57",
+  "p_fixed": "211-218",
+  "p_pub": "154, 173",
+  "p_blank": "208-209",
+  "p_dir": "35, 197, 206",
+  "p_loop": "49-52",
+  "p_descr": "11-12, 98-101",
+  "p_unsaid": "98-101; made explicit in lines 236-237",
+  "p_stray": "40-58, and the nine trips"
+ }
+}

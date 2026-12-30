@@ -110,9 +110,11 @@ jobs:
         run: |
           export DENS_REPLAY="$PWD/formal/.lake/build/bin/replay"
           export DENS_WREPLAY="$PWD/formal/.lake/build/bin/wreplay"
+          export DENS_FOCUS_REPLAY="$PWD/formal/.lake/build/bin/focus-replay"
           test -x "$DENS_REPLAY"
           test -x "$DENS_WREPLAY"
-          $PYTEST -q -rs tests/test_effects.py tests/test_witness.py
+          test -x "$DENS_FOCUS_REPLAY"
+          $PYTEST -q -rs tests/test_effects.py tests/test_witness.py tests/test_focus.py
       - name: Regenerate the generated files and compare
         env:
           PYTHONPATH: src

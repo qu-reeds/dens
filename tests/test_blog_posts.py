@@ -81,3 +81,34 @@ def test_brackets_and_curly_quotes_pass(tmp_path, monkeypatch):
 )
 def test_drift_is_reported(tmp_path, monkeypatch, change, expected):
     assert any(expected in p for p in problems(tmp_path, monkeypatch, **change))
+
+
+def prose_check():
+    spec = importlib.util.spec_from_file_location("check_prose", ROOT / "docs/scripts/check_prose.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.mark.parametrize("body", [
+    "Inline $c_same$ and $$c_same$$ maths.",
+    "~~~\nc_same\n~~~",
+    "````\n```\nc_same\n```\n````",
+    "<!-- c_same -->",
+    'A <a href="../cases/#c_same">claim</a> and a [link][1].\n\n[1]: https://example.org/#c_same',
+    "The `c_str` method.",
+])
+def test_ids_outside_prose_pass(body):
+    assert prose_check().shorthand(f"{body}\n\n{body}\n\n" + "word " * 100)[0] == []
+
+
+@pytest.mark.parametrize("body", ["So c_same holds.", "So `p_mix` holds.", "After ~~~ x, p_mix holds."])
+def test_case_ids_in_prose_fail(body):
+    assert "case IDs" in prose_check().shorthand(body + " word" * 100)[0][0]
+
+
+def test_dek_entities_and_et_al_are_not_breaks():
+    dek = ("A passage by Mann et al. Thompson read can state every fact and still omit the &ldquo;so&rdquo; "
+           "that would connect them for an attentive reader.")
+    ok, why = prose_check().dek_check(prose_check().prose_blocks(dek + "\n{: .post-dek }")[0])
+    assert ok, why

@@ -17,6 +17,7 @@ docs-build: docs-annotations
 docs-check: docs-build
    uv run --no-project -p 3.13 python docs/scripts/check_site.py
    uv run --no-project -p 3.13 python docs/scripts/check_render.py
+   uv run --no-project -p 3.13 python docs/scripts/check_prose.py
    uv run --no-project -p 3.13 python docs/scripts/check_annotations.py
    uv run --no-project -p 3.13 python docs/scripts/check_example.py
 

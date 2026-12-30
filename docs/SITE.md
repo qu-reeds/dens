@@ -21,6 +21,7 @@ uv run --no-project -p 3.13 python docs/scripts/build_annotations.py
 uv run --no-project -p 3.13 --with-requirements docs/requirements.txt zensical build --clean --strict
 uv run --no-project -p 3.13 python docs/scripts/check_site.py
 uv run --no-project -p 3.13 python docs/scripts/check_render.py
+uv run --no-project -p 3.13 python docs/scripts/check_prose.py
 uv run --no-project -p 3.13 python docs/scripts/check_annotations.py
 uv run --no-project -p 3.13 python docs/scripts/check_example.py
 ```
@@ -41,12 +42,14 @@ The builder reads only `cases/`, even when `DENS_CORPUS` is set. A case is prote
 
 The [blog](site/blog/index.md) holds finished essays for a general reader. The [journal](../journal/README.md) holds dated research records, including conjectures, negative results and competing interpretations. A journal entry never becomes a post by being copied. An essay makes its own argument and links to the records it rests on. Later evidence goes in a new journal entry, and the essay is corrected to match.
 
+The writing itself has skills in [.claude/skills](../.claude/skills). [compose-with-dens](../.claude/skills/compose-with-dens/SKILL.md) builds an essay's argument from its sources. [write-blog-post](../.claude/skills/write-blog-post/SKILL.md) covers the text and figures, [register](../.claude/skills/register/SKILL.md) the voice, [link-and-gloss](../.claude/skills/link-and-gloss/SKILL.md) the links and asides, and [publish-page](../.claude/skills/publish-page/SKILL.md) the last checks.
+
 To add a post:
 
-1. Copy [blog-template.md](blog-template.md) to `docs/site/blog/YYYY-MM-DD-slug.md`, using the publication date, and replace every `[[placeholder]]`. The dek is one or two sentences on a single line and is repeated as the description. Titles and deks are plain text without Markdown. Use curly quotation marks in them, because a straight `"` ends the front-matter value.
+1. Copy [blog-template.md](blog-template.md) to `docs/site/blog/YYYY-MM-DD-slug.md`, using the publication date, and replace every `[[placeholder]]`. The dek is one sentence of 16 to 28 words on a single line and is repeated as the description. Titles and deks are plain text without Markdown. Use curly quotation marks in them, because a straight `"` ends the front-matter value.
 2. Add its card at the top of the list in `docs/site/blog/index.md`, on one line in the form below. Remove the `post-none` line when adding the first post.
 3. List it under `Blog` in both `project.nav` (newest first) and `project.plugins.llmstxt.sections` of [zensical.toml](../zensical.toml).
-4. Run `just docs-check`, which checks the dates, titles, deks, order and record links against each other. Commit, then run `just docs-look`, which looks only at committed changes.
+4. Run `just docs-check`, which checks the dates, titles, deks, order and record links against each other, and the dek's form and the body's shorthand ([check_prose.py](scripts/check_prose.py)). Commit, then run `just docs-look`, which looks only at committed changes.
 
 ```html
 <a class="post-card" href="YYYY-MM-DD-slug.md"><time class="post-card-date" datetime="YYYY-MM-DD">D Month YYYY</time><span class="post-card-title">Title</span><span class="post-card-dek">Dek</span></a>
@@ -79,4 +82,4 @@ Relevant pull requests build under `/dens/pr-preview/pr-N/`. Asset URLs carry th
 
 ## Provenance
 
-Adapted from [lmmx/upigz at c743835](https://github.com/lmmx/upigz/tree/c743835), particularly its Zensical configuration, header and mobile layout, theme palettes, Open Graph override, just recipes, site checks, browser inspection, blog header and index cards, and branch deployment. The rule that each post repeats its title and dek on its card comes from [lmmx/mibz2](https://github.com/lmmx/mibz2)'s site check. See the [MIT notice](UPIGZ-LICENSE). The dens mark, comparison and guides are specific to this instrument. DM Sans, IBM Plex Mono and Newsreader ship locally with their [font licences](site/assets/fonts/).
+Adapted from [lmmx/upigz at c743835](https://github.com/lmmx/upigz/tree/c743835), particularly its Zensical configuration, header and mobile layout, theme palettes, Open Graph override, just recipes, site checks, browser inspection, blog header and index cards, and branch deployment. The rule that each post repeats its title and dek on its card comes from [lmmx/mibz2 at b3edc8b8](https://github.com/lmmx/mibz2/tree/b3edc8b8)'s site check. So do the writing skills, the prose and link checks, the figure classes and stepper, and the glosses, under the same author's MIT licence. The fleurons are EB Garamond's. See the [MIT notice](UPIGZ-LICENSE). The dens mark, comparison and guides are specific to this instrument. DM Sans, IBM Plex Mono and Newsreader ship locally with their [font licences](site/assets/fonts/).

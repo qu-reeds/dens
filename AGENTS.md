@@ -13,4 +13,5 @@ was annotated or proved. [CONTRIBUTING.md](CONTRIBUTING.md) has the procedures. 
 - **Keep three things apart:** what the discourse presents, what is so, and what a reader can reach.
 - **Keep competing work.** Don't merge, rewrite or tidy away another line of research, its checkpoints or its negative results.
 - **Freeze before data.** A confirmatory experiment's contract is committed alone, before anything it judges exists.
+- **Writing an essay for the blog:** start with `.claude/skills/compose-with-dens/SKILL.md`, then `.claude/skills/write-blog-post/SKILL.md`.
 - **Before every push:** `python3 .github/attribution/check.py range origin/master..HEAD`

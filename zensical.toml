@@ -7,7 +7,11 @@ extra_css = [
   "assets/stylesheets/blog.css?v=dev",
   "assets/stylesheets/annotations.css?v=dev",
 ]
-extra_javascript = ["assets/javascripts/accessibility.js?v=dev", "assets/javascripts/annotations.js?v=dev"]
+extra_javascript = [
+  "assets/javascripts/accessibility.js?v=dev",
+  "assets/javascripts/annotations.js?v=dev",
+  "assets/javascripts/blog.js?v=dev",
+]
 nav = [
   { "Home" = "index.md" },
   { "Get started" = "getting-started/index.md" },
@@ -42,6 +46,9 @@ site_url = "https://qu-reeds.github.io/dens/"
 [project.markdown_extensions.tables]
 [project.markdown_extensions.toc]
 permalink = true
+# $…$ inline and $$…$$ displayed, set by KaTeX (assets/javascripts/blog.js)
+[project.markdown_extensions.pymdownx.arithmatex]
+generic = true
 [project.markdown_extensions.pymdownx.details]
 [project.markdown_extensions.pymdownx.highlight]
 pygments_lang_class = true
