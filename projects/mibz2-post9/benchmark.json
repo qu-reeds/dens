@@ -1,0 +1,14 @@
+{
+  "pipeline_v062": {
+    "discourse_agreement_fine_f1": 1.0,
+    "machine_candidate_dms": 1,
+    "map_agreement_kappa": 0.696,
+    "matches_migrated_analysis": true,
+    "stages_persisted": 16
+  },
+  "project_bytes": 436686,
+  "project_digest": "8627eb27c1ffcae056104611d671d5877c44f161521b8befe4b86bd78b250675",
+  "project_id": "mibz2-post9",
+  "renderings": 9,
+  "total_units": 53
+}

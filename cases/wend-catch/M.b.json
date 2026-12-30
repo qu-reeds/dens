@@ -54,4 +54,20 @@
   "c_miss (m35), implies. The other choice is omits if the audience is only its list of claims, since 'can hold' does not give 'would be missing' and the text names no consequence."
  ],
  "against": "The measures will probably say this section explains well: nearly every why-question is reached. The opposite case is that the reasons it states outright are nearly all in the second half. In the first half the reasons for 'sometimes', 'never' and 'every possible month' are never said. e12, e14 and e15 read out results, and the material for the reasons is spent earlier, as an explanation of what Same and Differ mean. The fact everything hangs on, that the fixed-name path has the pickup month in it and nothing about the input file, is not repeated anywhere here. A reader who has lost it can follow every sentence and learn only that the tool said so, which is the opposite of understanding the check. Remove the implies entries and q_same, q_never, q_pickup, q_march and q_miss all go; q_all is open in either reading. The second half also undercuts itself. e27-e28 say February's file can write to January 'while March's writes to February', which suggests that wend knows where March's trips go, just before March's file is listed as needed for January. And under a heading about catching the early join, wend does not catch it: the reader types the loop out by hand and filters a list, and the text never says what the mistake would cost."
-}}
+},
+ "graph": {
+  "file": "D.json",
+  "sha256": "cada308266cb1569c97d81c7ae062406a84706596ec07961750c87344025b0f4",
+  "edges": {
+   "r25": {"rel": "purpose-goal", "nucleus": [31, 31], "satellite": [32, 32]},
+   "r26": {"rel": "causal-result", "nucleus": [29, 30], "satellite": [31, 32]},
+   "r3": {"rel": "causal-cause", "nucleus": [9, 9], "satellite": [8, 8]},
+   "r31": {"rel": "causal-cause", "nucleus": [37, 37], "satellite": [35, 36]},
+   "r32": {"rel": "explanation-evidence", "nucleus": [34, 34], "satellite": [35, 37]},
+   "r34": {"rel": "contingency-condition", "nucleus": [39, 39], "satellite": [40, 40]},
+   "r37": {"rel": "explanation-motivation", "nucleus": [41, 43], "satellite": [39, 40]},
+   "r4": {"rel": "explanation-evidence", "nucleus": [10, 10], "satellite": [11, 11]},
+   "r9": {"rel": "causal-result", "nucleus": [12, 12], "satellite": [13, 13]}
+  }
+ }
+}

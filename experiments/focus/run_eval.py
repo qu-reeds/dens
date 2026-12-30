@@ -37,6 +37,9 @@ def load_case_with_annotator(path: Path, annotator: str | None = None) -> Case:
         m_file = path / f"M.{annotator}.json"
         if m_file.exists():
             c.M = read(m_file)
+            # The recorded annotator B arm for the original reads M.b with D.b, though M.b was written against D. Dropping the
+            # record keeps that result reproducible (journal/2026-12-30-graph-binding.md). Don't copy this into new work.
+            c.M.pop("graph", None)
     return c
 
 

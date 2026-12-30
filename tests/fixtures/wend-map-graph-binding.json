@@ -1,5 +1,5 @@
 {
-  "about": "A map M points at discourse edges by local id. This records which graph each committed Wend map was written against, and one pairing that must be refused. See docs/ARTIFACT-HANDOFF.md.",
+  "about": "A map M points at discourse edges by local id. This records which graph each committed Wend map was written against, and pairings that must be refused. See docs/ARTIFACT-HANDOFF.md.",
   "case": "cases/wend-catch",
   "digest": "sha256 of the graph file as JSON with sorted keys, separators , and :, and non-ASCII characters unescaped, in UTF-8",
   "graphs": {
@@ -14,11 +14,11 @@
     },
     {
       "map": "M.a",
-      "graph": "D.a"
+      "graph": "D"
     },
     {
       "map": "M.b",
-      "graph": "D.b"
+      "graph": "D"
     }
   ],
   "reject": [
@@ -35,6 +35,44 @@
         "u": [
           "R_needs"
         ],
+        "written_against": {
+          "rel": "explanation-evidence",
+          "nucleus": [
+            34,
+            34
+          ],
+          "satellite": [
+            35,
+            37
+          ]
+        },
+        "would_resolve_to": {
+          "rel": "purpose-goal",
+          "nucleus": [
+            31,
+            31
+          ],
+          "satellite": [
+            32,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "map": "M.b",
+      "graph": "D.b",
+      "why": "an annotator's own map was written against D and not their own graph: the runbook's map and review packets show D.json, and this entry's note describes D's edge",
+      "edge_references": 9,
+      "resolving": 9,
+      "same_edge": 0,
+      "witness": {
+        "entry": "m28",
+        "edge": "r32",
+        "u": [
+          "R_needs"
+        ],
+        "note": "e35-e37 are given as the reason for e34",
         "written_against": {
           "rel": "explanation-evidence",
           "nucleus": [

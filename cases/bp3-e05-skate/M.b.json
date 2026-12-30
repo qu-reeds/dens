@@ -174,5 +174,15 @@
    "Also close: m18/m23, T_warm as 'implies' and not 'states'. The 'because' in e40 is nearly enough, but it links the volcano to time and not to warm water. In the strict reading this alone loses q_heat."
   ],
   "against": "[quotes the text; see the private copy]"
+ },
+ "graph": {
+  "file": "D.json",
+  "sha256": "539553ef252dbc0cf9c35304627ad3da35783cbac535c936c9b68ff17cd51477",
+  "edges": {
+   "r14": {"rel": "purpose-attribute", "nucleus": [19, 19], "satellite": [20, 20]},
+   "r33": {"rel": "contingency-condition", "nucleus": [39, 39], "satellite": [38, 38]},
+   "r34": {"rel": "purpose-attribute", "nucleus": [40, 40], "satellite": [41, 41]},
+   "r35": {"rel": "causal-cause", "nucleus": [38, 39], "satellite": [40, 41]}
+  }
  }
 }

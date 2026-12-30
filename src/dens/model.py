@@ -15,6 +15,11 @@ def sha(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def _digest(D):
+    from .binding import file_digest                          # binding imports this module
+    return file_digest(D)
+
+
 def read(path):
     with open(path, encoding="utf8") as f:
         return json.load(f)
@@ -51,6 +56,8 @@ class Case:
         self.units = self.meta["units"]
         self.audience = self.meta.get("audience") or (self._get("audience.json", {}) or {})
         self.D = self._get(f"D.{annotator}.json" if annotator else "D.json", None)
+        self.D_name = f"D.{annotator}.json" if annotator else "D.json"
+        self.D_sha = _digest(self.D) if self.D else None      # as read: locating signals edits D in memory
         self.U = self._get("U.json", None)
         self.M = self._get("M.json", None)
         self.Q = self._get("Q.json", None)

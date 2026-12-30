@@ -1,7 +1,8 @@
 # What a portable artifact must keep: maps, graphs and engines
 
-This is for the portable explanation artifact, developed separately in [PR #9](https://github.com/qu-reeds/dens/pull/9). It records
-requirements found while reviewing and merging the research engines. It implements none of them.
+These are requirements for the portable explanation artifact, found while reviewing and merging the research engines. **Section 1 is
+implemented** by [`dens.binding`](../src/dens/binding.py), in `dens project`, `dens pipeline` and `dens bind`
+([how](ARTIFACT-SPEC.md#26-graph-bindings)). In section 2, only `closure.v1` and `scoped-witness.v1` are registered so far.
 
 ## 1. A map is bound to one exact graph
 
@@ -18,8 +19,8 @@ names different edges, and a check that the id *exists* passes.
 All nine edge references in `M.json` resolve in `D.b.json`. **None names the same edge.** The focus research first paired the two by mistake and
 [measured disagreement that wasn't there](../journal/2026-12-30-focus-retrieval.md#retained-failed-assumptions-and-counterexamples): 11 of 20 settings, against 0 of 20 once corrected.
 
-At `951b1407`, `validate_project` reports no problem when `D.b` replaces the primary graph under the same primary map. On `master`,
-`dens audit cases/wend-catch --annotator b` reads `D.b.json` with `M.json` in the same way, and calls `r32` mistyped.
+At `951b1407`, `validate_project` reports no problem when `D.b` replaces the primary graph under the same primary map. `dens audit cases/wend-catch --annotator b`
+read `D.b.json` with `M.json` in the same way, and called `r32` mistyped. Both now refuse.
 
 ### Requirements
 
@@ -27,7 +28,8 @@ At `951b1407`, `validate_project` reports no problem when `D.b` replaces the pri
 2. **Refuse a mismatch.** Validation and analysis both fail when the digest differs, even if every id resolves. The error names the map and both digests.
 3. **Don't assume.** A map with edge references and no binding is unbound, and validation fails for a complete
    or adjudicated map. A draft may stay unbound if it says so, and can't be analysed until it is bound.
-4. **Rebind only on purpose.** Migration takes the binding from the graph file the map belongs with. Editing, replacing or adjudicating a graph never
+4. **Rebind only on purpose.** Migration takes the binding from the graph file the map belongs with. For an annotator's map that
+   can't be read off the file names (below), so where the candidates differ it needs a recorded digest. Editing, replacing or adjudicating a graph never
    refreshes it. Moving a map to a new revision is its own step, checks each edge's label and spans, and leaves a provenance record.
 5. **Say what the digest covers.** The fixture hashes the case's graph file, notes included, so editing a note also unbinds a map. An artifact that stores
    graphs in another form has other digests. Migration then checks the file's digest first, and binds the map to the digest of the converted graph.
@@ -37,14 +39,19 @@ At `951b1407`, `validate_project` reports no problem when `D.b` replaces the pri
 
 ### Acceptance fixture
 
-[wend-map-graph-binding.json](../tests/fixtures/wend-map-graph-binding.json) holds the three graph digests and how they are computed, the pairs to accept (`M` with `D`, `M.a` with `D.a`,
-`M.b` with `D.b`) and the pair to refuse (`M` with `D.b`). An implementation passes when it:
+[wend-map-graph-binding.json](../tests/fixtures/wend-map-graph-binding.json) holds the three graph digests and how they are computed, the pairs to accept (`M`, `M.a` and
+`M.b`, each with `D`) and the pairs to refuse (`M` and `M.b`, each with `D.b`). An implementation passes when it:
 
-- accepts all three proper pairs, and refuses `M` with `D.b` **because of the binding** and not a missing id;
+- accepts all three proper pairs, and refuses the others **because of the binding** and not a missing id;
 - still refuses it after a migration, export and re-import;
 - refuses `M` with `D` after any single label or span in `D` changes.
 
-[A test](../tests/test_graph_binding.py) keeps the fixture true to the committed files. It doesn't test an artifact.
+**The first version of this fixture was wrong.** It paired `M.b` with `D.b` by their names. `M.b`'s entry `m28` maps `r32` to `R_needs`,
+and its note gives units 35–37 as the reason for 34. That is `D`'s `r32` and not `D.b`'s. Its nine edges fit `D.b` no better than `M`'s do.
+The [runbook](../runbook/README.md) gives reviewers `D.json`. But the callback cases of the focus research have an `M.b` that was written against
+`D.b`, so neither rule holds everywhere ([what that affects](../journal/2026-12-30-graph-binding.md)).
+
+[The tests](../tests/test_graph_binding.py) keep the fixture true to the committed files, and hold the artifact, the pipeline and case folders to it.
 
 ## 2. The engines stay separate
 

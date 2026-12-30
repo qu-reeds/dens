@@ -1,0 +1,391 @@
+{
+  "annotated_evidence": {
+    "authorial_objectives_count": 4,
+    "claims_count": 23,
+    "correspondence_drafts": [
+      "a",
+      "b"
+    ],
+    "correspondence_entries_count": 10,
+    "correspondence_status": "adjudicated",
+    "cross_links_count": 0,
+    "discourse_drafts": [
+      "a",
+      "b"
+    ],
+    "discourse_relations_count": 5,
+    "discourse_scope": "rendering",
+    "discourse_secondary_count": 0,
+    "discourse_signals_count": 5,
+    "discourse_status": "adjudicated",
+    "domain_completeness": "adjudicated",
+    "edus_count": 6,
+    "evidence_count": 9,
+    "project_id": "mibz2-post9",
+    "provenance_records_count": 52,
+    "questions_count": 10,
+    "relations_count": 11,
+    "rendering_id": "v062",
+    "rights": {
+      "notice": null,
+      "status": "public",
+      "text_policy": "inline"
+    },
+    "rivals_count": 2,
+    "scenes_count": 0,
+    "sources_count": 3,
+    "units_count": 6,
+    "witnesses_count": 1
+  },
+  "audience_id": "thread-reader",
+  "derived": true,
+  "derived_quantities": {
+    "accepted_claims": [
+      "c_any",
+      "c_code",
+      "c_entry",
+      "c_first",
+      "c_fit",
+      "c_pack",
+      "c_term",
+      "c_wait",
+      "c_word",
+      "p_cache",
+      "p_kept",
+      "p_table",
+      "p_walk"
+    ],
+    "accessible_witnesses": {
+      "R_fit": 1,
+      "R_wait": 1,
+      "R_why": 1
+    },
+    "answers": {
+      "q_dict": "open",
+      "q_hop": "open",
+      "q_layout": "open",
+      "q_name": "open",
+      "q_origin": "licensed",
+      "q_pack": "licensed",
+      "q_real": "open",
+      "q_return": "licensed",
+      "q_wait": "licensed",
+      "q_what": "licensed"
+    },
+    "answers_charitable": {
+      "q_dict": "open",
+      "q_hop": "open",
+      "q_layout": "open",
+      "q_name": "open",
+      "q_origin": "licensed",
+      "q_pack": "licensed",
+      "q_real": "open",
+      "q_return": "licensed",
+      "q_wait": "licensed",
+      "q_what": "licensed"
+    },
+    "answers_strict": {},
+    "assumed": [
+      "R_wait",
+      "R_why",
+      "R_why2",
+      "c_wait"
+    ],
+    "blocked_summary": {},
+    "budget": 3,
+    "how_true_enrichments": [
+      {
+        "enrichments": [
+          {
+            "conclusion": "c_pack",
+            "height": 1,
+            "kind": "motivates",
+            "rule": "R_why"
+          }
+        ],
+        "pos": 5,
+        "unit": "e6"
+      }
+    ],
+    "scoped_elements": [
+      "R_wait",
+      "R_why",
+      "R_why2",
+      "c_wait"
+    ],
+    "strict": false,
+    "trace": [
+      {
+        "answers": {
+          "q_dict": "open",
+          "q_hop": "open",
+          "q_layout": "open",
+          "q_name": "open",
+          "q_origin": "open",
+          "q_pack": "open",
+          "q_real": "open",
+          "q_return": "open",
+          "q_wait": "open",
+          "q_what": "open"
+        },
+        "blocked": {},
+        "depths": {
+          "p_cache": 0,
+          "p_kept": 0,
+          "p_table": 0,
+          "p_walk": 0
+        },
+        "disclosed": [
+          "p_cache",
+          "p_kept",
+          "p_table",
+          "p_walk"
+        ],
+        "new_witnesses": [],
+        "pos": -1,
+        "unit": "prior",
+        "witnesses": {}
+      },
+      {
+        "answers": {
+          "q_dict": "open",
+          "q_hop": "open",
+          "q_layout": "open",
+          "q_name": "open",
+          "q_origin": "licensed",
+          "q_pack": "open",
+          "q_real": "open",
+          "q_return": "open",
+          "q_wait": "open",
+          "q_what": "open"
+        },
+        "blocked": {},
+        "depths": {
+          "c_term": 0,
+          "p_cache": 0,
+          "p_kept": 0,
+          "p_table": 0,
+          "p_walk": 0
+        },
+        "disclosed": [
+          "c_term"
+        ],
+        "new_witnesses": [],
+        "pos": 0,
+        "unit": "e1",
+        "witnesses": {}
+      },
+      {
+        "answers": {
+          "q_dict": "open",
+          "q_hop": "open",
+          "q_layout": "open",
+          "q_name": "open",
+          "q_origin": "licensed",
+          "q_pack": "open",
+          "q_real": "open",
+          "q_return": "open",
+          "q_wait": "open",
+          "q_what": "open"
+        },
+        "blocked": {},
+        "depths": {
+          "c_term": 0,
+          "p_cache": 0,
+          "p_kept": 0,
+          "p_table": 0,
+          "p_walk": 0
+        },
+        "disclosed": [],
+        "new_witnesses": [],
+        "pos": 1,
+        "unit": "e2",
+        "witnesses": {}
+      },
+      {
+        "answers": {
+          "q_dict": "open",
+          "q_hop": "open",
+          "q_layout": "open",
+          "q_name": "open",
+          "q_origin": "licensed",
+          "q_pack": "open",
+          "q_real": "open",
+          "q_return": "licensed",
+          "q_wait": "open",
+          "q_what": "open"
+        },
+        "blocked": {},
+        "depths": {
+          "c_any": 0,
+          "c_first": 0,
+          "c_term": 0,
+          "p_cache": 0,
+          "p_kept": 0,
+          "p_table": 0,
+          "p_walk": 0
+        },
+        "disclosed": [
+          "c_any",
+          "c_first"
+        ],
+        "new_witnesses": [],
+        "pos": 2,
+        "unit": "e3",
+        "witnesses": {}
+      },
+      {
+        "answers": {
+          "q_dict": "open",
+          "q_hop": "open",
+          "q_layout": "open",
+          "q_name": "open",
+          "q_origin": "licensed",
+          "q_pack": "open",
+          "q_real": "open",
+          "q_return": "licensed",
+          "q_wait": "open",
+          "q_what": "licensed"
+        },
+        "blocked": {},
+        "depths": {
+          "c_any": 0,
+          "c_first": 0,
+          "c_term": 0,
+          "c_word": 0,
+          "p_cache": 0,
+          "p_kept": 0,
+          "p_table": 0,
+          "p_walk": 0
+        },
+        "disclosed": [
+          "c_word"
+        ],
+        "new_witnesses": [],
+        "pos": 3,
+        "unit": "e4",
+        "witnesses": {}
+      },
+      {
+        "answers": {
+          "q_dict": "open",
+          "q_hop": "open",
+          "q_layout": "open",
+          "q_name": "open",
+          "q_origin": "licensed",
+          "q_pack": "open",
+          "q_real": "open",
+          "q_return": "licensed",
+          "q_wait": "open",
+          "q_what": "licensed"
+        },
+        "blocked": {},
+        "depths": {
+          "c_any": 0,
+          "c_code": 0,
+          "c_entry": 0,
+          "c_first": 0,
+          "c_pack": 0,
+          "c_term": 0,
+          "c_word": 0,
+          "p_cache": 0,
+          "p_kept": 0,
+          "p_table": 0,
+          "p_walk": 0
+        },
+        "disclosed": [
+          "c_code",
+          "c_entry",
+          "c_pack"
+        ],
+        "new_witnesses": [],
+        "pos": 4,
+        "unit": "e5",
+        "witnesses": {}
+      },
+      {
+        "answers": {
+          "q_dict": "open",
+          "q_hop": "open",
+          "q_layout": "open",
+          "q_name": "open",
+          "q_origin": "licensed",
+          "q_pack": "licensed",
+          "q_real": "open",
+          "q_return": "licensed",
+          "q_wait": "licensed",
+          "q_what": "licensed"
+        },
+        "blocked": {},
+        "depths": {
+          "c_any": 0,
+          "c_code": 0,
+          "c_entry": 0,
+          "c_first": 0,
+          "c_fit": 0,
+          "c_pack": 0,
+          "c_term": 0,
+          "c_wait": 0,
+          "c_word": 0,
+          "p_cache": 0,
+          "p_kept": 0,
+          "p_table": 0,
+          "p_walk": 0
+        },
+        "disclosed": [
+          "R_fit",
+          "R_wait",
+          "R_why",
+          "c_fit",
+          "c_wait"
+        ],
+        "new_witnesses": [
+          "R_fit",
+          "R_wait",
+          "R_why"
+        ],
+        "pos": 5,
+        "unit": "e6",
+        "witnesses": {
+          "R_fit": 1,
+          "R_wait": 1,
+          "R_why": 1
+        }
+      }
+    ],
+    "trace_length": 7,
+    "withheld": []
+  },
+  "epistemic_limits": "Derived quantities are computed deterministically from the supplied domain model (U), correspondence (M), discourse graph (D), audience prior and objectives. They do not establish human comprehension, verify the truth of ungrounded claims, or define a universal density score.",
+  "graphs": [
+    {
+      "graph": "primary",
+      "map": "primary",
+      "role": "correspondence",
+      "sha256": "6b2ab1ab1f9b1abf142a7becf4eb53867593f33a0d7c2f8aabcdbdbe20f50e21"
+    }
+  ],
+  "project_digest": "8627eb27c1ffcae056104611d671d5877c44f161521b8befe4b86bd78b250675",
+  "project_id": "mibz2-post9",
+  "rendering_id": "v062",
+  "schedule": "order",
+  "schema_version": "dens.analysis.v1",
+  "semantics": {
+    "id": "scoped-witness.v1",
+    "options": {
+      "annotator": null,
+      "assume": [
+        "R_wait",
+        "R_why",
+        "R_why2",
+        "c_wait"
+      ],
+      "budget": 3,
+      "include_trace": true,
+      "map_annotator": null,
+      "strict": false,
+      "withhold": []
+    },
+    "version": "1.0"
+  }
+}

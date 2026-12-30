@@ -2,7 +2,8 @@
 import re
 from pathlib import Path
 
-from .model import read, write
+from . import binding
+from .model import CaseError, read, write
 
 WORD = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
 
@@ -93,4 +94,12 @@ def publish(private_case, public_case, n=4):
         obj = scrub(obj, bank, n)
         held += str(obj).count(WITHHELD)
         write(dst / f.name, obj)
+    for f in sorted(src.glob("M*.json")):
+        # Withholding text changes D's digest. A map that fits the private graph is recorded against its public copy
+        rec = (M := read(f)).get("graph") or {}
+        if rec.get("sha256"):
+            if why := binding.file_problem(M, read(src / rec["file"]) if (src / rec["file"]).exists() else None, name=rec["file"]):
+                raise CaseError(f"{f}: {why}")
+            pub = read(dst / f.name)
+            write(dst / f.name, {**pub, "graph": {**rec, "sha256": binding.file_digest(read(dst / rec["file"]))}})
     return held

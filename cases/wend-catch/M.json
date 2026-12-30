@@ -92,5 +92,20 @@
   "c_when": {"first": "omits", "reviewer": "implies"},
   "p_descr": {"first": "-", "reviewer": "states"},
   "p_pub": {"first": "-", "reviewer": "states"}
+ },
+ "graph": {
+  "file": "D.json",
+  "sha256": "cada308266cb1569c97d81c7ae062406a84706596ec07961750c87344025b0f4",
+  "edges": {
+   "r25": {"rel": "purpose-goal", "nucleus": [31, 31], "satellite": [32, 32]},
+   "r26": {"rel": "causal-result", "nucleus": [29, 30], "satellite": [31, 32]},
+   "r3": {"rel": "causal-cause", "nucleus": [9, 9], "satellite": [8, 8]},
+   "r31": {"rel": "causal-cause", "nucleus": [37, 37], "satellite": [35, 36]},
+   "r32": {"rel": "explanation-evidence", "nucleus": [34, 34], "satellite": [35, 37]},
+   "r34": {"rel": "contingency-condition", "nucleus": [39, 39], "satellite": [40, 40]},
+   "r37": {"rel": "explanation-motivation", "nucleus": [41, 43], "satellite": [39, 40]},
+   "r4": {"rel": "explanation-evidence", "nucleus": [10, 10], "satellite": [11, 11]},
+   "r9": {"rel": "causal-result", "nucleus": [12, 12], "satellite": [13, 13]}
+  }
  }
 }

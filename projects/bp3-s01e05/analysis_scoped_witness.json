@@ -1,0 +1,246 @@
+{
+  "annotated_evidence": {
+    "authorial_objectives_count": 3,
+    "claims_count": 36,
+    "correspondence_drafts": [
+      "a",
+      "b"
+    ],
+    "correspondence_entries_count": 39,
+    "correspondence_status": "adjudicated",
+    "cross_links_count": 11,
+    "discourse_drafts": [
+      "a",
+      "b"
+    ],
+    "discourse_relations_count": 43,
+    "discourse_scope": "per_scene",
+    "discourse_secondary_count": 2,
+    "discourse_signals_count": 49,
+    "discourse_status": "partial",
+    "domain_completeness": "partial",
+    "edus_count": 429,
+    "evidence_count": 5,
+    "project_id": "bp3-s01e05",
+    "provenance_records_count": 15,
+    "questions_count": 11,
+    "relations_count": 21,
+    "rendering_id": "broadcast",
+    "rights": {
+      "notice": "protected: text confined to private corpus",
+      "status": "protected",
+      "text_policy": "withheld"
+    },
+    "rivals_count": 5,
+    "scenes_count": 22,
+    "sources_count": 2,
+    "units_count": 429,
+    "witnesses_count": 1
+  },
+  "audience_id": "viewer",
+  "derived": true,
+  "derived_quantities": {
+    "accepted_claims": [
+      "p_heat",
+      "s_case",
+      "s_climb",
+      "s_current",
+      "s_fast",
+      "s_half",
+      "s_lay",
+      "s_many",
+      "s_odd",
+      "s_seek",
+      "s_short",
+      "s_ten",
+      "s_used",
+      "s_usual",
+      "s_vent",
+      "s_volc"
+    ],
+    "accessible_witnesses": {
+      "T_climb": 1,
+      "T_fig": 1,
+      "T_half": 1,
+      "T_many": 1,
+      "T_odd": 1,
+      "T_short": 1,
+      "T_site": 1,
+      "T_used": 1,
+      "T_warm": 1
+    },
+    "answers": {
+      "q_climb": "licensed",
+      "q_current": "open",
+      "q_ep_bts_night": "open",
+      "q_ep_rule_vents": "open",
+      "q_heat": "licensed",
+      "q_many": "licensed",
+      "q_risk": "licensed",
+      "q_site": "licensed",
+      "q_sure": "open",
+      "q_time": "licensed",
+      "q_used": "licensed"
+    },
+    "answers_charitable": {
+      "q_climb": "licensed",
+      "q_current": "open",
+      "q_ep_bts_night": "open",
+      "q_ep_rule_vents": "open",
+      "q_heat": "licensed",
+      "q_many": "licensed",
+      "q_risk": "licensed",
+      "q_site": "licensed",
+      "q_sure": "open",
+      "q_time": "licensed",
+      "q_used": "licensed"
+    },
+    "answers_strict": {},
+    "assumed": [
+      "T_fig",
+      "T_half",
+      "T_many",
+      "T_oxy",
+      "T_short",
+      "T_site",
+      "T_site2",
+      "s_fast",
+      "s_half",
+      "s_many",
+      "s_oxy",
+      "s_short",
+      "s_ten"
+    ],
+    "blocked_summary": {
+      "E_argonaut_bts": "hypothesis",
+      "E_biolum_starfish": "hypothesis",
+      "E_coral_light_spawn": "hypothesis",
+      "E_ooze_rule": "hypothesis",
+      "E_rule_coral": "hypothesis",
+      "E_rule_mud": "hypothesis",
+      "E_rule_vents": "hypothesis",
+      "T_only": "unsupported",
+      "T_risk": "hypothesis",
+      "ep_argonaut_night": "hypothesis",
+      "ep_biolum": "hypothesis",
+      "ep_bts_night_dive": "hypothesis",
+      "ep_coral_spawn_mystery": "hypothesis",
+      "ep_deep_coral_nutrients": "hypothesis",
+      "ep_mining_pressure": "hypothesis",
+      "ep_mud_volcano_rock": "hypothesis",
+      "ep_ooze_plain": "hypothesis",
+      "ep_ridge_mountains": "hypothesis",
+      "ep_rule_microhabitat": "hypothesis",
+      "ep_starfish_eyes": "hypothesis",
+      "ep_vent_ecosystem": "hypothesis",
+      "ep_vert_mig": "hypothesis",
+      "s_eggs": "unsupported",
+      "s_risk": "hypothesis",
+      "w_only": "unsupported"
+    },
+    "budget": 3,
+    "how_true_enrichments": [
+      {
+        "enrichments": [
+          {
+            "conclusion": "s_climb",
+            "height": 1,
+            "kind": "motivates",
+            "rule": "T_climb"
+          }
+        ],
+        "pos": 2052.64,
+        "unit": "e05s14_e19"
+      },
+      {
+        "enrichments": [
+          {
+            "conclusion": "s_many",
+            "height": 1,
+            "kind": "history",
+            "rule": "T_many"
+          },
+          {
+            "conclusion": "s_used",
+            "height": 1,
+            "kind": "history",
+            "rule": "T_site"
+          }
+        ],
+        "pos": 2195.4,
+        "unit": "e05s14_e36"
+      },
+      {
+        "enrichments": [
+          {
+            "conclusion": "s_vent",
+            "height": 1,
+            "kind": "causes",
+            "rule": "T_warm"
+          }
+        ],
+        "pos": 2210.64,
+        "unit": "e05s14_e41"
+      }
+    ],
+    "scoped_elements": [
+      "T_fig",
+      "T_half",
+      "T_many",
+      "T_oxy",
+      "T_short",
+      "T_site",
+      "T_site2",
+      "s_fast",
+      "s_half",
+      "s_many",
+      "s_oxy",
+      "s_short",
+      "s_ten"
+    ],
+    "strict": false,
+    "trace_length": 430,
+    "withheld": []
+  },
+  "epistemic_limits": "Derived quantities are computed deterministically from the supplied domain model (U), correspondence (M), discourse graph (D), audience prior and objectives. They do not establish human comprehension, verify the truth of ungrounded claims, or define a universal density score.",
+  "graphs": [
+    {
+      "graph": "primary",
+      "map": "primary",
+      "role": "correspondence",
+      "sha256": "e8014783b4cb25a63a6aa4163b2d579c961048cdd54176ec97e2685628d65f7c"
+    }
+  ],
+  "project_digest": "e1ed59bb424c95708ad6eee14c5d07a2ddf099845fa5a4b4d58b3471086daa81",
+  "project_id": "bp3-s01e05",
+  "rendering_id": "broadcast",
+  "schedule": "order",
+  "schema_version": "dens.analysis.v1",
+  "semantics": {
+    "id": "scoped-witness.v1",
+    "options": {
+      "annotator": null,
+      "assume": [
+        "T_fig",
+        "T_half",
+        "T_many",
+        "T_oxy",
+        "T_short",
+        "T_site",
+        "T_site2",
+        "s_fast",
+        "s_half",
+        "s_many",
+        "s_oxy",
+        "s_short",
+        "s_ten"
+      ],
+      "budget": 3,
+      "include_trace": false,
+      "map_annotator": null,
+      "strict": false,
+      "withhold": []
+    },
+    "version": "1.0"
+  }
+}

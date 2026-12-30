@@ -1,0 +1,1476 @@
+{
+  "annotated_evidence": {
+    "authorial_objectives_count": 3,
+    "claims_count": 36,
+    "correspondence_drafts": [
+      "a",
+      "b"
+    ],
+    "correspondence_entries_count": 39,
+    "correspondence_status": "adjudicated",
+    "cross_links_count": 11,
+    "discourse_drafts": [
+      "a",
+      "b"
+    ],
+    "discourse_relations_count": 43,
+    "discourse_scope": "per_scene",
+    "discourse_secondary_count": 2,
+    "discourse_signals_count": 49,
+    "discourse_status": "partial",
+    "domain_completeness": "partial",
+    "edus_count": 429,
+    "evidence_count": 5,
+    "project_id": "bp3-s01e05",
+    "provenance_records_count": 15,
+    "questions_count": 11,
+    "relations_count": 21,
+    "rendering_id": "broadcast",
+    "rights": {
+      "notice": "protected: text confined to private corpus",
+      "status": "protected",
+      "text_policy": "withheld"
+    },
+    "rivals_count": 5,
+    "scenes_count": 22,
+    "sources_count": 2,
+    "units_count": 429,
+    "witnesses_count": 1
+  },
+  "audience_id": "viewer",
+  "derived": true,
+  "derived_quantities": {
+    "answers_charitable": {
+      "q_climb": "licensed",
+      "q_current": "open",
+      "q_ep_bts_night": "open",
+      "q_ep_rule_vents": "open",
+      "q_heat": "licensed",
+      "q_many": "licensed",
+      "q_risk": "licensed",
+      "q_site": "licensed",
+      "q_sure": "misled",
+      "q_time": "licensed",
+      "q_used": "licensed"
+    },
+    "answers_strict": {
+      "q_climb": "open",
+      "q_current": "open",
+      "q_ep_bts_night": "open",
+      "q_ep_rule_vents": "open",
+      "q_heat": "licensed",
+      "q_many": "open",
+      "q_risk": "open",
+      "q_site": "licensed",
+      "q_sure": "open",
+      "q_time": "licensed",
+      "q_used": "licensed"
+    },
+    "audit": [
+      {
+        "edge": "r14",
+        "inferential": true,
+        "note": "",
+        "overstated": false,
+        "presented": true,
+        "rel": "purpose-attribute",
+        "u": [
+          "s_seek"
+        ],
+        "verdict": "organisational"
+      },
+      {
+        "edge": "r33",
+        "inferential": true,
+        "note": "",
+        "overstated": true,
+        "presented": true,
+        "rel": "contingency-condition",
+        "u": [
+          "T_half"
+        ],
+        "verdict": "conditional"
+      },
+      {
+        "edge": "r34",
+        "inferential": true,
+        "note": "purpose of a noun: what the volcano is used as",
+        "overstated": false,
+        "presented": true,
+        "rel": "purpose-attribute",
+        "u": [],
+        "verdict": "organisational"
+      },
+      {
+        "edge": "r35",
+        "inferential": true,
+        "note": "'because' ties the time saved to the volcano",
+        "overstated": true,
+        "presented": true,
+        "rel": "causal-cause",
+        "u": [
+          "T_half",
+          "T_warm"
+        ],
+        "verdict": "conditional"
+      },
+      {
+        "edge": "e05s05_e010+e05s12_e019",
+        "inferential": false,
+        "note": "cross-scene link from midwater bioluminescence to benthic predator vision",
+        "overstated": false,
+        "presented": false,
+        "rel": "(no relation in D)",
+        "u": [
+          "E_biolum_starfish"
+        ],
+        "verdict": "conditional"
+      },
+      {
+        "edge": "e05s10_e011",
+        "inferential": false,
+        "note": "",
+        "overstated": false,
+        "presented": true,
+        "rel": "(no relation in D)",
+        "u": [
+          "E_ooze_rule",
+          "ep_rule_microhabitat"
+        ],
+        "verdict": "conditional"
+      },
+      {
+        "edge": "e05s13_e001",
+        "inferential": false,
+        "note": "",
+        "overstated": false,
+        "presented": true,
+        "rel": "(no relation in D)",
+        "u": [
+          "E_rule_mud",
+          "ep_ridge_mountains"
+        ],
+        "verdict": "conditional"
+      },
+      {
+        "edge": "e05s14_e10+e05s14_e11+e05s14_e12",
+        "inferential": false,
+        "note": "",
+        "overstated": false,
+        "presented": true,
+        "rel": "(no relation in D)",
+        "u": [
+          "T_odd"
+        ],
+        "verdict": "warranted"
+      },
+      {
+        "edge": "e05s14_e16+e05s14_e18+e05s14_e19",
+        "inferential": false,
+        "note": "'on a mission', then the egg, then the search",
+        "overstated": false,
+        "presented": false,
+        "rel": "(no relation in D)",
+        "u": [
+          "T_climb"
+        ],
+        "verdict": "warranted"
+      },
+      {
+        "edge": "e05s14_e28+e05s14_e29",
+        "inferential": false,
+        "note": "'nursery'",
+        "overstated": false,
+        "presented": false,
+        "rel": "(no relation in D)",
+        "u": [
+          "T_used",
+          "s_used"
+        ],
+        "verdict": "warranted"
+      },
+      {
+        "edge": "e05s14_e29+e05s14_e31+e05s14_e36",
+        "inferential": false,
+        "note": "the question is about one mother; the answer covers all of them",
+        "overstated": false,
+        "presented": false,
+        "rel": "(no relation in D)",
+        "u": [
+          "T_many"
+        ],
+        "verdict": "conditional"
+      },
+      {
+        "edge": "e05s14_e31+e05s14_e33+e05s14_e36",
+        "inferential": false,
+        "note": "the question is asked and answered",
+        "overstated": true,
+        "presented": true,
+        "rel": "(no relation in D)",
+        "u": [
+          "T_site"
+        ],
+        "verdict": "conditional"
+      },
+      {
+        "edge": "e05s14_e31+e05s14_e42+e05s14_e44",
+        "inferential": false,
+        "note": "asked as an open question, and answered with one reason and no reservation",
+        "overstated": false,
+        "presented": false,
+        "rel": "(no relation in D)",
+        "u": [
+          "T_only",
+          "w_only"
+        ],
+        "verdict": "unsupported"
+      },
+      {
+        "edge": "e05s14_e37+e05s14_e39+e05s14_e42",
+        "inferential": false,
+        "note": "",
+        "overstated": false,
+        "presented": false,
+        "rel": "(no relation in D)",
+        "u": [
+          "T_risk",
+          "T_short",
+          "s_risk",
+          "s_short"
+        ],
+        "verdict": "conditional"
+      },
+      {
+        "edge": "e05s14_e39",
+        "inferential": false,
+        "note": "",
+        "overstated": true,
+        "presented": true,
+        "rel": "(no relation in D)",
+        "u": [
+          "T_fig",
+          "s_half"
+        ],
+        "verdict": "conditional"
+      },
+      {
+        "edge": "e05s15_e007",
+        "inferential": false,
+        "note": "",
+        "overstated": false,
+        "presented": true,
+        "rel": "(no relation in D)",
+        "u": [
+          "E_rule_coral",
+          "ep_deep_coral_nutrients"
+        ],
+        "verdict": "conditional"
+      },
+      {
+        "edge": "e05s16_e001",
+        "inferential": false,
+        "note": "",
+        "overstated": false,
+        "presented": true,
+        "rel": "(no relation in D)",
+        "u": [
+          "E_coral_light_spawn",
+          "ep_coral_spawn_mystery"
+        ],
+        "verdict": "conditional"
+      },
+      {
+        "edge": "e05s19_e026",
+        "inferential": false,
+        "note": "",
+        "overstated": false,
+        "presented": true,
+        "rel": "(no relation in D)",
+        "u": [
+          "E_rule_vents",
+          "ep_vent_ecosystem"
+        ],
+        "verdict": "conditional"
+      },
+      {
+        "edge": "e05s21_e041",
+        "inferential": false,
+        "note": "",
+        "overstated": false,
+        "presented": true,
+        "rel": "(no relation in D)",
+        "u": [
+          "E_argonaut_bts",
+          "ep_bts_night_dive"
+        ],
+        "verdict": "conditional"
+      }
+    ],
+    "bridges": {
+      "q_current": [
+        [
+          "T_oxy"
+        ]
+      ],
+      "q_ep_bts_night": [],
+      "q_ep_rule_vents": [],
+      "q_sure": [
+        [
+          "s_open"
+        ]
+      ]
+    },
+    "cross_scene": {
+      "by_kind": {
+        "callback": 2,
+        "contrast": 2,
+        "escalation": 2,
+        "instantiation": 4,
+        "premise_setup": 1
+      },
+      "count": 11,
+      "forward_count": 11,
+      "inverted_count": 0,
+      "links": [
+        {
+          "direction": "forward",
+          "from_scene": "e05s03",
+          "from_units": [
+            "e05s03_e003"
+          ],
+          "id": "xl_vert_to_argonaut",
+          "kind": "instantiation",
+          "lag_s": 55.16,
+          "lag_units": 6,
+          "signal_basis": "thematic_callback",
+          "to_scene": "e05s04",
+          "to_units": [
+            "e05s04_e005"
+          ],
+          "u_missing_at_target": [
+            "ep_vert_mig",
+            "ep_argonaut_night"
+          ],
+          "u_reached_at_target": [],
+          "u_refs": [
+            "ep_vert_mig",
+            "ep_argonaut_night"
+          ],
+          "uncertainty": "certain"
+        },
+        {
+          "direction": "forward",
+          "from_scene": "e05s04",
+          "from_units": [
+            "e05s04_e011"
+          ],
+          "id": "xl_argonaut_to_bts",
+          "kind": "callback",
+          "lag_s": 2699.36,
+          "lag_units": 328,
+          "signal_basis": "lexical_repetition",
+          "to_scene": "e05s21",
+          "to_units": [
+            "e05s21_e041"
+          ],
+          "u_missing_at_target": [
+            "ep_argonaut_night",
+            "ep_bts_night_dive"
+          ],
+          "u_reached_at_target": [
+            "E_argonaut_bts"
+          ],
+          "u_refs": [
+            "ep_argonaut_night",
+            "ep_bts_night_dive",
+            "E_argonaut_bts"
+          ],
+          "uncertainty": "certain"
+        },
+        {
+          "direction": "forward",
+          "from_scene": "e05s05",
+          "from_units": [
+            "e05s05_e010"
+          ],
+          "id": "xl_biolum_to_starfish",
+          "kind": "premise_setup",
+          "lag_s": 905.88,
+          "lag_units": 107,
+          "signal_basis": "lexical_repetition",
+          "to_scene": "e05s12",
+          "to_units": [
+            "e05s12_e019"
+          ],
+          "u_missing_at_target": [
+            "ep_biolum",
+            "ep_starfish_eyes"
+          ],
+          "u_reached_at_target": [
+            "E_biolum_starfish"
+          ],
+          "u_refs": [
+            "ep_biolum",
+            "ep_starfish_eyes",
+            "E_biolum_starfish"
+          ],
+          "uncertainty": "certain"
+        },
+        {
+          "direction": "forward",
+          "from_scene": "e05s09",
+          "from_units": [
+            "e05s09_e005"
+          ],
+          "id": "xl_ooze_to_rule",
+          "kind": "contrast",
+          "lag_s": 163.36,
+          "lag_units": 22,
+          "signal_basis": "thematic_callback",
+          "to_scene": "e05s10",
+          "to_units": [
+            "e05s10_e011"
+          ],
+          "u_missing_at_target": [
+            "ep_ooze_plain",
+            "ep_rule_microhabitat"
+          ],
+          "u_reached_at_target": [
+            "E_ooze_rule"
+          ],
+          "u_refs": [
+            "ep_ooze_plain",
+            "ep_rule_microhabitat",
+            "E_ooze_rule"
+          ],
+          "uncertainty": "certain"
+        },
+        {
+          "direction": "forward",
+          "from_scene": "e05s10",
+          "from_units": [
+            "e05s10_e011"
+          ],
+          "id": "xl_rule_to_mud_volcano",
+          "kind": "instantiation",
+          "lag_s": 63.68,
+          "lag_units": 8,
+          "signal_basis": "thematic_callback",
+          "to_scene": "e05s11",
+          "to_units": [
+            "e05s11_e007"
+          ],
+          "u_missing_at_target": [
+            "ep_rule_microhabitat",
+            "ep_mud_volcano_rock"
+          ],
+          "u_reached_at_target": [],
+          "u_refs": [
+            "ep_rule_microhabitat",
+            "ep_mud_volcano_rock"
+          ],
+          "uncertainty": "certain"
+        },
+        {
+          "direction": "forward",
+          "from_scene": "e05s11",
+          "from_units": [
+            "e05s11_e007"
+          ],
+          "id": "xl_mud_to_ridge",
+          "kind": "escalation",
+          "lag_s": 267.56,
+          "lag_units": 26,
+          "signal_basis": "thematic_callback",
+          "to_scene": "e05s13",
+          "to_units": [
+            "e05s13_e001"
+          ],
+          "u_missing_at_target": [
+            "ep_mud_volcano_rock",
+            "ep_ridge_mountains"
+          ],
+          "u_reached_at_target": [
+            "E_rule_mud"
+          ],
+          "u_refs": [
+            "ep_mud_volcano_rock",
+            "ep_ridge_mountains",
+            "E_rule_mud"
+          ],
+          "uncertainty": "certain"
+        },
+        {
+          "direction": "forward",
+          "from_scene": "e05s10",
+          "from_units": [
+            "e05s10_e011"
+          ],
+          "id": "xl_rule_to_skate",
+          "kind": "instantiation",
+          "lag_s": 649.92,
+          "lag_units": 76,
+          "signal_basis": "thematic_callback",
+          "to_scene": "e05s14",
+          "to_units": [
+            "e05s14_e33",
+            "e05s14_e36"
+          ],
+          "u_missing_at_target": [
+            "ep_rule_microhabitat",
+            "T_warm"
+          ],
+          "u_reached_at_target": [
+            "T_site"
+          ],
+          "u_refs": [
+            "ep_rule_microhabitat",
+            "T_warm",
+            "T_site"
+          ],
+          "uncertainty": "certain"
+        },
+        {
+          "direction": "forward",
+          "from_scene": "e05s10",
+          "from_units": [
+            "e05s10_e011"
+          ],
+          "id": "xl_rule_to_coral",
+          "kind": "instantiation",
+          "lag_s": 749.68,
+          "lag_units": 91,
+          "signal_basis": "thematic_callback",
+          "to_scene": "e05s15",
+          "to_units": [
+            "e05s15_e007"
+          ],
+          "u_missing_at_target": [
+            "ep_rule_microhabitat",
+            "ep_deep_coral_nutrients"
+          ],
+          "u_reached_at_target": [
+            "E_rule_coral"
+          ],
+          "u_refs": [
+            "ep_rule_microhabitat",
+            "ep_deep_coral_nutrients",
+            "E_rule_coral"
+          ],
+          "uncertainty": "certain"
+        },
+        {
+          "direction": "forward",
+          "from_scene": "e05s15",
+          "from_units": [
+            "e05s15_e007"
+          ],
+          "id": "xl_coral_light_to_spawn",
+          "kind": "contrast",
+          "lag_s": 14.64,
+          "lag_units": 1,
+          "signal_basis": "lexical_repetition",
+          "to_scene": "e05s16",
+          "to_units": [
+            "e05s16_e001"
+          ],
+          "u_missing_at_target": [
+            "ep_deep_coral_nutrients",
+            "ep_coral_spawn_mystery"
+          ],
+          "u_reached_at_target": [
+            "E_coral_light_spawn"
+          ],
+          "u_refs": [
+            "ep_deep_coral_nutrients",
+            "ep_coral_spawn_mystery",
+            "E_coral_light_spawn"
+          ],
+          "uncertainty": "certain"
+        },
+        {
+          "direction": "forward",
+          "from_scene": "e05s10",
+          "from_units": [
+            "e05s10_e011"
+          ],
+          "id": "xl_rule_to_vents",
+          "kind": "escalation",
+          "lag_s": 1206.36,
+          "lag_units": 143,
+          "signal_basis": "thematic_callback",
+          "to_scene": "e05s19",
+          "to_units": [
+            "e05s19_e026"
+          ],
+          "u_missing_at_target": [
+            "ep_rule_microhabitat",
+            "ep_vent_ecosystem"
+          ],
+          "u_reached_at_target": [
+            "E_rule_vents"
+          ],
+          "u_refs": [
+            "ep_rule_microhabitat",
+            "ep_vent_ecosystem",
+            "E_rule_vents"
+          ],
+          "uncertainty": "certain"
+        },
+        {
+          "direction": "forward",
+          "from_scene": "e05s14",
+          "from_units": [
+            "e05s14_e29"
+          ],
+          "id": "xl_habitats_to_mining",
+          "kind": "callback",
+          "lag_s": 353.88,
+          "lag_units": 46,
+          "signal_basis": "thematic_callback",
+          "to_scene": "e05s18",
+          "to_units": [
+            "e05s18_e003"
+          ],
+          "u_missing_at_target": [
+            "ep_mining_pressure"
+          ],
+          "u_reached_at_target": [
+            "s_many"
+          ],
+          "u_refs": [
+            "s_many",
+            "ep_mining_pressure"
+          ],
+          "uncertainty": "tentative"
+        }
+      ],
+      "max_lag_s": 2699.36,
+      "median_lag_s": 353.88
+    },
+    "explained_charitable": {
+      "s_climb": "T_climb",
+      "s_fast": "T_half",
+      "s_half": "T_fig",
+      "s_many": "T_many",
+      "s_odd": "T_odd",
+      "s_short": "T_short",
+      "s_used": "T_site",
+      "s_vent": "T_warm"
+    },
+    "explained_strict": {
+      "s_fast": "T_half",
+      "s_half": "T_fig",
+      "s_odd": "T_odd",
+      "s_vent": "T_warm"
+    },
+    "leverage": {
+      "E_argonaut_bts": [],
+      "E_biolum_starfish": [],
+      "E_coral_light_spawn": [],
+      "E_ooze_rule": [],
+      "E_rule_coral": [],
+      "E_rule_mud": [],
+      "E_rule_vents": [],
+      "T_climb": [
+        "q_climb",
+        "why:s_climb"
+      ],
+      "T_fig": [
+        "why:s_half"
+      ],
+      "T_half": [
+        "q_heat",
+        "why:s_fast"
+      ],
+      "T_many": [
+        "q_many",
+        "why:s_many"
+      ],
+      "T_odd": [
+        "why:s_odd"
+      ],
+      "T_only": [],
+      "T_risk": [],
+      "T_short": [
+        "q_risk",
+        "why:s_short"
+      ],
+      "T_site": [
+        "q_site",
+        "why:s_used"
+      ],
+      "T_used": [],
+      "T_warm": [
+        "q_heat",
+        "why:s_vent"
+      ],
+      "ep_argonaut_night": [],
+      "ep_biolum": [],
+      "ep_bts_night_dive": [],
+      "ep_coral_spawn_mystery": [],
+      "ep_deep_coral_nutrients": [],
+      "ep_mining_pressure": [],
+      "ep_mud_volcano_rock": [],
+      "ep_ooze_plain": [],
+      "ep_ridge_mountains": [],
+      "ep_rule_microhabitat": [],
+      "ep_starfish_eyes": [],
+      "ep_vent_ecosystem": [],
+      "ep_vert_mig": [],
+      "s_case": [
+        "q_climb",
+        "why:s_climb"
+      ],
+      "s_climb": [],
+      "s_current": [],
+      "s_eggs": [],
+      "s_fast": [],
+      "s_half": [],
+      "s_lay": [],
+      "s_many": [],
+      "s_odd": [],
+      "s_risk": [],
+      "s_seek": [
+        "q_climb",
+        "why:s_climb"
+      ],
+      "s_short": [],
+      "s_ten": [
+        "why:s_half"
+      ],
+      "s_used": [],
+      "s_usual": [
+        "why:s_odd"
+      ],
+      "s_vent": [],
+      "s_volc": [
+        "q_heat",
+        "why:s_vent"
+      ],
+      "w_only": []
+    },
+    "linkage": {
+      "conditional": 10,
+      "counterfeit": 0,
+      "implied_false": 1,
+      "in_discourse": 2,
+      "organisational": 2,
+      "overstated": 4,
+      "presented": 11,
+      "warranted": 1
+    },
+    "manifest": {
+      "explained": 8,
+      "gain": 15,
+      "gain_per_100_words": 0.41,
+      "licensed": 7,
+      "licensed_strict": 4,
+      "misled": 1,
+      "misled_strict": 0,
+      "prior": 0,
+      "questions": 11,
+      "retro": 4,
+      "rivals_excluded": 2,
+      "rivals_live": [
+        "v_current",
+        "v_terrain",
+        "v_safe"
+      ]
+    },
+    "objectives": [
+      {
+        "audience_id": "viewer",
+        "id": "obj_skate_retro_reveal",
+        "kind": "delayed_reveal",
+        "mode": "charitable",
+        "priority": "required",
+        "reasons": [],
+        "satisfied": true
+      },
+      {
+        "audience_id": "viewer",
+        "id": "obj_skate_qualify_model",
+        "kind": "qualify_scope",
+        "mode": "charitable",
+        "priority": "preferred",
+        "reasons": [
+          "edge e05s14_e31+e05s14_e33+e05s14_e36 overstates qualified relation(s) ['T_site']",
+          "edge e05s14_e39 overstates qualified relation(s) ['T_fig', 's_half']",
+          "edge r33 overstates qualified relation(s) ['T_half']",
+          "edge r35 overstates qualified relation(s) ['T_half', 'T_warm']"
+        ],
+        "satisfied": false
+      },
+      {
+        "audience_id": "viewer",
+        "id": "obj_skate_no_overclaim",
+        "kind": "avoid_misleading",
+        "mode": "charitable",
+        "priority": "preferred",
+        "reasons": [
+          "misleading element w_only became apparent/disclosed",
+          "question q_sure is misled"
+        ],
+        "satisfied": false
+      }
+    ],
+    "peak": {
+      "answers": [
+        "q_site",
+        "q_many"
+      ],
+      "disclosed": [
+        "T_half",
+        "T_many",
+        "T_site",
+        "s_fast",
+        "s_vent"
+      ],
+      "excluded": [],
+      "explained": [
+        "s_fast",
+        "s_many",
+        "s_used"
+      ],
+      "misled": [],
+      "per_element": 1.0,
+      "pos": 2195.4,
+      "retro": {
+        "s_many": 64.24000000000024,
+        "s_used": 64.24000000000024
+      },
+      "unit": "e05s14_e36"
+    },
+    "per_scene_discourse": [
+      {
+        "audit": [
+          {
+            "edge": "r14",
+            "inferential": true,
+            "note": "",
+            "overstated": false,
+            "presented": true,
+            "rel": "purpose-attribute",
+            "u": [
+              "s_seek"
+            ],
+            "verdict": "organisational"
+          },
+          {
+            "edge": "r33",
+            "inferential": true,
+            "note": "",
+            "overstated": true,
+            "presented": true,
+            "rel": "contingency-condition",
+            "u": [
+              "T_half"
+            ],
+            "verdict": "conditional"
+          },
+          {
+            "edge": "r34",
+            "inferential": true,
+            "note": "purpose of a noun: what the volcano is used as",
+            "overstated": false,
+            "presented": true,
+            "rel": "purpose-attribute",
+            "u": [],
+            "verdict": "organisational"
+          },
+          {
+            "edge": "r35",
+            "inferential": true,
+            "note": "'because' ties the time saved to the volcano",
+            "overstated": true,
+            "presented": true,
+            "rel": "causal-cause",
+            "u": [
+              "T_half",
+              "T_warm"
+            ],
+            "verdict": "conditional"
+          },
+          {
+            "edge": "e05s14_e10+e05s14_e11+e05s14_e12",
+            "inferential": false,
+            "note": "",
+            "overstated": false,
+            "presented": true,
+            "rel": "(no relation in D)",
+            "u": [
+              "T_odd"
+            ],
+            "verdict": "warranted"
+          },
+          {
+            "edge": "e05s14_e16+e05s14_e18+e05s14_e19",
+            "inferential": false,
+            "note": "'on a mission', then the egg, then the search",
+            "overstated": false,
+            "presented": false,
+            "rel": "(no relation in D)",
+            "u": [
+              "T_climb"
+            ],
+            "verdict": "warranted"
+          },
+          {
+            "edge": "e05s14_e28+e05s14_e29",
+            "inferential": false,
+            "note": "'nursery'",
+            "overstated": false,
+            "presented": false,
+            "rel": "(no relation in D)",
+            "u": [
+              "T_used",
+              "s_used"
+            ],
+            "verdict": "warranted"
+          },
+          {
+            "edge": "e05s14_e29+e05s14_e31+e05s14_e36",
+            "inferential": false,
+            "note": "the question is about one mother; the answer covers all of them",
+            "overstated": false,
+            "presented": false,
+            "rel": "(no relation in D)",
+            "u": [
+              "T_many"
+            ],
+            "verdict": "conditional"
+          },
+          {
+            "edge": "e05s14_e31+e05s14_e33+e05s14_e36",
+            "inferential": false,
+            "note": "the question is asked and answered",
+            "overstated": true,
+            "presented": true,
+            "rel": "(no relation in D)",
+            "u": [
+              "T_site"
+            ],
+            "verdict": "conditional"
+          },
+          {
+            "edge": "e05s14_e31+e05s14_e42+e05s14_e44",
+            "inferential": false,
+            "note": "asked as an open question, and answered with one reason and no reservation",
+            "overstated": false,
+            "presented": false,
+            "rel": "(no relation in D)",
+            "u": [
+              "T_only",
+              "w_only"
+            ],
+            "verdict": "unsupported"
+          },
+          {
+            "edge": "e05s14_e37+e05s14_e39+e05s14_e42",
+            "inferential": false,
+            "note": "",
+            "overstated": false,
+            "presented": false,
+            "rel": "(no relation in D)",
+            "u": [
+              "T_risk",
+              "T_short",
+              "s_risk",
+              "s_short"
+            ],
+            "verdict": "conditional"
+          },
+          {
+            "edge": "e05s14_e39",
+            "inferential": false,
+            "note": "",
+            "overstated": true,
+            "presented": true,
+            "rel": "(no relation in D)",
+            "u": [
+              "T_fig",
+              "s_half"
+            ],
+            "verdict": "conditional"
+          }
+        ],
+        "edus": 44,
+        "relations": 43,
+        "scene_id": "e05s14",
+        "secondary": 2,
+        "signals": 49
+      }
+    ],
+    "reveals": [
+      {
+        "answers": [],
+        "disclosed": [
+          "ep_vert_mig"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 347.12,
+        "retro": {},
+        "unit": "e05s03_e003"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "ep_argonaut_night"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 455.04,
+        "retro": {},
+        "unit": "e05s04_e011"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "ep_biolum"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 910.8,
+        "retro": {},
+        "unit": "e05s05_e010"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "ep_ooze_plain"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 1382.12,
+        "retro": {},
+        "unit": "e05s09_e005"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "E_ooze_rule",
+          "ep_rule_microhabitat"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 1545.48,
+        "retro": {},
+        "unit": "e05s10_e011"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "ep_mud_volcano_rock"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 1609.16,
+        "retro": {},
+        "unit": "e05s11_e007"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "E_biolum_starfish",
+          "ep_starfish_eyes"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 1816.68,
+        "retro": {},
+        "unit": "e05s12_e019"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "E_rule_mud",
+          "ep_ridge_mountains"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 1876.72,
+        "retro": {},
+        "unit": "e05s13_e001"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "s_usual"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 1982.48,
+        "retro": {},
+        "unit": "e05s14_e10"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "s_climb"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 1990.72,
+        "retro": {},
+        "unit": "e05s14_e11"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "T_odd",
+          "s_odd"
+        ],
+        "excluded": [],
+        "explained": [
+          "s_odd"
+        ],
+        "misled": [],
+        "per_element": 0.5,
+        "pos": 1998.68,
+        "retro": {},
+        "unit": "e05s14_e12"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "s_current"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 2006.52,
+        "retro": {},
+        "unit": "e05s14_e14"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "s_case"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 2039.68,
+        "retro": {},
+        "unit": "e05s14_e18"
+      },
+      {
+        "answers": [
+          "q_climb"
+        ],
+        "disclosed": [
+          "T_climb",
+          "s_seek"
+        ],
+        "excluded": [
+          "v_lost"
+        ],
+        "explained": [
+          "s_climb"
+        ],
+        "misled": [],
+        "per_element": 1.0,
+        "pos": 2052.64,
+        "retro": {
+          "s_climb": 61.919999999999845
+        },
+        "unit": "e05s14_e19"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "s_lay"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 2106.0,
+        "retro": {},
+        "unit": "e05s14_e24"
+      },
+      {
+        "answers": [
+          "q_used"
+        ],
+        "disclosed": [
+          "T_used",
+          "s_eggs",
+          "s_many",
+          "s_used"
+        ],
+        "excluded": [
+          "v_once"
+        ],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.25,
+        "pos": 2131.16,
+        "retro": {},
+        "unit": "e05s14_e29"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "s_volc"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 2177.96,
+        "retro": {},
+        "unit": "e05s14_e33"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "s_ten"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 2184.8,
+        "retro": {},
+        "unit": "e05s14_e34"
+      },
+      {
+        "answers": [
+          "q_site",
+          "q_many"
+        ],
+        "disclosed": [
+          "T_half",
+          "T_many",
+          "T_site",
+          "s_fast",
+          "s_vent"
+        ],
+        "excluded": [],
+        "explained": [
+          "s_fast",
+          "s_many",
+          "s_used"
+        ],
+        "misled": [],
+        "per_element": 1.0,
+        "pos": 2195.4,
+        "retro": {
+          "s_many": 64.24000000000024,
+          "s_used": 64.24000000000024
+        },
+        "unit": "e05s14_e36"
+      },
+      {
+        "answers": [
+          "q_time"
+        ],
+        "disclosed": [
+          "T_fig",
+          "s_half"
+        ],
+        "excluded": [],
+        "explained": [
+          "s_half"
+        ],
+        "misled": [],
+        "per_element": 1.0,
+        "pos": 2207.04,
+        "retro": {},
+        "unit": "e05s14_e39"
+      },
+      {
+        "answers": [
+          "q_heat"
+        ],
+        "disclosed": [
+          "T_warm"
+        ],
+        "excluded": [],
+        "explained": [
+          "s_vent"
+        ],
+        "misled": [],
+        "per_element": 2.0,
+        "pos": 2210.64,
+        "retro": {
+          "s_vent": 15.239999999999782
+        },
+        "unit": "e05s14_e41"
+      },
+      {
+        "answers": [
+          "q_risk"
+        ],
+        "disclosed": [
+          "T_risk",
+          "T_short",
+          "s_risk",
+          "s_short"
+        ],
+        "excluded": [],
+        "explained": [
+          "s_short"
+        ],
+        "misled": [],
+        "per_element": 0.5,
+        "pos": 2216.88,
+        "retro": {},
+        "unit": "e05s14_e42"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "T_only",
+          "w_only"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [
+          "q_sure"
+        ],
+        "per_element": 0.0,
+        "pos": 2222.56,
+        "retro": {},
+        "unit": "e05s14_e44"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "E_rule_coral",
+          "ep_deep_coral_nutrients"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 2295.16,
+        "retro": {},
+        "unit": "e05s15_e007"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "E_coral_light_spawn",
+          "ep_coral_spawn_mystery"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 2309.8,
+        "retro": {},
+        "unit": "e05s16_e001"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "ep_mining_pressure"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 2485.04,
+        "retro": {},
+        "unit": "e05s18_e003"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "E_rule_vents",
+          "ep_vent_ecosystem"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 2751.84,
+        "retro": {},
+        "unit": "e05s19_e026"
+      },
+      {
+        "answers": [],
+        "disclosed": [
+          "E_argonaut_bts",
+          "ep_bts_night_dive"
+        ],
+        "excluded": [],
+        "explained": [],
+        "misled": [],
+        "per_element": 0.0,
+        "pos": 3154.4,
+        "retro": {},
+        "unit": "e05s21_e041"
+      }
+    ],
+    "rivals_live_charitable": [
+      "v_current",
+      "v_terrain",
+      "v_safe"
+    ],
+    "rivals_live_strict": [
+      "v_current",
+      "v_terrain",
+      "v_safe"
+    ],
+    "surface": {
+      "annotated_discourse_edus": 44,
+      "discourse_coverage_ratio": 0.103,
+      "dm_annotated_per_edu": 0.318,
+      "edus": 429,
+      "inferential_per_edu": 0.091,
+      "signals_per_edu": 1.114,
+      "words": 3690
+    }
+  },
+  "epistemic_limits": "Derived quantities are computed deterministically from the supplied domain model (U), correspondence (M), discourse graph (D), audience prior and objectives. They do not establish human comprehension, verify the truth of ungrounded claims, or define a universal density score.",
+  "graphs": [
+    {
+      "graph": "primary",
+      "map": "primary",
+      "role": "correspondence",
+      "sha256": "e8014783b4cb25a63a6aa4163b2d579c961048cdd54176ec97e2685628d65f7c"
+    }
+  ],
+  "project_digest": "e1ed59bb424c95708ad6eee14c5d07a2ddf099845fa5a4b4d58b3471086daa81",
+  "project_id": "bp3-s01e05",
+  "rendering_id": "broadcast",
+  "schedule": "order",
+  "schema_version": "dens.analysis.v1",
+  "semantics": {
+    "id": "closure.v1",
+    "options": {
+      "annotator": null,
+      "map_annotator": null,
+      "threshold": "conditional"
+    },
+    "version": "1.0"
+  }
+}
