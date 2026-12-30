@@ -11,13 +11,35 @@ hide: [navigation, toc, footer]
 
 Trace what a passage lets readers infer and check it against the evidence.
 
-[Get started](getting-started/index.md){ .home-action }
+[Get started](getting-started/index.md){ .home-action } [Skate case](cases/blue-planet-iii.md#skate-episode-5)
+{ .home-entry }
 
 </div>
 <div class="home-visual">
-  <blockquote><p>The counter reached 8,<br><span class="proof-word proof-query">so</span> the lamp lit.</p></blockquote>
+  <img src="assets/images/skate-egg.webp" width="1536" height="1024" fetchpriority="high" alt="A translucent amber skate egg case backlit by blue and white blooms in dark water.">
 </div>
 </div>
+
+<section class="home-example" aria-labelledby="test-the-connection" markdown>
+<div markdown>
+
+## Test the connection
+
+> The counter reached 8, <span class="proof-word example-signal">so</span> the lamp lit.
+
+</div>
+<fieldset class="example-rules">
+  <legend>Lamp rule</legend>
+  <div class="example-choices">
+    <label><input type="radio" name="lamp-rule" value="threshold" aria-describedby="result-threshold" checked> On at 8 or above</label>
+    <label><input type="radio" name="lamp-rule" value="always" aria-describedby="result-always"> Always on</label>
+  </div>
+  <div class="example-result" aria-live="polite">
+    <p id="result-threshold"><strong>Warranted.</strong> Reaching 8 turns the lamp on.</p>
+    <p id="result-always"><strong>Contradicted.</strong> The lamp is on at any count.</p>
+  </div>
+</fieldset>
+</section>
 
 ## How it works { #from-text-to-analysis }
 
