@@ -15,17 +15,14 @@ Trace what a passage lets readers infer and check it against the evidence.
 { .home-entry }
 
 </div>
-<div class="home-visual">
-  <img src="assets/images/skate-egg.webp" width="1536" height="1024" fetchpriority="high" alt="A translucent amber skate egg case backlit by blue and white blooms in dark water.">
-</div>
-</div>
-
 <section class="home-example" aria-labelledby="test-the-connection" markdown>
 <div markdown>
 
 ## Test the connection
 
-> The counter reached 8, <span class="proof-word example-signal">so</span> the lamp lit.
+<blockquote class="example-quote">
+  <p>The counter reached 8, <span class="example-consequence"><span class="proof-word example-signal">so</span> <span class="example-lamp">the lamp lit<span class="example-glint">.</span></span></span></p>
+</blockquote>
 
 </div>
 <fieldset class="example-rules">
@@ -40,6 +37,7 @@ Trace what a passage lets readers infer and check it against the evidence.
   </div>
 </fieldset>
 </section>
+</div>
 
 ## How it works { #from-text-to-analysis }
 
