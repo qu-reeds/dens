@@ -42,7 +42,7 @@ Three drafts explain why ten times fewer hops needn’t mean ten times the speed
       - satellite e4 In prose the <mark>runs</mark> are often <mark>so</mark> short
       - nucleus e5 <mark>it’s</mark> cheaper to interleave 32 walks over the full table
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/first/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/first/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/first/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/first/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/first/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/first/D.b.json>)
 
 ## Rejected draft, message 098
 
@@ -92,7 +92,7 @@ Secondary edges, outside the tree
   - Signal: orphan at e6: instead
   - Alternative: **adversative-antithesis** — shortcuts could be set aside in favour of the 32 walks
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/rejected/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/rejected/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/rejected/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/rejected/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/rejected/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/rejected/D.b.json>)
 
 ## Published draft, message 107
 
@@ -147,7 +147,7 @@ Secondary edges, outside the tree
   - Signal: orphan at e6: instead
   - Alternative: **adversative-antithesis** — the hops could be set aside in favour of the 32 walks
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/last/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/last/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/last/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/last/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/last/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/last/D.b.json>)
 
 ## Grounded graph
 
@@ -207,7 +207,7 @@ Boxes are claims and rounded labels are relations. Lines run from premises to co
 - `ev_post13` document: lmmx/mibz2@8c7a3476f5:research/explainer-film/SOCIAL.md (line 210). Supports: what a reader of the thread was told in post 13.
 - `ev_wit` run: cases/mibz2-time/witness.py (witness.json). Supports: adds up the shares, the means and the counts from the files above; ten times fewer hops gives at most 3 times the speed under the stated assumption. Limits: arithmetic on the repository's records, not a new measurement.
 
-Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/audience.json>). The first also keeps the annotators’ gap and review notes
+Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/audience.json>). The first also keeps the annotators’ gap and review notes
 
 ## What each draft conveys
 
@@ -234,7 +234,7 @@ Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1
 - [`R_rule`](<#mibz2-time-R_rule>): first annotator no entry, reviewer implies
 - [`c_more`](<#mibz2-time-c_more>): first annotator no entry, reviewer states
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/first/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/first/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/first/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/first/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/first/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/first/M.b.json>)
 
 ### Rejected draft
 
@@ -267,7 +267,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60
 
 - w\_32: left out; possible, not the readier reading (test 1, wrong readings)
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/rejected/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/rejected/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/rejected/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/rejected/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/rejected/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/rejected/M.b.json>)
 
 ### Published draft
 
@@ -302,4 +302,4 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60
 - w\_walk: left out, since a walk is made of hops, which write (test 1, wrong readings)
 - w\_allids: states (test 2)
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/last/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/last/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/636779e6cc284c1b60dd81a04938df0f10b29ae3/cases/mibz2-time/last/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/last/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/last/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/07b04e33d76ed73fc0dcbe91f60d844f8b5bc143/cases/mibz2-time/last/M.b.json>)
