@@ -5,7 +5,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import agree, construct, disclose, effects, erst, ground, inventory as I, measures, packets, redact, sequences, signals, stress
+from . import agree, construct, disclose, effects, erst, ground, inventory as I, measures, packets, redact, sequences, signals, stress, suggest
 from .ingest import marked, missing, srt, timed_units
 from .model import Case, CaseError, dumps, read, write
 
@@ -285,6 +285,7 @@ def main(argv=None):
     add("agree-m", cmd_agree_m, "agreement between two maps", (("a",), {}), (("b",), {}))
     add("audit", cmd_audit, "what each presented dependency corresponds to", one, ann)
     effects.arguments(sub.add_parser("effects", help="check scoped witnesses and their disclosure order in Lean"))
+    suggest.arguments(sub.add_parser("suggest", help="discover question-independent explanatory opportunities"))
     add("timeline", cmd_timeline, "what becomes inferable, and when", one, thr, (("--strict",), {"action": "store_true"}))
     add("why", cmd_why, "derivations of what is licensed, and what is missing from what is not", one, (("question",), {"nargs": "?"}))
     add("profile", cmd_profile, "all measures", many, thr, js)
