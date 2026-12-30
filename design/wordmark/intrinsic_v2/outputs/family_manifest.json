@@ -1,0 +1,301 @@
+{
+  "deplume_commit": "1bf92251138e9e3c51e7cff1f329f6771f8677f9",
+  "style_profile": "corpus/profiles/offhand_ornamental_v2.style.json",
+  "candidates": [
+    {
+      "id": "c1_canopy_crown",
+      "title": "C1 \u2014 Canopy Crown",
+      "subtitle": "54\u00b0 Spencerian slant \u00b7 overhead canopy spiraling into d \u00b7 smooth C\u00b2 CCW n-retrace \u00b7 buoyant plume",
+      "slant_deg": 54.0,
+      "n_style": "smooth_ccw_retrace",
+      "canvas": [
+        492,
+        266
+      ],
+      "n_strokes": 1,
+      "n_hobby_knots": 0,
+      "spine_kind": "bspline_kappa",
+      "bspline_coeffs": 144,
+      "bspline_xy_err_px": 0.14183,
+      "min_radius_px": 5.304,
+      "n_rebound_u": 0.69802,
+      "n_rebound_r_min_px": 5.304,
+      "n_rebound_w_range_px": [
+        1.167,
+        3.786
+      ],
+      "max_kappa_step_px_inv": 0.012666,
+      "max_inward_h_kappa": 0.2052,
+      "width_min_px": 1.167,
+      "width_max_px": 7.565,
+      "contrast_ratio": 6.49,
+      "theta_shade_deg": 129.5,
+      "nib_exponent": 3.35,
+      "n_spine_cubics": 104,
+      "n_outline_cubics": 223,
+      "export_bounds": {
+        "spine": {
+          "n_cubics": 104,
+          "pos_max_px": 0.0662,
+          "pos_p95_px": 0.045,
+          "tan_max_deg": 0.772,
+          "tan_p95_deg": 0.221,
+          "kappa_p95_err": 0.00136
+        },
+        "left_edge": {
+          "n_cubics": 110,
+          "pos_max_px": 0.0698,
+          "pos_p95_px": 0.0405,
+          "tan_max_deg": 0.602,
+          "tan_p95_deg": 0.245,
+          "kappa_p95_err": 0.00179
+        },
+        "right_edge": {
+          "n_cubics": 109,
+          "pos_max_px": 0.0588,
+          "pos_p95_px": 0.0314,
+          "tan_max_deg": 0.67,
+          "tan_p95_deg": 0.244,
+          "kappa_p95_err": 0.00196
+        }
+      },
+      "edit_stroke_roundtrip_ok": true
+    },
+    {
+      "id": "c2_whorl_underblade",
+      "title": "C2 \u2014 Dennis Whorl & Under-Blade",
+      "subtitle": "51\u00b0 italic slant \u00b7 1-turn asymmetric Dennis breast-whorl into d \u00b7 authoritative leftward under-blade",
+      "slant_deg": 51.0,
+      "n_style": "smooth_ccw_retrace",
+      "canvas": [
+        455,
+        314
+      ],
+      "n_strokes": 1,
+      "n_hobby_knots": 0,
+      "spine_kind": "bspline_kappa",
+      "bspline_coeffs": 144,
+      "bspline_xy_err_px": 0.20763,
+      "min_radius_px": 6.029,
+      "n_rebound_u": 0.64041,
+      "n_rebound_r_min_px": 6.029,
+      "n_rebound_w_range_px": [
+        1.148,
+        3.771
+      ],
+      "max_kappa_step_px_inv": 0.011369,
+      "max_inward_h_kappa": 0.1746,
+      "width_min_px": 1.148,
+      "width_max_px": 7.662,
+      "contrast_ratio": 6.67,
+      "theta_shade_deg": 132.5,
+      "nib_exponent": 3.15,
+      "n_spine_cubics": 110,
+      "n_outline_cubics": 233,
+      "export_bounds": {
+        "spine": {
+          "n_cubics": 110,
+          "pos_max_px": 0.0663,
+          "pos_p95_px": 0.0479,
+          "tan_max_deg": 0.562,
+          "tan_p95_deg": 0.201,
+          "kappa_p95_err": 0.00113
+        },
+        "left_edge": {
+          "n_cubics": 116,
+          "pos_max_px": 0.0628,
+          "pos_p95_px": 0.0374,
+          "tan_max_deg": 0.524,
+          "tan_p95_deg": 0.213,
+          "kappa_p95_err": 0.00138
+        },
+        "right_edge": {
+          "n_cubics": 113,
+          "pos_max_px": 0.0606,
+          "pos_p95_px": 0.0403,
+          "tan_max_deg": 0.762,
+          "tan_p95_deg": 0.215,
+          "kappa_p95_err": 0.00136
+        }
+      },
+      "edit_stroke_roundtrip_ok": true
+    },
+    {
+      "id": "c3_editorial_scroll",
+      "title": "C3 \u2014 Editorial Scroll",
+      "subtitle": "59\u00b0 upright editorial slant \u00b7 tucked d crown \u00b7 broad teardrop ascender scroll \u00b7 crisp taut rhythm",
+      "slant_deg": 59.0,
+      "n_style": "smooth_ccw_retrace",
+      "canvas": [
+        402,
+        272
+      ],
+      "n_strokes": 1,
+      "n_hobby_knots": 0,
+      "spine_kind": "bspline_kappa",
+      "bspline_coeffs": 144,
+      "bspline_xy_err_px": 0.12565,
+      "min_radius_px": 5.055,
+      "n_rebound_u": 0.66001,
+      "n_rebound_r_min_px": 5.055,
+      "n_rebound_w_range_px": [
+        1.129,
+        3.319
+      ],
+      "max_kappa_step_px_inv": 0.010875,
+      "max_inward_h_kappa": 0.2236,
+      "width_min_px": 1.129,
+      "width_max_px": 7.504,
+      "contrast_ratio": 6.64,
+      "theta_shade_deg": 123.5,
+      "nib_exponent": 3.85,
+      "n_spine_cubics": 106,
+      "n_outline_cubics": 231,
+      "export_bounds": {
+        "spine": {
+          "n_cubics": 106,
+          "pos_max_px": 0.0644,
+          "pos_p95_px": 0.0528,
+          "tan_max_deg": 0.766,
+          "tan_p95_deg": 0.289,
+          "kappa_p95_err": 0.00169
+        },
+        "left_edge": {
+          "n_cubics": 113,
+          "pos_max_px": 0.0627,
+          "pos_p95_px": 0.0431,
+          "tan_max_deg": 0.676,
+          "tan_p95_deg": 0.292,
+          "kappa_p95_err": 0.0027
+        },
+        "right_edge": {
+          "n_cubics": 114,
+          "pos_max_px": 0.0505,
+          "pos_p95_px": 0.0328,
+          "tan_max_deg": 0.873,
+          "tan_p95_deg": 0.274,
+          "kappa_p95_err": 0.00261
+        }
+      },
+      "edit_stroke_roundtrip_ok": true
+    },
+    {
+      "id": "c4_return_oval_frame",
+      "title": "C4 \u2014 Return Oval Frame",
+      "subtitle": "48\u00b0 sweeping italic \u00b7 closed s unwinding into continuous return oval framing the entire word",
+      "slant_deg": 48.0,
+      "n_style": "smooth_ccw_retrace",
+      "canvas": [
+        546,
+        313
+      ],
+      "n_strokes": 1,
+      "n_hobby_knots": 0,
+      "spine_kind": "bspline_kappa",
+      "bspline_coeffs": 144,
+      "bspline_xy_err_px": 0.17069,
+      "min_radius_px": 6.51,
+      "n_rebound_u": 0.47927,
+      "n_rebound_r_min_px": 6.51,
+      "n_rebound_w_range_px": [
+        1.148,
+        2.998
+      ],
+      "max_kappa_step_px_inv": 0.010782,
+      "max_inward_h_kappa": 0.137,
+      "width_min_px": 1.148,
+      "width_max_px": 7.784,
+      "contrast_ratio": 6.78,
+      "theta_shade_deg": 136.0,
+      "nib_exponent": 3.1,
+      "n_spine_cubics": 104,
+      "n_outline_cubics": 212,
+      "export_bounds": {
+        "spine": {
+          "n_cubics": 104,
+          "pos_max_px": 0.098,
+          "pos_p95_px": 0.0731,
+          "tan_max_deg": 0.786,
+          "tan_p95_deg": 0.25,
+          "kappa_p95_err": 0.0011
+        },
+        "left_edge": {
+          "n_cubics": 105,
+          "pos_max_px": 0.0922,
+          "pos_p95_px": 0.0734,
+          "tan_max_deg": 0.824,
+          "tan_p95_deg": 0.265,
+          "kappa_p95_err": 0.00144
+        },
+        "right_edge": {
+          "n_cubics": 103,
+          "pos_max_px": 0.0948,
+          "pos_p95_px": 0.0684,
+          "tan_max_deg": 0.592,
+          "tan_p95_deg": 0.256,
+          "kappa_p95_err": 0.00141
+        }
+      },
+      "edit_stroke_roundtrip_ok": true
+    },
+    {
+      "id": "c5_ribbon_canopy_loop",
+      "title": "C5 \u2014 Ribbon-Foot Canopy",
+      "subtitle": "53\u00b0 slant \u00b7 lofty crest into d \u00b7 single-sign CW jewel micro-loop n (zero inflection!) \u00b7 poised exit",
+      "slant_deg": 53.0,
+      "n_style": "cw_ribbon_foot_loop",
+      "canvas": [
+        448,
+        264
+      ],
+      "n_strokes": 1,
+      "n_hobby_knots": 0,
+      "spine_kind": "bspline_kappa",
+      "bspline_coeffs": 144,
+      "bspline_xy_err_px": 0.09882,
+      "min_radius_px": 7.725,
+      "n_rebound_u": 0.65947,
+      "n_rebound_r_min_px": 7.725,
+      "n_rebound_w_range_px": [
+        1.167,
+        3.561
+      ],
+      "max_kappa_step_px_inv": 0.007688,
+      "max_inward_h_kappa": 0.1742,
+      "width_min_px": 1.167,
+      "width_max_px": 7.385,
+      "contrast_ratio": 6.33,
+      "theta_shade_deg": 130.5,
+      "nib_exponent": 3.4,
+      "n_spine_cubics": 110,
+      "n_outline_cubics": 222,
+      "export_bounds": {
+        "spine": {
+          "n_cubics": 110,
+          "pos_max_px": 0.0578,
+          "pos_p95_px": 0.033,
+          "tan_max_deg": 0.441,
+          "tan_p95_deg": 0.22,
+          "kappa_p95_err": 0.00123
+        },
+        "left_edge": {
+          "n_cubics": 109,
+          "pos_max_px": 0.058,
+          "pos_p95_px": 0.036,
+          "tan_max_deg": 0.509,
+          "tan_p95_deg": 0.27,
+          "kappa_p95_err": 0.00184
+        },
+        "right_edge": {
+          "n_cubics": 109,
+          "pos_max_px": 0.0573,
+          "pos_p95_px": 0.037,
+          "tan_max_deg": 0.797,
+          "tan_p95_deg": 0.268,
+          "kappa_p95_err": 0.0017
+        }
+      },
+      "edit_stroke_roundtrip_ok": true
+    }
+  ]
+}

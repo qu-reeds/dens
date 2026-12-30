@@ -2,9 +2,22 @@
 
 Design branch workspace for single-trajectory `dens` wordmark explorations. The live site (`docs/site/`) and `master` remain untouched pending selection.
 
-## Current Line: Off-Hand Ornamental Compositional Family (`offhand_family/`, Deplume `018245ad`)
+## Current Line: First-Class Intrinsic-Curvature Family (`intrinsic_v2/`, Deplume `1bf92251`)
 
-Six single-continuous-trajectory `dens` wordmarks composed directly from `corpus/profiles/offhand_ornamental_v1.style.json` loops, sweeps, and transitions, systematically varying topology, slant, elliptical aspect, bimodal off-hand nib axis, contrast, and sweep scale:
+Five single-continuous-trajectory `dens` wordmarks constructed directly in signed curvature space $\kappa_{\text{norm}}(u)$ as first-class cubic B-spline `IntrinsicSpineSpec(kind="bspline_kappa")` strokes (`knots=[]`, zero Hobby refits) with original-ink-calibrated `ContinuousWidthSpec` envelopes from `corpus/profiles/offhand_ornamental_v2.style.json`, exported directly via Deplume's curvature-aware cubic exporter:
+
+- **[`intrinsic_v2/outputs/family_large_scale.png`](intrinsic_v2/outputs/family_large_scale.png)** — Large-scale black-on-warm-white comparison sheet (`#141414` on `#fdfdfc`).
+- **[`intrinsic_v2/outputs/family_centrelines_and_kappa.png`](intrinsic_v2/outputs/family_centrelines_and_kappa.png)** — Unweighted constant-width centrelines paired with continuous $C^2$ $\kappa_{\text{norm}}(u)$ and $w(u)$ profiles (showing the resolved $C^2$ `n_rebound` transition).
+- **[`intrinsic_v2/outputs/family_magnification_audit.png`](intrinsic_v2/outputs/family_magnification_audit.png)** — 6× magnified curvature-aware outline audit across `d`, `d → e`, `n_rebound`, and `s`.
+- **[`intrinsic_v2/outputs/family_color_and_header.png`](intrinsic_v2/outputs/family_color_and_header.png)** — Skate-egg orange/black colorway (`#ff5a1f` on `#141414`) and 56 px header-size legibility check.
+- **[`intrinsic_v2/JOURNAL.md`](intrinsic_v2/JOURNAL.md)** — Intrinsic-curvature method, unweighted/weighted iteration notes, parameter matrix, and `verify_stroke_export_bounds` verification summary.
+- **[`intrinsic_v2/specs/`](intrinsic_v2/specs/)** & **[`intrinsic_v2/outputs/`](intrinsic_v2/outputs/)** — Editable `.deplume.json` specs, standalone SVGs, and `family_manifest.json`.
+
+---
+
+## Earlier Checkpoint (Preserved): Off-Hand Ornamental Compositional Family (`offhand_family/`, Deplume `018245ad`)
+
+Six single-continuous-trajectory `dens` wordmarks composed from `corpus/profiles/offhand_ornamental_v1.style.json` primitives via Hobby splines (preserved intact for comparison):
 
 - **[`offhand_family/outputs/family_large_scale.png`](offhand_family/outputs/family_large_scale.png)** — Large-scale comparison sheet (black ink `#141414` on warm white `#fdfdfc`).
 - **[`offhand_family/outputs/family_diagnostics.png`](offhand_family/outputs/family_diagnostics.png)** — Single-trajectory direction, $C^2$ width/asymmetry, continuity checks, and `offhand_ornamental_v1` profile conformance.
