@@ -8,9 +8,9 @@ hide: [navigation, toc]
 Research instrument for discourse
 { .eyebrow }
 
-# Does the reason *follow?*
+# Does that really *follow?*
 
-**dens** compares the connections a passage makes with the evidence behind them. Trace what a reader can infer, find missing reasons and plan a clearer explanation.
+**dens** compares what a text connects with what the evidence supports. Trace inferences, spot missing reasons and plan clearer explanations.
 
 [Analyse a text →](getting-started/index.md){ .start }
 [Explore cases](cases.md){ .cases }
@@ -27,7 +27,7 @@ Research instrument for discourse
 <div class="reading early">
 <div class="passage">“Pack two values into 32 bits, <em>so</em> each hop writes a whole word.”</div>
 <div class="trace" aria-hidden="true">
-<span>Packing</span><span>Whole word</span>
+<span>Packing</span> <span>Whole word</span>
 <svg viewBox="0 0 400 112" preserveAspectRatio="none">
 <path d="M55 55 C55 -8 345 -8 345 55" class="surface"/>
 <path d="M55 55 C55 111 192 107 192 107 M208 107 C208 107 345 111 345 55" class="broken"/>
@@ -39,7 +39,7 @@ Research instrument for discourse
 <div class="reading late">
 <div class="passage">“Pack two values into 32 bits, <em>so</em> more entries fit in cache.”</div>
 <div class="trace" aria-hidden="true">
-<span>Packing</span><span>Cache fit</span>
+<span>Packing</span> <span>Cache fit</span>
 <svg viewBox="0 0 400 112" preserveAspectRatio="none">
 <path d="M55 55 C55 -8 345 -8 345 55" class="surface"/>
 <path d="M55 55 C55 124 345 124 345 55" class="whole"/>
@@ -62,7 +62,7 @@ Research instrument for discourse
 
 **You** mark one clause per line. `dens units` checks the source and numbers the units.
 
-[Segment a passage ↗](getting-started/index.md#1-cut-the-passage)
+[Segment a passage →](getting-started/index.md#1-cut-the-passage)
 
 </div>
 <div markdown>
@@ -71,7 +71,7 @@ Research instrument for discourse
 
 `dens packet discourse` writes the eRST prompt. **An LLM or person** returns JSON. `dens check-d` checks it.
 
-[Inspect the packet ↗](getting-started/index.md#2-get-the-discourse-graph)
+[Inspect the packet →](getting-started/index.md#2-get-the-discourse-graph)
 
 </div>
 <div markdown>
@@ -80,7 +80,7 @@ Research instrument for discourse
 
 **You** check sources and set questions. **Annotators** map the text to evidence. `dens validate` checks the files.
 
-[Build the account ↗](getting-started/index.md#3-ground-the-account)
+[Build the account →](getting-started/index.md#3-ground-the-account)
 
 </div>
 <div markdown>
@@ -89,7 +89,7 @@ Research instrument for discourse
 
 **dens** computes link verdicts, a timeline and answers with `audit`, `timeline`, `why`, `profile` and `stress`.
 
-[Run the analysis ↗](getting-started/index.md#5-run-the-analysis)
+[Run the analysis →](getting-started/index.md#5-run-the-analysis)
 
 </div>
 </div>

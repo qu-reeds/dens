@@ -3,6 +3,7 @@ copyright = "dens is licensed under MIT"
 docs_dir = "docs/site"
 edit_uri = "edit/master/docs/site/"
 extra_css = ["assets/stylesheets/extra.css?v=dev"]
+extra_javascript = ["assets/javascripts/accessibility.js?v=dev"]
 nav = [
   { "Home" = "index.md" },
   { "Get started" = "getting-started/index.md" },
