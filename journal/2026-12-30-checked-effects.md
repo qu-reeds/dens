@@ -288,3 +288,26 @@ The separate axiom audit covers declarations in Dens including generated
 theorems. The integration tests compare the generated Lean cases and the
 receipt byte for byte. No reannotation, reader sessions, private subtitles,
 episode inventory processing, parser benchmarking or publication was needed.
+
+## 10. Final controls
+
+A clean install and rebuild reproduced the receipt. Two gaps remained.
+The U slices checked references to the stored software witnesses, while the
+tiny domain models could have drifted away from the witness values. The
+generator now also emits `recordedRows` and `recordedCounts` from the existing
+JSON receipts. Lean checks bytes and destination rank for each layout and
+every retained row, word lengths, payload sizes and the three January counts.
+This checks agreement with the receipts, not Rust or Python refinement.
+
+The observed skate prefix already had an evidential link. To isolate the
+stronger intervention, `Skate.linksOnly` starts with four givens and **no**
+offers or witnesses. Then three typed links explain faster development
+and connect it to two earlier observations. The accepted list stays identical.
+The integration test gains exactly q_many and q_site. A second control removes
+the map entry for r4 from a copy of 062. The discourse edge remains, both facts
+remain, the audit says unmapped and R_fit is absent. These are synthetic
+interventions, not new readings of the sources.
+
+Final focused checks passed with 26 effects tests and 27 pre-existing toy graph
+tests. The audit examined 207 theorem declarations including generated ones.
+This number is a build diagnostic, not a count of mathematical contributions.

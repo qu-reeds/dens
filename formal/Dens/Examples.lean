@@ -91,6 +91,25 @@ theorem reveal :
   · refine ⟨by decide, T_site, by decide, T_many, by decide, ?_⟩
     simp [why, consequence, Kind.explains, T_site, T_many]
 
+/-- Omit even the earlier evidential link. This is a controlled variant,
+    not the observed narration. Four independent givens, then only links. -/
+def isolated : State := {facts := before.facts}
+def connected : State := {isolated with
+  offers := ["T_site", "T_many", "T_half"]
+  used := [T_site, T_many, T_half]}
+
+theorem linksOnly :
+    run u {} [.give "s_many", .give "s_used", .give "s_vent", .give "s_fast"] = some isolated ∧
+    isolated.used = [] ∧ isolated.offers = [] ∧
+    run u isolated (present T_half ++ present T_many ++ present T_site) = some connected ∧
+    isolated.facts = connected.facts ∧
+    access connected (why "s_fast") T_half ∧
+    shared connected "s_fast" "s_used" "s_many" := by
+  refine ⟨by decide, rfl, rfl, by decide, rfl, ?_, ?_⟩
+  · exact ⟨by decide, by constructor <;> decide⟩
+  · refine ⟨by decide, T_site, by decide, T_many, by decide, ?_⟩
+    simp [why, consequence, Kind.explains, T_site, T_many]
+
 theorem noDiagnosis :
     run u {} ([.give "s_many"] ++ present T_used) = none := by decide
 

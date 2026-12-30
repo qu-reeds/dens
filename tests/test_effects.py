@@ -262,3 +262,23 @@ def test_receipt(binary):
         text=True,
     )
     assert data == (ROOT / "experiments/effects/RESULTS.md").read_text()
+
+
+def test_links_only_reveal(binary):
+    # Intervention, not narration. No earlier evidential edge or pending offer.
+    inputs = frames("s_many", "s_used", "s_vent", "s_fast", "T_half T_many T_site")
+    report = effects.check(effects.project(case(SKATE), inputs, assume="all"), binary)
+    before, after = report["trace"][-2:]
+    assert not before["state"]["offers"] and not before["witnesses"]
+    assert before["state"]["facts"] == after["state"]["facts"]
+    assert {g["id"] for g in after["gains"] if g["earlier"]} == {"T_half", "T_site", "T_many"}
+    assert set(after["answers"]) - set(before["answers"]) == {"q_many", "q_site"}
+
+
+def test_same_discourse_without_the_interpretation(binary):
+    c = case(PUBLISHED)
+    c.M["map"] = [m for m in c.M["map"] if m.get("edge") != "r4"]
+    result = effects.check(effects.evaluate(c), binary)
+    assert next(a for a in result["audit"] if a["edge"] == "r4")["verdict"] == "unmapped"
+    assert "c_fit" in result["trace"][-1]["state"]["facts"]
+    assert "R_fit" not in result["trace"][-1]["witnesses"]
