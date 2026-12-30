@@ -71,7 +71,7 @@ def test_why_after_that():
     charitable = effects.evaluate(case(TAXI))
     assert "c_same" in at(charitable, "x1")["state"]["facts"]
     assert "q_same" not in at(charitable, "e11")["answers"]
-    assert at(charitable, "e12")["gains"] == [{"id": "R_same", "known": True, "depth": 1}]
+    assert at(charitable, "e12")["gains"] == [{"id": "R_same", "known": True, "earlier": True, "depth": 1}]
     strict = effects.evaluate(case(TAXI), strict=True)
     assert "q_same" not in strict["trace"][-1]["answers"]
     assert "q_needs" in at(strict, "e37")["answers"]
@@ -197,3 +197,21 @@ def test_construction_and_unrepaired_plan(binary):
         c, text.replace("Which two?", "Can you find the pair?"), qs, proposal, binary=binary
     )
     assert report == alt
+
+
+def test_no_resetting_the_budget_or_hiding_a_shortcut(binary):
+    xs = frames("p_two p_mix R_rule", "R_pickup", "p_mix", "c_rule")
+    report = effects.check(effects.project(case(TAXI), xs, budget=1), binary)
+    assert "q_pickup" not in at(report, "2")["answers"]
+    assert "q_pickup" in at(report, "3")["answers"]
+    at(report, "3")["depths"]["c_pickup"] = 0
+    with pytest.raises(CaseError, match="depths"):
+        effects.check(report, binary)
+
+
+def test_zero_budget_does_not_hide_the_fact(binary):
+    report = effects.check(effects.evaluate(case(TAXI), budget=0), binary)
+    row = at(report, "e12")
+    assert "c_same" in row["state"]["facts"]
+    assert "R_same" in row["state"]["offers"]
+    assert not row["witnesses"]

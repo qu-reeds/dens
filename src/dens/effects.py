@@ -137,6 +137,7 @@ def project(case, frames, *, budget=3, assume=(), withhold=()):
     given, offered, used, known = set(), set(), set(), set()
     trace = []
     for frame in frames:
+        previous = known.copy()
         actions, ok, blocked = [], [], {}
         for x in frame["ids"]:
             if x in facts:
@@ -161,7 +162,14 @@ def project(case, frames, *, budget=3, assume=(), withhold=()):
             r = rules[x]
             actions.append({"use": {"r": r}})
             ok.append(True)
-            gains.append({"id": x, "known": r["conclusion"] in known, "depth": witnesses[x]})
+            gains.append(
+                {
+                    "id": x,
+                    "known": r["conclusion"] in known,
+                    "earlier": r["conclusion"] in previous,
+                    "depth": witnesses[x],
+                }
+            )
             used.add(x)
             known.add(r["conclusion"])
         for x in sorted(offered - used):
@@ -234,11 +242,11 @@ def evaluate(case, *, strict=False, **kwargs):
     return report
 
 
-def replay(theory, frames, binary=None):
+def replay(theory, frames, binary=None, *, budget=None):
     path = binary or os.environ.get("DENS_REPLAY", "formal/.lake/build/bin/replay")
     if not Path(path).is_file():
         raise CaseError("build the checker with (cd formal && lake build) or set DENS_REPLAY")
-    request = json.dumps({"theory": theory, "frames": frames}, ensure_ascii=False)
+    request = json.dumps({"theory": theory, "frames": frames, "budget": budget}, ensure_ascii=False)
     result = subprocess.run(
         [str(Path(path).resolve())], input=request + "\n", capture_output=True, text=True, check=True
     )
@@ -247,10 +255,13 @@ def replay(theory, frames, binary=None):
 
 def check(report, binary=None):
     trace = report["trace"]
-    actual = replay(report["theory"], [row["actions"] for row in trace], binary)
+    actual = replay(report["theory"], [row["actions"] for row in trace], binary, budget=report["budget"])
     for row, got in zip(trace, actual, strict=True):
         for k in ("facts", "offers", "used"):
             got[k].sort()
+        for key, collection in (("depths", "facts"), ("witnesses", "used")):
+            if sorted(got[key]) != got[collection] or got.pop(key) != row[key]:
+                raise CaseError(f"Lean disagrees on {key} at {row['unit']}")
         if got != row["state"]:
             raise CaseError(f"Lean disagrees at {row['unit']}: {got} vs {row['state']}")
     return report

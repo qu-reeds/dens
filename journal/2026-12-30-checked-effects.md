@@ -233,3 +233,28 @@ Removing c_over from the tags passes the pilot verifier and fails the new
 check. The last answer follows at height two via R_rule and R_pickup. The
 last line gives a strong hint. This is a construction check, not a blinded
 transfer test. No independent annotation of this new prose was attempted.
+
+## 7. Checking the search boundary
+
+The first bridge could certify a proposed use without detecting that search
+had omitted another one or misreported its height. [Bound](../formal/Dens/Bound.lean)
+adds a second executable semantics for the search at a fixed prefix.
+`Within` is an inductive judgment on the successful givens G, offered IDs O
+and height n. A given is available at every height. At height n+1, a permitted,
+offered entailment with all premises within n establishes its conclusion.
+`bounded` and `boundedWitness` prove iff characterisations of the executable
+layers for facts and usable records respectively. Non-entailments additionally
+need their endpoint within n. `moreBudget` proves inclusion, `layerValid`
+preserves grounding given admitted inputs, and `boundedSound` uses the same
+external soundness assumptions. Layers are compared by membership, not order
+or multiplicity. There is no claim of equivalence to arbitrary unbounded traces.
+
+The executable independently recomputes heights, stopping at a fixed point
+or the requested bound. The bridge compares these with the search and with
+replayed membership. Probe handling, JSON, earliest-height bookkeeping and
+Q evaluation are tested code outside the theorem. `known` on a new use means
+known immediately before it, even in the same unit. `earlier` requires a
+previous checkpoint. At budget one, delaying R_pickup to a later unit after
+R_rule still fails to license the transfer. Giving c_rule explicitly succeeds.
+This is a useful distinction between the effect of time and the effect of
+exposing an intermediate premise.
