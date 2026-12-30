@@ -1,0 +1,1841 @@
+{
+  "schema_version": "deplume.v1",
+  "name": "dens_01_canopy_arch",
+  "description": "I. Canopy Arch — Reverse-entry overarching S-wave canopy flowing into uncial-italic d → e → n → s",
+  "canvas": {
+    "width": 750.0,
+    "height": 420.0,
+    "units": "px",
+    "background": "#fdfdfc",
+    "ink_color": "#141414"
+  },
+  "pens": [
+    {
+      "id": "chancery_canopy_nib",
+      "kind": "broad_nib",
+      "hairline_width": 1.4,
+      "max_width": 15.0,
+      "nib_angle_deg": -28.0,
+      "directional_strength": 0.55,
+      "asymmetry": 0.0,
+      "vertical_width": 17.4,
+      "contrast": 0.25
+    }
+  ],
+  "strokes": [
+    {
+      "id": "dens_01_canopy_arch_trajectory",
+      "group": "wordmark",
+      "pen_id": "chancery_canopy_nib",
+      "knots": [
+        {
+          "x": 614.0,
+          "y": 110.0,
+          "pressure": 0.52,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 640.0,
+          "y": 126.0,
+          "pressure": 0.56,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 604.0,
+          "y": 156.0,
+          "pressure": 0.86,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 514.0,
+          "y": 134.0,
+          "pressure": 1.12,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 394.0,
+          "y": 94.0,
+          "pressure": 1.18,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 282.0,
+          "y": 106.0,
+          "pressure": 0.94,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 222.0,
+          "y": 168.0,
+          "pressure": 0.94,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 200.0,
+          "y": 246.0,
+          "pressure": 1.08,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 182.0,
+          "y": 326.0,
+          "pressure": 0.92,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 134.0,
+          "y": 344.0,
+          "pressure": 0.84,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 88.0,
+          "y": 300.0,
+          "pressure": 1.14,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 102.0,
+          "y": 238.0,
+          "pressure": 0.82,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 154.0,
+          "y": 212.0,
+          "pressure": 0.6,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 198.0,
+          "y": 246.0,
+          "pressure": 0.44,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.15
+        },
+        {
+          "x": 189.0,
+          "y": 316.0,
+          "pressure": 0.44,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.15,
+          "tension_out": 1.0
+        },
+        {
+          "x": 216.0,
+          "y": 340.0,
+          "pressure": 0.52,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 264.0,
+          "y": 298.0,
+          "pressure": 0.48,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 318.0,
+          "y": 260.0,
+          "pressure": 0.54,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 320.0,
+          "y": 226.0,
+          "pressure": 0.66,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 278.0,
+          "y": 214.0,
+          "pressure": 0.78,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 242.0,
+          "y": 266.0,
+          "pressure": 1.08,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 252.0,
+          "y": 322.0,
+          "pressure": 1.06,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 304.0,
+          "y": 344.0,
+          "pressure": 0.82,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 352.0,
+          "y": 304.0,
+          "pressure": 0.5,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 384.0,
+          "y": 240.0,
+          "pressure": 0.52,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 400.0,
+          "y": 218.0,
+          "pressure": 0.78,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.25
+        },
+        {
+          "x": 386.0,
+          "y": 280.0,
+          "pressure": 1.1,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 376.0,
+          "y": 331.0,
+          "pressure": 0.52,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.25,
+          "tension_out": 1.4
+        },
+        {
+          "x": 385.0,
+          "y": 337.0,
+          "pressure": 0.4,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.4,
+          "tension_out": 1.35
+        },
+        {
+          "x": 394.0,
+          "y": 288.0,
+          "pressure": 0.44,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.2,
+          "tension_out": 1.0
+        },
+        {
+          "x": 414.0,
+          "y": 242.0,
+          "pressure": 0.54,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 456.0,
+          "y": 214.0,
+          "pressure": 0.84,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 486.0,
+          "y": 244.0,
+          "pressure": 1.06,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 474.0,
+          "y": 306.0,
+          "pressure": 1.08,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 494.0,
+          "y": 338.0,
+          "pressure": 0.58,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 538.0,
+          "y": 286.0,
+          "pressure": 0.42,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 568.0,
+          "y": 224.0,
+          "pressure": 0.48,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.15
+        },
+        {
+          "x": 604.0,
+          "y": 210.0,
+          "pressure": 0.62,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.15,
+          "tension_out": 1.25
+        },
+        {
+          "x": 615.0,
+          "y": 221.0,
+          "pressure": 0.46,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.3,
+          "tension_out": 1.3
+        },
+        {
+          "x": 582.0,
+          "y": 224.0,
+          "pressure": 0.54,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.15,
+          "tension_out": 1.0
+        },
+        {
+          "x": 556.0,
+          "y": 248.0,
+          "pressure": 0.92,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 588.0,
+          "y": 282.0,
+          "pressure": 1.16,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 614.0,
+          "y": 316.0,
+          "pressure": 1.08,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 572.0,
+          "y": 344.0,
+          "pressure": 0.84,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 532.0,
+          "y": 326.0,
+          "pressure": 0.56,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 2.0226,
+          "wr": 1.62
+        },
+        {
+          "u": 0.00571,
+          "wl": 2.8983,
+          "wr": 2.2591
+        },
+        {
+          "u": 0.01143,
+          "wl": 3.874,
+          "wr": 3.0186
+        },
+        {
+          "u": 0.01714,
+          "wl": 3.1255,
+          "wr": 2.4436
+        },
+        {
+          "u": 0.02286,
+          "wl": 2.0219,
+          "wr": 1.6358
+        },
+        {
+          "u": 0.02857,
+          "wl": 2.2698,
+          "wr": 1.9186
+        },
+        {
+          "u": 0.03378,
+          "wl": 3.7619,
+          "wr": 3.2942
+        },
+        {
+          "u": 0.04,
+          "wl": 5.1881,
+          "wr": 4.6789
+        },
+        {
+          "u": 0.04571,
+          "wl": 6.555,
+          "wr": 5.9853
+        },
+        {
+          "u": 0.05143,
+          "wl": 7.8066,
+          "wr": 7.2179
+        },
+        {
+          "u": 0.05714,
+          "wl": 8.8521,
+          "wr": 8.2848
+        },
+        {
+          "u": 0.06286,
+          "wl": 9.619,
+          "wr": 9.107
+        },
+        {
+          "u": 0.06857,
+          "wl": 10.0183,
+          "wr": 9.5875
+        },
+        {
+          "u": 0.07429,
+          "wl": 10.0802,
+          "wr": 9.7067
+        },
+        {
+          "u": 0.08,
+          "wl": 10.0697,
+          "wr": 9.7302
+        },
+        {
+          "u": 0.08571,
+          "wl": 10.055,
+          "wr": 9.745
+        },
+        {
+          "u": 0.09143,
+          "wl": 10.0396,
+          "wr": 9.7592
+        },
+        {
+          "u": 0.09714,
+          "wl": 10.0067,
+          "wr": 9.7565
+        },
+        {
+          "u": 0.10286,
+          "wl": 9.8782,
+          "wr": 9.6602
+        },
+        {
+          "u": 0.10857,
+          "wl": 9.6053,
+          "wr": 9.4212
+        },
+        {
+          "u": 0.11429,
+          "wl": 9.2243,
+          "wr": 9.0746
+        },
+        {
+          "u": 0.11895,
+          "wl": 8.8289,
+          "wr": 8.7092
+        },
+        {
+          "u": 0.12571,
+          "wl": 7.942,
+          "wr": 7.8711
+        },
+        {
+          "u": 0.13143,
+          "wl": 6.9392,
+          "wr": 6.9054
+        },
+        {
+          "u": 0.13714,
+          "wl": 5.8125,
+          "wr": 5.8103
+        },
+        {
+          "u": 0.14286,
+          "wl": 4.6844,
+          "wr": 4.7055
+        },
+        {
+          "u": 0.14857,
+          "wl": 3.6578,
+          "wr": 3.6927
+        },
+        {
+          "u": 0.15429,
+          "wl": 2.8361,
+          "wr": 2.8763
+        },
+        {
+          "u": 0.16,
+          "wl": 2.332,
+          "wr": 2.3735
+        },
+        {
+          "u": 0.16571,
+          "wl": 2.2241,
+          "wr": 2.2668
+        },
+        {
+          "u": 0.17143,
+          "wl": 2.5391,
+          "wr": 2.5822
+        },
+        {
+          "u": 0.17714,
+          "wl": 3.0876,
+          "wr": 3.1295
+        },
+        {
+          "u": 0.18286,
+          "wl": 3.717,
+          "wr": 3.7543
+        },
+        {
+          "u": 0.18857,
+          "wl": 4.3506,
+          "wr": 4.38
+        },
+        {
+          "u": 0.19429,
+          "wl": 4.9578,
+          "wr": 4.9771
+        },
+        {
+          "u": 0.2,
+          "wl": 5.5821,
+          "wr": 5.5918
+        },
+        {
+          "u": 0.20571,
+          "wl": 6.3567,
+          "wr": 6.3585
+        },
+        {
+          "u": 0.21143,
+          "wl": 7.2798,
+          "wr": 7.2713
+        },
+        {
+          "u": 0.21714,
+          "wl": 8.2519,
+          "wr": 8.2303
+        },
+        {
+          "u": 0.22286,
+          "wl": 9.124,
+          "wr": 9.0866
+        },
+        {
+          "u": 0.22857,
+          "wl": 9.7253,
+          "wr": 9.6048
+        },
+        {
+          "u": 0.23429,
+          "wl": 9.839,
+          "wr": 9.4706
+        },
+        {
+          "u": 0.24,
+          "wl": 9.3724,
+          "wr": 8.771
+        },
+        {
+          "u": 0.24571,
+          "wl": 8.4204,
+          "wr": 7.6421
+        },
+        {
+          "u": 0.25143,
+          "wl": 7.0106,
+          "wr": 6.1599
+        },
+        {
+          "u": 0.25714,
+          "wl": 5.186,
+          "wr": 4.4456
+        },
+        {
+          "u": 0.26286,
+          "wl": 3.275,
+          "wr": 2.7724
+        },
+        {
+          "u": 0.26857,
+          "wl": 2.1179,
+          "wr": 1.7885
+        },
+        {
+          "u": 0.27429,
+          "wl": 2.775,
+          "wr": 2.3405
+        },
+        {
+          "u": 0.28,
+          "wl": 4.2121,
+          "wr": 3.5521
+        },
+        {
+          "u": 0.28571,
+          "wl": 5.8902,
+          "wr": 4.9845
+        },
+        {
+          "u": 0.29143,
+          "wl": 8.1806,
+          "wr": 6.9575
+        },
+        {
+          "u": 0.29714,
+          "wl": 10.3233,
+          "wr": 8.8368
+        },
+        {
+          "u": 0.30286,
+          "wl": 10.6439,
+          "wr": 9.1552
+        },
+        {
+          "u": 0.30775,
+          "wl": 10.6301,
+          "wr": 9.1699
+        },
+        {
+          "u": 0.31429,
+          "wl": 10.3877,
+          "wr": 8.99
+        },
+        {
+          "u": 0.32,
+          "wl": 8.211,
+          "wr": 7.1317
+        },
+        {
+          "u": 0.32571,
+          "wl": 5.5407,
+          "wr": 4.8302
+        },
+        {
+          "u": 0.33143,
+          "wl": 3.5181,
+          "wr": 3.074
+        },
+        {
+          "u": 0.33714,
+          "wl": 2.2097,
+          "wr": 1.9253
+        },
+        {
+          "u": 0.34286,
+          "wl": 1.9308,
+          "wr": 1.6707
+        },
+        {
+          "u": 0.34857,
+          "wl": 1.9373,
+          "wr": 1.6627
+        },
+        {
+          "u": 0.35429,
+          "wl": 1.9466,
+          "wr": 1.6605
+        },
+        {
+          "u": 0.36,
+          "wl": 2.0914,
+          "wr": 1.7678
+        },
+        {
+          "u": 0.36571,
+          "wl": 2.201,
+          "wr": 1.8398
+        },
+        {
+          "u": 0.37143,
+          "wl": 2.1173,
+          "wr": 1.7396
+        },
+        {
+          "u": 0.37714,
+          "wl": 1.9917,
+          "wr": 1.622
+        },
+        {
+          "u": 0.38286,
+          "wl": 1.9475,
+          "wr": 1.6525
+        },
+        {
+          "u": 0.38857,
+          "wl": 1.8791,
+          "wr": 1.7209
+        },
+        {
+          "u": 0.39429,
+          "wl": 1.828,
+          "wr": 1.772
+        },
+        {
+          "u": 0.4,
+          "wl": 1.7731,
+          "wr": 1.8269
+        },
+        {
+          "u": 0.40571,
+          "wl": 1.7022,
+          "wr": 1.8978
+        },
+        {
+          "u": 0.41143,
+          "wl": 1.7161,
+          "wr": 1.975
+        },
+        {
+          "u": 0.41714,
+          "wl": 1.7588,
+          "wr": 2.0434
+        },
+        {
+          "u": 0.42249,
+          "wl": 1.6642,
+          "wr": 1.9358
+        },
+        {
+          "u": 0.42857,
+          "wl": 1.6845,
+          "wr": 1.9155
+        },
+        {
+          "u": 0.43429,
+          "wl": 1.761,
+          "wr": 1.839
+        },
+        {
+          "u": 0.44,
+          "wl": 1.8409,
+          "wr": 1.7591
+        },
+        {
+          "u": 0.44571,
+          "wl": 1.9125,
+          "wr": 1.6875
+        },
+        {
+          "u": 0.45143,
+          "wl": 1.9207,
+          "wr": 1.6793
+        },
+        {
+          "u": 0.45714,
+          "wl": 1.8593,
+          "wr": 1.7407
+        },
+        {
+          "u": 0.46286,
+          "wl": 1.7919,
+          "wr": 1.8081
+        },
+        {
+          "u": 0.46857,
+          "wl": 1.7289,
+          "wr": 1.8711
+        },
+        {
+          "u": 0.47377,
+          "wl": 1.7008,
+          "wr": 1.9066
+        },
+        {
+          "u": 0.48,
+          "wl": 2.5382,
+          "wr": 2.902
+        },
+        {
+          "u": 0.48571,
+          "wl": 3.6864,
+          "wr": 4.2692
+        },
+        {
+          "u": 0.49143,
+          "wl": 3.9581,
+          "wr": 4.567
+        },
+        {
+          "u": 0.49714,
+          "wl": 3.2647,
+          "wr": 3.7117
+        },
+        {
+          "u": 0.50286,
+          "wl": 2.1564,
+          "wr": 2.4176
+        },
+        {
+          "u": 0.50857,
+          "wl": 1.7901,
+          "wr": 1.9801
+        },
+        {
+          "u": 0.51429,
+          "wl": 3.0039,
+          "wr": 3.2694
+        },
+        {
+          "u": 0.52,
+          "wl": 5.2451,
+          "wr": 5.5836
+        },
+        {
+          "u": 0.52571,
+          "wl": 7.4444,
+          "wr": 7.7783
+        },
+        {
+          "u": 0.53143,
+          "wl": 8.9569,
+          "wr": 9.2575
+        },
+        {
+          "u": 0.53714,
+          "wl": 9.6436,
+          "wr": 10.0291
+        },
+        {
+          "u": 0.54286,
+          "wl": 9.6292,
+          "wr": 10.1708
+        },
+        {
+          "u": 0.54857,
+          "wl": 9.5522,
+          "wr": 10.2478
+        },
+        {
+          "u": 0.55414,
+          "wl": 9.5033,
+          "wr": 10.29
+        },
+        {
+          "u": 0.56,
+          "wl": 8.8668,
+          "wr": 9.6484
+        },
+        {
+          "u": 0.56571,
+          "wl": 6.7395,
+          "wr": 7.377
+        },
+        {
+          "u": 0.57143,
+          "wl": 4.3056,
+          "wr": 4.744
+        },
+        {
+          "u": 0.57714,
+          "wl": 2.3014,
+          "wr": 2.5386
+        },
+        {
+          "u": 0.58286,
+          "wl": 1.7315,
+          "wr": 1.8809
+        },
+        {
+          "u": 0.58857,
+          "wl": 1.7563,
+          "wr": 1.8437
+        },
+        {
+          "u": 0.59429,
+          "wl": 1.7887,
+          "wr": 1.8113
+        },
+        {
+          "u": 0.6,
+          "wl": 1.8163,
+          "wr": 1.7837
+        },
+        {
+          "u": 0.60571,
+          "wl": 1.8207,
+          "wr": 1.7793
+        },
+        {
+          "u": 0.61143,
+          "wl": 1.8055,
+          "wr": 1.7945
+        },
+        {
+          "u": 0.61714,
+          "wl": 1.7886,
+          "wr": 1.8114
+        },
+        {
+          "u": 0.62286,
+          "wl": 1.7747,
+          "wr": 1.8311
+        },
+        {
+          "u": 0.62857,
+          "wl": 1.9013,
+          "wr": 1.9045
+        },
+        {
+          "u": 0.63429,
+          "wl": 2.4401,
+          "wr": 2.0028
+        },
+        {
+          "u": 0.64,
+          "wl": 2.5265,
+          "wr": 1.9462
+        },
+        {
+          "u": 0.64571,
+          "wl": 7.1582,
+          "wr": 5.8246
+        },
+        {
+          "u": 0.65143,
+          "wl": 7.5883,
+          "wr": 6.2232
+        },
+        {
+          "u": 0.65714,
+          "wl": 6.8047,
+          "wr": 5.8765
+        },
+        {
+          "u": 0.66286,
+          "wl": 5.9047,
+          "wr": 5.2179
+        },
+        {
+          "u": 0.66857,
+          "wl": 4.9832,
+          "wr": 4.6724
+        },
+        {
+          "u": 0.67429,
+          "wl": 5.2414,
+          "wr": 5.7205
+        },
+        {
+          "u": 0.68,
+          "wl": 5.4232,
+          "wr": 5.956
+        },
+        {
+          "u": 0.68571,
+          "wl": 4.0602,
+          "wr": 4.5878
+        },
+        {
+          "u": 0.69143,
+          "wl": 2.3844,
+          "wr": 2.8156
+        },
+        {
+          "u": 0.6964,
+          "wl": 1.6381,
+          "wr": 1.9619
+        },
+        {
+          "u": 0.70286,
+          "wl": 1.6856,
+          "wr": 1.9144
+        },
+        {
+          "u": 0.70857,
+          "wl": 1.759,
+          "wr": 1.841
+        },
+        {
+          "u": 0.71429,
+          "wl": 1.7811,
+          "wr": 1.8189
+        },
+        {
+          "u": 0.72,
+          "wl": 1.9694,
+          "wr": 1.6306
+        },
+        {
+          "u": 0.72571,
+          "wl": 1.9648,
+          "wr": 1.6352
+        },
+        {
+          "u": 0.73143,
+          "wl": 1.9008,
+          "wr": 1.6992
+        },
+        {
+          "u": 0.73714,
+          "wl": 1.8512,
+          "wr": 1.7488
+        },
+        {
+          "u": 0.74286,
+          "wl": 1.8799,
+          "wr": 1.7201
+        },
+        {
+          "u": 0.74857,
+          "wl": 1.9409,
+          "wr": 1.6591
+        },
+        {
+          "u": 0.75429,
+          "wl": 2.3463,
+          "wr": 1.8905
+        },
+        {
+          "u": 0.76,
+          "wl": 5.4741,
+          "wr": 4.3729
+        },
+        {
+          "u": 0.76571,
+          "wl": 9.2325,
+          "wr": 7.439
+        },
+        {
+          "u": 0.77143,
+          "wl": 10.8798,
+          "wr": 8.8855
+        },
+        {
+          "u": 0.77612,
+          "wl": 10.7964,
+          "wr": 8.9074
+        },
+        {
+          "u": 0.78286,
+          "wl": 9.3327,
+          "wr": 8.1536
+        },
+        {
+          "u": 0.78857,
+          "wl": 8.2738,
+          "wr": 7.8249
+        },
+        {
+          "u": 0.79429,
+          "wl": 8.3053,
+          "wr": 8.5045
+        },
+        {
+          "u": 0.8,
+          "wl": 9.113,
+          "wr": 9.958
+        },
+        {
+          "u": 0.80571,
+          "wl": 8.2034,
+          "wr": 9.2602
+        },
+        {
+          "u": 0.81143,
+          "wl": 4.381,
+          "wr": 5.1013
+        },
+        {
+          "u": 0.81648,
+          "wl": 2.0126,
+          "wr": 2.358
+        },
+        {
+          "u": 0.82286,
+          "wl": 1.6643,
+          "wr": 1.9379
+        },
+        {
+          "u": 0.82857,
+          "wl": 1.711,
+          "wr": 1.889
+        },
+        {
+          "u": 0.83429,
+          "wl": 1.759,
+          "wr": 1.841
+        },
+        {
+          "u": 0.84,
+          "wl": 1.7859,
+          "wr": 1.8141
+        },
+        {
+          "u": 0.84571,
+          "wl": 1.8248,
+          "wr": 1.7752
+        },
+        {
+          "u": 0.85143,
+          "wl": 1.8737,
+          "wr": 1.7263
+        },
+        {
+          "u": 0.85714,
+          "wl": 1.8875,
+          "wr": 1.7125
+        },
+        {
+          "u": 0.86286,
+          "wl": 1.9016,
+          "wr": 1.6984
+        },
+        {
+          "u": 0.86857,
+          "wl": 1.9147,
+          "wr": 1.6853
+        },
+        {
+          "u": 0.87429,
+          "wl": 1.9442,
+          "wr": 1.6558
+        },
+        {
+          "u": 0.88,
+          "wl": 1.9472,
+          "wr": 1.6528
+        },
+        {
+          "u": 0.88571,
+          "wl": 2.0856,
+          "wr": 1.6629
+        },
+        {
+          "u": 0.89143,
+          "wl": 2.8726,
+          "wr": 2.2345
+        },
+        {
+          "u": 0.89714,
+          "wl": 2.0319,
+          "wr": 1.62
+        },
+        {
+          "u": 0.90286,
+          "wl": 1.9237,
+          "wr": 1.6763
+        },
+        {
+          "u": 0.90857,
+          "wl": 1.8043,
+          "wr": 1.8354
+        },
+        {
+          "u": 0.91429,
+          "wl": 1.6598,
+          "wr": 1.9584
+        },
+        {
+          "u": 0.92,
+          "wl": 3.8591,
+          "wr": 4.5251
+        },
+        {
+          "u": 0.92469,
+          "wl": 7.114,
+          "wr": 8.3104
+        },
+        {
+          "u": 0.93143,
+          "wl": 9.287,
+          "wr": 10.4723
+        },
+        {
+          "u": 0.93714,
+          "wl": 9.7095,
+          "wr": 10.0905
+        },
+        {
+          "u": 0.94286,
+          "wl": 10.1396,
+          "wr": 9.6604
+        },
+        {
+          "u": 0.94857,
+          "wl": 10.607,
+          "wr": 9.193
+        },
+        {
+          "u": 0.95429,
+          "wl": 10.9296,
+          "wr": 8.8704
+        },
+        {
+          "u": 0.96,
+          "wl": 10.7841,
+          "wr": 8.5165
+        },
+        {
+          "u": 0.96571,
+          "wl": 6.5759,
+          "wr": 5.209
+        },
+        {
+          "u": 0.97143,
+          "wl": 2.8521,
+          "wr": 2.3217
+        },
+        {
+          "u": 0.97714,
+          "wl": 3.1659,
+          "wr": 2.6562
+        },
+        {
+          "u": 0.9827,
+          "wl": 4.0011,
+          "wr": 3.4116
+        },
+        {
+          "u": 0.98857,
+          "wl": 4.1593,
+          "wr": 3.5834
+        },
+        {
+          "u": 0.99429,
+          "wl": 3.722,
+          "wr": 3.2067
+        },
+        {
+          "u": 1.0,
+          "wl": 3.0069,
+          "wr": 2.5907
+        }
+      ],
+      "start_terminal": {
+        "kind": "teardrop",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.08,
+        "cx": 608.573,
+        "cy": 113.229,
+        "rx": 6.8,
+        "ry": 5.8,
+        "angle_deg": 148.21,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.45,
+        "neck_t_r": 0.45,
+        "bulb_t_l": 0.45,
+        "bulb_t_r": 0.45
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.6,
+        "taper_fraction": 0.028,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "single_continuous_open_trajectory": true,
+        "style_name": "Chancery-Italic Canopy Arch",
+        "historical_source_strokes": [
+          "historic_et_italic:s002",
+          "historic_et_italic:s001",
+          "vlp_drawing_top:s022",
+          "agg_top_ribbon:s042"
+        ],
+        "knot_phases": [
+          {
+            "knot_index": 0,
+            "phase": "canopy_finial",
+            "tag": "",
+            "u": 0.0,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 1,
+            "phase": "canopy_finial",
+            "tag": "",
+            "u": 0.01355,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 2,
+            "phase": "canopy_trough",
+            "tag": "",
+            "u": 0.03378,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 3,
+            "phase": "canopy_wave",
+            "tag": "canopy_inflection",
+            "u": 0.06995,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 4,
+            "phase": "canopy_crest",
+            "tag": "canopy_crest",
+            "u": 0.11895,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 5,
+            "phase": "canopy_shoulder",
+            "tag": "",
+            "u": 0.16329,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 6,
+            "phase": "d_ascender",
+            "tag": "canopy_to_d",
+            "u": 0.19715,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 7,
+            "phase": "d_stem",
+            "tag": "",
+            "u": 0.2287,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 8,
+            "phase": "d_stem_foot",
+            "tag": "",
+            "u": 0.261,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 9,
+            "phase": "d_bowl_base",
+            "tag": "",
+            "u": 0.28172,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 10,
+            "phase": "d_bowl_left",
+            "tag": "",
+            "u": 0.30775,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 11,
+            "phase": "d_bowl_upper",
+            "tag": "",
+            "u": 0.33322,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 12,
+            "phase": "d_bowl_top",
+            "tag": "",
+            "u": 0.3565,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 13,
+            "phase": "d_bowl_rejoin",
+            "tag": "",
+            "u": 0.37986,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 14,
+            "phase": "d_stem_return",
+            "tag": "",
+            "u": 0.40733,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 15,
+            "phase": "d_foot_exit",
+            "tag": "d_to_e",
+            "u": 0.42249,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 16,
+            "phase": "e_bar_mid",
+            "tag": "",
+            "u": 0.44802,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 17,
+            "phase": "e_bar_right",
+            "tag": "",
+            "u": 0.47377,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 18,
+            "phase": "e_eye_top_r",
+            "tag": "",
+            "u": 0.48766,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 19,
+            "phase": "e_crown",
+            "tag": "",
+            "u": 0.50599,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 20,
+            "phase": "e_belly_upper",
+            "tag": "",
+            "u": 0.53159,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 21,
+            "phase": "e_belly_lower",
+            "tag": "",
+            "u": 0.55414,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 22,
+            "phase": "e_base",
+            "tag": "",
+            "u": 0.57726,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 23,
+            "phase": "e_to_n",
+            "tag": "e_to_n",
+            "u": 0.602,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 24,
+            "phase": "n_entry_up",
+            "tag": "",
+            "u": 0.62993,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 25,
+            "phase": "n_leg1_top",
+            "tag": "",
+            "u": 0.64165,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 26,
+            "phase": "n_leg1_down",
+            "tag": "",
+            "u": 0.67043,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 27,
+            "phase": "n_leg1_foot",
+            "tag": "",
+            "u": 0.69216,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 28,
+            "phase": "n_rebound",
+            "tag": "",
+            "u": 0.6964,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 29,
+            "phase": "n_rebound_rise",
+            "tag": "",
+            "u": 0.71789,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 30,
+            "phase": "n_arch_branch",
+            "tag": "",
+            "u": 0.73807,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 31,
+            "phase": "n_arch_crown",
+            "tag": "",
+            "u": 0.75833,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 32,
+            "phase": "n_leg2_shoulder",
+            "tag": "",
+            "u": 0.77612,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 33,
+            "phase": "n_leg2_down",
+            "tag": "",
+            "u": 0.80071,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 34,
+            "phase": "n_leg2_foot",
+            "tag": "n_to_s",
+            "u": 0.81648,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 35,
+            "phase": "s_link_mid",
+            "tag": "",
+            "u": 0.84585,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 36,
+            "phase": "s_cap_entry",
+            "tag": "",
+            "u": 0.87287,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 37,
+            "phase": "s_cap_top",
+            "tag": "",
+            "u": 0.88831,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 38,
+            "phase": "s_cap_tip",
+            "tag": "",
+            "u": 0.8947,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 39,
+            "phase": "s_cap_return",
+            "tag": "",
+            "u": 0.90878,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 40,
+            "phase": "s_upper_left",
+            "tag": "",
+            "u": 0.92469,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 41,
+            "phase": "s_spine_mid",
+            "tag": "s_inflection",
+            "u": 0.94353,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 42,
+            "phase": "s_lower_belly",
+            "tag": "",
+            "u": 0.96097,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 43,
+            "phase": "s_base",
+            "tag": "",
+            "u": 0.9827,
+            "point_type": "smooth"
+          },
+          {
+            "knot_index": 44,
+            "phase": "s_tail",
+            "tag": "",
+            "u": 1.0,
+            "point_type": "smooth"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [],
+  "crossings": [],
+  "missing_regions": [],
+  "boundary_stubs": [],
+  "completion_hypotheses": [],
+  "selected_completion": null,
+  "protected_groups": [],
+  "metadata": {
+    "deplume_pin": "e6c7b2d1175871f46fc722e23036122ee1c69304",
+    "title": "I. Canopy Arch",
+    "subtitle": "Reverse-entry overarching S-wave canopy flowing into uncial-italic d → e → n → s",
+    "style_name": "Chancery-Italic Canopy Arch",
+    "style_description": "Broad-nib angle -28° (historic_et_italic -25°, vlp_drawing_top -35°), S-wave canopy swell ratio ~4.0x (et:s002 C=3.08-3.65x, vlp_drw:s022 C=4.21x), integrated G1 teardrop canopy finial and tapered italic exit.",
+    "historical_source_strokes": [
+      "historic_et_italic:s002",
+      "historic_et_italic:s001",
+      "vlp_drawing_top:s022",
+      "agg_top_ribbon:s042"
+    ],
+    "fill_rule_note": "Single self-crossing open StrokeSpec requires SVG fill-rule='nonzero' so self-crossings remain solid ink rather than punching even-odd holes."
+  }
+}
