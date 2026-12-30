@@ -12,8 +12,8 @@ dash or parenthesis), at most two figures, and Flesch reading ease from 35 to 70
 
 **The reader gate** counts internal shorthand in the body, per 1,000 words, without figures,
 code blocks, display maths or the closing record list. A post fails with more than 25 inline
-code spans, 5 numbers set as code or 10 pull-request references. Claim and relation IDs from a
-dens case (`c_same`, `R_over`) are never allowed in the prose, as code or bare: say what the
+code spans, 5 numbers set as code or 10 pull-request references. The claim and relation IDs of the
+cases in cases/ (`c_same`, `p_mix`) are never allowed in the prose, as code or bare: say what the
 claim says.
 
 **The title** names one finding, so it fails if it lists three or more things.
@@ -25,11 +25,14 @@ adds one. The target is at most 15% flagged. --all lists every flagged sentence.
 It measures form. Whether an explanation works is a reader's judgement.
 """
 
+import html
+import json
 import pathlib
 import re
 import sys
 
-BLOG = pathlib.Path(__file__).resolve().parents[1] / "site" / "blog"
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+BLOG = ROOT / "docs" / "site" / "blog"
 LONG, HEAVY = 25, 5
 DEK_WORDS = (16, 28)
 DEK_BREAKS, DEK_FIGURES = 1, 2
@@ -38,7 +41,27 @@ MAX_FLAGGED = 0.15
 MAX_CODE, MAX_NUMCODE, MAX_REFS = 25, 5, 10  # per 1,000 words
 # As docs/blog-template.md closes a post
 RECORD = '<div class="post-record"'
-CASE_ID = re.compile(r"(?<![\w/.-])[cR]_[a-z]\w*")
+FRONT = re.compile(r"\A---\n.*?\n---\n", re.S)
+# Not prose: comments, figures, code blocks and display maths
+BLOCKS = [re.compile(p, re.S | re.M) for p in (
+    r"<!--.*?-->", r"^ {0,3}(`{3,}|~{3,}).*?^ {0,3}\1[`~]*[ \t]*$", r"<pre.*?</pre>",
+    r"<figure.*?</figure>", r"<svg.*?</svg>", r"\$\$.*?\$\$")]
+# Inline maths by pymdownx.arithmatex's rule: no space inside the dollars
+MATHS = re.compile(r"(?<!\\)\$(?!\s)[^$\n]+?(?<!\s)\$")
+
+
+def case_ids():
+    """Every claim and relation ID in the public cases."""
+    graphs = [json.loads(p.read_text(encoding="utf-8")) for p in (ROOT / "cases").rglob("U.json")]
+    return {x["id"] for g in graphs for part in ("claims", "relations") for x in g.get(part, [])}
+
+
+def without_blocks(text):
+    """A post's text up to its closing record, without front matter and what isn't prose."""
+    text = FRONT.sub("", text)
+    for pattern in BLOCKS:
+        text = pattern.sub(" ", text)
+    return text.partition(RECORD)[0]
 
 
 def gate_body(text):
@@ -46,24 +69,23 @@ def gate_body(text):
 
     No front matter, figures, code blocks, display maths or record list; links keep their text.
     """
-    text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
-    for pat in (r"<figure.*?</figure>", r"<svg.*?</svg>", r"```.*?```", r"\$\$.*?\$\$"):
-        text = re.sub(pat, " ", text, flags=re.S)
-    text = text.partition(RECORD)[0]
-    return re.sub(r"\]\([^)]*\)", "]", text)
+    text = MATHS.sub(" ", without_blocks(text))
+    text = re.sub(r"^ {0,3}\[[^\]]+\]:.*$", "", text, flags=re.M)  # link definitions
+    text = re.sub(r"\]\([^)]*\)", "]", text)
+    return html.unescape(re.sub(r"</?[a-zA-Z][^>]*>", " ", text))
 
 
 def shorthand(text):
     """The reader gate's counts for a post: (problems, summary)."""
     body = gate_body(text)
-    n = len(re.findall(r"[A-Za-z0-9]+", re.sub(r"<[^>]+>", " ", body)))
+    n = len(re.findall(r"[A-Za-z0-9]+", body))
     per_k = 1000 / max(n, 1)
     code = re.findall(r"`[^`\n]+`", body)
     numcode = [c for c in code if re.fullmatch(r"`[~≈<>+−-]?[\d.,]+\s*(?:%|ms|s|MB|GB|MiB|KiB|GiB|×|x)?`", c)]
     plain = re.sub(r"`[^`\n]+`", " ", body)
     refs = re.findall(r"(?<![\w&])#\d{1,5}\b", plain) + [c for c in code if re.search(r"#\d{1,5}", c)]
     refs += re.findall(r"\bPRs? \d{1,5}\b", plain)
-    ids = sorted(set(CASE_ID.findall(body)))
+    ids = sorted(case_ids() & set(re.findall(r"(?<![\w/.-])[A-Za-z]\w*_\w+", body)))
     rates = (("inline code spans", len(code) * per_k, MAX_CODE),
              ("numbers set as code", len(numcode) * per_k, MAX_NUMCODE),
              ("PR or issue references", len(refs) * per_k, MAX_REFS))
@@ -90,12 +112,7 @@ def title_problem(text):
 
 def prose_blocks(text):
     """The dek, and the body's paragraphs and list items as plain text."""
-    text = text.partition(RECORD)[0]
-    text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
-    text = re.sub(r"<figure.*?</figure>", "", text, flags=re.S)
-    text = re.sub(r"<svg.*?</svg>", "", text, flags=re.S)
-    text = re.sub(r"```.*?```", "", text, flags=re.S)
-    text = re.sub(r"\$\$.*?\$\$", "", text, flags=re.S)
+    text = without_blocks(text)
     dek, blocks = None, []
     for block in re.split(r"\n\s*\n", text):
         lines = [line for line in block.splitlines() if line.strip()]
@@ -110,8 +127,8 @@ def prose_blocks(text):
         body = " ".join(re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", line) for line in lines)
         body = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", body)  # links: keep the text
         body = re.sub(r"`[^`]*`", "X", body)
-        body = re.sub(r"\$[^$]*\$", "X", body)
-        body = re.sub(r"[*_]{1,2}", "", body)
+        body = MATHS.sub("X", body)
+        body = html.unescape(re.sub(r"[*_]{1,2}", "", body))
         if is_dek:
             dek = body
         elif body.strip():
@@ -120,6 +137,7 @@ def prose_blocks(text):
 
 
 def sentences(block):
+    block = re.sub(r"\bet al\.", "et al", block)
     parts = re.split(r"(?<=[.!?])\s+(?=[A-Za-z0-9\"“(])", block.strip())
     return [p.strip() for p in parts if len(p.split()) >= 3]
 

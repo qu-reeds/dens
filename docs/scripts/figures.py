@@ -11,13 +11,13 @@ EASE = 'calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1"'
 
 
 def heads(prefix):
-    """The arrowhead markers PREFIX-arrow and PREFIX-hi, once in each <svg> that uses arrows.
+    """The arrowhead markers PREFIX-arrow, PREFIX-hi and PREFIX-open, once in each <svg> that uses arrows.
 
     IDs are shared by the whole page, so each figure needs its own prefix."""
     return "<defs>" + "".join(
         f'<marker id="{prefix}-{name}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" '
         f'orient="auto"><path class="{cls}" d="M0 0L8 4L0 8z"/></marker>'
-        for name, cls in (("arrow", "bf-head"), ("hi", "bf-head-hi"))) + "</defs>"
+        for name, cls in (("arrow", "bf-head"), ("hi", "bf-head-hi"), ("open", "bf-head-open"))) + "</defs>"
 
 
 def card(x, y, w, h, lines, cls="bf-card", text="bf-t"):
@@ -35,7 +35,12 @@ def fade(content, begin, dur=0.45):
 
 
 def drawn(cls, d, begin, dur=0.55, head=None):
-    """A path that draws itself from its start; its arrowhead appears as the line arrives."""
+    """A path that draws itself from its start; its arrowhead appears as the line arrives.
+
+    A missing link (bf-arrow-open) fades in instead, because drawing would replace its dashes."""
+    if cls == "bf-arrow-open":
+        end = f' marker-end="url(#{head})"' if head else ""
+        return fade(f'<path class="{cls}" d="{d}"{end}/>', begin, dur)
     out = (f'<path class="{cls}" d="{d}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">'
            f'<animate attributeName="stroke-dashoffset" from="1" to="0" begin="{begin:.2f}s" dur="{dur}s" '
            f'fill="freeze" {EASE}/>')

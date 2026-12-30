@@ -182,7 +182,7 @@ Keep the `<svg>` on one line, 720 units wide, with few labels and none under 11p
 | --- | --- |
 | Text | `bf-ts` heading, `bf-t` label, `bf-t-strong` number, `bf-tm` note, `bf-t-green`, `bf-t-oxide` |
 | Shapes | `bf-card`, `bf-cell`, `bf-card-hi` (the subject), `bf-card-open` (missing or not yet reachable), `bf-track`, `bf-bar`, `bf-bar-est` (modelled) |
-| Lines | `bf-arrow`, `bf-arrow-hi`, `bf-arrow-open` (missing), `bf-axis`, `bf-rule`, and `bf-head`, `bf-head-hi` for arrowheads |
+| Lines | `bf-arrow`, `bf-arrow-hi`, `bf-arrow-open` (missing), `bf-axis`, `bf-rule`, and `bf-head`, `bf-head-hi`, `bf-head-open` for arrowheads |
 
 **A process gets a stepper.** When the prose says that something becomes available, is delayed or is called back, let the reader step
 through it. Each frame changes one thing and its sentence says what changed and why. Animate only what changed, with `fade` and `drawn`
@@ -228,7 +228,7 @@ Once the reader has every premise of a reason, they have its conclusion.
 </figure>
 ```
 
-Maths elsewhere is `$x$` inline and `$$…$$` displayed. **Tables** have a lead-in, units in the header and numbers right-aligned. **Code**
+Maths elsewhere is `$x$` inline and `$$…$$` displayed, so write money as `\$5`. **Tables** have a lead-in, units in the header and numbers right-aligned. **Code**
 is short, exact and linked at a pinned commit.
 
 **Ornament belongs to one word or moment.** The fleuron link and the gloss are for asides (`link-and-gloss`). Leave out any device that

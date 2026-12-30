@@ -52,9 +52,21 @@ cases/<essay>/
 
 Commit these with the essay. They are the evidence behind it, negative findings included.
 
-**If any source is in the private corpus,** work in `$DENS_CORPUS/annotations/<essay>/` instead and run
-`dens publish PRIVATE_CASE cases/<essay>/<version>` for each version that may be public. Write glosses, questions and the essay in
-your own words. Protected wording never enters this repository, a tagged draft or a pull request.
+**If any source is in the private corpus,** work in `$DENS_CORPUS/annotations/<essay>/` instead, in the same
+layout. Write glosses, notes, questions and the essay in your own words. Add `"rights": "protected: text only in the private corpus"`
+to each `case.json` that `dens units` writes there. Then publish, sending the shared files through `source/` so that they are
+checked against the protected passage too. Never copy them across by hand.
+
+```bash
+P=$DENS_CORPUS/annotations/<essay>; C=cases/<essay>
+cp $P/U.json $P/Q.json $P/audience.json $P/source/
+dens publish $P/source $C/source && mv $C/source/{U,Q,audience}.json $C/ && rm $P/source/{U,Q,audience}.json
+dens publish $P/v2 $C/v2                         # and each other version that may be public
+```
+
+`publish` replaces a string that shares four words with that passage. If it reports any, reword the private original and publish
+again. It copies only JSON, so write the public `README.md` afresh. It can't see wording from elsewhere in the corpus, which the
+leak check in step 8 looks for. Protected wording never enters this repository, a tagged draft or a pull request.
 
 ## 2. Lift the source into a graph
 
@@ -113,6 +125,7 @@ Take up a connection when it strengthens an arrow, or when it lets a later point
 The trajectory gives the order of the main points. The plans show what each point needs before it, and what could wait.
 
 ```bash
+mkdir -p work                                   # ignored by Git
 dens plan cases/<essay>/source --json > work/direct.json
 dens plan cases/<essay>/source --policy reveal --explain <claim>
 ```

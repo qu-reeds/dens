@@ -29,6 +29,11 @@ import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1] / "site"
+# dens's own vocabulary, which its pages explain without setting it in bold
+OWN = {
+    "eRST": "model.md", "discourse graph": "model.md", "warrant": "model.md", "warranted": "model.md",
+    "counterfeit": "model.md", "licensed": "model.md", "disclosed": "model.md", "fixed point": "model.md",
+}
 STOP = {
     "the", "a", "an", "and", "or", "of", "in", "on", "to", "for", "with", "by", "is", "are", "it",
     "what", "how", "why", "where", "when", "this", "that", "from", "at", "as", "be", "not", "its",
@@ -55,7 +60,7 @@ def prose(text):
             if "</figure>" in line:
                 skip = False
             continue
-        if line.strip() == "---" or 'class="post-record"' in line:
+        if 'class="post-record"' in line:
             break
         out.append((i, line))
     return out
@@ -79,11 +84,11 @@ def key(term):
 
 
 def index_other_pages(skip, here):
-    """Terms other pages explain: their bold terms and the short form of their titles.
+    """Terms other pages explain, as they word them: bold terms, headings and short titles.
 
-    Only multi-word terms and proper names (with a capital or a digit) are kept, so that a
-    common word in someone else's bold lead-in doesn't flood the report."""
-    idx = {}
+    A single word is kept if it is bold and long enough to be a term, or a name. Dates and
+    numbers are not terms."""
+    idx = {term.lower(): {page} for term, page in OWN.items()}
     for p in sorted(SITE.rglob("*.md")):
         if p.resolve() == skip or p.relative_to(SITE).as_posix() in ("index.md", "blog/index.md"):
             continue
@@ -91,18 +96,22 @@ def index_other_pages(skip, here):
         title = re.search(r'^title: "(.*)"$', t, re.M)
         names = {re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", m.group(1)).strip(" .,:;")
                  for m in re.finditer(r"\*\*([^*\n]{2,60}?)\*\*", t)}
+        bold = set(names)
+        names |= {m.group(1).strip() for m in re.finditer(r"^#{2,3} (.+?)(?: *\{.*\})?$", t, re.M)}
         if title:
             names.add(title.group(1).split(":")[0])
         for n in names:
-            k = key(n)
-            words = k.split()
+            n = re.sub(r"^(?:the|an?) ", "", n, flags=re.I)
+            if not n or n[0].isdigit():
+                continue
+            words = key(n).split()
             single = len(n.split()) == 1
-            acronym = bool(re.fullmatch(r"[A-Z0-9₁]{2,}", n))
+            acronym = bool(re.fullmatch(r"[a-z]?[A-Z0-9]{2,}", n))
             # a single word counts only if it is a name: capitalised mid-sentence in this post
             name = single and bool(re.search(r"[a-z,;] " + re.escape(n.capitalize()) + r"\b", here))
-            proper = acronym or name
-            if ((2 <= len(words) <= 4 and len(n.split()) <= 5) or proper) and len(k) >= 3:
-                idx.setdefault(k, set()).add(p.relative_to(SITE).as_posix())
+            proper = acronym or name or (single and n in bold and n.isalpha() and len(n) >= 6)
+            if ((2 <= len(words) <= 4 and len(n.split()) <= 5) or proper) and len(n) >= 3:
+                idx.setdefault(n.lower(), set()).add(p.relative_to(SITE).as_posix())
     return idx
 
 
