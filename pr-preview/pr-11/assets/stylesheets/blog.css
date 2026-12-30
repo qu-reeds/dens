@@ -141,6 +141,7 @@
 .bf-fig .bf-arrow-open { fill: none; stroke: var(--bf-oxide); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .bf-fig .bf-head { fill: var(--bf-muted); }
 .bf-fig .bf-head-hi { fill: var(--bf-green); }
+.bf-fig .bf-head-open { fill: var(--bf-oxide); }
 
 /* An annotated formal statement: each definition beside what it means in the running example. */
 .md-typeset .bf-formal .bf-fstep {

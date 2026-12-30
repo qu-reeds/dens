@@ -403,7 +403,7 @@ The [taxi tutorial section](<https://qu-reeds.github.io/dens/pr-preview/pr-11/ca
   ['partition 2024-02', 'partition 2024-03']
   ```
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b79d6fd6132891df6a68d2f31c1513a068d7a8bb/cases/wend-catch/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b79d6fd6132891df6a68d2f31c1513a068d7a8bb/cases/wend-catch/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b79d6fd6132891df6a68d2f31c1513a068d7a8bb/cases/wend-catch/D.b.json>)
 
 ## Grounded graph
 
@@ -476,7 +476,7 @@ Boxes are claims and rounded labels are relations. Lines run from premises to co
 - `ev_wit` run: cases/wend-catch/witness.py (witness.json). Supports: runs the tutorial's code on wend 0.6.1, and the changed cases it doesn't cover. Limits: the nine-trip example.
 - `ev_z3` code: lmmx/wend@b009db4 (v0.6.1) (relate\_runs). Supports: the solver's answer covers every value of the declared types. Limits: taken from the documentation and the results; the solver was not audited.
 
-Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/audience.json>). The first also keeps the annotators’ gap and review notes
+Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/b79d6fd6132891df6a68d2f31c1513a068d7a8bb/cases/wend-catch/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/b79d6fd6132891df6a68d2f31c1513a068d7a8bb/cases/wend-catch/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/b79d6fd6132891df6a68d2f31c1513a068d7a8bb/cases/wend-catch/audience.json>). The first also keeps the annotators’ gap and review notes
 
 ## What the text conveys
 
@@ -535,4 +535,4 @@ Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4
 - [`p_descr`](<#wend-catch-p_descr>): first annotator no entry, reviewer states
 - [`p_pub`](<#wend-catch-p_pub>): first annotator no entry, reviewer states
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b79d6fd6132891df6a68d2f31c1513a068d7a8bb/cases/wend-catch/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/b79d6fd6132891df6a68d2f31c1513a068d7a8bb/cases/wend-catch/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/b79d6fd6132891df6a68d2f31c1513a068d7a8bb/cases/wend-catch/M.b.json>)

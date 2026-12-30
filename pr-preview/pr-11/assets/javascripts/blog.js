@@ -33,6 +33,9 @@
       }
       text.textContent = `Step ${at + 1} of ${frames.length}. ${frames[at].text}`
       slider.value = at
+      // A disabled button drops the keyboard's focus, so hand it to Play first.
+      const ended = at === 0 ? prev : at === frames.length - 1 ? next : null
+      if (ended && document.activeElement === ended) play.focus()
       prev.disabled = at === 0
       next.disabled = at === frames.length - 1
     }
@@ -63,18 +66,19 @@
 
   const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min"
   let katex
+  const add = (tag, attributes) => new Promise((resolve, reject) => {
+    const element = Object.assign(document.createElement(tag), attributes, { crossOrigin: "anonymous", onload: resolve, onerror: reject })
+    document.head.append(element)
+  })
+  // Instant navigation drops the stylesheet from <head>, but the script stays loaded.
   function fetchKatex() {
-    const add = (tag, attributes) => new Promise((resolve, reject) => {
-      const element = Object.assign(document.createElement(tag), attributes, { crossOrigin: "anonymous", onload: resolve, onerror: reject })
-      document.head.append(element)
-    })
     return Promise.all([
-      add("link", { rel: "stylesheet", href: `${KATEX}.css`, integrity: "sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" }),
-      add("script", { src: `${KATEX}.js`, integrity: "sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" }),
+      document.querySelector(`link[href="${KATEX}.css"]`) || add("link", { rel: "stylesheet", href: `${KATEX}.css`, integrity: "sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" }),
+      katex ??= add("script", { src: `${KATEX}.js`, integrity: "sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" }),
     ])
   }
   async function maths(elements) {
-    await (katex ??= fetchKatex())
+    await fetchKatex()
     for (const element of elements) {
       if (element.dataset.katex) continue
       const source = element.textContent.trim()
