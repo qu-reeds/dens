@@ -2,6 +2,7 @@
 # proofs (CONTRIBUTING.md). Tools are pinned here and in formal/lean-toolchain. The private corpus
 # isn't needed. Prose-only changes start nothing.
 name: Checks
+run-name: ${{ inputs.ref && format('Checks of {0}', inputs.ref) || '' }}
 
 on:
   pull_request:
@@ -10,6 +11,7 @@ on:
       - ".github/attribution/**"
       - "cases/**"
       - "corpus/**"
+      - "docs/blog-template.md"
       - "docs/scripts/**"
       - "docs/site/**"
       - "examples/**"
@@ -40,6 +42,7 @@ concurrency:
 
 env:
   # Python 3.11 is the oldest that pyproject.toml allows
+  PYTHON: uv run --no-project -p 3.11 python
   PYTEST: uv run --no-project -p 3.11 --with pytest==9.2.0 python -m pytest
 
 jobs:
@@ -62,8 +65,17 @@ jobs:
         with:
           version: "0.11.32"
       - name: Contracts came first and have not changed
-        run: python3 experiments/check_contracts.py
+        run: |
+          if [ -f experiments/check_contracts.py ]; then
+            python3 experiments/check_contracts.py
+          elif [ -n "$(git log -1 --format=%H --full-history HEAD -- ':(glob)experiments/**/CONTRACT.md')" ]; then
+            echo "::error::this commit has a contract and no check for it"
+            exit 1
+          else
+            echo "::notice::this commit is older than the contract check, and has no contract"
+          fi
       - name: Tests
+        if: ${{ !cancelled() }}
         run: $PYTEST -q -rs
 
   lean:
@@ -92,18 +104,18 @@ jobs:
       - name: Build the proofs and audit their axioms
         working-directory: formal
         run: |
-          lake build
+          lake build --wfail # a warning, such as an unfinished proof, is a failure
           lake env lean Audit.lean
       - name: Compare the instrument with the Lean checker
         run: |
           export DENS_REPLAY="$PWD/formal/.lake/build/bin/replay"
           test -x "$DENS_REPLAY"
-          $PYTEST -q -rs tests/test_effects.py tests/test_graphs.py
+          $PYTEST -q -rs tests/test_effects.py
       - name: Regenerate the generated files and compare
         env:
           PYTHONPATH: src
           DENS_REPLAY: ${{ github.workspace }}/formal/.lake/build/bin/replay
         shell: bash # with pipefail, so a generator that crashes fails too
         run: |
-          python3 experiments/effects/slices.py | diff -u formal/Dens/Slices.lean -
-          python3 experiments/effects/receipt.py | diff -u experiments/effects/RESULTS.md -
+          $PYTHON experiments/effects/slices.py | diff -u formal/Dens/Slices.lean -
+          $PYTHON experiments/effects/receipt.py | diff -u experiments/effects/RESULTS.md -

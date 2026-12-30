@@ -1,5 +1,6 @@
 """experiments/check_contracts.py, against real repositories."""
 
+import json
 import os
 import subprocess
 import sys
@@ -72,6 +73,66 @@ def test_a_changed_contract_fails(repo, text, why):
     code, out = repo.check()
     assert code == 1 and why in out
     assert repo.check("experiments" if text else ".")[0] == 1
+
+
+RESULTS = "experiments/reveal/results.json"
+
+
+def test_a_contract_after_its_data_fails(repo):
+    repo.commit(files={RESULTS: "{}"})
+    repo.commit(files={CONTRACT: "predict"})
+    code, out = repo.check()
+    assert code == 1 and "already held" in out
+
+
+def test_restoring_the_words_does_not_hide_an_edit(repo):
+    for text in ("predict", "predict something else", "predict"):
+        repo.commit(files={CONTRACT: text})
+    assert repo.check()[0] == 1
+
+
+def two_branches(repo, theirs):
+    """master and topic each have a contract or not, ready to merge"""
+    repo.commit(files={CONTRACT: "predict"})
+    repo.git("checkout", "-q", "-b", "topic", "HEAD~1")
+    repo.commit(files=theirs)
+    repo.git("checkout", "-q", "master")
+
+
+@pytest.mark.parametrize("strategy", ["ours", "theirs"])
+def test_a_merge_cannot_replace_it(repo, strategy):
+    two_branches(repo, {CONTRACT: "predict something else"})
+    repo.git("merge", "-q", "--no-ff", "-X", strategy, "-m", "m", "topic")
+    assert repo.check()[0] == 1
+
+
+def test_a_merge_cannot_drop_it(repo):
+    two_branches(repo, {"other": "x"})
+    repo.git("checkout", "-q", "topic")
+    repo.git("merge", "-q", "-s", "ours", "-m", "m", "master")
+    code, out = repo.check()
+    assert code == 1 and "removed" in out
+
+
+def test_removing_it_on_a_merged_branch_fails(repo):
+    repo.git("checkout", "-q", "-b", "topic")
+    repo.commit(files={CONTRACT: "predict"})
+    repo.commit(files={CONTRACT: None})
+    repo.git("checkout", "-q", "master")
+    repo.git("merge", "-q", "--no-ff", "-m", "m", "topic")
+    assert repo.check()[0] == 1
+
+
+def test_an_exception_is_a_warning(repo):
+    repo.commit(files={CONTRACT: "predict", RESULTS: "{}"})
+    repo.commit(files={"experiments/contract-exceptions.json": json.dumps({CONTRACT: "squashed by mistake"})})
+    code, out = repo.check()
+    assert code == 0 and "::warning::" in out and "squashed by mistake" in out
+
+
+def test_another_spelling_fails(repo):
+    repo.commit(files={"experiments/reveal/contract.md": "predict"})
+    assert repo.check()[0] == 1
 
 
 def test_a_shallow_clone_fails(repo):
