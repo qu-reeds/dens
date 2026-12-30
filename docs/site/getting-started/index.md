@@ -58,8 +58,8 @@ cp examples/lamp/D.json work/D.a.json
 **dens checks the response.** Expect `ok`. A malformed tree or misplaced signal needs correction by the annotator. Rerun the check before proceeding.
 
 ```bash
-dens check-d work/lamp work/D.a.json
-cp work/D.a.json work/lamp/D.json
+dens check-d work/lamp work/D.a.json &&
+  cp work/D.a.json work/lamp/D.json
 ```
 
 That copy adopts one reading for this tutorial. In a study, obtain a second independent response, check it too, then run `dens agree work/D.a.json work/D.b.json --list`. Keep both first submissions. Resolve differences using the [adjudication rules](https://github.com/qu-reeds/dens/blob/master/runbook/README.md#adjudication) and write the final `D.json` with reasons.

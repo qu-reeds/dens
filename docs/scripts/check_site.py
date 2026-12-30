@@ -75,6 +75,23 @@ def check_nav(config, problems):
         problems.append(f"in the nav but missing: {page}")
 
 
+def check_source_link(url, problems):
+    """Resolve links into the public checkout even before their revision is pushed."""
+    match = re.fullmatch(r"/qu-reeds/dens/(blob|tree|edit)/[^/]+/(.+)", url.path)
+    if url.netloc != "github.com" or not match:
+        return False
+    kind, path = match.groups()
+    target = ROOT / unquote(path)
+    if not (target.is_dir() if kind == "tree" else target.is_file()):
+        problems.append(f"missing repository target: {url.path}")
+    elif url.fragment and target.suffix == ".md":
+        headings = re.findall(r"^#+ (.+)$", target.read_text(), re.MULTILINE)
+        anchors = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+        if unquote(url.fragment) not in anchors:
+            problems.append(f"{path}: missing heading #{url.fragment}")
+    return True
+
+
 def check_links(config, site, problems):
     """Every internal link of the built site resolves, with its anchor."""
     base = urlparse(config["project"]["site_url"]).path  # "/dens/"
@@ -100,6 +117,9 @@ def check_links(config, site, problems):
             page_url = page_url[: -len("index.html")]
         for link in p.links:
             url = urlparse(urljoin("https://host" + page_url, link))
+            if check_source_link(url, problems):
+                checked += 1
+                continue
             if (
                 urlparse(link).scheme
                 and urlparse(link).netloc
@@ -171,7 +191,7 @@ def main():
     site = Path(args.site)
     if (site / "index.html").exists():
         checked = check_links(config, site, problems)
-        print(f"{checked} internal links checked", file=sys.stderr)
+        print(f"{checked} site and repository links checked", file=sys.stderr)
     else:
         problems.append(f"no built site at {site} (zensical build)")
     check_llms(config, site, problems)

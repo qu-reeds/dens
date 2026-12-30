@@ -1,23 +1,16 @@
 # dens
 
-**A research instrument for telling an explanation from something that only sounds like one, and for writing the first kind.**
+[Documentation](https://qu-reeds.github.io/dens/) · [New text walkthrough](docs/site/getting-started/index.md) · [Cases](docs/site/cases.md) · [Model](docs/site/model.md) · [Research journal](journal/README.md)
 
-"So", "because" and "which means" are cheap. A sentence can use them where nothing follows, and a page can hold a real
-reason and never say it. Both read smoothly. `dens` keeps two graphs of a passage apart and compares them:
-
-- **what the text presents as connected**: its discourse structure, in
-  [eRST](https://aclanthology.org/2025.cl-1.3/), unaltered;
-- **what is connected**: claims and typed relations (causes, entailments, motives…), each with evidence and a status,
-  taken from code, runs and papers and never from the text itself.
-
-From the two it works out what a reader could infer at each point, which "so" has nothing behind it, which reasons were left
-out, and which rival explanations are still standing. The same graph can be run the other way, to plan a passage and check
-that a draft carries what it was meant to.
+**dens compares the connections a text presents with the evidence behind them.** It keeps a passage’s
+[eRST](https://aclanthology.org/2025.cl-1.3/) discourse graph separate from an account grounded in code, runs or papers.
+Mapping one to the other reveals what a reader could infer at each point, which “so” lacks support and which reasons
+were left out. You can also [plan and check a draft](docs/site/construct.md) against the same account.
 
 ## Analyse a new text
 
 Use Python 3.11+ and an **editable** install so packet generation can find the checkout’s [runbook](runbook/README.md).
-Start at the repository root. [Full walkthrough](docs/site/getting-started/index.md) · [Construction](docs/site/construct.md) · [Research journal](journal/README.md)
+Use a POSIX shell at the repository root.
 
 ```bash
 python -m venv .venv
@@ -42,8 +35,8 @@ For an offline replay, the first line below supplies an example answer. Skip tha
 
 ```bash
 cp examples/lamp/D.json work/D.a.json
-dens check-d work/lamp work/D.a.json
-cp work/D.a.json work/lamp/D.json
+dens check-d work/lamp work/D.a.json &&
+  cp work/D.a.json work/lamp/D.json
 ```
 
 **You ground and map.** Check the [toy circuit](examples/lamp/circuit.py) independently. Record the audience, claims,
@@ -100,6 +93,12 @@ r4       causal-result    warranted       R_fit
 
 Three language-model readers were given the first draft and nine were given another draft or none. All three repeated the
 false reason. None of the nine did.
+
+## Build and test
+
+Run `python -m pip install -e '.[test]'` and `python -m pytest` for the instrument.
+With uv and just, run `just docs-serve` for a local preview or `just docs-check` for the strict build and walkthrough tests.
+See [site maintenance and Pages setup](docs/SITE.md).
 
 ## What is here
 

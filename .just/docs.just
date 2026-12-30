@@ -1,5 +1,5 @@
-# The docs toolchain, pinned as in .github/workflows/site.yml (change both together).
-docs_with := "--with zensical==0.0.71"
+# Share the locked toolchain with .github/workflows/site.yml.
+docs_with := "--with-requirements docs/requirements.txt"
 
 # Build the site, serve it and rebuild on change
 docs-serve:
