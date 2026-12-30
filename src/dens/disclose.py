@@ -5,9 +5,11 @@ a reader draws them.
 """
 from dataclasses import dataclass, field
 
+from . import binding
 from . import inventory as I
 from .erst import extent
 from .ground import closure, index
+from .model import CaseError
 
 
 def anchor(case, m, order=None):
@@ -29,11 +31,19 @@ def edges(case):
     return {e["id"]: e for e in [*D.get("relations", []), *D.get("secondary", [])]}
 
 
+def _require_binding(case):
+    """Refuse to analyse a map with a graph other than the one it records."""
+    if case.M and (why := binding.file_problem(case.M, case.D, getattr(case, "D_sha", None), getattr(case, "D_name", "D"))):
+        raise CaseError(f"{case.id}: {why}")
+
+
 def validate(case):
     bad = []
     C, R = index(case.U)
     known = set(C) | set(R)
     E = edges(case)
+    if why := binding.file_problem(case.M, case.D, getattr(case, "D_sha", None), getattr(case, "D_name", "D")):
+        bad.append(why)
     for m in case.M["map"]:
         mid = m.get("id", "?")
         if m["act"] not in I.ACTS:
@@ -98,7 +108,7 @@ def _evaluate(case, s, threshold):
         s.answers[q["id"]] = "conflicted" if ok and led else "licensed" if ok else "misled" if led else "open"
     lim = I.RANK[threshold]
     seen = set(s.first)
-    for r in s.rels:
+    for r in sorted(s.rels):
         r = R[r]
         if (r["type"] in I.EXPLANATORY and r["conclusion"] in seen and I.RANK[r["status"]] <= lim
                 and all(p in s.warranted for p in r["premises"])):
@@ -112,6 +122,7 @@ def timeline(case, threshold=I.WARRANTED, drop=(), order=None, acts=None):
     """States after the audience's prior knowledge and after each unit. `drop` hides U elements from the
     text (not from the audience); `order` presents the units in another order; `acts` limits what counts
     as disclosure, so I.STRICT gives the reading that credits nothing merely implied."""
+    _require_binding(case)
     C, _ = index(case.U)
     at = {}
     for m in case.M["map"]:
@@ -165,13 +176,14 @@ def audit(case):
     the text gives without one: inside a unit, in a layout, or across a join D calls neutral. Counting both keeps the
     result from depending on how finely the text was cut. A link the text only `implies` is listed and not counted as
     presented. Inferential relations with no map entry are reported as unmapped."""
+    _require_binding(case)
     by, seen, (_, R) = {}, set(), index(case.U)
     E = edges(case)
     for m in case.M["map"]:
         if m["act"] in I.DISCLOSING and ("edge" in m or any(x in R for x in m.get("u", []))):
             by.setdefault(m.get("edge") or "+".join(m["at"]), []).append(m)
     rows = []
-    for at in sorted({*(e for e in E if E[e]["rel"] in I.INFERENTIAL), *by}, key=lambda k: (k not in E, E.get(k, {}).get("rel") not in I.INFERENTIAL)):
+    for at in sorted({*(e for e in E if E[e]["rel"] in I.INFERENTIAL), *by}, key=lambda k: (k not in E, E.get(k, {}).get("rel") not in I.INFERENTIAL, k)):
         ms, rel = by.get(at, []), E.get(at, {}).get("rel")
         inferential = rel in I.INFERENTIAL
         us = sorted({x for m in ms for x in m.get("u", [])})

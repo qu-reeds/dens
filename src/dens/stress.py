@@ -11,6 +11,7 @@ def inject(case, k=5, seed=0, words=("so", "because", "therefore", "thus", "henc
     """Put a causal connective, and the relation it signals, on k joins that carried neither. U is
     untouched and each new edge maps to nothing, which is what an honest annotator would record."""
     c, rng = copy.deepcopy(case), random.Random(seed)
+    c.M.pop("graph", None)                     # D and M are changed together here, in memory only
     taken = {m.get("edge") for m in c.M["map"] if m.get("u")}
     free = [r for r in c.D["relations"] if r["id"] not in taken and r["rel"] not in I.PRESENTS and "parts" not in r and r["rel"] != "organization-heading"]
     for i, r in enumerate(rng.sample(free, min(k, len(free)))):

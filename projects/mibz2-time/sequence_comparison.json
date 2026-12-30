@@ -1,0 +1,326 @@
+{
+  "derived": true,
+  "epistemic_limits": "Derived quantities are computed deterministically from the supplied domain model (U), correspondence (M), discourse graph (D), audience prior and objectives. They do not establish human comprehension, verify the truth of ungrounded claims, or define a universal density score.",
+  "graphs": {
+    "first": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "eb804d7cb5ad26527a91f0703549a4a978692861391957d058400a7568680ece"
+      }
+    ],
+    "last": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "c8d21e5c829a14fcaa5ba4d8cb595a3d91661b5ac74afd2afcb26f1fff168c6e"
+      }
+    ],
+    "rejected": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "09df909a8a1035d42d5877c00ada5d9882fb2c56f385cf9b3f75963624a24014"
+      }
+    ]
+  },
+  "kind": "sequence_comparison",
+  "matrix": [
+    {
+      "counterfeit": 0,
+      "edus": 5,
+      "explained": 3,
+      "licensed": 6,
+      "licensed_strict": 4,
+      "misled": 0,
+      "objectives_passed": 0,
+      "objectives_total": 0,
+      "overstated": 0,
+      "rendering": "first"
+    },
+    {
+      "counterfeit": 0,
+      "edus": 6,
+      "explained": 1,
+      "licensed": 5,
+      "licensed_strict": 3,
+      "misled": 0,
+      "objectives_passed": 0,
+      "objectives_total": 0,
+      "overstated": 2,
+      "rendering": "rejected"
+    },
+    {
+      "counterfeit": 0,
+      "edus": 6,
+      "explained": 2,
+      "licensed": 6,
+      "licensed_strict": 2,
+      "misled": 2,
+      "objectives_passed": 0,
+      "objectives_total": 0,
+      "overstated": 1,
+      "rendering": "last"
+    }
+  ],
+  "project_digest": "6812eccd613bd00c5310280c9fe24ebaa7d5fe8379c7276ed2eef126c07dc3b9",
+  "project_id": "mibz2-time",
+  "renderings": [
+    "first",
+    "rejected",
+    "last"
+  ],
+  "schema_version": "dens.analysis.v1",
+  "semantics": {
+    "id": "closure.v1",
+    "options": {
+      "annotator": null,
+      "map_annotator": null,
+      "threshold": "conditional"
+    },
+    "version": "1.0"
+  },
+  "steps": [
+    {
+      "cross_scene_diff": {},
+      "explanations": {
+        "gained": [
+          "c_not10"
+        ],
+        "lost": [
+          "c_block",
+          "c_full",
+          "c_slow"
+        ],
+        "retro_delta": 0
+      },
+      "from": "first",
+      "linkage_diff": {
+        "conditional": 1,
+        "counterfeit": 0,
+        "implied_false": 0,
+        "overstated": 2,
+        "presented": 0,
+        "warranted": -1
+      },
+      "objective_diff": {
+        "newly_satisfied": [],
+        "preserved_capability_regressed": [],
+        "preserved_capability_unsatisfied": [],
+        "regressed": [],
+        "still_unsatisfied": []
+      },
+      "questions": {
+        "gained": [
+          "q_ids",
+          "q_ten"
+        ],
+        "lost": [
+          "q_prose",
+          "q_vary",
+          "q_where"
+        ],
+        "newly_misled": [],
+        "resolved_misled": [],
+        "still_implicit": [
+          "q_over",
+          "q_ten"
+        ],
+        "still_open": [
+          "q_hard",
+          "q_prose",
+          "q_rest",
+          "q_vary",
+          "q_where"
+        ],
+        "transitions": {
+          "q_ids": {
+            "from": "open",
+            "to": "licensed"
+          },
+          "q_prose": {
+            "from": "licensed",
+            "to": "open"
+          },
+          "q_ten": {
+            "from": "open",
+            "to": "licensed"
+          },
+          "q_vary": {
+            "from": "licensed",
+            "to": "open"
+          },
+          "q_where": {
+            "from": "licensed",
+            "to": "open"
+          }
+        }
+      },
+      "rivals": {
+        "newly_excluded": [
+          "v_long"
+        ],
+        "reopened": [],
+        "still_live": [
+          "v_rest"
+        ]
+      },
+      "summary_a": {
+        "explained": 3,
+        "gain": 9,
+        "gain_per_100_words": 20.93,
+        "licensed": 6,
+        "licensed_strict": 4,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 1,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_rest",
+          "v_long"
+        ]
+      },
+      "summary_b": {
+        "explained": 1,
+        "gain": 6,
+        "gain_per_100_words": 13.95,
+        "licensed": 5,
+        "licensed_strict": 3,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 1,
+        "rivals_excluded": 1,
+        "rivals_live": [
+          "v_rest"
+        ]
+      },
+      "to": "rejected",
+      "witness_diff": {}
+    },
+    {
+      "cross_scene_diff": {},
+      "explanations": {
+        "gained": [
+          "c_full"
+        ],
+        "lost": [],
+        "retro_delta": 0
+      },
+      "from": "rejected",
+      "linkage_diff": {
+        "conditional": 0,
+        "counterfeit": 0,
+        "implied_false": 1,
+        "overstated": -1,
+        "presented": 0
+      },
+      "objective_diff": {
+        "newly_satisfied": [],
+        "preserved_capability_regressed": [],
+        "preserved_capability_unsatisfied": [],
+        "regressed": [],
+        "still_unsatisfied": []
+      },
+      "questions": {
+        "gained": [
+          "q_hard",
+          "q_prose",
+          "q_vary"
+        ],
+        "lost": [
+          "q_ids",
+          "q_more"
+        ],
+        "newly_misled": [
+          "q_ids",
+          "q_where"
+        ],
+        "resolved_misled": [],
+        "still_implicit": [
+          "q_hard",
+          "q_prose",
+          "q_ten",
+          "q_vary"
+        ],
+        "still_open": [
+          "q_more",
+          "q_rest"
+        ],
+        "transitions": {
+          "q_hard": {
+            "from": "open",
+            "to": "licensed"
+          },
+          "q_ids": {
+            "from": "licensed",
+            "to": "conflicted"
+          },
+          "q_more": {
+            "from": "licensed",
+            "to": "open"
+          },
+          "q_prose": {
+            "from": "open",
+            "to": "licensed"
+          },
+          "q_vary": {
+            "from": "open",
+            "to": "licensed"
+          },
+          "q_where": {
+            "from": "open",
+            "to": "misled"
+          }
+        }
+      },
+      "rivals": {
+        "newly_excluded": [],
+        "reopened": [],
+        "still_live": [
+          "v_rest"
+        ]
+      },
+      "summary_a": {
+        "explained": 1,
+        "gain": 6,
+        "gain_per_100_words": 13.95,
+        "licensed": 5,
+        "licensed_strict": 3,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 1,
+        "rivals_excluded": 1,
+        "rivals_live": [
+          "v_rest"
+        ]
+      },
+      "summary_b": {
+        "explained": 2,
+        "gain": 8,
+        "gain_per_100_words": 15.38,
+        "licensed": 6,
+        "licensed_strict": 2,
+        "misled": 2,
+        "misled_strict": 1,
+        "prior": 0,
+        "questions": 10,
+        "retro": 1,
+        "rivals_excluded": 1,
+        "rivals_live": [
+          "v_rest"
+        ]
+      },
+      "to": "last",
+      "witness_diff": {}
+    }
+  ]
+}

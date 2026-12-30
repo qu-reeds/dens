@@ -1,0 +1,164 @@
+{
+  "audience_id": "thread-reader",
+  "derived": true,
+  "derived_quantities": {
+    "cross_scene_diff": {},
+    "explanations": {
+      "gained": [
+        "c_fit",
+        "c_pack",
+        "c_wait"
+      ],
+      "lost": [],
+      "retro_delta": 1
+    },
+    "linkage_diff": {
+      "counterfeit": -1,
+      "implied_false": -1,
+      "overstated": 0,
+      "presented": 0,
+      "warranted": 1
+    },
+    "objective_diff": {
+      "newly_satisfied": [
+        "obj_explain_packing_cache",
+        "obj_no_false_packing_link"
+      ],
+      "preserved_capability_regressed": [],
+      "preserved_capability_unsatisfied": [
+        "obj_preserve_hop_reason"
+      ],
+      "regressed": [],
+      "still_unsatisfied": [
+        "obj_exclude_false_rival",
+        "obj_preserve_hop_reason"
+      ]
+    },
+    "questions": {
+      "gained": [
+        "q_origin",
+        "q_pack",
+        "q_wait"
+      ],
+      "lost": [],
+      "newly_misled": [],
+      "resolved_misled": [
+        "q_hop",
+        "q_layout"
+      ],
+      "still_implicit": [
+        "q_pack",
+        "q_return",
+        "q_wait"
+      ],
+      "still_open": [
+        "q_dict",
+        "q_hop",
+        "q_layout",
+        "q_name",
+        "q_real"
+      ],
+      "transitions": {
+        "q_hop": {
+          "from": "misled",
+          "to": "open"
+        },
+        "q_layout": {
+          "from": "misled",
+          "to": "open"
+        },
+        "q_origin": {
+          "from": "open",
+          "to": "licensed"
+        },
+        "q_pack": {
+          "from": "open",
+          "to": "licensed"
+        },
+        "q_wait": {
+          "from": "open",
+          "to": "licensed"
+        }
+      }
+    },
+    "rivals": {
+      "newly_excluded": [],
+      "reopened": [],
+      "still_live": [
+        "v_enable",
+        "v_load"
+      ]
+    },
+    "summary_a": {
+      "explained": 0,
+      "gain": 2,
+      "gain_per_100_words": 4.55,
+      "licensed": 2,
+      "licensed_strict": 1,
+      "misled": 2,
+      "misled_strict": 1,
+      "prior": 0,
+      "questions": 10,
+      "retro": 0,
+      "rivals_excluded": 0,
+      "rivals_live": [
+        "v_load",
+        "v_enable"
+      ]
+    },
+    "summary_b": {
+      "explained": 3,
+      "gain": 8,
+      "gain_per_100_words": 20.51,
+      "licensed": 5,
+      "licensed_strict": 2,
+      "misled": 0,
+      "misled_strict": 0,
+      "prior": 0,
+      "questions": 10,
+      "retro": 1,
+      "rivals_excluded": 0,
+      "rivals_live": [
+        "v_load",
+        "v_enable"
+      ]
+    },
+    "witness_diff": {}
+  },
+  "epistemic_limits": "Derived quantities are computed deterministically from the supplied domain model (U), correspondence (M), discourse graph (D), audience prior and objectives. They do not establish human comprehension, verify the truth of ungrounded claims, or define a universal density score.",
+  "from_rendering": "v053",
+  "from_schedule": "order",
+  "graphs": {
+    "from": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "434360259d1c6bda8230b2d089f9485e82a776504c5d357fe68b6b7a2f12291b"
+      }
+    ],
+    "to": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "6b2ab1ab1f9b1abf142a7becf4eb53867593f33a0d7c2f8aabcdbdbe20f50e21"
+      }
+    ]
+  },
+  "kind": "rendering_comparison",
+  "project_digest": "8627eb27c1ffcae056104611d671d5877c44f161521b8befe4b86bd78b250675",
+  "project_id": "mibz2-post9",
+  "schema_version": "dens.analysis.v1",
+  "semantics": {
+    "id": "closure.v1",
+    "options": {
+      "annotator": null,
+      "map_annotator": null,
+      "threshold": "conditional"
+    },
+    "version": "1.0"
+  },
+  "to_rendering": "v062",
+  "to_schedule": "order"
+}

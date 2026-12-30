@@ -33,6 +33,10 @@ dens check-d cases/wend-catch work/D.a.json                 # each repairs their
 dens agree work/D.a.json work/D.b.json                      # report this before anyone adjudicates
 ```
 
+Edge ids belong to one graph. When a map is finished, record the graph it was written against: `dens bind CASE` for `M.json`, and
+`dens bind CASE --annotator b --graph D.json` for an annotator's file. `dens validate` then refuses the map if that graph changes. To move it to the
+changed graph, re-read the entries on the edges that changed and run `dens bind CASE --rebind --accept EDGE …`.
+
 ## Rules that hold at every stage
 
 1. **Two annotators for D, working apart.** Neither sees the other's file, U, the hypothesis, or which
