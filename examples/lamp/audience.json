@@ -1,0 +1,6 @@
+{
+  "id": "observer",
+  "description": "Understands counters and lamps, knows nothing about this circuit.",
+  "claims": [],
+  "relations": []
+}

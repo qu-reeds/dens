@@ -1,0 +1,16 @@
+{
+  "claims": [
+    {"id": "count", "gloss": "The counter reads 8.", "kind": "fact", "status": "verified", "evidence": ["run"]},
+    {"id": "lamp", "gloss": "The lamp is on.", "kind": "fact", "status": "verified", "evidence": ["run"]}
+  ],
+  "relations": [
+    {"id": "switch", "gloss": "The count of 8 turns the lamp on.", "type": "mechanism",
+     "premises": ["count"], "conclusion": "lamp", "status": "verified", "evidence": ["run"]}
+  ],
+  "rivals": [],
+  "evidence": [
+    {"id": "run", "kind": "code", "source": "examples/lamp/circuit.py", "anchor": "lines 2–4",
+     "supports": "The only assignment to lit tests count >= 8. The run prints 8 True.",
+     "limits": "Only this simulated indicator."}
+  ]
+}

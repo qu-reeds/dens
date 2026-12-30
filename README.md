@@ -1,20 +1,77 @@
 # dens
 
-**A research instrument for telling an explanation from something that only sounds like one, and for writing the first kind.**
+[Documentation](https://qu-reeds.github.io/dens/) · [New text walkthrough](docs/site/getting-started/index.md) · [Cases](docs/site/cases.md) · [Model](docs/site/model.md) · [Research journal](journal/README.md)
 
-"So", "because" and "which means" are cheap. A sentence can use them where nothing follows, and a page can hold a real
-reason and never say it. Both read smoothly. `dens` keeps two graphs of a passage apart and compares them:
+**dens compares the connections a text presents with the evidence behind them.** It keeps a passage’s
+[eRST](https://aclanthology.org/2025.cl-1.3/) discourse graph separate from an account grounded in code, runs or papers.
+Mapping one to the other reveals what a reader could infer at each point, which “so” lacks support and which reasons
+were left out. You can also [plan and check a draft](docs/site/construct.md) against the same account.
 
-- **what the text presents as connected**: its discourse structure, in
-  [eRST](https://aclanthology.org/2025.cl-1.3/), unaltered;
-- **what is connected**: claims and typed relations (causes, entailments, motives…), each with evidence and a status,
-  taken from code, runs and papers and never from the text itself.
+## Analyse a new text
 
-From the two it works out what a reader could infer at each point, which "so" has nothing behind it, which reasons were left
-out, and which rival explanations are still standing. The same graph can be run the other way, to plan a passage and check
-that a draft carries what it was meant to.
+Use Python 3.11+ and an **editable** install so packet generation can find the checkout’s [runbook](runbook/README.md).
+Use a POSIX shell at the repository root.
 
-## An example
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+```
+
+**You segment the text.** Keep the original and put one elementary discourse unit (usually a clause) per line.
+**dens** checks that each unit occurs in the source, writes numbered units to `case.json` and assembles a self-contained eRST prompt.
+
+```bash
+mkdir -p work/lamp
+printf '%s\n' 'The counter reached 8, so the lamp lit.' > work/source.txt
+printf '%s\n' 'The counter reached 8,' 'so the lamp lit.' > work/lamp/edus.txt
+dens units --source work/source.txt --edus work/lamp/edus.txt --case work/lamp
+dens packet discourse work/lamp > work/discourse.md
+```
+
+**A person or LLM annotates.** Give only `work/discourse.md` to a fresh session. Save its bare JSON as `work/D.a.json`.
+For an offline replay, the first line below supplies an example answer. Skip that line for a real response.
+**dens** checks structure and signals. Repair errors before adopting the graph.
+
+```bash
+cp examples/lamp/D.json work/D.a.json
+dens check-d work/lamp work/D.a.json &&
+  cp work/D.a.json work/lamp/D.json
+```
+
+**You ground and map.** Check the [toy circuit](examples/lamp/circuit.py) independently. Record the audience, claims,
+relations and evidence (`U`), then freeze questions (`Q`). Give the generated map packet to an annotator to
+link units and discourse edges to U (`M`). The copies below replay those choices for this sentence only.
+
+```bash
+python examples/lamp/circuit.py
+cp examples/lamp/audience.json examples/lamp/U.json examples/lamp/Q.json work/lamp/
+dens validate work/lamp
+dens packet map work/lamp > work/map.md
+cp examples/lamp/M.json work/lamp/M.json
+dens validate work/lamp
+```
+
+**dens computes the results.** The audit reports `r1 causal-result warranted switch`. At the second unit
+the question becomes licensed. Dropping the relation in the stress test loses that answer.
+
+```bash
+dens audit work/lamp
+dens timeline work/lamp
+dens why work/lamp why
+dens profile work/lamp
+dens stress work/lamp
+```
+
+For your own passage use a fresh directory and replace **all** sample annotations. For research, collect two independent
+D files, check each, run `dens agree` before adjudication, and get a blind map review after the gap pass.
+Follow the [annotation protocol](runbook/README.md). Keep protected text and packets private.
+
+To write from a graph, run `dens plan cases/wend-catch`, tag a draft, then run
+`dens verify cases/wend-catch experiments/construct/wend-catch.v2.dens.md --planned` on the supplied example.
+Strip tags with `dens plain` and have another annotator analyse the prose independently. Verification trusts the tags.
+
+## Two drafts from the pilot
 
 Two drafts of one social post about a decompression library, from [the pilot](docs/FINDINGS.md):
 
@@ -37,18 +94,11 @@ r4       causal-result    warranted       R_fit
 Three language-model readers were given the first draft and nine were given another draft or none. All three repeated the
 false reason. None of the nine did.
 
-## Start
+## Build and test
 
-```bash
-pip install -e '.[test]'              # Python 3.11+, no dependencies
-dens profile cases                    # every measure, every case
-dens timeline cases/wend-catch        # what becomes available to a reader, and when
-dens why cases/wend-catch q_pickup    # what one unanswered question lacks
-dens plan cases/wend-catch            # what to say, and in what order
-python -m pytest
-```
-
-To analyse another text, see **[docs/EXTENDING.md](docs/EXTENDING.md)**.
+Run `python -m pip install -e '.[test]'` and `python -m pytest` for the instrument.
+With uv and just, run `just docs-serve` for a local preview or `just docs-check` for the strict build and walkthrough tests.
+See [site maintenance and Pages setup](docs/SITE.md).
 
 ## What is here
 
@@ -75,3 +125,5 @@ The annotators so far are language models, and no human reader has been tested.
 
 Documentary narration is protected, and none of it is in this repository. Those cases have times, lengths, hashes and
 structure here, and their text is in a private corpus.
+
+See the [research journal](journal/README.md), starting with the [original research brief](journal/2026-12-29-manifest-density.md) and [inferential effects and ‘how true’](journal/2026-12-30-inferential-effects.md).
