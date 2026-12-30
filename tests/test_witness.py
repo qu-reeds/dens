@@ -4,6 +4,7 @@ equivalence, capability enrichment at fixed accepted facts, and both domain prob
 
 import json
 import os
+import random
 import subprocess
 from pathlib import Path
 from shutil import which
@@ -289,6 +290,47 @@ def test_suggest_cli(capsys):
     out = capsys.readouterr().out
     assert "question-blind" in out
     assert "q_pickup" not in out
+
+
+def _random_theory(seed):
+    """Rules that often require a witness made by an earlier rule, in shuffled order."""
+    r = random.Random(seed)
+    facts, names = [f"f{i}" for i in range(5)], [f"R{i}" for i in range(8)]
+    cert = lambda x: {"id": x, "status": "verified", "evidence": ["ev"], "scope": []}
+    rules = []
+    for x in names:
+        needs = []
+        if rules and r.random() < 0.7:
+            w = r.choice(rules)
+            needs = [r.choice([
+                W.make_wreq("hasRule", id=w["cert"]["id"]),
+                W.make_wreq("explains", claim=w["conclusion"]),
+                W.make_wreq("explainsFrom", claim=w["conclusion"], premise=(w["premises"] or facts)[0]),
+                W.make_wreq("explainsAvoid", claim=w["conclusion"], avoid=r.choice(facts)),
+            ])]
+        rules.append({
+            "cert": cert(x),
+            "kind": r.choice(["entails", "entails", "mechanism", "contrasts"]),
+            "premises": r.sample(facts, r.randint(0 if needs else 1, 1)),
+            "witnessPremises": needs,
+            "conclusion": r.choice(facts),
+        })
+    r.shuffle(rules)
+    ids = facts[:3] + names
+    r.shuffle(ids)
+    frames = [{"unit": str(k), "pos": k, "ids": ids[4 * k:4 * k + 4]} for k in range(3)]
+    theory = {"facts": [cert(f) for f in facts], "rules": rules, "sources": ["ev"], "assumptions": []}
+    return theory, frames, r.randint(1, 6)
+
+
+def test_random_witness_chains_agree_with_lean(wbinary):
+    """The two searches agree away from the hand-built probes, including on chains of witnesses."""
+    deep = 0
+    for seed in range(150):
+        theory, frames, budget = _random_theory(seed)
+        report = W.check_witness(W.project_witness(theory, frames, budget=budget), wbinary)
+        deep += any(g["witness_dependent"] and g["depth"] >= 3 for row in report["trace"] for g in row["gains"])
+    assert deep > 10  # otherwise the agreement would say little about witness premises
 
 
 def test_witness_comparison_receipt(wbinary):
