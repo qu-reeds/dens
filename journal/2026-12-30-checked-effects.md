@@ -95,3 +95,30 @@ model. `noGain` covers every give, offer and nonmatching use at that step.
 `repeatUse` proves exact idempotence after success. These results concern sets
 of records. They imply neither that every new ID is a new insight nor that an
 unrelated fact can never help a later step. Compare named question answers too.
+
+## 3. Which algebra?
+
+[Effects](../formal/Dens/Effects.lean) defines the denotation independently by
+folding relational composition over typing judgments. `adequacy` is the
+biconditional with executable success, including absence of an output on failure.
+`compose` sends list concatenation to relational composition (left first).
+
+* All binary relations on a fixed S, ordered by inclusion, form a unital quantale.
+  Lean checks the partial order, least empty relation, indexed arbitrary least
+  upper bounds (including empty families), both distributivities, associativity,
+  identity, zero and binary semilattice laws. The identity relates every state
+  to itself. Empty means no reading succeeds. Union offers alternatives.
+* Actual denotations form a submonoid of partial functions, with **more**
+  equations. [Replay](../formal/Dens/Replay.lean) proves that every step can
+  be replayed on every extension of its result. Induction gives xyx = xy,
+  hence xx = x, a left regular band with identity. This uses the absence of
+  destructive updates, absence tests and observable event counts. It fails
+  as a description of full histories, where a repeat adds another event.
+* In any theory permitting a given p, identity and “give p” disagree at
+  the empty state. `noUpper` excludes even a deterministic upper bound by
+  graph inclusion. A total join on these denotations cannot have that order.
+  Compatible graph union as a partial join fails too. Write g for “give p”.
+  (1 ∨ g) ; g is undefined, but (1 ; g) ∨ (g ; g) = g is defined.
+  `definedness` proves the conflicting and compatible cases. This rules
+  out that proposed Gordon algebra, not every possible effect abstraction.
+  Union of interpreted alternatives must not pool their premises.
