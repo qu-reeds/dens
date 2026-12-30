@@ -1,0 +1,14 @@
+{
+ "annotator": "adjudicated",
+ "map": [
+  {"id": "m1", "at": ["e2"], "act": "states", "u": ["c_word"]},
+  {"id": "m2", "at": ["e2"], "act": "implies", "u": ["c_any", "c_first"]},
+  {"id": "m3", "at": ["e3"], "act": "states", "u": ["c_entry"]},
+  {"id": "m4", "at": ["e4"], "act": "states", "u": ["c_code"]},
+  {"id": "m5", "at": ["e5"], "act": "states", "u": ["c_share"]},
+  {"id": "m6", "edge": "r2", "act": "states", "u": ["R_dict"]},
+  {"id": "m7", "at": ["e2", "e3"], "act": "implies", "u": ["R_hop"], "note": "one entry, one 'where to go next', one word"},
+  {"id": "m8", "act": "omits", "u": ["c_name", "R_name", "c_term", "c_pack", "c_fit", "R_why"]}
+ ],
+ "reviewer_differs": {"c_hop": {"first": "-", "reviewer": "implies"}}
+}

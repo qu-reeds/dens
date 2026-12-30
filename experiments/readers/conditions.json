@@ -1,0 +1,14 @@
+{
+ "reader01": {"wend": "none", "post9": "none"},
+ "reader02": {"wend": "original", "post9": "v053"},
+ "reader03": {"wend": "fluent", "post9": "v058"},
+ "reader04": {"wend": "built", "post9": "v062"},
+ "reader05": {"wend": "none", "post9": "v053"},
+ "reader06": {"wend": "original", "post9": "v058"},
+ "reader07": {"wend": "fluent", "post9": "v062"},
+ "reader08": {"wend": "built", "post9": "none"},
+ "reader09": {"wend": "none", "post9": "v058"},
+ "reader10": {"wend": "original", "post9": "v062"},
+ "reader11": {"wend": "fluent", "post9": "none"},
+ "reader12": {"wend": "built", "post9": "v053"}
+}

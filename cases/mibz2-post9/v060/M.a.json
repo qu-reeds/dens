@@ -1,0 +1,15 @@
+{
+ "annotator": "first",
+ "map": [
+  {"id": "m1", "at": ["e2", "e4"], "act": "states", "u": ["c_word"]},
+  {"id": "m2", "at": ["e4"], "act": "states", "u": ["c_any", "c_first"]},
+  {"id": "m3", "at": ["e4", "e5"], "act": "implies", "u": ["R_name", "c_name"]},
+  {"id": "m4", "at": ["e6"], "act": "states", "u": ["c_code", "c_pack"]},
+  {"id": "m5", "at": ["e6"], "act": "implies", "u": ["c_entry"]},
+  {"id": "m6", "edge": "r5", "act": "states", "u": ["R_fit"]},
+  {"id": "m7", "at": ["e7"], "act": "states", "u": ["c_fit"]},
+  {"id": "m8", "at": ["e6", "e7"], "act": "implies", "u": ["R_why"], "note": "read as 'so that'"},
+  {"id": "m9", "at": ["e7"], "act": "implies", "u": ["R_wait", "c_wait"], "note": "the thread has said the walk waits on memory"},
+  {"id": "m10", "act": "omits", "u": ["c_term", "R_hop", "c_hop", "c_share", "c_load"]}
+ ]
+}

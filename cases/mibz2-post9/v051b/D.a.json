@@ -1,0 +1,27 @@
+{
+ "relations": [
+  {"id": "r1", "rel": "elaboration-attribute", "nucleus": [1, 1], "satellite": [2, 2]},
+  {"id": "r2", "rel": "causal-cause", "nucleus": [4, 4], "satellite": [5, 5]},
+  {"id": "r3", "rel": "joint-list", "parts": [[3, 3], [4, 5]]},
+  {"id": "r4", "rel": "context-background", "nucleus": [3, 5], "satellite": [1, 2]}
+ ],
+ "secondary": [],
+ "signals": [
+  {
+   "id": "g1",
+   "on": "r1",
+   "type": "syntactic",
+   "subtype": "relative_clause",
+   "edu": "e2",
+   "text": "we write on the way from one kept row to the next"
+  },
+  {"id": "g2", "on": "r2", "type": "dm", "subtype": "dm", "edu": "e5", "text": "since"},
+  {"id": "g3", "on": "r3", "type": "semantic", "subtype": "repetition", "edu": "e4", "text": "The words"},
+  {"id": "g4", "on": "r4", "type": "semantic", "subtype": "repetition", "edu": "e3", "text": "its word"}
+ ],
+ "notes": [
+  {"on": "r2", "alt": "explanation-justify", "why": "'since' could give grounds for the design choice rather than its cause"},
+  {"on": "r3", "alt": "elaboration-additional", "why": "e4-e5 could say more about the code and the word mentioned in e3"},
+  {"on": "r4", "alt": "elaboration-additional", "why": "the definition could be the main point, with the storage saying more about it"}
+ ]
+}

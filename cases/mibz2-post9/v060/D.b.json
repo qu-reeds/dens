@@ -1,0 +1,33 @@
+{
+ "relations": [
+  {"id": "r1", "rel": "context-circumstance", "nucleus": [3, 3], "satellite": [4, 4]},
+  {"id": "r2", "rel": "elaboration-attribute", "nucleus": [2, 2], "satellite": [3, 4]},
+  {"id": "r3", "rel": "same-unit", "parts": [[2, 4], [5, 5]]},
+  {"id": "r4", "rel": "context-circumstance", "nucleus": [2, 5], "satellite": [1, 1]},
+  {"id": "r5", "rel": "causal-result", "nucleus": [6, 6], "satellite": [7, 7]},
+  {"id": "r6", "rel": "context-background", "nucleus": [6, 7], "satellite": [1, 5]}
+ ],
+ "secondary": [],
+ "signals": [
+  {"id": "g1", "on": "r1", "type": "dm", "subtype": "dm", "edu": "e4", "text": "until"},
+  {"id": "g2", "on": "r2", "type": "syntactic", "subtype": "relative_clause", "edu": "e3", "text": "we write"},
+  {"id": "g3", "on": "r3", "type": "syntactic", "subtype": "interrupted_matrix_clause", "edu": "e2", "text": "the bytes"},
+  {"id": "g4", "on": "r4", "type": "syntactic", "subtype": "present_participial_clause", "edu": "e1", "text": "Starting at a retained row"},
+  {"id": "g5", "on": "r5", "type": "dm", "subtype": "dm", "edu": "e7", "text": "so"},
+  {"id": "g6", "on": "r6", "type": "semantic", "subtype": "repetition", "edu": "e6", "text": "the word"}
+ ],
+ "notes": [
+  {"on": "r1", "alt": "contingency-condition", "why": "'until' could be the stopping condition of the writing"},
+  {
+   "on": "r4",
+   "alt": "joint-sequence",
+   "why": "dangling participle: its sense goes with 'we write', where it could be the first step; attached to the whole sentence because it precedes 'the bytes'"
+  },
+  {"on": "r5", "alt": "purpose-goal", "why": "'so' could be read as 'so that'; the clause states an outcome, so result"},
+  {
+   "on": "r6",
+   "alt": "elaboration-additional",
+   "why": "the definition could be the main point and the rest elaboration on it; read here as preparing the reader for the packing statement"
+  }
+ ]
+}

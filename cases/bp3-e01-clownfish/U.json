@@ -1,0 +1,222 @@
+{
+ "claims": [
+  {"id": "k_live", "gloss": "clownfish live in an anemone, which shelters them", "kind": "fact", "status": "verified", "evidence": ["ev_roo"]},
+  {"id": "k_heat", "gloss": "the reef went through a marine heatwave", "kind": "observation", "status": "supported", "evidence": ["ev_film"]},
+  {"id": "k_algae", "gloss": "corals live mostly on food from algae inside them", "kind": "fact", "status": "supported", "evidence": ["ev_ros"]},
+  {"id": "k_sugar", "gloss": "the algae make sugar with sunlight", "kind": "fact", "status": "verified", "evidence": ["ev_ros"]},
+  {"id": "k_toxic", "gloss": "[quotes the text; see the private copy]", "kind": "fact", "status": "conditional", "evidence": ["ev_ros"]},
+  {"id": "k_eject", "gloss": "the coral loses its algae", "kind": "fact", "status": "supported", "evidence": ["ev_ros"]},
+  {"id": "k_starve", "gloss": "the coral starves", "kind": "fact", "status": "supported", "evidence": ["ev_ros"]},
+  {"id": "k_pale", "gloss": "the coral turns pale", "kind": "fact", "status": "supported", "evidence": ["ev_ros"]},
+  {
+   "id": "k_anemalg",
+   "gloss": "anemones that host clownfish live on the same kind of algae",
+   "kind": "fact",
+   "status": "supported",
+   "evidence": ["ev_roo"]
+  },
+  {"id": "k_apale", "gloss": "the clownfishes' anemone bleaches too", "kind": "observation", "status": "supported", "evidence": ["ev_film"]},
+  {"id": "k_weak", "gloss": "the anemone is barely alive", "kind": "fact", "status": "supported", "evidence": ["ev_film"]},
+  {"id": "k_eaten", "gloss": "without an anemone the fish are likely to be eaten", "kind": "fact", "status": "supported", "evidence": ["ev_roo"]},
+  {"id": "k_tend", "gloss": "the fish clean and fan the anemone", "kind": "observation", "status": "supported", "evidence": ["ev_fan"]},
+  {"id": "k_plankton", "gloss": "with clean tentacles the anemone can catch food", "kind": "fact", "status": "hypothesis", "evidence": []},
+  {"id": "k_oxygen", "gloss": "fanning brings the anemone oxygen", "kind": "fact", "status": "supported", "evidence": ["ev_fan"]},
+  {
+   "id": "k_waste",
+   "gloss": "the fishes' waste feeds the algae and speeds their return",
+   "kind": "fact",
+   "status": "supported",
+   "evidence": ["ev_roo"]
+  },
+  {"id": "k_cool", "gloss": "the water cools", "kind": "fact", "status": "supported", "evidence": ["ev_film"]},
+  {"id": "k_recover", "gloss": "anemones on the reef recover", "kind": "observation", "status": "supported", "evidence": ["ev_film"]},
+  {"id": "k_help", "gloss": "the fishes' care helped the anemone survive", "kind": "fact", "status": "conditional", "evidence": ["ev_fan"]},
+  {
+   "id": "k_both",
+   "gloss": "the water cooled as well before the recovery, so this event can't say how much the fish did",
+   "kind": "fact",
+   "status": "supported",
+   "evidence": ["ev_film"]
+  },
+  {"id": "k_wind", "gloss": "the wind over the reef changes", "kind": "fact", "status": "hypothesis", "evidence": []},
+  {"id": "k_regrow", "gloss": "the anemone gets its algae back sooner", "kind": "fact", "status": "supported", "evidence": ["ev_roo"]},
+  {"id": "w_care", "gloss": "it was the fishes' care that saved the anemone", "kind": "fact", "status": "unsupported", "evidence": []}
+ ],
+ "relations": [
+  {
+   "id": "K_toxic",
+   "type": "causes",
+   "premises": ["k_heat"],
+   "conclusion": "k_toxic",
+   "status": "conditional",
+   "gloss": "heat makes the algae harmful",
+   "evidence": ["ev_ros"],
+   "conditions": "the leading account; direct evidence that algal oxidants cause the loss is mixed"
+  },
+  {
+   "id": "K_eject",
+   "type": "causes",
+   "premises": ["k_toxic"],
+   "conclusion": "k_eject",
+   "status": "conditional",
+   "gloss": "the coral throws out algae that harm it",
+   "evidence": ["ev_ros"],
+   "conditions": "as above; other routes to losing the algae are known"
+  },
+  {
+   "id": "K_starve",
+   "type": "causes",
+   "premises": ["k_algae", "k_eject"],
+   "conclusion": "k_starve",
+   "status": "supported",
+   "gloss": "without its algae the coral loses most of its food",
+   "evidence": ["ev_ros"]
+  },
+  {
+   "id": "K_pale",
+   "type": "causes",
+   "premises": ["k_eject"],
+   "conclusion": "k_pale",
+   "status": "supported",
+   "gloss": "the colour was the algae's",
+   "evidence": ["ev_ros"]
+  },
+  {
+   "id": "K_anem",
+   "type": "causes",
+   "premises": ["k_heat", "k_anemalg"],
+   "conclusion": "k_apale",
+   "status": "supported",
+   "gloss": "anemones have the same algae, so heat does the same to them",
+   "evidence": ["ev_roo"]
+  },
+  {
+   "id": "K_tend",
+   "type": "motivates",
+   "premises": ["k_eaten", "k_weak"],
+   "conclusion": "k_tend",
+   "status": "hypothesis",
+   "gloss": "the fish tend the anemone because it is weak and their lives depend on it",
+   "evidence": []
+  },
+  {
+   "id": "K_oxy",
+   "type": "enables",
+   "premises": ["k_oxygen"],
+   "conclusion": "k_help",
+   "status": "conditional",
+   "gloss": "fanning gives the anemone oxygen, which helps it survive",
+   "evidence": ["ev_fan"],
+   "conditions": "shown for healthy anemones at night, and not for bleached ones"
+  },
+  {
+   "id": "K_food",
+   "type": "enables",
+   "premises": ["k_plankton"],
+   "conclusion": "k_help",
+   "status": "hypothesis",
+   "gloss": "cleaning lets it feed, which helps it survive",
+   "evidence": []
+  },
+  {
+   "id": "K_waste",
+   "type": "enables",
+   "premises": ["k_waste"],
+   "conclusion": "k_regrow",
+   "status": "supported",
+   "gloss": "the fishes' waste feeds the returning algae",
+   "evidence": ["ev_roo"]
+  },
+  {
+   "id": "K_cool",
+   "type": "causes",
+   "premises": ["k_cool"],
+   "conclusion": "k_recover",
+   "status": "supported",
+   "gloss": "the heat ended, so the anemones could recover",
+   "evidence": ["ev_roo"]
+  },
+  {
+   "id": "K_clean",
+   "type": "enables",
+   "premises": ["k_tend"],
+   "conclusion": "k_plankton",
+   "status": "hypothesis",
+   "gloss": "cleaned tentacles can catch food",
+   "evidence": []
+  },
+  {
+   "id": "K_fan",
+   "type": "causes",
+   "premises": ["k_tend"],
+   "conclusion": "k_oxygen",
+   "status": "supported",
+   "gloss": "fanning moves water over the anemone",
+   "evidence": ["ev_fan"]
+  },
+  {
+   "id": "K_wind",
+   "type": "causes",
+   "premises": ["k_wind"],
+   "conclusion": "k_cool",
+   "status": "hypothesis",
+   "gloss": "the wind brings cooler water",
+   "evidence": []
+  }
+ ],
+ "rivals": [
+  {"id": "v_cool", "gloss": "the anemones recovered because the water cooled, whatever the fish did", "excluded_by": []},
+  {"id": "v_carbon", "gloss": "corals lose their algae for some other reason than algal toxins", "excluded_by": []}
+ ],
+ "evidence": [
+  {
+   "id": "ev_ros",
+   "kind": "paper",
+   "source": "search of reviews on the oxidative theory of bleaching: doi:10.1007/s00338-023-02448-7; PMC5955907; doi:10.1007/978-94-007-0114-4_23",
+   "anchor": "abstracts",
+   "supports": "algae supply the coral; loss of algae under heat; oxidative stress as the leading account",
+   "limits": "'direct evidence ... remains ambiguous' (2023). Read as abstracts and search extracts only"
+  },
+  {
+   "id": "ev_roo",
+   "kind": "paper",
+   "source": "'Anemonefish facilitate bleaching recovery in a host sea anemone' (2020), Sci. Rep., PMC7596230",
+   "anchor": "abstract",
+   "supports": "algae recovered fully in 106 days in bleached anemones with fish; ammonium from the fish",
+   "limits": "aquarium experiment; read as abstract and search extract"
+  },
+  {
+   "id": "ev_fan",
+   "kind": "paper",
+   "source": "clownfish and anemone oxygen use (2013), J. Exp. Biol. 216(6)",
+   "anchor": "summary",
+   "supports": "fish and anemone used 1.4 times more oxygen together than apart; fanning seen",
+   "limits": "oxygen use, not survival; read as summary"
+  },
+  {
+   "id": "ev_red",
+   "kind": "paper",
+   "source": "2023 Red Sea heatwave, PMC12432162",
+   "anchor": "abstract",
+   "supports": "all anemones bleached, 94-100% of anemonefish and 66-94% of anemones died",
+   "limits": "a more severe event; read as abstract and search extract"
+  },
+  {
+   "id": "ev_film",
+   "kind": "broadcast",
+   "source": "blue-planet-iii/s01e01",
+   "anchor": "42:40-48:00",
+   "supports": "that the event was filmed",
+   "limits": "the text under study: used only for the existence of what it shows"
+  }
+ ],
+ "gap_pass": ["k_wind", "K_clean", "K_fan", "K_wind", "K_oxy.premises", "K_food.premises"],
+ "review_pass": [
+  "k_cool held the cooling, which was filmed, and the winds as its cause, which is said",
+  "k_help was credited with the fishes' waste, which the text never mentions",
+  "K_waste reached further than its experiment, which measured the return of the algae",
+  "nothing in U could be wrong, so the text could not mislead; w_care is what a trusting viewer might take away",
+  "ev_red counts, if anything, against k_help",
+  "left alone, and noted: k_tend holds cleaning and fanning, and only fanning has evidence; the coral claims rest on abstracts"
+ ]
+}

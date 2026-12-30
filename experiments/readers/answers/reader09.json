@@ -1,0 +1,22 @@
+{"answers": [
+{"id": "q_same", "answer": "Because the fixed name part-0.csv has no published month in it, so every input file writes to the same month=01/part-0.csv path for a given pickup month.", "basis": "text"},
+{"id": "q_loss", "answer": "The later file's write replaces the earlier file at that path, so the earlier trips are gone and only the last writer's trips survive.", "basis": "text"},
+{"id": "q_never", "answer": "Each input file's part name includes its published month, so two different input files cannot produce the same path, and no part can be overwritten. The text does not use the word 'never' itself, so this is my reading of the question.", "basis": "text"},
+{"id": "q_pickup", "answer": "No. Parts from different input files that share a pickup month would still get the same name, such as part-01.csv, so the later one would still replace the earlier one.", "basis": "text"},
+{"id": "q_all", "answer": "The text does not state this outright, but partition leaves year and month blank, which tells wend it may write to any month, so the check covers every month, not only the three in the example.", "basis": "text"},
+{"id": "q_needs", "answer": "Because a later input file, such as February's, can hold January trips, and January's directory is not complete until every input file has been split into it.", "basis": "text"},
+{"id": "q_march", "answer": "The text does not say directly why March's file is on the list. Since the job cannot tell which files hold trips for a month until they are opened, every input file has to be split before joining, so the list covers all of them.", "basis": "guess"},
+{"id": "q_early", "answer": "It joins a month's directory before the later input files have been split, so trips picked up in that month that sit in later files arrive after the output is written and are lost.", "basis": "text"},
+{"id": "q_miss", "answer": "It would have 3 trips, not 4, because the one January trip in February's file arrives after January's output was written and is missing.", "basis": "text"},
+{"id": "q_declared", "answer": "No. wend checks the paths described in each step, and the text says your own code does the reading and writing, so if the code writes elsewhere the description will not reflect it and the checks will not see it.", "basis": "text"},
+{"id": "p_what", "answer": "The bytes written from a retained row until the walk first reaches a retained row again.", "basis": "text"},
+{"id": "p_return", "answer": "It returns to the next retained row, the first retained row the walk reaches again.", "basis": "text"},
+{"id": "p_name", "answer": "Because the walk stops the first time it arrives back at a retained row, so the word covers the stretch up to that first return.", "basis": "text"},
+{"id": "p_origin", "answer": "The text does not say whether the term is specific to this library or used more widely, so I cannot tell from the text.", "basis": "guess"},
+{"id": "p_hop", "answer": "A hop in the smaller table jumps from one retained row to the next, and the bytes between those rows form a whole first-return word, so one hop writes several bytes.", "basis": "text"},
+{"id": "p_layout", "answer": "Probably yes, since the word is set by its dictionary code, but the text does not discuss separate arrays, so this is a guess; the change would mainly affect how many memory reads a hop needs.", "basis": "guess"},
+{"id": "p_pack", "answer": "The text does not give the reason. From general knowledge of memory access, one 32-bit read can fetch both the next index and the word code, rather than two separate reads.", "basis": "prior"},
+{"id": "p_wait", "answer": "Post 6 says each lookup waits on memory. Packing both values into one integer means each hop needs one lookup instead of two, and the smaller table is more likely to fit in cache, so there are fewer waits.", "basis": "text"},
+{"id": "p_dict", "answer": "A code is much smaller than the word, so the next row index and the code fit together in one 32-bit integer, which the word itself would not.", "basis": "text"},
+{"id": "p_real", "answer": "The text does not say. Post 8 gives only run statistics for Wikidata, not word lengths, so I cannot tell from it.", "basis": "guess"}
+]}

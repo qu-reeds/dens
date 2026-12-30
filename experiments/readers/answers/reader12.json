@@ -1,0 +1,22 @@
+{"answers": [
+{"id": "q_same", "answer": "The fixed name part-0.csv does not include the published month, only the pickup month via the month directory, so parts from different input files with the same pickup month get the same path.", "basis": "text"},
+{"id": "q_loss", "answer": "The later write replaces the earlier file at that path, so the earlier trips vanish without any error.", "basis": "text"},
+{"id": "q_never", "answer": "The published month is in the part's name and differs from file to file, and relate_runs treats the two runs' published months as different, so no two runs can produce the same path for any values of the blanks.", "basis": "text"},
+{"id": "q_pickup", "answer": "No. Two files with trips picked up in the same month would both write the same pickup-named part, such as part-01.csv, so the second write would still replace the first.", "basis": "text"},
+{"id": "q_all", "answer": "No. The month blanks are left unfilled in the descriptions, so 'never' is about every month there could be, not only the three in the example.", "basis": "text"},
+{"id": "q_needs", "answer": "Joining January reads January's directory, and each partition step may write into any month's directory, so any of the three input files may add trips to January. wend cannot know which without opening the files.", "basis": "text"},
+{"id": "q_march", "answer": "Because the partition step leaves the pickup month blank, wend cannot know March's file has no January trips without opening it, so it counts March's file as a possible source by what the step may write.", "basis": "text"},
+{"id": "q_early", "answer": "It joins January's output before February's and March's files are split. Their late January trips then arrive after January's output was written and never reach it.", "basis": "text"},
+{"id": "q_miss", "answer": "In the nine-trip example, January's output would have 3 trips instead of 4, missing the late trip from February's file. With the real green taxi files it would have 56,549 trips instead of 56,555, missing the six late trips.", "basis": "text"},
+{"id": "q_declared", "answer": "No. wend compares only the path descriptions you give it, so it cannot see a write to a different path made by your code; the text says it won't notice if your code writes somewhere else.", "basis": "text"},
+{"id": "p_what", "answer": "It is the sequence of bytes written when walking from one retained row to the next, so it is the bytes that one hop writes.", "basis": "text"},
+{"id": "p_return", "answer": "The walk returns to the next retained row, the next row kept in the smaller table.", "basis": "text"},
+{"id": "p_name", "answer": "The text does not explain the name. A guess is that it refers to the first time the walk comes back to a retained row.", "basis": "guess"},
+{"id": "p_origin", "answer": "The text does not say whether the term is specific to this library, and I do not know whether it is a standard term in the Burrows-Wheeler literature.", "basis": "guess"},
+{"id": "p_hop", "answer": "Because one packed 32-bit integer holds both the next row index and a dictionary code for a whole word, so each hop writes a whole word, which can be several bytes.", "basis": "text"},
+{"id": "p_layout", "answer": "The text does not settle this. It ties the whole-word hop to packing the two values into one integer, so the answer is unclear from the text alone.", "basis": "guess"},
+{"id": "p_pack", "answer": "So that one stored value gives both the next row and the word, meaning each hop writes a whole word from a single read.", "basis": "text"},
+{"id": "p_wait", "answer": "The thread says the smaller table is meant to cut pointer chasing, which is what makes the CPU wait on memory. The text does not say packing itself speeds things up beyond the whole-word hop.", "basis": "text"},
+{"id": "p_dict", "answer": "The text does not say why. A guess is that a short code fits in the 32-bit integer alongside the index, where the full word would not.", "basis": "guess"},
+{"id": "p_real", "answer": "The text does not say how many bytes a typical hop writes on real data. It only says each hop writes a whole word.", "basis": "guess"}
+]}

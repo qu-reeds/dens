@@ -1,0 +1,11 @@
+{
+ "annotator": "first",
+ "map": [
+  {"id": "m1", "at": ["e2", "e4"], "act": "states", "u": ["c_word"]},
+  {"id": "m2", "at": ["e4"], "act": "states", "u": ["c_any", "c_first"]},
+  {"id": "m3", "at": ["e4", "e5"], "act": "implies", "u": ["R_name", "c_name"], "note": "'first reach ... again' next to 'first-return'"},
+  {"id": "m4", "at": ["e6"], "act": "states", "u": ["c_code", "c_pack"]},
+  {"id": "m5", "at": ["e6"], "act": "implies", "u": ["c_entry"]},
+  {"id": "m6", "act": "omits", "u": ["c_term", "R_hop", "c_hop", "c_fit", "R_why", "c_share"]}
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "mibz2-v051b",
+ "title": "Post 9, message 051",
+ "source": {
+  "repo": "lmmx/mibz2",
+  "commit": "cd9d5c51fcde14a1a34f096ae3f1b96729369d67",
+  "file": "research/explainer-film/SOCIAL-DRAFTING.md",
+  "message": "051",
+  "wording": "an alternative Louis pasted beside v050"
+ },
+ "situation": "One post in a social-media thread about how a decompression library works. A link that followed it is left out.",
+ "units": [
+  {
+   "id": "e1",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "812332346e799527e10bb8a81331608ff48d91f93eb580a5c2ed1d633e7a39a0",
+   "text": "A “first-return word” is the text"
+  },
+  {
+   "id": "e2",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "4109877f219c359f4453119424705be8487168fe8b77b5d16683c3dc87040f54",
+   "text": "we write on the way from one kept row to the next"
+  },
+  {
+   "id": "e3",
+   "kind": "edu",
+   "n": 18,
+   "sha256": "dd252ed5a9b86602dea611143465ae167e4c58ebf4c23486e7090bd79f9a287b",
+   "text": "In the smaller table, each kept row stores where to go next and a code for its word."
+  },
+  {
+   "id": "e4",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "b40d5813460b9265cdb357a738edd2aa77e516e55ecae6ac8f7cecfd54b1d053",
+   "text": "The words go in a dictionary,"
+  },
+  {
+   "id": "e5",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "b16f48f8f9f6c97723c2b20e5b7d5007e9c16aa3978bd4fee83f3838edd2cc96",
+   "text": "since lots of rows share the same one"
+  }
+ ]
+}

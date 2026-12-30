@@ -1,0 +1,44 @@
+{
+ "id": "mibz2-time-last",
+ "title": "Post 14, message 107 (last)",
+ "source": {
+  "repo": "lmmx/mibz2",
+  "commit": "cd9d5c51fcde14a1a34f096ae3f1b96729369d67",
+  "file": "research/explainer-film/SOCIAL-DRAFTING.md",
+  "message": "107",
+  "wording": "Louis; published as post 14"
+ },
+ "situation": "One post in a social-media thread about how a decompression library works. A link that followed it is left out.",
+ "units": [
+  {
+   "id": "e1",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "a79788639fe1e3a4b6275388a3cb75a28f0e10336faac702fa9be0a8f777a10b",
+   "text": "10x fewer hops isn’t 10x faster."
+  },
+  {
+   "id": "e2",
+   "kind": "edu",
+   "n": 9,
+   "sha256": "bc56b8e850cf89d9065d91180a10806afaa4fefe32a8216bc566bc52403e46d8",
+   "text": "29% of CPU cycles can go on their setup"
+  },
+  {"id": "e3", "kind": "edu", "n": 5, "sha256": "68124a402187fc4bf650dd74cce66fd2b8d61cb10d77d49c9fdbc3c44acec41c", "text": "+ 26% on the walk"},
+  {
+   "id": "e4",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "6ce00c7ddb35f2c7b0158436a00c8300adbd0086a4e25a054b0f7eb5f4bb8edb",
+   "text": "In 6 Wikidata blocks, random IDs made up 5% of the text"
+  },
+  {"id": "e5", "kind": "edu", "n": 5, "sha256": "8da830d6c31f2e96aff7b9e074645a95ae0b85a0ccebca490d4fc746d221bded", "text": "but 62% of 1-row runs."},
+  {
+   "id": "e6",
+   "kind": "edu",
+   "n": 15,
+   "sha256": "d39749f11bccc456a19d4450728a95f1fe025a4b60fa5e901e9882f2afb72422",
+   "text": "With short runs, as in prose, we interleave 32 walks over the full table instead."
+  }
+ ]
+}

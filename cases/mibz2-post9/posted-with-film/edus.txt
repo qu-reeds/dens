@@ -1,0 +1,9 @@
+Borrowing from symbolic dynamics,
+we call the bytes
+written between successive visits to retained BWT rows
+a first-return word
+mibz2 can pack its dictionary code and the next row’s index into 32 bits
+so more entries fit in cache
+```
+Starting from gold row 14, a dot follows the lines through the ribbons, writing “a banana,” before it reaches another gold row, row 2. A caption reads “A first-return word: the text from one gold row to the next.” This becomes a table entry: row 14, go to row 2, write “a banana,”. A second entry is much shorter: from row 2, go to row 13 and write a single space.
+```

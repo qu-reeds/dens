@@ -1,0 +1,64 @@
+{
+ "map": [
+  {"id": "m1", "at": ["e1"], "act": "states", "u": ["c_not10"]},
+  {"id": "m2", "at": ["e2"], "act": "states", "u": ["c_build"], "note": "'can go', so not always"},
+  {"id": "m3", "at": ["e2"], "act": "implies", "u": ["c_vary"], "note": "'can' says that it is not always so"},
+  {"id": "m4", "at": ["e3"], "act": "states", "u": ["c_use"], "note": "if 'the walk' is taken to include writing the words, as in the earlier posts"},
+  {
+   "id": "m5",
+   "at": ["e3"],
+   "act": "implies",
+   "u": ["w_walk"],
+   "note": "taken at its word, 'on the walk' is following the links only, which took half of the 26%"
+  },
+  {
+   "id": "m6",
+   "edge": "r2",
+   "act": "implies",
+   "u": ["R_costs"],
+   "hedged": true,
+   "note": "missing sentence: these costs are too large for a tenfold gain; 'their' ties the setup to the hops"
+  },
+  {"id": "m7", "at": ["e4", "e5"], "act": "states", "u": ["c_ids"], "note": "under the name 'random IDs'"},
+  {
+   "id": "m8",
+   "at": ["e4", "e5"],
+   "act": "implies",
+   "u": ["w_allids"],
+   "note": "'random IDs' names the whole kind, and only statement IDs were counted"
+  },
+  {"id": "m9", "at": ["e6"], "act": "states", "u": ["c_prose", "c_full", "c_32"]},
+  {
+   "id": "m10",
+   "at": ["e6"],
+   "act": "states",
+   "u": ["R_rule"],
+   "hedged": false,
+   "note": "'With short runs, ... we ... instead': no edge in D, because the reason is inside one unit; no limit is given"
+  },
+  {
+   "id": "m11",
+   "at": ["e2", "e6"],
+   "act": "implies",
+   "u": ["R_slow", "R_choice"],
+   "note": "missing sentence: with few rows to skip, the setup would not pay"
+  },
+  {
+   "id": "m12",
+   "at": ["e5", "e6"],
+   "act": "implies",
+   "u": ["R_hard"],
+   "note": "missing sentence: these one-row runs are rows that the shortcuts cannot skip"
+  },
+  {
+   "id": "m13",
+   "at": ["e5", "e6"],
+   "act": "implies",
+   "u": ["X_ids", "w_ids32"],
+   "note": "the 1-row runs of IDs and 'With short runs' stand next to each other in one paragraph, and nothing says that the choice is made for a whole block"
+  },
+  {"id": "m14", "act": "omits", "u": ["R_more", "c_more"], "note": "'+' adds the two costs and does not compare them"},
+  {"id": "m15", "act": "omits", "u": ["c_rest", "R_rest"], "note": "the other 45% is not mentioned"},
+  {"id": "m16", "act": "omits", "u": ["c_block"], "note": "'we interleave ... instead' does not say what the choice is made for"}
+ ]
+}

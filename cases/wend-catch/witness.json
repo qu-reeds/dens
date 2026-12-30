@@ -1,0 +1,72 @@
+{
+ "facts": {
+  "wend": "0.6.1",
+  "fixed_same": "sometimes",
+  "published_same": "never",
+  "pickup_name_same": "sometimes",
+  "fixed_same_when_pickup_months_agree": "always",
+  "fixed_same_when_pickup_months_differ": "never",
+  "needs_january": [
+   "partition 2024-01",
+   "partition 2024-02",
+   "partition 2024-03"
+  ],
+  "too_late_in_loop": [
+   "partition 2024-02",
+   "partition 2024-03"
+  ],
+  "too_late_for_march": [],
+  "planned": {
+   "1": 4,
+   "2": 3,
+   "3": 2
+  },
+  "loop": {
+   "1": 3,
+   "2": 2,
+   "3": 2
+  },
+  "fixed": {
+   "1": 1,
+   "2": 1,
+   "3": 2
+  },
+  "fixed_append": {
+   "1": 4,
+   "2": 3,
+   "3": 2
+  },
+  "january_before_march": {
+   "1": 4,
+   "2": 3,
+   "3": 2
+  },
+  "months_in_each_file": {
+   "2024-01": [
+    "2024-01"
+   ],
+   "2024-02": [
+    "2024-01",
+    "2024-02"
+   ],
+   "2024-03": [
+    "2024-02",
+    "2024-03"
+   ]
+  },
+  "undeclared_january_trips": 1
+ },
+ "checks": {
+  "tutorial_outputs_reproduce": true,
+  "fixed_name_sometimes": true,
+  "published_name_never": true,
+  "collision_needs_same_pickup_month": true,
+  "varying_by_pickup_month_is_not_enough": true,
+  "january_needs_all_three": true,
+  "march_file_has_no_january_trip": true,
+  "january_is_right_without_waiting_for_march": true,
+  "march_join_is_safe_in_the_loop": true,
+  "same_path_loses_data_only_if_the_write_replaces": true,
+  "undeclared_writes_are_not_seen": true
+ }
+}

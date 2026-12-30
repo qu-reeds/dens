@@ -1,0 +1,25 @@
+{"map": [
+ {"id": "m1", "at": ["e1", "e2", "e3", "e5", "e6", "e7"], "act": "states", "u": ["c_word"]},
+ {"id": "m2", "at": ["e3", "e4"], "act": "states", "u": ["c_any"], "note": "'another retained row' and 'to the set of retained rows' give both halves"},
+ {"id": "m3", "at": ["e3"], "act": "states", "u": ["c_first"]},
+ {"id": "m4", "at": ["e3", "e4"], "act": "states", "u": ["c_name", "R_name"], "note": "'This is our \"first return\" to the set of retained rows' joins the event to the name"},
+ {"id": "m5", "act": "omits", "u": ["c_term"], "note": "'is called' does not say by whom"},
+ {"id": "m6", "act": "omits", "u": ["c_entry", "c_hop", "R_hop"], "note": "nothing about what the table stores, so the reader has the word and no way to get it in one hop"},
+ {"id": "m7", "act": "omits", "u": ["c_layout", "R_layout"]},
+ {"id": "m8", "act": "omits", "u": ["c_pack", "c_fit", "R_why"]},
+ {"id": "m9", "act": "omits", "u": ["c_wait", "R_wait"]},
+ {"id": "m10", "act": "omits", "u": ["c_code", "c_share", "R_dict"]},
+ {"id": "m11", "act": "omits", "u": ["c_short"]}
+],
+"review": {
+ "u_problems": [
+  "As code2. This is the text that says 'another retained row', and so asserts the half of c_any that is too strong in general.",
+  "The questions weigh the table and its layout at six of ten. A post that sets out only to define the term is scored low for what it does not attempt."
+ ],
+ "closest_calls": [
+  "R_name (m4), states. The other choice is implies: 'this is our first return' explains the phrase, and 'that is why the word is called that' is still left to the reader across e5-e7.",
+  "R_hop (m6), omits. The other choice is implies, for a reader who assumes the smaller table must record the word; but that is a fact neither the text nor the audience file has.",
+  "c_any (m2), states. The other choice is to split it, which U does not allow."
+ ],
+ "against": "The measures will probably show this post answering few questions, as it says nothing about the table, packing or cache. The opposite case is that it is the only post that leaves a reader understanding something without help: what is returned to, why it is 'first' and what the word contains are all said, and none of it rests on implies. The other posts reach more questions mostly through inferences left to the reader."
+}}

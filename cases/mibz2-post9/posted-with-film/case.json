@@ -1,0 +1,45 @@
+{
+ "id": "mibz2-posted-with-film",
+ "title": "Post 9 as published, with its clip's alt text",
+ "source": {"repo": "lmmx/mibz2", "commit": "29ce1ebc82", "file": "research/explainer-film/SOCIAL.md", "post": 9},
+ "situation": "One post in a social-media thread about how a decompression library works. A link that followed it is left out. The exhibit is the alt text of the clip attached to it.",
+ "units": [
+  {
+   "id": "e1",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "92d2e5e30a02a67db78b2d69b382d95becc551fe1c16ef1a621cfa98cd910701",
+   "text": "Borrowing from symbolic dynamics,"
+  },
+  {"id": "e2", "kind": "edu", "n": 4, "sha256": "876b57d1ea1e173e8a0072e7a6d43af3d89b64a8e8fda027f015d4a0c33e953a", "text": "we call the bytes"},
+  {
+   "id": "e3",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "ff3f34d163f7fdbb9e7ae53323899c3c0534d1e67483912f12e6c46a73a13e27",
+   "text": "written between successive visits to retained BWT rows"
+  },
+  {"id": "e4", "kind": "edu", "n": 3, "sha256": "facd27dbbed40a4ab7d28131be374a927c198b174109dffdc77aac2379903785", "text": "a first-return word"},
+  {
+   "id": "e5",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "a0fce0234e165fdd9b4d1b1cd4778dec29c0d595969064e0fdf6d7787fb8e314",
+   "text": "mibz2 can pack its dictionary code and the next row’s index into 32 bits"
+  },
+  {
+   "id": "e6",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "8d63964f44f932493734566a6b5bc847f2673ee299879a39a91fa7d5451ed388",
+   "text": "so more entries fit in cache"
+  },
+  {
+   "id": "x1",
+   "kind": "exhibit",
+   "n": 71,
+   "sha256": "f16b874546637d3c84c7f01cd6b2836f5c7db99296f9587d8b2cde55638c3c4c",
+   "text": "Starting from gold row 14, a dot follows the lines through the ribbons, writing “a banana,” before it reaches another gold row, row 2. A caption reads “A first-return word: the text from one gold row to the next.” This becomes a table entry: row 14, go to row 2, write “a banana,”. A second entry is much shorter: from row 2, go to row 13 and write a single space."
+  }
+ ]
+}

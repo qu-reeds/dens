@@ -1,0 +1,49 @@
+{
+ "id": "mibz2-time-first",
+ "title": "Post 14, message 096 (first)",
+ "source": {
+  "repo": "lmmx/mibz2",
+  "commit": "cd9d5c51fcde14a1a34f096ae3f1b96729369d67",
+  "file": "research/explainer-film/SOCIAL-DRAFTING.md",
+  "message": "096",
+  "wording": "ChatGPT"
+ },
+ "situation": "One post in a social-media thread about how a decompression library works. A link that followed it is left out.",
+ "units": [
+  {
+   "id": "e1",
+   "kind": "edu",
+   "n": 9,
+   "sha256": "172c3370605ab8027efc0ccf40887cced00be3db5fcdfb939b3d08d3641f9925",
+   "text": "On Wikidata, building shortcuts took 29% of CPU cycles"
+  },
+  {
+   "id": "e2",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "f06b370a13b97e3bf2eff2421424f488c592e0a36e5ca95f71724bfdde616ccf",
+   "text": "vs 26% to follow them and write the words (v0.5.33, 1 thread)"
+  },
+  {
+   "id": "e3",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "c4518d58c037ba3bab79770a82952617d5df8a70a9842ae4e0b5b78de2fa70f1",
+   "text": "mibz2 chooses per block."
+  },
+  {
+   "id": "e4",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "5f6b952cf264207f8b4924a3db1570eac1d95dfcfdfd68c0f0e66271033a4a16",
+   "text": "In prose the runs are often so short"
+  },
+  {
+   "id": "e5",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "b6baef0ce17e8939194f897976bf5eaa167a3f372fc46e87e5d00aa968305cb6",
+   "text": "it’s cheaper to interleave 32 walks over the full table"
+  }
+ ]
+}

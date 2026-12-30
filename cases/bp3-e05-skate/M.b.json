@@ -1,0 +1,178 @@
+{
+ "map": [
+  {"id": "m1", "at": ["e8", "e10"], "act": "states", "u": ["s_usual"], "note": "the depth gap is read off 'below', measured from where she is seen"},
+  {
+   "id": "m2",
+   "at": ["e11", "e14"],
+   "act": "states",
+   "u": ["s_climb"],
+   "note": "the climb is complete at e11; only the currents wait for e14, because U packs both into one claim"
+  },
+  {"id": "m3", "at": ["e12"], "act": "states", "u": ["s_odd"]},
+  {
+   "id": "m4",
+   "at": ["e10", "e11", "e12"],
+   "act": "states",
+   "u": ["T_odd"],
+   "note": "'usually ... but' sets the norm against the case, and the pronoun in e12 takes up the contrast"
+  },
+  {"id": "m5", "at": ["e13"], "act": "asks", "u": ["T_climb"]},
+  {"id": "m6", "at": ["e17", "e18"], "act": "states", "u": ["s_case"]},
+  {"id": "m7", "at": ["e19", "e20"], "act": "states", "u": ["s_seek"]},
+  {
+   "id": "m8",
+   "edge": "r14",
+   "act": "states",
+   "u": ["T_climb"],
+   "note": "the infinitive gives the goal of the search. Search and climb are made one activity by the question in e13 and by 'mission' in e16, so in place it commits the viewer to T_climb"
+  },
+  {
+   "id": "m9",
+   "at": ["e13", "e14", "e16", "e18", "e19", "e20"],
+   "act": "states",
+   "u": ["T_climb"],
+   "note": "joined by question and answer, not by a connective: the odd climb is asked about, called a mission, and the mission is spelled out"
+  },
+  {"id": "m10", "at": ["e21", "e22", "e24"], "act": "states", "u": ["s_lay"]},
+  {"id": "m11", "at": ["e21", "e29"], "act": "states", "u": ["s_many"], "note": "[quotes the text; see the private copy]"},
+  {
+   "id": "m12",
+   "at": ["e18", "e28", "e29"],
+   "act": "implies",
+   "u": ["s_used"],
+   "note": "missing sentence: 'so many other females lay here too'. The single case, the word nursery and the number suffice. The 'over a long time' half of the claim is not really recoverable: the colours are given without saying that they show age"
+  },
+  {
+   "id": "m13",
+   "at": ["e18", "e28", "e29"],
+   "act": "implies",
+   "u": ["T_used"],
+   "note": "missing sentence: 'one female, laying one case, could not have left all these'"
+  },
+  {"id": "m14", "at": ["e31"], "act": "asks", "u": ["T_site"]},
+  {"id": "m15", "at": ["e33"], "act": "states", "u": ["s_volc"]},
+  {"id": "m16", "at": ["e34"], "act": "states", "u": ["s_ten"]},
+  {
+   "id": "m17",
+   "at": ["e34", "e36"],
+   "act": "states",
+   "u": ["s_warm"],
+   "note": "'here, the warmth' against the cold below; presupposed, but not missable"
+  },
+  {
+   "id": "m18",
+   "at": ["e33", "e34", "e36"],
+   "act": "implies",
+   "u": ["T_warm"],
+   "note": "missing sentence: 'the volcano heats the water'. Never said; needs only p_heat, which the viewer has"
+  },
+  {
+   "id": "m19",
+   "at": ["e34", "e36"],
+   "act": "states",
+   "u": ["T_half"],
+   "hedged": false,
+   "note": "the verb in e36 states the dependency inside one unit; the size of the effect waits for e39"
+  },
+  {
+   "id": "m20",
+   "at": ["e38", "e39"],
+   "act": "states",
+   "u": ["s_half"],
+   "note": "given as a certainty; no sign that it is a model's estimate or applies to the warmest water"
+  },
+  {
+   "id": "m21",
+   "edge": "r33",
+   "act": "states",
+   "u": ["T_half"],
+   "hedged": false,
+   "note": "the 'if' is a condition on where the egg is put, not on how sure the claim is"
+  },
+  {
+   "id": "m22",
+   "edge": "r35",
+   "act": "states",
+   "u": ["T_half"],
+   "hedged": false,
+   "note": "commits the viewer to volcano -> half the time, the end-to-end link of T_warm and T_half, skipping the warm water"
+  },
+  {
+   "id": "m23",
+   "edge": "r35",
+   "act": "implies",
+   "u": ["T_warm"],
+   "note": "the skipped step: the viewer supplies that the volcano acts by heating the water"
+  },
+  {
+   "id": "m24",
+   "edge": "r34",
+   "act": "implies",
+   "u": ["T_site"],
+   "hedged": false,
+   "note": "a volcano found for the purpose of being a nursery: presents site use as a deliberate choice. The edge gives the purpose, not that faster growth is the reason, so not 'states' on its own"
+  },
+  {
+   "id": "m25",
+   "at": ["e31", "e36", "e39", "e40", "e42", "e43"],
+   "act": "states",
+   "u": ["T_site"],
+   "hedged": false,
+   "note": "[quotes the text; see the private copy]"
+  },
+  {
+   "id": "m26",
+   "at": ["e31", "e36", "e39", "e40", "e43"],
+   "act": "implies",
+   "u": ["T_only"],
+   "hedged": false,
+   "note": "missing sentence: 'so we know that this is the reason'. One flat answer to a why-question is heard as the whole answer, and as known. Nothing says 'shown', so never 'states'"
+  },
+  {
+   "id": "m27",
+   "at": ["e28", "e29", "e31", "e39", "e41", "e43"],
+   "act": "implies",
+   "u": ["T_many"],
+   "hedged": false,
+   "note": "missing sentence: 'the others lay here for the same reason'. The question is about one female, but the answer is in the generic 'you' and is about the nursery"
+  },
+  {
+   "id": "m28",
+   "at": ["e37", "e39"],
+   "act": "implies",
+   "u": ["s_risk", "T_risk"],
+   "hedged": false,
+   "note": "missing sentence: 'so there is less time for it to come to harm'. The 'but' sets the two together; that what can happen is harm, and that there is less of it, is left to the viewer"
+  },
+  {"id": "m29", "act": "omits", "u": ["s_oxy", "T_oxy", "T_site2"], "note": "currents appear only as an obstacle (e14)"},
+  {"id": "m30", "act": "omits", "u": ["s_open"], "note": "no other feature of the summit is offered as a possible reason"},
+  {"id": "m31", "act": "omits", "u": ["s_old"], "note": "e29 names the colours but not that they show age; the viewer would need that fact"}
+ ],
+ "review": {
+  "u_problems": [
+   "s_climb is compound: she swims up the slope, and the currents are strong. The first is complete at e11, the second at e14, so T_odd (premises s_usual, s_climb) can't be reached at e12, where the text in fact completes it. Split off s_current.",
+   "T_oxy has the wrong premise. Its gloss is that the currents bring oxygen, but its premise is s_climb, so formally her swimming causes the oxygen supply. It should start from the split-off s_current.",
+   "T_climb lists s_lay as a premise. The laying comes after the climb and can't be what moves her; the goal can, and s_seek already holds it. By the guideline's own test (remove one and see if the rest carries it) s_lay is not a joint premise. The effect is real: q_climb stays unanswered until e24 although the text answers it by e20.",
+   "s_risk / T_risk is two claims under one grade. That a shorter incubation is a shorter exposure follows from s_half and is an entailment. That fewer eggs are therefore lost is the untested part. The gloss gives the first and the status (hypothesis) fits the second. Because hypothesis is below the threshold, q_risk can't be licensed by any text whatever, so it measures nothing.",
+   "T_site is typed and graded for the use of the site by the species (history), but its conclusion is s_lay, one female laying one egg. It needs a conclusion such as 'skates use this summit as a nursery'. As it stands T_site and T_many are nearly the same relation with different ends, and the text's shift from a species-level account to one mother's choice can't be recorded.",
+   "w_only is compound: warmth is the only reason, and this has been shown. The text plainly suggests the first and only by its tone the second. The map entry that decides whether the text 'misleads' therefore rests on the wording of U. Split into 'warmth is the whole reason' and 'this has been demonstrated'.",
+   "s_warm compares the summit with the usual depth, a kilometre lower. Deep water is generally a little warmer higher up without any volcano, so s_warm could hold with T_warm false. The volcano's contribution is summit or vent water against the surrounding water at the same depth. T_warm as 'supported' needs that comparison (I argue this from general knowledge; the preprint should be checked).",
+   "s_half is compound: development is faster, and it takes about half as long. The text gives the first at e36 and the second at e39. Because T_half concludes in s_half, mapping it at e36, where 'warmth speeds growth' is plainly stated, also answers q_time there, three units before any figure is given. Split off 'embryos develop faster in warmer water'.",
+   "s_warm and s_half are about different water: s_warm is the summit, s_half is the warmest water at the summit. T_half joins them as if they were the same. The text blurs this too (the whole peak in e36, one pool in e38), and U can't show it.",
+   "[quotes the text; see the private copy]",
+   "Missing: eggs against egg cases. The text says two million eggs; the source has about 0.09 million new cases. U has s_old, but no unsupported claim ('two million developing eggs lie here') to map e29 to, and no question about it.",
+   "s_old does not follow from the evidence quoted for it: 0.09 of 1.84 million is about one in twenty, not one in seventeen. Either the ratio comes from another passage, which should be cited, or it is an error.",
+   "s_used is compound: many females, and over a long time. The viewer can get the first from the number and not the second.",
+   "s_usual is compound: the habitat, and the depth difference from the summit.",
+   "[quotes the text; see the private copy]",
+   "Nearly everything rests on one preprint by the people in the sequence, with a co-author from the broadcaster. U says so under limits, but the claims are still 'supported' throughout; for s_seek (an inference about her aim) in particular that is generous."
+  ],
+  "closest_calls": [
+   "[quotes the text; see the private copy]",
+   "m27, T_many as 'implies'. The other choice is 'omits': the text gives the number (e29) and the reason (e36-e43) but asks only about one female and never links the reason to the number. The generic 'you' and the phrase about making a nursery tipped it.",
+   "m8/m9, T_climb as 'states'. The other choice is 'implies': no connective joins the climb to the egg. The question in e13 and 'mission' in e16 do the joining. Under 'implies', q_climb would be lost in the strict reading.",
+   "Also close: m18/m23, T_warm as 'implies' and not 'states'. The 'because' in e40 is nearly enough, but it links the volcano to time and not to warm water. In the strict reading this alone loses q_heat."
+  ],
+  "against": "[quotes the text; see the private copy]"
+ }
+}

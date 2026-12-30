@@ -1,0 +1,107 @@
+[project]
+copyright = "dens is licensed under MIT"
+docs_dir = "docs/site"
+edit_uri = "edit/master/docs/site/"
+extra_css = ["assets/stylesheets/extra.css?v=dev"]
+extra_javascript = ["assets/javascripts/accessibility.js?v=dev"]
+nav = [
+  { "Home" = "index.md" },
+  { "Get started" = "getting-started/index.md" },
+  { "Construction" = "construct.md" },
+  { "Cases" = "cases.md" },
+  { "Model" = "model.md" },
+  { "Research" = "research.md" },
+]
+repo_name = "qu-reeds/dens"
+repo_url = "https://github.com/qu-reeds/dens"
+site_author = "qu-reeds"
+site_description = "Compare the connections in a passage with the evidence behind them."
+site_name = "dens"
+site_url = "https://qu-reeds.github.io/dens/"
+
+[project.markdown_extensions.abbr]
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.def_list]
+[project.markdown_extensions.footnotes]
+[project.markdown_extensions.md_in_html]
+[project.markdown_extensions.tables]
+[project.markdown_extensions.toc]
+permalink = true
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.highlight]
+pygments_lang_class = true
+[project.markdown_extensions.pymdownx.inlinehilite]
+[project.markdown_extensions.pymdownx.keys]
+[project.markdown_extensions.pymdownx.snippets]
+check_paths = true
+base_path = ["examples/lamp"]
+[project.markdown_extensions.pymdownx.superfences]
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true
+
+[project.plugins.search]
+
+[project.theme]
+features = [
+  "content.action.copy",
+  "content.action.edit",
+  "content.code.copy",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "search.highlight",
+  "search.suggest",
+  "toc.follow",
+]
+favicon = "assets/images/dens.svg"
+font = false
+language = "en"
+logo = "assets/images/dens.svg"
+variant = "modern"
+custom_dir = "docs/overrides"
+
+[project.theme.icon]
+repo = "fontawesome/brands/github"
+
+[[project.theme.palette]]
+accent = "custom"
+media = "(prefers-color-scheme: light)"
+primary = "custom"
+scheme = "default"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+accent = "custom"
+media = "(prefers-color-scheme: dark)"
+primary = "custom"
+scheme = "slate"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/qu-reeds/dens"
+name = "dens on GitHub"
+
+# llms.txt, llms-full.txt and a Markdown copy of each page listed here (<page>/index.md).
+# Every nav page is listed once, with its front-matter description (check_site.py).
+[project.plugins.llmstxt]
+full_output = "llms-full.txt"
+markdown_description = "dens compares eRST discourse graphs with evidence-backed claims and relations for a declared audience."
+
+[project.plugins.llmstxt.sections]
+"Documentation" = [
+  { "index.md" = "Compare the connections in a passage with the evidence behind them." },
+  { "getting-started/index.md" = "Segment a sentence, prepare an eRST packet, check JSON, ground and map claims, then run the analysis." },
+  { "construct.md" = "Plan a passage, verify tagged prose and commission an independent reading." },
+  { "cases.md" = "Run the Wend, mibz2 and Blue Planet III cases and interpret their limits." },
+  { "model.md" = "How discourse, evidence, the map and audience determine what follows at each unit." },
+  { "research.md" = "The research brief, dated journal, pilot findings, methods, experiments and annotation runbook." },
+]

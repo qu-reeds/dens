@@ -1,0 +1,7 @@
+Starting at a retained row,
+we follow the usual BWT walk
+until we first encounter another retained row
+This is our “first return” to the set of retained rows
+The sequence of bytes
+we’ve written along the way
+is called a “first-return word”

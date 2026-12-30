@@ -1,0 +1,33 @@
+{
+ "relations": [
+  {"id": "r1", "rel": "elaboration-attribute", "nucleus": [2, 2], "satellite": [3, 3]},
+  {"id": "r2", "rel": "same-unit", "parts": [[2, 3], [4, 4]]},
+  {"id": "r3", "rel": "mode-manner", "nucleus": [2, 4], "satellite": [1, 1]},
+  {"id": "r4", "rel": "causal-result", "nucleus": [5, 5], "satellite": [6, 6]},
+  {"id": "r5", "rel": "context-background", "nucleus": [5, 6], "satellite": [1, 4]}
+ ],
+ "secondary": [],
+ "signals": [
+  {
+   "id": "g1",
+   "on": "r1",
+   "type": "syntactic",
+   "subtype": "past_participial_clause",
+   "edu": "e3",
+   "text": "written between successive visits to retained BWT rows"
+  },
+  {"id": "g2", "on": "r2", "type": "syntactic", "subtype": "interrupted_matrix_clause", "edu": "e2", "text": "we call the bytes"},
+  {"id": "g3", "on": "r3", "type": "syntactic", "subtype": "present_participial_clause", "edu": "e1", "text": "Borrowing from symbolic dynamics"},
+  {"id": "g4", "on": "r4", "type": "dm", "subtype": "dm", "edu": "e6", "text": "so"},
+  {"id": "g5", "on": "r5", "type": "reference", "subtype": "personal_reference", "edu": "e5", "text": "its"}
+ ],
+ "notes": [
+  {"on": "r3", "alt": "explanation-justify", "why": "naming the source of the term could be there so that the reader accepts the term"},
+  {"on": "r4", "alt": "purpose-goal", "why": "'so' could be read as 'so that'; the clause states an outcome, so result"},
+  {
+   "on": "r5",
+   "alt": "elaboration-additional",
+   "why": "the definition could be the main point and the rest elaboration on it; read here as preparing the reader for the packing statement"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{"answers": [
+{"id": "q_same", "answer": "The fixed name part-0.csv contains nothing that depends on which input file the part came from, so every input file that has trips for a pickup month is given the same path.", "basis": "text"},
+{"id": "q_loss", "answer": "Each later write replaces the earlier file at that path, so the trips written before are silently lost, with no error raised.", "basis": "text"},
+{"id": "q_never", "answer": "The published month is in the name, so two different input files always have different published months and therefore different names. relate_runs compares the two descriptions and finds they never share a path.", "basis": "text"},
+{"id": "q_pickup", "answer": "No. Several input files hold trips picked up in the same month, so naming parts by pickup month would give them the same name, such as part-01.csv, and the later one would replace the earlier.", "basis": "text"},
+{"id": "q_all", "answer": "No. The months are still blanks in the descriptions, so 'never' is about every month there could be, not only January to March.", "basis": "text"},
+{"id": "q_needs", "answer": "compact reads the whole directory for January's pickup month, and any partition step may write a file into any month's directory. So any of the three input files could add January trips, and wend cannot know otherwise without opening the files.", "basis": "text"},
+{"id": "q_march", "answer": "Because the partition step leaves year and month blank, it may write to any month, including January. wend goes by what a step may write, not by what the file actually contains, so March's file counts.", "basis": "text"},
+{"id": "q_early", "answer": "It joins January before February's and March's files are split. Their January trips arrive after January's output was written, so the output never receives them.", "basis": "text"},
+{"id": "q_miss", "answer": "It would be missing the late trips: 3 trips in the nine-trip example instead of 4, and 56,549 instead of 56,555 for the green taxi files, which is six trips missing.", "basis": "text"},
+{"id": "q_declared", "answer": "No. wend only compares the paths you described, so if your code writes to a different path from the one its step describes, the checks cannot see it.", "basis": "text"},
+{"id": "p_what", "answer": "The bytes written between successive visits to retained BWT rows.", "basis": "text"},
+{"id": "p_return", "answer": "It returns to a retained BWT row, that is, a row kept in the smaller lookup table.", "basis": "text"},
+{"id": "p_name", "answer": "In symbolic dynamics, a first return is the first time a trajectory comes back to a chosen set. Here, the word is the stretch of bytes up to the next retained row the walk returns to.", "basis": "prior"},
+{"id": "p_origin", "answer": "No. The post says the term is borrowed from symbolic dynamics, so it is a term from that field and not coined by this library.", "basis": "text"},
+{"id": "p_hop", "answer": "Each table entry for a retained row stores a dictionary code for the whole word that follows it, along with the next row's index. One hop therefore emits the full word that the code stands for, which can be several bytes.", "basis": "text"},
+{"id": "p_layout", "answer": "Yes. The layout does not change what the code refers to, so a hop still writes the same whole word. Separate arrays would only mean two memory lookups per hop instead of one.", "basis": "prior"},
+{"id": "p_pack", "answer": "So that the table is smaller and more entries fit in cache, as the post says.", "basis": "text"},
+{"id": "p_wait", "answer": "The thread says pointer chasing stalls on memory when the table is too large for the fastest cache. A smaller table, made possible by packing, means more of it fits in cache, so the walk waits on memory less often.", "basis": "text"},
+{"id": "p_dict", "answer": "A short code can sit in the same 32 bits as the next row's index, so each entry stays small. The word itself may be many bytes long and would not fit.", "basis": "text"},
+{"id": "p_real", "answer": "The text does not say how many bytes a typical hop writes on real data. It gives only the share of thick runs and rows, not word lengths.", "basis": "guess"}
+]}

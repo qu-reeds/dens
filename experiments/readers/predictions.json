@@ -1,0 +1,27 @@
+{
+ "written": "before any reader answered; from the first annotator's maps",
+ "wend": {
+  "q_same": {"none": "open", "original": "implied", "fluent": "implied", "built": "stated"},
+  "q_loss": {"none": "open", "original": "stated", "fluent": "stated", "built": "stated"},
+  "q_never": {"none": "open", "original": "implied", "fluent": "implied", "built": "stated"},
+  "q_pickup": {"none": "open", "original": "open", "fluent": "open", "built": "stated"},
+  "q_all": {"none": "open", "original": "implied", "fluent": "implied", "built": "stated"},
+  "q_needs": {"none": "open", "original": "stated", "fluent": "stated", "built": "stated"},
+  "q_march": {"none": "open", "original": "implied", "fluent": "implied", "built": "stated"},
+  "q_early": {"none": "open", "original": "stated", "fluent": "stated", "built": "stated"},
+  "q_miss": {"none": "open", "original": "implied", "fluent": "implied", "built": "stated"},
+  "q_declared": {"none": "open", "original": "open", "fluent": "open", "built": "stated"}
+ },
+ "post9": {
+  "q_what": {"none": "open", "v053": "stated", "v058": "stated", "v062": "stated"},
+  "q_return": {"none": "open", "v053": "implied", "v058": "stated", "v062": "implied"},
+  "q_name": {"none": "open", "v053": "open", "v058": "implied", "v062": "open"},
+  "q_origin": {"none": "open", "v053": "open", "v058": "open", "v062": "stated"},
+  "q_hop": {"none": "open", "v053": "misled", "v058": "open", "v062": "open"},
+  "q_layout": {"none": "open", "v053": "misled", "v058": "open", "v062": "open"},
+  "q_pack": {"none": "open", "v053": "open", "v058": "open", "v062": "implied"},
+  "q_wait": {"none": "open", "v053": "open", "v058": "open", "v062": "implied"},
+  "q_dict": {"none": "open", "v053": "open", "v058": "open", "v062": "open"},
+  "q_real": {"none": "open", "v053": "open", "v058": "open", "v062": "open"}
+ }
+}

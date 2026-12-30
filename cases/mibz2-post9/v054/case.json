@@ -1,0 +1,43 @@
+{
+ "id": "mibz2-v054",
+ "title": "Post 9, message 054",
+ "source": {
+  "repo": "lmmx/mibz2",
+  "commit": "cd9d5c51fcde14a1a34f096ae3f1b96729369d67",
+  "file": "research/explainer-film/SOCIAL-DRAFTING.md",
+  "message": "054",
+  "wording": "ChatGPT"
+ },
+ "situation": "One post in a social-media thread about how a decompression library works. A link that followed it is left out.",
+ "units": [
+  {
+   "id": "e1",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "01b27615f2a33e038f20074abe5c0620d1a2177785f902f699e16787f3f60c13",
+   "text": "A “first-return word” is the sequence of bytes"
+  },
+  {"id": "e2", "kind": "edu", "n": 2, "sha256": "d066d66cda22be87c48c7b26293fbfb34f38e7594fb16ecda7b800c5c7d5efcb", "text": "we’d write"},
+  {
+   "id": "e3",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "d439a15792a76f0c56f09fbd39e70aa76987f1134d4f65379daea79df2f73a53",
+   "text": "walking from one retained row to the next"
+  },
+  {
+   "id": "e4",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "6ef04869d5aa6307a1d0f695b1d2a65982ff91e85042547dcaddb91ca80afb3e",
+   "text": "Each hop now gives us a whole word."
+  },
+  {
+   "id": "e5",
+   "kind": "edu",
+   "n": 18,
+   "sha256": "f54650809d2524b75e589082e0cdf0404ed2c47caf9f6bd4d27c1820aa96d3ba",
+   "text": "mibz2 can pack the next retained row’s index and a dictionary code for the word into 32 bits"
+  }
+ ]
+}

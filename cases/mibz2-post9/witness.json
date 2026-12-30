@@ -1,0 +1,81 @@
+{
+ "facts": {
+  "rows": 33,
+  "kept": [
+   0,
+   1,
+   2,
+   12,
+   13,
+   14
+  ],
+  "mark": 14,
+  "entries": [
+   [
+    0,
+    "\u0002",
+    14,
+    1
+   ],
+   [
+    1,
+    " ",
+    12,
+    1
+   ],
+   [
+    2,
+    " ",
+    13,
+    1
+   ],
+   [
+    12,
+    "a banana!!!!",
+    0,
+    12
+   ],
+   [
+    13,
+    "a banana,",
+    1,
+    9
+   ],
+   [
+    14,
+    "a banana,",
+    2,
+    9
+   ]
+  ],
+  "hops_packed": 6,
+  "hops_separate": 6,
+  "hops_ordinary": 33,
+  "bytes_per_entry": {
+   "packed": 4,
+   "two u32 arrays": 8
+  },
+  "hops_with_three_more_rows_kept": 9,
+  "longest_word": {
+   "before": 12,
+   "after": 12
+  },
+  "source": {
+   "repo": "lmmx/mibz2",
+   "commit": "29ce1ebc82"
+  }
+ },
+ "checks": {
+  "both_layouts_write_the_block": true,
+  "whole_words_without_packing": true,
+  "same_word_different_next_row": true,
+  "return_is_to_any_kept_row": true,
+  "word_is_the_ordinary_walk": true,
+  "keeping_more_rows_means_more_hops": true,
+  "rust_packs_code_and_next_row": true,
+  "rust_has_an_unpacked_layout": true,
+  "rust_copies_a_word_per_hop_either_way": true,
+  "journal_gives_footprint_as_the_reason": true,
+  "lean_defines_return_words_for_any_permutation": true
+ }
+}

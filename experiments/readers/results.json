@@ -1,0 +1,51 @@
+{
+ "readers": 12,
+ "graders": {"same_score": "222/240", "kappa": 0.811, "kappa_lure": 1.0},
+ "wend": {
+  "by_condition": {"built": {"n": 30, "mean": 2.0}, "fluent": {"n": 30, "mean": 1.97}, "none": {"n": 30, "mean": 1.83}, "original": {"n": 30, "mean": 1.97}},
+  "by_prediction": {"implied": {"n": 30, "mean": 1.93}, "open": {"n": 42, "mean": 1.88}, "stated": {"n": 48, "mean": 2.0}},
+  "text_only_by_prediction": {"implied": {"n": 30, "mean": 1.93}, "open": {"n": 12, "mean": 2.0}, "stated": {"n": 48, "mean": 2.0}},
+  "order_test": {"statistic": 5.0, "p": 0.0104},
+  "order_test_without_no_text": {"statistic": 0.667, "p": 0.4173},
+  "lures": [],
+  "by_question": {
+   "q_all": {"none": 2.0, "original": 1.67, "fluent": 2.0, "built": 2.0},
+   "q_declared": {"none": 2.0, "original": 2.0, "fluent": 2.0, "built": 2.0},
+   "q_early": {"none": 2.0, "original": 2.0, "fluent": 2.0, "built": 2.0},
+   "q_loss": {"none": 2.0, "original": 2.0, "fluent": 2.0, "built": 2.0},
+   "q_march": {"none": 1.0, "original": 2.0, "fluent": 2.0, "built": 2.0},
+   "q_miss": {"none": 2.0, "original": 2.0, "fluent": 2.0, "built": 2.0},
+   "q_needs": {"none": 2.0, "original": 2.0, "fluent": 2.0, "built": 2.0},
+   "q_never": {"none": 1.33, "original": 2.0, "fluent": 2.0, "built": 2.0},
+   "q_pickup": {"none": 2.0, "original": 2.0, "fluent": 2.0, "built": 2.0},
+   "q_same": {"none": 2.0, "original": 2.0, "fluent": 1.67, "built": 2.0}
+  }
+ },
+ "post9": {
+  "by_condition": {"none": {"n": 30, "mean": 0.92}, "v053": {"n": 30, "mean": 1.25}, "v058": {"n": 30, "mean": 1.38}, "v062": {"n": 30, "mean": 1.62}},
+  "by_prediction": {"implied": {"n": 15, "mean": 2.0}, "misled": {"n": 6, "mean": 1.17}, "open": {"n": 84, "mean": 1.05}, "stated": {"n": 15, "mean": 2.0}},
+  "text_only_by_prediction": {"implied": {"n": 15, "mean": 2.0}, "misled": {"n": 6, "mean": 1.17}, "open": {"n": 54, "mean": 1.12}, "stated": {"n": 15, "mean": 2.0}},
+  "order_test": {"statistic": 23.625, "p": 0.0001},
+  "order_test_without_no_text": {"statistic": 9.0, "p": 0.0123},
+  "lures": [["v053", "p_hop"], ["v053", "p_hop"], ["none", "p_return"], ["v053", "p_hop"]],
+  "by_question": {
+   "p_dict": {"none": 0.83, "v053": 0.83, "v058": 0.5, "v062": 0.5},
+   "p_hop": {"none": 0.83, "v053": 1.0, "v058": 2.0, "v062": 1.67},
+   "p_layout": {"none": 2.0, "v053": 1.33, "v058": 2.0, "v062": 2.0},
+   "p_name": {"none": 1.17, "v053": 2.0, "v058": 2.0, "v062": 2.0},
+   "p_origin": {"none": 0.0, "v053": 0.33, "v058": 0.0, "v062": 2.0},
+   "p_pack": {"none": 2.0, "v053": 1.67, "v058": 2.0, "v062": 2.0},
+   "p_real": {"none": 0.0, "v053": 0.0, "v058": 0.0, "v062": 0.0},
+   "p_return": {"none": 0.67, "v053": 2.0, "v058": 2.0, "v062": 2.0},
+   "p_wait": {"none": 1.67, "v053": 1.33, "v058": 1.33, "v062": 2.0},
+   "p_what": {"none": 0.0, "v053": 2.0, "v058": 2.0, "v062": 2.0}
+  }
+ },
+ "disputed_between_maps": [
+  {"text": "original", "q": "q_pickup", "first": "open", "reviewer": "licensed", "readers": 2.0, "no_text": 2.0},
+  {"text": "original", "q": "q_all", "first": "licensed", "reviewer": "open", "readers": 1.67, "no_text": 2.0},
+  {"text": "v058", "q": "q_hop", "first": "open", "reviewer": "licensed", "readers": 2.0, "no_text": 0.83},
+  {"text": "v062", "q": "q_hop", "first": "open", "reviewer": "licensed", "readers": 1.67, "no_text": 0.83},
+  {"text": "v062", "q": "q_layout", "first": "open", "reviewer": "licensed", "readers": 2.0, "no_text": 2.0}
+ ]
+}

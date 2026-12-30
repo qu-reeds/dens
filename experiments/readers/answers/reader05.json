@@ -1,0 +1,22 @@
+{"answers": [
+{"id": "q_same", "answer": "The fixed name part-0.csv does not include the published month, so two input files that hold trips for the same pickup month both write month=01/part-0.csv.", "basis": "text"},
+{"id": "q_loss", "answer": "The later write replaces the earlier file at that path, so the trips from the first file are gone and no error is raised.", "basis": "text"},
+{"id": "q_never", "answer": "The text does not define 'never' in these words; the likely meaning is that with the published month in the name, no two files write the same path, so no part is overwritten.", "basis": "guess"},
+{"id": "q_pickup", "answer": "No. Two input files can hold trips for the same pickup month, so naming parts by pickup month would still give them the same path and one would overwrite the other.", "basis": "text"},
+{"id": "q_all", "answer": "No, it covers any month. The part name always includes the published year and month as blanks filled from each input file, so any two different published months get different names.", "basis": "text"},
+{"id": "q_needs", "answer": "Because January trips can sit in the files published for February and March, January's directory is not complete until those files are split too.", "basis": "text"},
+{"id": "q_march", "answer": "March's file holds trips picked up in February, and February's output needs them (its correct count of 3 includes one from March's file), so March's file has to be split before February is joined.", "basis": "text"},
+{"id": "q_early", "answer": "It joins a month's directory before all the files that can add to it have been split, so trips that arrive later, such as January trips in February's file, are missed in that month's output.", "basis": "text"},
+{"id": "q_miss", "answer": "It would have 3 trips in the tiny example (missing the late one from February's file), and 56,549 trips with the real green taxi files, instead of 4 and 56,555.", "basis": "text"},
+{"id": "q_declared", "answer": "No. wend checks only the descriptions of the paths each step reads and writes, and the text says your own code still does the reading and writing, so a mismatch with the real code would not be noticed.", "basis": "text"},
+{"id": "p_what", "answer": "It is the sequence of bytes written while walking from one retained row to the next.", "basis": "text"},
+{"id": "p_return", "answer": "The walk returns to the next retained row, which is where the next word starts.", "basis": "text"},
+{"id": "p_name", "answer": "The text does not explain the name. It probably refers to the walk arriving back at a retained row, the first time it returns to one.", "basis": "guess"},
+{"id": "p_origin", "answer": "The text does not say. 'First return' is a phrase used in other fields such as dynamical systems, but I cannot tell from the post whether this library coined it.", "basis": "guess"},
+{"id": "p_hop", "answer": "The smaller table's entries pack the next row's index and a dictionary code for a word into one 32-bit integer, so one hop reads a code that stands for a whole word and writes all of it.", "basis": "text"},
+{"id": "p_layout", "answer": "Probably yes, since the word still comes from its dictionary code. What changes is that the hop needs two separate memory reads instead of one, which the packing is meant to avoid.", "basis": "prior"},
+{"id": "p_pack", "answer": "Packing both values into one integer means one memory read gives the next index and the word code together, so each hop needs only one lookup, and the thread says lookups are what stall.", "basis": "prior"},
+{"id": "p_wait", "answer": "The thread says pointer chasing is slow because the CPU waits on memory, and a smaller table fits better in cache. Fewer, smaller lookups mean less of that waiting.", "basis": "text"},
+{"id": "p_dict", "answer": "A short code fits next to the row index in 32 bits, while a whole word would not, so the dictionary keeps the words once and each entry stores only the code.", "basis": "text"},
+{"id": "p_real", "answer": "The text does not say. Its example is a tiny block, and it gives no typical word length for real data.", "basis": "guess"}
+]}

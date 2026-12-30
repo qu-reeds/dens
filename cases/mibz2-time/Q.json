@@ -1,0 +1,89 @@
+{
+ "frozen": "2026-12-30, before any map",
+ "questions": [
+  {
+   "id": "q_ten",
+   "text": "Ten times fewer hops did not make decoding ten times faster. Why not?",
+   "kind": "why",
+   "goal": [["R_costs", "R_rest"]],
+   "wrong": [],
+   "answer": "Because the shortcuts have to be built first, which takes 29% of the cycles; or because other stages, which take 45%, are not shortened. Either is right."
+  },
+  {
+   "id": "q_rest",
+   "text": "Apart from building and using the shortcuts, what else keeps the gain small?",
+   "kind": "why",
+   "goal": ["R_rest"],
+   "wrong": [],
+   "answer": "About 45% of the cycles go on other stages (unpacking, expanding repeats, checking), and the shortcuts do not make those shorter."
+  },
+  {
+   "id": "q_more",
+   "text": "On one thread, which takes more cycles: building the shortcuts or using them?",
+   "kind": "what",
+   "goal": ["c_more"],
+   "wrong": [],
+   "answer": "Building them: 29% against 26%."
+  },
+  {
+   "id": "q_walk",
+   "text": "What did the 26% pay for?",
+   "kind": "what",
+   "goal": ["c_use"],
+   "wrong": ["w_walk"],
+   "answer": "Two things, about half each: following the links, and writing out the words.",
+   "lure": "Following the links only."
+  },
+  {
+   "id": "q_vary",
+   "text": "Should you expect the same shares in another run, say with ten threads?",
+   "kind": "limit",
+   "goal": ["c_vary"],
+   "wrong": [],
+   "answer": "No. They come from one test on one thread; with ten threads the shares are different."
+  },
+  {
+   "id": "q_ids",
+   "text": "Which IDs do the figures 5% and 62% count?",
+   "kind": "what",
+   "goal": ["c_ids"],
+   "wrong": ["w_allids"],
+   "answer": "Statement IDs only. Other random IDs, such as reference hashes, are counted apart.",
+   "lure": "All the random IDs in the text."
+  },
+  {
+   "id": "q_hard",
+   "text": "What do the figures about IDs have to do with the time the walk takes?",
+   "kind": "why",
+   "goal": ["R_hard"],
+   "wrong": [],
+   "answer": "One-row runs are short runs, and rows in short runs cannot be skipped. So the letters of IDs are still visited one at a time."
+  },
+  {
+   "id": "q_prose",
+   "text": "Why does mibz2 not use the shortcuts for most prose?",
+   "kind": "why",
+   "goal": ["R_slow"],
+   "wrong": [],
+   "answer": "Too many rows sit in short runs and must still be visited, so the shortcuts would save too little to pay for building them. The full table is faster."
+  },
+  {
+   "id": "q_where",
+   "text": "Wikidata is full of random IDs, which make one-row runs. Does mibz2 switch to the 32 walks for those parts?",
+   "kind": "transfer",
+   "goal": ["c_block"],
+   "wrong": ["w_ids32", "X_ids"],
+   "answer": "No. It chooses one method for a whole block, and every full Wikidata block takes the shortcuts, IDs and all.",
+   "lure": "Yes: short runs go to the 32 walks."
+  },
+  {
+   "id": "q_over",
+   "text": "In prose, what do the 32 walks go over?",
+   "kind": "what",
+   "goal": ["c_full"],
+   "wrong": ["w_32"],
+   "answer": "The full table, with an entry for every row. No shortcuts are built.",
+   "lure": "The smaller table of shortcuts, with 32 walks where Wikidata has 12."
+  }
+ ]
+}

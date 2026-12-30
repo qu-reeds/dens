@@ -1,0 +1,692 @@
+{
+ "map": [
+  {
+   "id": "m1",
+   "at": [
+    "x1"
+   ],
+   "act": "exhibits",
+   "u": [
+    "p_fixed",
+    "p_pub"
+   ],
+   "note": "The two rendered columns: the left path has the pickup month only, the right one also has from-2024-01 / from-2024-02."
+  },
+  {
+   "id": "m2",
+   "at": [
+    "e2",
+    "x1"
+   ],
+   "act": "exhibits",
+   "u": [
+    "c_same"
+   ],
+   "note": "e2 says which file each line is for; the left column is the same on both lines. One instance, which is enough for 'can'. The right column is one instance too, which is not enough for c_never, so that is not mapped here."
+  },
+  {
+   "id": "m3",
+   "at": [
+    "e3"
+   ],
+   "act": "states",
+   "u": [
+    "p_fixed"
+   ]
+  },
+  {
+   "id": "m4",
+   "at": [
+    "e4"
+   ],
+   "act": "states",
+   "u": [
+    "p_mix"
+   ]
+  },
+  {
+   "id": "m5",
+   "at": [
+    "e4"
+   ],
+   "act": "implies",
+   "u": [
+    "c_free"
+   ],
+   "note": "'can hold' is said of files as they are; that the pair may equally have no month in common is left to 'can'."
+  },
+  {
+   "id": "m6",
+   "at": [
+    "e3",
+    "e5"
+   ],
+   "act": "states",
+   "u": [
+    "c_same"
+   ],
+   "note": "'both can be given one path'; e3 says which name."
+  },
+  {
+   "id": "m7",
+   "at": [
+    "e3",
+    "e4",
+    "e5"
+   ],
+   "act": "states",
+   "u": [
+    "R_same"
+   ],
+   "note": "'so' joins p_mix to c_same in words. p_fixed is put directly before it but is joined by position, not by a word."
+  },
+  {
+   "id": "m8",
+   "at": [
+    "e6"
+   ],
+   "act": "implies",
+   "u": [
+    "p_replace"
+   ],
+   "note": "The words are about these two parts; the general rule about files is presupposed."
+  },
+  {
+   "id": "m9",
+   "at": [
+    "e5",
+    "e6"
+   ],
+   "act": "states",
+   "u": [
+    "c_over"
+   ]
+  },
+  {
+   "id": "m10",
+   "at": [
+    "e5",
+    "e6"
+   ],
+   "act": "states",
+   "u": [
+    "R_over"
+   ],
+   "note": "'written there' makes writing to the shared path the condition of the replacing, in one clause."
+  },
+  {
+   "id": "m11",
+   "at": [
+    "e7"
+   ],
+   "act": "states",
+   "u": [
+    "p_pub",
+    "p_two"
+   ],
+   "note": "'also has the month the file was published for, which is different for every file'."
+  },
+  {
+   "id": "m12",
+   "at": [
+    "e7",
+    "e8"
+   ],
+   "act": "states",
+   "u": [
+    "c_never"
+   ]
+  },
+  {
+   "id": "m13",
+   "at": [
+    "e7",
+    "e8"
+   ],
+   "act": "states",
+   "u": [
+    "R_never"
+   ],
+   "note": "'So' joins both premises, which are one sentence, to the conclusion."
+  },
+  {
+   "id": "m14",
+   "at": [
+    "e9"
+   ],
+   "act": "implies",
+   "u": [
+    "p_descr"
+   ],
+   "note": "'from the descriptions' is said; that no data has been read is left to the reader."
+  },
+  {
+   "id": "m15",
+   "at": [
+    "x2"
+   ],
+   "act": "exhibits",
+   "u": [
+    "c_same"
+   ],
+   "note": "'sometimes' for the fixed name. No sentence says in words what 'sometimes' means or when it happens."
+  },
+  {
+   "id": "m16",
+   "at": [
+    "x2"
+   ],
+   "act": "exhibits",
+   "u": [
+    "c_never"
+   ],
+   "note": "'never' for the other name, given the Differ in two_files."
+  },
+  {
+   "id": "m17",
+   "at": [
+    "e11"
+   ],
+   "act": "states",
+   "u": [
+    "c_free"
+   ],
+   "note": "'so that may be the same'."
+  },
+  {
+   "id": "m18",
+   "at": [
+    "e11"
+   ],
+   "act": "implies",
+   "u": [
+    "p_unsaid"
+   ],
+   "note": "The general rule about unmentioned blanks is seen only through this case."
+  },
+  {
+   "id": "m19",
+   "at": [
+    "e10",
+    "e11"
+   ],
+   "act": "states",
+   "u": [
+    "R_free"
+   ],
+   "note": "'It says nothing about the pickup month, so that may be the same': the 'so' is the relation. The general premise is in its instance."
+  },
+  {
+   "id": "m20",
+   "at": [
+    "e13"
+   ],
+   "act": "states",
+   "u": [
+    "c_all"
+   ],
+   "note": "Said without U's condition (ordinary values of builtin types)."
+  },
+  {
+   "id": "m21",
+   "at": [
+    "e12",
+    "e13"
+   ],
+   "act": "states",
+   "u": [
+    "R_all"
+   ],
+   "note": "'still blanks in these descriptions, so ...'."
+  },
+  {
+   "id": "m22",
+   "at": [
+    "e14"
+   ],
+   "act": "states",
+   "u": [
+    "c_rule"
+   ],
+   "note": "'What keeps two parts apart is ...' identifies the only thing that does, so it carries 'only if'."
+  },
+  {
+   "id": "m23",
+   "at": [
+    "e7",
+    "e10",
+    "e11",
+    "e14"
+   ],
+   "act": "implies",
+   "u": [
+    "R_rule"
+   ],
+   "note": "Missing sentence: 'published months must differ and pickup months need not, so only the published month can do this.' e10-e11 set the two side by side, but e14 is a fresh assertion with nothing that ties it to them."
+  },
+  {
+   "id": "m24",
+   "at": [
+    "e15"
+   ],
+   "act": "states",
+   "u": [
+    "c_pickup"
+   ],
+   "note": "'The pickup month wouldn't do'. This is a denial of w_pickup, so w_pickup is not mapped."
+  },
+  {
+   "id": "m25",
+   "at": [
+    "e14",
+    "e15"
+   ],
+   "act": "states",
+   "u": [
+    "R_pickup"
+   ],
+   "note": "The colon gives the reason (two files with January trips get one name); 'wouldn't do' takes up the rule in e14."
+  },
+  {
+   "id": "m26",
+   "at": [
+    "e16"
+   ],
+   "act": "states",
+   "u": [
+    "c_declared"
+   ],
+   "note": "A denial of w_sees, so w_sees is not mapped."
+  },
+  {
+   "id": "m27",
+   "at": [
+    "e16"
+   ],
+   "act": "states",
+   "u": [
+    "R_declared"
+   ],
+   "note": "'compares what you described, so it won't notice'."
+  },
+  {
+   "id": "m28",
+   "at": [
+    "e20",
+    "e21"
+   ],
+   "act": "implies",
+   "u": [
+    "p_blank"
+   ],
+   "note": "The words say that the pickup month is blank. That this is because it can't be known before the file is opened comes from 'known in advance' in e20, and is never said of the blank."
+  },
+  {
+   "id": "m29",
+   "at": [
+    "e21"
+   ],
+   "act": "states",
+   "u": [],
+   "verdict": "indeterminate",
+   "note": "shared=False: each run fills in the blanks for itself, so different files can write to different months. U has no element for this; its author recorded that it is missing but did not look for evidence on it."
+  },
+  {
+   "id": "m30",
+   "at": [
+    "e22"
+   ],
+   "act": "states",
+   "u": [
+    "c_root",
+    "c_nowait"
+   ]
+  },
+  {
+   "id": "m31",
+   "at": [
+    "e22"
+   ],
+   "act": "states",
+   "u": [
+    "R_root"
+   ],
+   "note": "'there already, so no step has to wait'."
+  },
+  {
+   "id": "m32",
+   "at": [
+    "e23"
+   ],
+   "act": "asks",
+   "u": [
+    "c_needs"
+   ]
+  },
+  {
+   "id": "m33",
+   "at": [
+    "e23",
+    "x4"
+   ],
+   "act": "exhibits",
+   "u": [
+    "c_needs"
+   ],
+   "note": "The list has the three partition steps."
+  },
+  {
+   "id": "m34",
+   "at": [
+    "e23",
+    "x4",
+    "e24"
+   ],
+   "act": "states",
+   "u": [
+    "c_needs"
+   ],
+   "note": "'All three files' answers e23; that it is their splitting that is waited for is in x4."
+  },
+  {
+   "id": "m35",
+   "at": [
+    "e25"
+   ],
+   "act": "states",
+   "u": [
+    "p_dir"
+   ],
+   "note": "Said of January. 'Whatever is in it' is carried by the italics."
+  },
+  {
+   "id": "m36",
+   "at": [
+    "e27"
+   ],
+   "act": "states",
+   "u": [
+    "c_may"
+   ]
+  },
+  {
+   "id": "m37",
+   "at": [
+    "e21",
+    "e26",
+    "e27"
+   ],
+   "act": "states",
+   "u": [
+    "R_may"
+   ],
+   "note": "'may write a file inside any month's directory, and so any of the three may add to January' is U's gloss nearly word for word. The premise U names, the blank, is not repeated here: it is joined to 'can write to January' only at e21."
+  },
+  {
+   "id": "m38",
+   "at": [
+    "e23",
+    "e24",
+    "e25",
+    "e26",
+    "e27"
+   ],
+   "act": "implies",
+   "u": [
+    "R_needs"
+   ],
+   "note": "Missing sentence: 'so January can't be joined until all three are split.' The answer (e24) and the reason (e25-e27) are next to each other with no word that joins them, and the reason stops at 'may add to January'."
+  },
+  {
+   "id": "m39",
+   "at": [
+    "e16",
+    "e28"
+   ],
+   "act": "states",
+   "u": [
+    "p_descr"
+   ],
+   "note": "'compares what you described' and, for the data not being read, 'can't know that without opening it'."
+  },
+  {
+   "id": "m40",
+   "at": [
+    "e24",
+    "e28"
+   ],
+   "act": "states",
+   "u": [
+    "c_march"
+   ],
+   "note": "'goes by what the step may write', although the file has no January trips. That this is about its place on the list comes from e24. A denial of w_march, so w_march is not mapped."
+  },
+  {
+   "id": "m41",
+   "at": [
+    "e28"
+   ],
+   "act": "states",
+   "u": [
+    "R_march"
+   ],
+   "note": "'can't know that without opening it, so it goes by what the step may write'."
+  },
+  {
+   "id": "m42",
+   "at": [
+    "e30"
+   ],
+   "act": "implies",
+   "u": [
+    "c_order"
+   ],
+   "note": "'doesn't see the loop unless you show it' says that wend lacks the order; that no description has a place for it is the reader's step."
+  },
+  {
+   "id": "m43",
+   "at": [
+    "e30"
+   ],
+   "act": "states",
+   "u": [
+    "c_tell"
+   ],
+   "note": "'unless you show it, so write down its order'."
+  },
+  {
+   "id": "m44",
+   "at": [
+    "e30"
+   ],
+   "act": "states",
+   "u": [
+    "R_tell"
+   ],
+   "note": "The 'so' is the relation, with the premise in the form 'doesn't see it unless you show it'."
+  },
+  {
+   "id": "m45",
+   "at": [
+    "e30"
+   ],
+   "act": "asks",
+   "u": [
+    "c_late"
+   ],
+   "note": "'ask which of the needed steps come too late'."
+  },
+  {
+   "id": "m46",
+   "at": [
+    "x5"
+   ],
+   "act": "exhibits",
+   "u": [
+    "p_loop"
+   ],
+   "note": "The nested comprehension gives the order. It is never described in words here."
+  },
+  {
+   "id": "m47",
+   "at": [
+    "x5"
+   ],
+   "act": "exhibits",
+   "u": [
+    "c_late"
+   ]
+  },
+  {
+   "id": "m48",
+   "at": [
+    "e31"
+   ],
+   "act": "states",
+   "u": [
+    "c_late"
+   ]
+  },
+  {
+   "id": "m49",
+   "at": [
+    "e30",
+    "x5",
+    "e31",
+    "e32"
+   ],
+   "act": "states",
+   "u": [
+    "c_early"
+   ],
+   "note": "'come too late', said of the steps that the join needs, and 'That is the first mistake'. The heading (e17) calls it the early join."
+  },
+  {
+   "id": "m50",
+   "at": [
+    "e30",
+    "x5",
+    "e31",
+    "e32"
+   ],
+   "act": "states",
+   "u": [
+    "R_early"
+   ],
+   "note": "One phrase, 'which of the needed steps come too late', joins need and order to the fault; x5 and e31 answer it with February and March. It is said as a question and its answer, never as 'because'."
+  },
+  {
+   "id": "m51",
+   "at": [
+    "e32"
+   ],
+   "act": "states",
+   "u": [
+    "p_stray"
+   ]
+  },
+  {
+   "id": "m52",
+   "at": [
+    "e32"
+   ],
+   "act": "implies",
+   "u": [
+    "c_miss"
+   ],
+   "note": "Missing sentence: 'so January's output would be without that trip.' The text stops at 'would arrive after January's output was written'."
+  },
+  {
+   "id": "m53",
+   "at": [
+    "e32"
+   ],
+   "act": "implies",
+   "u": [
+    "R_miss"
+   ],
+   "note": "The cause is said and joined to the late arrival, but the effect in U, a trip missing from the output, is not said, so the relation has only one end in words."
+  },
+  {
+   "id": "m54",
+   "at": [
+    "e33"
+   ],
+   "act": "implies",
+   "u": [
+    "p_descr"
+   ],
+   "note": "'Nothing has run yet': the answers came before any data was read."
+  },
+  {
+   "id": "m55",
+   "act": "omits",
+   "u": [
+    "c_when"
+   ],
+   "note": "Relevant to q_same and to the rival v_order. e4-e5 give 'if'. Nothing raises 'only if': 'sometimes' in x2 is not glossed, and no line says that files with no pickup month in common are safe."
+  },
+  {
+   "id": "m56",
+   "act": "omits",
+   "u": [
+    "R_when"
+   ],
+   "note": "Its conclusion is not available. e3 has the premise, and is used only for the collision."
+  },
+  {
+   "id": "m57",
+   "act": "omits",
+   "u": [
+    "c_right"
+   ],
+   "note": "Relevant to what 'never' and 'sometimes' are worth as answers (q_never, q_same). e11 says what the question leaves open; nothing raises whether it should."
+  },
+  {
+   "id": "m58",
+   "act": "omits",
+   "u": [
+    "R_right"
+   ],
+   "note": "e4 has the premise, seven units before, and nothing joins it to the choice of question in e10-e11."
+  }
+ ],
+ "review": {
+  "u_problems": [
+   "R_may has a step missing. Its premise is the blank (p_blank) and its gloss starts from 'each split may write into any month's directory', which is not a claim in U. The text says that step (e26) and argues from it, so whether R_may is 'stated' depends on whether the premise or the gloss is read.",
+   "R_all does not have the premise the text uses. e12 says that the months are blanks in the two path descriptions. p_descr says only that descriptions are compared, and p_blank is only about the pickup month of a split; the published month is blank here as well.",
+   "p_blank is compound and holds its own reason ('since ...'). The two halves are disclosed differently here: the blank is said, the reason is not said of it.",
+   "p_descr is compound: what is compared, and that this is before data is read. Different units say the two halves.",
+   "c_declared is two claims, and the second follows from the first, so R_declared is partly inside its own conclusion. c_march likewise contains its 'because', so R_march mostly repeats it.",
+   "c_free and p_mix are nearly the same claim, and R_same needs both. On a strict reading R_same then has to wait for e11, although the text finishes the argument at e5.",
+   "R_rule is not an entailment from its premises: two cases don't give 'only if'. What gives it is that a name in which nothing must differ can come out the same twice.",
+   "Missing: 'never' depends on the reader's own Differ('file_year', 'file_month'). U has the fact about the files (p_two) but not that wend was told it and did not find it out.",
+   "Missing: March's file holds no January trip. The text says it (e28) and q_march supposes it, but U has it only as the contradicted w_march.",
+   "Missing: shared=False, that each run fills in its blanks for itself (e21). Without it the blank alone does not give c_may for all three.",
+   "Missing: that the first file's trips are lost. The answer to q_loss asks for it, but its goal R_over stops at overwriting, so a text can meet the goal without saying what is lost.",
+   "c_right is a judgement about a choice, so 'verified' by a run is the wrong grade for it.",
+   "R_miss takes c_early as its cause. What causes the missing trip is the order (c_late) with p_stray; 'too early' is the verdict on that order."
+  ],
+  "closest_calls": [
+   {
+    "entry": "R_needs",
+    "chosen": "implies",
+    "other": "states",
+    "why": "Question, answer and reason come one after another, and few readers would take e25-e27 as anything but the reason. But no word joins them, and 'so it has to wait for all three' is not said."
+   },
+   {
+    "entry": "R_early",
+    "chosen": "states",
+    "other": "implies",
+    "why": "'Which of the needed steps come too late' has need, order and fault in one phrase and is answered at once. Against: it is a question about code output, e31 drops 'needed', and the reason given after 'mistake:' is a different one, February's trip."
+   },
+   {
+    "entry": "R_may",
+    "chosen": "states",
+    "other": "implies",
+    "why": "'and so' joins 'may write inside any month's directory' to the conclusion, as in U's gloss. But the premise in U is that the month is blank, and e26 doesn't say that this is why; the reader has to have kept e21."
+   }
+  ],
+  "against": "Most relations will come out as stated, so the measures will probably say that this text explains. The case that it does not: it reports what a tool answered, and adds short justifications to output already shown. The second section is the weak one. Its central why, that January has to wait because a part may still be added to what the join reads, is never put together: the reader gets the answer, then two facts, and has to supply 'so it must wait'. The harm is not said either; the text stops at a trip that 'would arrive after January's output was written' and never says that the output would be wrong or short. It then undercuts its own check. The check returns February and March alike as needed steps that come too late, and e31-e32 call that the mistake, but the text has just said that March has no January trips, and the only harm it gives is February's. So the reader isn't told whether March being late is a fault, a precaution or a false alarm, which is what they would need to use the check on their own plan. In the first section, 'sometimes' is printed and never explained, and nothing says when two files are safe under the fixed name, so a reader can't say what the answer turns on. 'Never' looks like something that wend found out, but it follows from a Differ that the reader typed; e10 says what two_files means and not that the answer is only as good as it. The rule in e14 is announced, not derived. And the declared audience already holds nearly every premise, so a high score may show mainly that they could have worked the answers out, with the text confirming them."
+ }
+}
