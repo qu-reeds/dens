@@ -11,6 +11,7 @@ on:
       - ".github/workflows/site.yml"
       - ".just/docs.just"
       - "Justfile"
+      - "cases/**"
       - "docs/**"
       - "examples/lamp/**"
       - "journal/**"
@@ -60,6 +61,8 @@ jobs:
       - uses: astral-sh/setup-uv@v8.1.0
       - name: Version the site's own assets
         run: sed -i "s|?v=dev|?v=${GITHUB_SHA::12}|g" zensical.toml
+      - name: Draw the annotations from the public cases
+        run: uv run --no-project -p 3.13 python docs/scripts/build_annotations.py
       - name: Point site and source links at the preview
         if: github.event_name == 'pull_request'
         env:
@@ -67,7 +70,7 @@ jobs:
           REVISION: ${{ github.event.pull_request.head.sha }}
         run: |
           sed -i "s|^site_url = .*|site_url = \"${PREVIEW_URL}\"|;s|edit/master/|blob/${REVISION}/|" zensical.toml
-          find docs/site -name '*.md' -exec sed -i -E \
+          find docs/site docs/generated \( -name '*.md' -o -name '*.html' \) -exec sed -i -E \
             "s#(https://github.com/qu-reeds/dens/(blob|tree))/master/#\1/${REVISION}/#g" {} +
       - name: Strict site build
         run: uv run --no-project -p 3.13 --with-requirements docs/requirements.txt zensical build --clean --strict
@@ -75,6 +78,7 @@ jobs:
         run: |
           uv run --no-project -p 3.13 python docs/scripts/check_site.py
           uv run --no-project -p 3.13 python docs/scripts/check_render.py
+          uv run --no-project -p 3.13 python docs/scripts/check_annotations.py
           uv run --no-project -p 3.13 python docs/scripts/check_example.py
       - uses: actions/upload-artifact@v4
         with:

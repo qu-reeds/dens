@@ -12,6 +12,23 @@ dens profile cases
 
 Validation lists 18 folders. Fifteen have both graphs and a map. Two constructed passages have maps without discourse graphs, and one documentary case has only discourse. Profiles require U and M, so the last one drops out. Use `dens profile cases --json` to inspect every measure.
 
+## Inspect the annotations
+
+Each page draws the pilot’s own JSON records.
+
+| Text | Discourse trees | Grounded graph |
+| --- | --- | --- |
+| [Wend tutorial](cases/wend-catch.md) | one, 47 units | yes |
+| [mibz2 post 9](cases/mibz2-post9.md) | nine versions | shared |
+| [mibz2 post 14](cases/mibz2-time.md) | three drafts | shared |
+| [Blue Planet III](cases/blue-planet-iii.md) | three sequences, words withheld | clownfish and skate |
+
+**The discourse tree** records how the text presents its parts, whether or not what it says is so. Each branch names an eRST relation and the units it spans. In a nucleus and satellite pair, the satellite supports the nucleus. The parts of a multinuclear relation have equal weight. Open the line under a relation to see the signals that mark it and the readings an annotator considered instead. Highlighted words are signals.
+
+**The grounded graph** records what is so, from sources outside the text. Its relations run from premises to a conclusion and each carries a status, from verified to contradicted. The table after it says where the text makes each item available.
+
+The annotators were sessions of one language model, working separately. Where two of them annotated a text, the tree shown is adjudicated and the page links to both first submissions. [Agreement and its limits](https://github.com/qu-reeds/dens/blob/master/docs/METHODOLOGY.md) are in the methods.
+
 ## mibz2 · One word, two verdicts
 
 ```bash
