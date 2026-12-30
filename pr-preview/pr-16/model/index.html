@@ -60,11 +60,11 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/extra.css?v=7bdc22fbf281">
+      <link rel="stylesheet" href="../assets/stylesheets/extra.css?v=b1cdf714bf78">
     
-      <link rel="stylesheet" href="../assets/stylesheets/blog.css?v=7bdc22fbf281">
+      <link rel="stylesheet" href="../assets/stylesheets/blog.css?v=b1cdf714bf78">
     
-      <link rel="stylesheet" href="../assets/stylesheets/annotations.css?v=7bdc22fbf281">
+      <link rel="stylesheet" href="../assets/stylesheets/annotations.css?v=b1cdf714bf78">
     
     <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -983,7 +983,7 @@
 
 
   
-    <a href="https://github.com/qu-reeds/dens/blob/6a49e3e0f7a77173663e31d61a26ddaf4e2ff774/docs/site/model.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/qu-reeds/dens/blob/26f74d603a7da7222654d2b7409914186bc5995e/docs/site/model.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
     </a>
@@ -1005,7 +1005,7 @@ S₀ = Gₜ<br>
 Sᵢ₊₁ = Sᵢ ∪ { cᵣ | r ∈ Rₜ, Pᵣ ⊆ Sᵢ }
 </div>
 
-<p>Repeat until nothing changes. A cycle without a starting premise supplies nothing. A derivation is only as strong as its weakest premise or relation. If two paths reach a claim, keep the stronger derivation. The <a href="https://github.com/qu-reeds/dens/blob/6a49e3e0f7a77173663e31d61a26ddaf4e2ff774/src/dens/ground.py">closure implementation</a> orders statuses from strongest to weakest.</p>
+<p>Repeat until nothing changes. A cycle without a starting premise supplies nothing. A derivation is only as strong as its weakest premise or relation. If two paths reach a claim, keep the stronger derivation. The <a href="https://github.com/qu-reeds/dens/blob/26f74d603a7da7222654d2b7409914186bc5995e/src/dens/ground.py">closure implementation</a> orders statuses from strongest to weakest.</p>
 <ol>
 <li>verified</li>
 <li>supported</li>
@@ -1051,12 +1051,12 @@ Sᵢ₊₁ = Sᵢ ∪ { cᵣ | r ∈ Rₜ, Pᵣ ⊆ Sᵢ }
 </table>
 <p>A disclosed outcome counts as explained when a qualifying explanatory relation and its premises account for it. If that happens later, the delay measures retrospective explanation. A rival remains live until all claims in at least one of its exclusion sets are available.</p>
 <h2 id="audit-a-connection">Audit a connection<a class="headerlink" href="#audit-a-connection" title="Permanent link">&para;</a></h2>
-<p>The <a href="https://github.com/qu-reeds/dens/blob/6a49e3e0f7a77173663e31d61a26ddaf4e2ff774/src/dens/inventory.py">correspondence rules</a> compare the relation presented in D with the mapped type and status in U. A causal result backed by a supported mechanism can be warranted. A mere co-occurrence cannot supply that mechanism. The audit counts mistyped, unsupported and contradicted links as counterfeit and tracks unhedged conditional links separately.</p>
+<p>The <a href="https://github.com/qu-reeds/dens/blob/26f74d603a7da7222654d2b7409914186bc5995e/src/dens/inventory.py">correspondence rules</a> compare the relation presented in D with the mapped type and status in U. A causal result backed by a supported mechanism can be warranted. A mere co-occurrence cannot supply that mechanism. The audit counts mistyped, unsupported and contradicted links as counterfeit and tracks unhedged conditional links separately.</p>
 <p>The audit and the question test answer different questions. A conditional relation can contribute to an answer at the default threshold while still needing a hedge. Try varying one assumption at a time.</p>
 <div class="language-bash highlight"><pre><span></span><code>dens<span class="w"> </span>timeline<span class="w"> </span>cases/bp3-e05-skate<span class="w"> </span>--threshold<span class="w"> </span>supported
 dens<span class="w"> </span>timeline<span class="w"> </span>cases/bp3-e05-skate<span class="w"> </span>--strict
 </code></pre></div>
-<p>Density is relative to an audience, evidence and questions. A profile separates surface counts, linkage, answerability and the effect of removing a relation. There is no single score or prediction of human understanding. See the <a href="https://github.com/qu-reeds/dens/blob/6a49e3e0f7a77173663e31d61a26ddaf4e2ff774/docs/METHODOLOGY.md">technical methodology</a> and <a href="../research/">limits of the pilot</a>.</p>
+<p>Density is relative to an audience, evidence and questions. A profile separates surface counts, linkage, answerability and the effect of removing a relation. There is no single score or prediction of human understanding. See the <a href="https://github.com/qu-reeds/dens/blob/26f74d603a7da7222654d2b7409914186bc5995e/docs/METHODOLOGY.md">technical methodology</a> and <a href="../research/">limits of the pilot</a>.</p>
 
 
 
@@ -1185,11 +1185,11 @@ dens<span class="w"> </span>timeline<span class="w"> </span>cases/bp3-e05-skate<
     
       <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
       
-        <script src="../assets/javascripts/accessibility.js?v=7bdc22fbf281"></script>
+        <script src="../assets/javascripts/accessibility.js?v=b1cdf714bf78"></script>
       
-        <script src="../assets/javascripts/annotations.js?v=7bdc22fbf281"></script>
+        <script src="../assets/javascripts/annotations.js?v=b1cdf714bf78"></script>
       
-        <script src="../assets/javascripts/blog.js?v=7bdc22fbf281"></script>
+        <script src="../assets/javascripts/blog.js?v=b1cdf714bf78"></script>
       
     
   </body>
