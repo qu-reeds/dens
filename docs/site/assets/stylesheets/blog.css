@@ -33,7 +33,7 @@
 }
 .md-typeset .post-card:is(:hover, :focus-visible) { color: var(--ink); }
 .md-typeset .post-card:is(:hover, :focus-visible) .post-card-title {
-  color: var(--oxide);
+  color: var(--accent-ink);
   text-decoration: underline;
   text-decoration-thickness: 1px;
 }
@@ -73,8 +73,8 @@
   --bf-blue-tint: #dfe8f7;
   --bf-amber: #8f5a00;
   --bf-amber-tint: #f8ead0;
-  --bf-oxide: var(--oxide);
-  --bf-oxide-tint: #f8e4dc;
+  --bf-oxide: var(--accent-ink);
+  --bf-oxide-tint: var(--mark-tint);
 }
 [data-md-color-scheme="slate"] .bf-fig {
   --bf-track: var(--paper);
@@ -85,8 +85,6 @@
   --bf-blue-tint: #22375a;
   --bf-amber: #f2b544;
   --bf-amber-tint: #40351f;
-  --bf-oxide: var(--oxide);
-  --bf-oxide-tint: #472c25;
 }
 .md-typeset .bf-fig {
   display: block;

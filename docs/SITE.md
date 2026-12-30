@@ -32,7 +32,7 @@ For a new page, add one H1 and a double-quoted front-matter description. List th
 
 ## Type and wordmark
 
-The site uses EB Garamond for display text, Newsreader for prose, DM Sans for controls and IBM Plex Mono for code and identifiers. The light and dark colour roles live in [extra.css](site/assets/stylesheets/extra.css). The header and drawer use the same [logo partial](overrides/partials/logo.html). To install the final ligature, put its SVG under `docs/site/assets/` and set `project.theme.logo` in [zensical.toml](../zensical.toml). The right-hand column of the [homepage](site/index.md) can display the same asset in place of the annotated sentence.
+The site uses EB Garamond for display text, Newsreader for prose, DM Sans for controls and IBM Plex Mono for code and identifiers. The skate-egg orange swatch and the contrast-adjusted orange for small text and marks live in [extra.css](site/assets/stylesheets/extra.css). The header and drawer use the same [logo partial](overrides/partials/logo.html). To install the final ligature, put its SVG under `docs/site/assets/` and set `project.theme.logo` in [zensical.toml](../zensical.toml). The right-hand column of the [homepage](site/index.md) can display the same asset in place of the annotated sentence.
 
 ## Annotation pages
 
