@@ -98,7 +98,23 @@ Only structural data is needed for the documentary.
 | How can witnesses serve as typed premises? | [WitnessKernel](Dens/WitnessKernel.lean), [WitnessBound](Dens/WitnessBound.lean) · `wChecked`, `wSound`, `wLeftRegular`, `wBounded`, `embed_run` |
 | When does fixed-fact witness gain enrich capability? | [ObsEquiv](Dens/ObsEquiv.lean) · `factoring_behavEq`, `coarse_behavEq`, `capEnrichedAtFixedFacts`, `coarseObserverSeparation`, `nonMonotoneBreaksLeftRegular` |
 | What do the banana FD and Wend pub-year probes prove? | [ProbeModels](Dens/ProbeModels.lean) · `wordDoesNotDetermineNext`, `separates_iff_injective`, `pubYearCollides`, `bananaCapEnriched`, `wendPubYearCapEnriched` |
+| How do persistent knowledge, focus, and retrieval separate? | [Focus](Dens/Focus.lean) · `focusChecked`, `sound_kernel_run`, `focus_truth_sound`, `zeroCost_run_iff`, `withinFocus_sound` |
+| When do callbacks and soft eRST costs change derivations? | [FocusLaws](Dens/FocusLaws.lean) · `runFocus_monotone`, `fifo_not_monotone`, `leftRegular_fails`, `idempotent_passage_fails`, `recall_necessary_for_gain`, `soft_cost_never_hard_gate` |
 
-See the [PR #3 research record](../journal/2026-12-30-checked-effects.md) and the
-[witness-premises research record](../journal/2026-12-30-witness-premises.md)
-for the source readings, counterexamples, blinded comparison, scope and trust boundary.
+## Two extensions that don't share an algebra
+
+Each extends the first engine in its own direction, and neither imports the other. A law proved for one is not a law of the other.
+
+| | [Witness premises](Dens/WitnessKernel.lean) · `wreplay` | [Bounded focus](Dens/Focus.lean) · `focus-replay` |
+|---|---|---|
+| What it adds | a rule can require an earlier *explanation* | recalling a claim costs something once it leaves a small working set |
+| Is anything lost over time? | no: a usable step stays usable | yes: a step can become unavailable as focus moves on |
+| Does repeating a passage change anything? | no: `wLeftRegular`, `wIdempotent` | yes: `Toy.leftRegular_fails`, `Toy.idempotent_passage_fails` |
+| When is it the first engine again? | no rule has a witness premise: `embed_run` | every retrieval is free: `zeroCost_run_iff` |
+
+Nothing here defines or claims a combined engine. A witness that can be forgotten would need new definitions and new proofs.
+
+Research records: [the first engine](../journal/2026-12-30-checked-effects.md),
+[witness premises](../journal/2026-12-30-witness-premises.md) and [its review](../journal/2026-12-30-witness-premises-review.md),
+[bounded focus](../journal/2026-12-30-focus-retrieval.md) and [its review](../journal/2026-12-30-focus-retrieval-review.md).
+They hold the source readings, counterexamples, rejected designs, scope and trust boundary.

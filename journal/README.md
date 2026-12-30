@@ -10,3 +10,5 @@ Chronological research notes, preserving conjectures, their origins and subseque
 - [2026-12-30 — Which example should I show? An explanation workbench and interactive Wend demonstration](2026-12-30-chatgpt-explanation-workbench/README.md)
 - [2026-12-30 — Can explanatory witnesses become premises?](2026-12-30-witness-premises.md)
 - [2026-12-30 — Do the witness premises earn their conclusions? A review](2026-12-30-witness-premises-review.md)
+- [2026-12-30 — Persistent knowledge, working focus, callbacks, and soft attachment costs](2026-12-30-focus-retrieval.md)
+- [2026-12-30 — Does bounded focus show that callbacks help? A review](2026-12-30-focus-retrieval-review.md)

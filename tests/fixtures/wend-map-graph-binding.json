@@ -1,0 +1,63 @@
+{
+  "about": "A map M points at discourse edges by local id. This records which graph each committed Wend map was written against, and one pairing that must be refused. See docs/ARTIFACT-HANDOFF.md.",
+  "case": "cases/wend-catch",
+  "digest": "sha256 of the graph file as JSON with sorted keys, separators , and :, and non-ASCII characters unescaped, in UTF-8",
+  "graphs": {
+    "D": "cada308266cb1569c97d81c7ae062406a84706596ec07961750c87344025b0f4",
+    "D.a": "47042375a4a3f396b14bbdc504df5360c6c8edbfe562038879b48ae2144b518a",
+    "D.b": "0913965d6ec9ee0f0f3efd154b17425e9b3e149d35878ede6aeabd59a06bdd1e"
+  },
+  "accept": [
+    {
+      "map": "M",
+      "graph": "D"
+    },
+    {
+      "map": "M.a",
+      "graph": "D.a"
+    },
+    {
+      "map": "M.b",
+      "graph": "D.b"
+    }
+  ],
+  "reject": [
+    {
+      "map": "M",
+      "graph": "D.b",
+      "why": "every edge id resolves, and none names the edge the map was written against",
+      "edge_references": 9,
+      "resolving": 9,
+      "same_edge": 0,
+      "witness": {
+        "entry": "m23",
+        "edge": "r32",
+        "u": [
+          "R_needs"
+        ],
+        "written_against": {
+          "rel": "explanation-evidence",
+          "nucleus": [
+            34,
+            34
+          ],
+          "satellite": [
+            35,
+            37
+          ]
+        },
+        "would_resolve_to": {
+          "rel": "purpose-goal",
+          "nucleus": [
+            31,
+            31
+          ],
+          "satellite": [
+            32,
+            32
+          ]
+        }
+      }
+    }
+  ]
+}

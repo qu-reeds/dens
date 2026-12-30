@@ -1,0 +1,45 @@
+{
+ "description": "Held-out transfer questions for the Wend taxi domain. None of these five questions were used to choose callback placements, and none of their answers are stated directly in original, wend-relevant, or wend-irrelevant. Ground-truth outcomes are checked against cases/wend-catch/witness.json.",
+ "questions": [
+  {
+   "id": "ht_append_mode",
+   "text": "If writing to an existing path appended rows instead of replacing them, would `relate_runs` still report `'sometimes'` for the fixed name, and would January's trips still be lost? Why?",
+   "kind": "transfer",
+   "goal": ["R_same", "R_over"],
+   "witness_check": "fixed_same == 'sometimes' and fixed_append == {1: 4, 2: 3, 3: 2}",
+   "answer": "Yes, relate_runs still reports 'sometimes' (collision depends on p_fixed, p_mix, c_free, not replacement); no trips would be lost because replacement (p_replace / R_over) is what causes data loss."
+  },
+  {
+   "id": "ht_year_only",
+   "text": "Suppose each part were named `from-2024.csv` using only the published year and not the published month. Could January's and February's 2024 files still collide? Why?",
+   "kind": "transfer",
+   "goal": ["R_same", "R_never"],
+   "witness_check": "published_same == 'never' requires Differ(file_year, file_month)",
+   "answer": "Yes: January and February 2024 share the same published year, so the path would again vary only by pickup month and lack a field guaranteed to differ between the two files."
+  },
+  {
+   "id": "ht_april_file",
+   "text": "Suppose a fourth raw file for April 2024 (holding only April trips) is added to `RAW`. Would joining January now have to wait for April's split too? Why?",
+   "kind": "transfer",
+   "goal": ["R_needs", "R_march", "R_all"],
+   "witness_check": "EffectGraph checks path descriptions with blank pickup months for any month",
+   "answer": "Yes: wend checks path descriptions with blank pickup months for every possible month without reading files, so April's split may write into January's directory."
+  },
+  {
+   "id": "ht_pub_in_loop",
+   "text": "If you already switched to the safe `partition` path (with published month in the name), does running the month-by-month loop still produce the wrong January count? Why?",
+   "kind": "transfer",
+   "goal": ["R_never", "R_early", "R_miss"],
+   "witness_check": "loop == {1: 3, 2: 2, 3: 2} even using safe partition paths",
+   "answer": "Yes: the published month prevents overwriting (R_never), not joining too early (R_early); February's file is still split after January is joined, so its January trip is missed (R_miss)."
+  },
+  {
+   "id": "ht_jan_before_march",
+   "text": "If you split January and February first and then join January before splitting March, would January's actual output miss a trip, and would `wend` still say January must wait for March? Why?",
+   "kind": "transfer",
+   "goal": ["R_march", "R_needs", "R_miss"],
+   "witness_check": "january_before_march == {1: 4, 2: 3, 3: 2} while needs_january includes partition 2024-03",
+   "answer": "No trip is missed in the actual run (only February has a stray January trip), but wend still requires waiting for March because it checks descriptions and does not inspect March's data."
+  }
+ ]
+}
