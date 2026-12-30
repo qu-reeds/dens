@@ -37,20 +37,23 @@ the derivations were not. Callbacks, questions, second annotations and results a
 
 **2. The three-way ordering is overstated.** The entry says every soft model separates relevant, original and irrelevant callbacks, under both annotators and on both question
 sets. In the four settings it names, the full ordering holds in 8 of 16 comparisons. The other eight tie the original with the
-irrelevant version. For `lru-recency-decay` under annotator A it never holds. Two results go the other way and are in the tables without comment:
+irrelevant version. For `lru-recency-decay` under annotator A it never holds. Sometimes the irrelevant version beats the original. The entry
+discusses only `lru-uniform` at capacity 1. The tables also have, among others:
 
 | Annotator A | Relevant | Original | Irrelevant |
 |---|---|---|---|
 | `lru-recency-decay`, capacity 4, budget 4 | 8/10 · 5/5 | 7/10 · 3/5 | **8/10 · 5/5** |
 | `lru-uniform`, capacity 6, budget 1 | 8/10 · 5/5 | 7/10 · 3/5 | **8/10 · 5/5** |
 
-What does hold in all 16 is that the relevant version beats both others. Since the callbacks restore the premises the goals need, that is
+In the capacity sweep it also happens for `lru-erst-soft` at 8, `lru-uniform` at 5 and `fifo-uniform` at 1, 5 and 6. What does hold in all 16 is that the relevant version beats both others. Since the callbacks restore the premises the goals need, that is
 close to what the definitions guarantee.
 
 **3. Lean checks the steps and not the costs.** Which units are on the right frontier, and so what each recall costs, is computed in Python and taken as given.
 It is also read off the finished tree. A reader at unit 12 doesn't yet have the spans that close at unit 30.
 
-**4. "Permanently blocked" means without a callback.** The hard gate does block `R_same` at every budget. Recalling `p_fixed` opens it, as it does for the soft cost.
+**4. "Permanently blocked" means at every budget, not whatever the text does.** On the small Lean slice, recalling `p_fixed` opens the hard gate for
+`R_same`. On the full `wend-relevant` passage it doesn't at the capacity of four used in the tables, because `c_free` is still off the frontier.
+At capacity six or eight it does. So the gate can be opened by a callback and enough capacity, and the original comparison with the soft cost stands at capacity four.
 
 **5. Agreement between trees is measured on final answers.** By that measure one of 20 skate settings differs. By the links finally used, three do. On Wend none does either way.
 

@@ -25,10 +25,14 @@ At `951b1407`, `validate_project` reports no problem when `D.b` replaces the pri
 
 1. **Record the binding.** Every map, primary or draft, stores the digest of the exact graph it was written against.
 2. **Refuse a mismatch.** Validation and analysis both fail when the digest differs, even if every id resolves. The error names the map and both digests.
-3. **Don't assume.** A map with edge references and no binding is unbound, and is reported as such. It isn't valid by default.
+3. **Don't assume.** A map with edge references and no binding is unbound, and validation fails for a complete
+   or adjudicated map. A draft may stay unbound if it says so, and can't be analysed until it is bound.
 4. **Rebind only on purpose.** Migration takes the binding from the graph file the map belongs with. Editing, replacing or adjudicating a graph never
    refreshes it. Moving a map to a new revision is its own step, checks each edge's label and spans, and leaves a provenance record.
-5. **Keep a comparison graph separate.** An engine may read a second graph, as `cost_D` does for retrieval costs, while the map stays
+5. **Say what the digest covers.** The fixture hashes the case's graph file, notes included, so editing a note also unbinds a map. An artifact that stores
+   graphs in another form has other digests. Migration then checks the file's digest first, and binds the map to the digest of the converted graph.
+   Spans count units by position, so a change to the segmentation needs its own check.
+6. **Keep a comparison graph separate.** An engine may read a second graph, as `cost_D` does for retrieval costs, while the map stays
    on its own. The receipt records both digests and their roles.
 
 ### Acceptance fixture
