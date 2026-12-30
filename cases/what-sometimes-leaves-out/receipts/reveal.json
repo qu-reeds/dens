@@ -1,0 +1,193 @@
+{
+ "policy": "reveal",
+ "elements": [
+  "R_drop",
+  "R_limit",
+  "R_origin",
+  "R_rule",
+  "R_same",
+  "R_tie",
+  "T_half",
+  "T_oxy",
+  "T_site",
+  "c_free",
+  "c_same",
+  "p_early",
+  "p_example",
+  "p_field",
+  "p_fixed",
+  "p_last",
+  "p_map",
+  "p_mix",
+  "p_pair",
+  "p_two",
+  "s_current",
+  "s_vent"
+ ],
+ "underivable": [],
+ "moves": [
+  {"act": "observe", "u": ["c_same"], "gloss": "with the fixed name, two input files can be given one path to write", "status": "verified", "n": 1},
+  {
+   "act": "ask",
+   "u": [],
+   "gloss": "why with the fixed name, two input files can be given one path to write",
+   "erst": ["topic-question", "topic-solutionhood"],
+   "n": 2
+  },
+  {
+   "act": "state",
+   "u": ["s_vent"],
+   "gloss": "around the vents the water is about a degree warmer than the rest of the summit",
+   "status": "supported",
+   "n": 3
+  },
+  {
+   "act": "connect",
+   "u": ["T_half"],
+   "type": "causes",
+   "status": "modelled",
+   "gloss": "embryos grow faster in warmer water",
+   "conditions": null,
+   "erst": ["causal-cause", "causal-result", "contingency-condition", "explanation-evidence", "explanation-justify", "mode-means", "topic-solutionhood"],
+   "dm": ["if", "so", "because", "by", "since", "if then"],
+   "n": 4
+  },
+  {
+   "act": "connect",
+   "u": ["T_site"],
+   "type": "history",
+   "status": "conditional",
+   "gloss": "laying where eggs develop faster is why this site is used",
+   "conditions": "in part: depth, oxygen-bearing currents, terrain that holds the cases, little sediment and few predators are proposed as well, and not separated from heat",
+   "erst": ["causal-cause", "causal-result", "explanation-justify", "topic-solutionhood"],
+   "dm": ["so", "because", "since", "cause", "because of", "thus"],
+   "n": 5
+  },
+  {"act": "state", "u": ["s_current"], "gloss": "strong currents run over the slope and the summit", "status": "supported", "n": 6},
+  {
+   "act": "connect",
+   "u": ["T_oxy"],
+   "type": "causes",
+   "status": "conditional",
+   "gloss": "the strong currents she swims against also bring oxygen to the eggs and carry waste away",
+   "conditions": "proposed for skate nurseries in general; not measured on these eggs",
+   "erst": ["causal-cause", "causal-result", "contingency-condition", "explanation-evidence", "explanation-justify", "mode-means", "topic-solutionhood"],
+   "dm": ["if", "so", "because", "by", "since", "if then"],
+   "n": 7
+  },
+  {"act": "state", "u": ["p_pair"], "gloss": "Restrict the input to one 31 January trip per source, January first.", "status": "verified", "n": 8},
+  {"act": "state", "u": ["p_early"], "gloss": "An early join captures only the first contribution.", "status": "verified", "n": 9},
+  {"act": "state", "u": ["p_last"], "gloss": "A replacing write leaves only the second contribution for a later join.", "status": "verified", "n": 10},
+  {
+   "act": "connect",
+   "u": ["R_origin"],
+   "type": "entails",
+   "status": "verified",
+   "gloss": "The early join keeps January’s row and replacement keeps February’s.",
+   "conditions": null,
+   "erst": ["causal-cause", "causal-result", "contingency-condition", "explanation-evidence", "explanation-justify", "topic-solutionhood"],
+   "dm": ["if", "so", "because", "since", "if then", "cause"],
+   "n": 11
+  },
+  {
+   "act": "connect",
+   "u": ["R_tie"],
+   "type": "entails",
+   "status": "verified",
+   "gloss": "Each surviving row has the same date.",
+   "conditions": null,
+   "erst": ["causal-cause", "causal-result", "contingency-condition", "explanation-evidence", "explanation-justify", "topic-solutionhood"],
+   "dm": ["if", "so", "because", "since", "if then", "cause"],
+   "n": 12
+  },
+  {
+   "act": "state",
+   "u": ["p_fixed"],
+   "gloss": "with the fixed name, the path a part is written to contains the pickup month and nothing about the input file",
+   "status": "verified",
+   "n": 13
+  },
+  {
+   "act": "state",
+   "u": ["p_mix"],
+   "gloss": "files published for different months can hold trips from the same pickup month",
+   "status": "verified",
+   "n": 14
+  },
+  {"act": "state", "u": ["c_free"], "gloss": "the two files may have a pickup month in common, or not", "status": "verified", "n": 15},
+  {
+   "act": "connect",
+   "u": ["R_same"],
+   "type": "entails",
+   "status": "verified",
+   "gloss": "the path depends on the pickup month alone, and two files can have a pickup month in common, so both can be given one path",
+   "conditions": null,
+   "erst": ["causal-cause", "causal-result", "contingency-condition", "explanation-evidence", "explanation-justify", "topic-solutionhood"],
+   "dm": ["if", "so", "because", "since", "if then", "cause"],
+   "n": 16
+  },
+  {"act": "state", "u": ["p_example"], "gloss": "The result pairs distinct file bindings with one common output path.", "status": "verified", "n": 17},
+  {"act": "state", "u": ["p_field"], "gloss": "The tutorial prints only the equality verdict from that comparison.", "status": "verified", "n": 18},
+  {
+   "act": "connect",
+   "u": ["R_drop"],
+   "type": "entails",
+   "status": "verified",
+   "gloss": "Selecting the verdict omits the example.",
+   "conditions": null,
+   "erst": ["causal-cause", "causal-result", "contingency-condition", "explanation-evidence", "explanation-justify", "topic-solutionhood"],
+   "dm": ["if", "so", "because", "since", "if then", "cause"],
+   "n": 19
+  },
+  {"act": "state", "u": ["p_map"], "gloss": "The comparison depends on supplied annotations.", "status": "verified", "n": 20},
+  {
+   "act": "connect",
+   "u": ["R_limit"],
+   "type": "constrains",
+   "status": "verified",
+   "gloss": "A check on supplied tags cannot establish learning.",
+   "conditions": null,
+   "erst": [
+    "causal-cause",
+    "causal-result",
+    "contingency-condition",
+    "explanation-evidence",
+    "explanation-justify",
+    "explanation-motivation",
+    "topic-solutionhood"
+   ],
+   "dm": ["if", "so", "because", "since", "if then", "cause"],
+   "n": 21
+  },
+  {"act": "state", "u": ["p_two"], "gloss": "two different input files were always published for different months", "status": "verified", "n": 22},
+  {
+   "act": "connect",
+   "u": ["R_rule"],
+   "type": "entails",
+   "status": "supported",
+   "gloss": "published months must differ and pickup months need not, so only the first can keep names apart",
+   "conditions": null,
+   "erst": ["causal-cause", "causal-result", "contingency-condition", "explanation-evidence", "explanation-justify", "topic-solutionhood"],
+   "dm": ["if", "so", "because", "since", "if then", "cause"],
+   "n": 23
+  },
+  {"act": "leave", "u": ["T_site"], "gloss": "How could the later mechanism bear on repeated use of the summit?", "question": "q_site", "n": 24},
+  {"act": "leave", "u": ["T_oxy"], "gloss": "What does reconsidering the obstacle add?", "question": "q_current", "n": 25},
+  {"act": "leave", "u": ["R_origin", "R_tie"], "gloss": "What can distinguish the faults after count and date fail?", "question": "q_origin", "n": 26},
+  {
+   "act": "leave",
+   "u": ["R_same", "R_drop"],
+   "gloss": "Why can two different files write one path, and what did the display discard?",
+   "question": "q_collision",
+   "n": 27
+  },
+  {"act": "leave", "u": ["R_limit"], "gloss": "What can the check establish about a rewrite?", "question": "q_limit", "n": 28},
+  {
+   "act": "leave",
+   "u": ["R_rule"],
+   "gloss": "In a single year, two warehouse exports feed one delivery month. What property must a safe part name have?",
+   "question": "q_transfer",
+   "n": 29
+  }
+ ]
+}

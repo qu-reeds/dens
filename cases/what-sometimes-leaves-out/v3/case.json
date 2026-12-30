@@ -1,0 +1,1372 @@
+{
+ "id": "v3",
+ "units": [
+  {
+   "id": "e1",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "0f8ffd15b27939d782a7217b7ffff7c5e87c17b51904db3a77fd7927a04c7757",
+   "text": "I was trying to read a tutorial for a library of mine"
+  },
+  {
+   "id": "e2",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "bf8a4bae20c4eb57a501235a1b989f28f13f5290842cb34f3b0160e45dd07f75",
+   "text": "and having a surprisingly difficult time of it."
+  },
+  {
+   "id": "e3",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "28c2d13f71399a99e6a79246d8bc02a322a94f62febf90d82fccbe41ef905d8e",
+   "text": "I could assent to practically every sentence"
+  },
+  {
+   "id": "e4",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "c13c952daafe2343ef10a611d112fee60eabde8a3b054ec7039a4a1c8d5dfc44",
+   "text": "and still find the explanation oddly empty."
+  },
+  {
+   "id": "e5",
+   "kind": "edu",
+   "n": 21,
+   "sha256": "9098a630419a5dd568b744df14a59f96a1512ec5e3e16a24579990b1f83e3fd4",
+   "text": "In one place, as it turned out, the program had gone to the trouble of producing just the example I wanted,"
+  },
+  {
+   "id": "e6",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "18322c31ce3aabc709f1b2eeb611f2123ce851a7dcc0cbac3cbd47012db3c672",
+   "text": "and the tutorial had gone to the trouble of throwing it away."
+  },
+  {
+   "id": "e7",
+   "kind": "edu",
+   "n": 15,
+   "sha256": "cc362393c7067ebda6de393796b7bb48af9d50c642089799d821f3dd9d1c8b4b",
+   "text": "I think quite a few problems of writing admit of a remedy of this sort."
+  },
+  {
+   "id": "e8",
+   "kind": "edu",
+   "n": 18,
+   "sha256": "d5bda0442da769cddff263ce1c8f79b46b654cf8a80d95cd347ce689cb6ecc4e",
+   "text": "Once I have the example back there’s a choice to be made about when to give the explanation."
+  },
+  {
+   "id": "e9",
+   "kind": "edu",
+   "n": 18,
+   "sha256": "06856ecee6c651e66f3c7ad20ff83e76416ccdd9db87fc4bb63ac6283e5eda91",
+   "text": "The exercise is to count New York taxi trips by the month in which the passenger got in."
+  },
+  {
+   "id": "e10",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "ab7a5b5852fbf315fc1e5f15e34fe4e78210768c72a8578f21884d6b32a1ddd0",
+   "text": "There’s already a file for each month,"
+  },
+  {
+   "id": "e11",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "b3c0df3b72e635f8b2801c6a391bc04579bb218ac04dc9f8f676da5848263d3d",
+   "text": "which might seem to save us the bother."
+  },
+  {
+   "id": "e12",
+   "kind": "edu",
+   "n": 18,
+   "sha256": "9202cc495c4c81b026e585b82a95bd1b356d7f69ede7a8bb4763ed2fe15bcb9f",
+   "text": "Unfortunately the month a file was published for and the month of a pickup are two different things."
+  },
+  {
+   "id": "e13",
+   "kind": "edu",
+   "n": 16,
+   "sha256": "c6af33501752c6e00355bfdf87607bb5a35dc5567239322665a6284df466802c",
+   "text": "In the little dataset in the tutorial, February’s file includes a trip made on 31 January."
+  },
+  {
+   "id": "e14",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "627feff5871d14bfd6681d868f2565508bde071dfe771a2ea5557dd32ac17161",
+   "text": "We split each file up by pickup month."
+  },
+  {
+   "id": "e15",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "436d574bc79f1dbc499961571e95f61dc52da05b6745061bdefb2aecd4bea455",
+   "text": "For each month we make a directory,"
+  },
+  {
+   "id": "e16",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "ac839c8e73a5dd9283a6f6eb5e193e3838741e4abaa59e954a8ccd6867414bad",
+   "text": "put the contributions to that month in it"
+  },
+  {
+   "id": "e17",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "294c99ebe7631f8d1d4ae09aee0ccf2714c255e3aef9f138d78c58fb3eab0db9",
+   "text": "and eventually join them together."
+  },
+  {
+   "id": "e18",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "3b3974d02c1128f65baad4e5d5c458f6ffa01276d58e535252ae5ab89c7c19f6",
+   "text": "Suppose we call each contribution part-0.csv."
+  },
+  {
+   "id": "e19",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "c1599b571dc095080891726c7bb9074f6b1a36b2f1a24c6870bb8d3aa312e38b",
+   "text": "Can splitting two different files give us exactly the same path to write to?"
+  },
+  {
+   "id": "e20",
+   "kind": "edu",
+   "n": 18,
+   "sha256": "9cd60c1fb6a23cec7d499b6155bc73e8286cae9035c3339df69f5b606cbb44e9",
+   "text": "Wend lets us ask this question of the descriptions of the paths, before we’ve read a single trip."
+  },
+  {
+   "id": "e21",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "b9c9f0ce908f8528b3b0ec087ad0dba3b1a114b0546cf4973ed3e7b26eb49643",
+   "text": "The tutorial calls relate_runs"
+  },
+  {
+   "id": "e22",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "ca3ef7d878b37e8635ab1a7a3ea5bb3e907ef1cd01273d38c895289d2bccb703",
+   "text": "and takes one field of the result, .same."
+  },
+  {
+   "id": "e23",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "4ac391ee7576009866f132a9316b5608aa13bab75a30f36cc3bda6db073b3989",
+   "text": "The answer is sometimes."
+  },
+  {
+   "id": "e24",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "f568f1db6c6615ef380632abe595118a8998fe490cb3d09415c37ab5c3e365d9",
+   "text": "Two files can write one path."
+  },
+  {
+   "id": "e25",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "e2aad4d1346ad31468f6a0bb1a998cceb118fb87c3faf9017c74b178831364af",
+   "text": "I quite like that answer."
+  },
+  {
+   "id": "e26",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "432d5a486ee1b5e238355a634572469d52238df4c335d96edcacddf0480130b1",
+   "text": "It invites a further question."
+  },
+  {
+   "id": "e27",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "c822de048a3f5d9520d4e6dc6ea511285abb04cc39a3ba5163c140c0407bf7e9",
+   "text": "In precisely what circumstances?"
+  },
+  {
+   "id": "e28",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "da911e371e56c6b955a0483505ff49b906443a92afcdf414870f86f4a0c88ad9",
+   "text": "The result has an examples field too,"
+  },
+  {
+   "id": "e29",
+   "kind": "edu",
+   "n": 19,
+   "sha256": "b386f9d775277147afb39ccdcc43909b004e75e7354b012795e2149a7165693b",
+   "text": "and in it are two sets of values, one for each run, together with the path each would write."
+  },
+  {
+   "id": "e30",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "66ae8e33836d749654f40ce2fa03ead34341230d3e82996fe13fc01053947342",
+   "text": "The two files differ"
+  },
+  {
+   "id": "e31",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "a49795144d99f61d9203b9a7e30d493409f580291ef537992f97c49957881351",
+   "text": "and the paths agree."
+  },
+  {
+   "id": "e32",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "15ba6713ecaa9664c8ca7748ab48c363eddf30b07a3e6c1289c20f3a355d830b",
+   "text": "An example which establishes that something is possible is called a witness."
+  },
+  {
+   "id": "e33",
+   "kind": "edu",
+   "n": 11,
+   "sha256": "a01c8912d7776e124e146d664a3a2d2b09235c684217687b224d8b43dce4e6ff",
+   "text": "So the tutorial, in printing only the verdict, loses the witness."
+  },
+  {
+   "id": "e34",
+   "kind": "edu",
+   "n": 21,
+   "sha256": "403935f455fd6bf9aaef76b465e6d9b829760bb7188671572f23ba9ccce7ef2c",
+   "text": "I got to wondering about the difference between leaving a question like that unanswered and leaving it unanswered for a while."
+  },
+  {
+   "id": "e35",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "3d7927d1bd18e9204bdbf8a0984f41cd19beb44e5b198db517bcc75310e99c8b",
+   "text": "Some of the explanations I most enjoy take an extraordinarily long time to arrive."
+  },
+  {
+   "id": "e36",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "37c155381215113a7789d3eec83cc485390541e5655bf7a18cd418ff08c56fec",
+   "text": "The current on the way up"
+  },
+  {
+   "id": "e37",
+   "kind": "edu",
+   "n": 23,
+   "sha256": "403f64a8060cdb3558ebe22bc45b788c152b499a0b26a9df29547362d8258274",
+   "text": "In the fifth episode of Blue Planet III a Pacific white skate is making her way up a seamount against a strong current."
+  },
+  {
+   "id": "e38",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "5813403f08317185a202bbf48efe8f5b56c016023beabe8d293f44dcb9d30d06",
+   "text": "It helps to know where she ordinarily lives, about a kilometre below the summit."
+  },
+  {
+   "id": "e39",
+   "kind": "edu",
+   "n": 15,
+   "sha256": "e7b9b7cb36d1f05b6179889eb69b5e04409c4cdbbb2e3aa931103e705b2f608d",
+   "text": "Otherwise there’s very little to account for in the fact of a fish swimming uphill."
+  },
+  {
+   "id": "e40",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "514b4df0bf9c53653b9131df09a2e06722647c0b9dee09f567da8226ed06a03f",
+   "text": "About a minute into the puzzle we learn what business she has up there."
+  },
+  {
+   "id": "e41",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "c4a3e637d3b90e8cd5b310311395f744d99b8c3945342ee25e406c2391e1d5c9",
+   "text": "She’s carrying an egg in a protective case"
+  },
+  {
+   "id": "e42",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "f618b8b1131363c3a3f8d93212dacddc72db214000aa35e4f9d7887ebe3cdb21",
+   "text": "and looking for somewhere to lay it."
+  },
+  {
+   "id": "e43",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "40fd561f60dc3d717def509dc9a5c7bd540c706c6decc7efee068fb1400b8842",
+   "text": "She deposits it at the summit."
+  },
+  {
+   "id": "e44",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "5780dd98e58d6340999806e01a57df3583f44d9ea540072eea1335949770d68c",
+   "text": "That would have done very well as an explanation of the excursion,"
+  },
+  {
+   "id": "e45",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "6fce86f7378b4d65554a9206fb77da57d3db7dd8ed0495fba10f4385db18fb56",
+   "text": "had we been following the fortunes of a single egg."
+  },
+  {
+   "id": "e46",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "053703a05a61dfd6a9fbb8fa06f218c905b924e4c5fc0973bca4362ed2ad1c67",
+   "text": "Then there’s the matter of roughly two million egg cases."
+  },
+  {
+   "id": "e47",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "d6b1c9c21e61e0f2233f6751cd4855c6a105fbae15a98a423a44629068bbba42",
+   "text": "That’s the order of magnitude of the estimate for egg cases on the summit."
+  },
+  {
+   "id": "e48",
+   "kind": "edu",
+   "n": 3,
+   "sha256": "3abb83a2a39808365b047045ef4991748310fdc2c744ac372e96d47f335206d5",
+   "text": "Most are old."
+  },
+  {
+   "id": "e49",
+   "kind": "edu",
+   "n": 16,
+   "sha256": "6cc7fc14daa87e3f3a3f361d2da1bbb6641ec0e6b3404a8a7ab2d9a966c252d5",
+   "text": "The accumulation is evidence that females have been coming here to lay for a long time."
+  },
+  {
+   "id": "e50",
+   "kind": "edu",
+   "n": 20,
+   "sha256": "08c48fac9ed0960aa3dae2862681b2779528184d1901ab71007eda84817c1957",
+   "text": "It makes the choice of this particular mountain a much more interesting question than the destination of any one skate."
+  },
+  {
+   "id": "e51",
+   "kind": "edu",
+   "n": 9,
+   "sha256": "1d9c22a585b4e8e92a43de55a2192d7f54c32b86f18a51b7e4a96aeb9338416b",
+   "text": "Egg cases can remain after the young have gone."
+  },
+  {
+   "id": "e52",
+   "kind": "edu",
+   "n": 13,
+   "sha256": "4c857ffc258c183702cd4b88da3d7cacaaa0088cd0c2aeedd31b082320bb9f35",
+   "text": "The researchers estimate that only about one in twenty cases here is new."
+  },
+  {
+   "id": "e53",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "6eddfb60dd633d95debee87d31f41cd123d3c546cfecb7fe32899e4fe4962a30",
+   "text": "The uncertainty in their estimate of the total is larger than the estimate itself."
+  },
+  {
+   "id": "e54",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "5bcc535fc05c49b8565e2574756d49534789ca07ffa9e0f2d10466ffb039d046",
+   "text": "At 35 minutes and 31 seconds we have the abundance."
+  },
+  {
+   "id": "e55",
+   "kind": "edu",
+   "n": 20,
+   "sha256": "8a4551379a9835120241872770926950fd04540263e69d2172e36cf28cbc4704",
+   "text": "At 36 minutes and 35 seconds we get the connection between warmth and the rate at which an embryo develops."
+  },
+  {
+   "id": "e56",
+   "kind": "edu",
+   "n": 13,
+   "sha256": "bdc907ab6473b05fc1c1d124a290491a60c60ec9937c9968abf324cb7bb24027",
+   "text": "In the intervening minute the mountain has been identified as an active volcano."
+  },
+  {
+   "id": "e57",
+   "kind": "edu",
+   "n": 16,
+   "sha256": "59581cf83bd02d14ab775bbc7067d1fd2961495b389431925a36e34ad3f3692a",
+   "text": "Water around its vents is about a degree warmer than the water elsewhere on the summit."
+  },
+  {
+   "id": "e58",
+   "kind": "edu",
+   "n": 15,
+   "sha256": "2760abb4789ac15a32c0ed6c3c781788c058a3dbfaf492d5ce5f078888d16979",
+   "text": "The young could develop faster in that warmer water, one possible reason to lay here."
+  },
+  {
+   "id": "e59",
+   "kind": "edu",
+   "n": 17,
+   "sha256": "a4ba37b2948021cb50c4fe5394d1f7553106f3aa9ce79871e18c45b9554941b9",
+   "text": "What I like about this sequence is how much of it I get to think about twice."
+  },
+  {
+   "id": "e60",
+   "kind": "edu",
+   "n": 16,
+   "sha256": "998aa5f32cacc4f8f74b7f249357d0774180b2ab6823858fc2658f4f7a57f780",
+   "text": "There’s the length of the journey set against the time an egg might spend up there."
+  },
+  {
+   "id": "e61",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "9402f383605fea851c4f61f63616607e0d2c0b3d68ea31d1afafe53e9fb9d47c",
+   "text": "And there’s the extraordinary number of cases."
+  },
+  {
+   "id": "e62",
+   "kind": "edu",
+   "n": 11,
+   "sha256": "cedc053e642b36a115b38d1194f991b6528c825a5f9596b4e23d43ae6f548b79",
+   "text": "On the way into the explanation they’re evidence of repeated use."
+  },
+  {
+   "id": "e63",
+   "kind": "edu",
+   "n": 18,
+   "sha256": "9c3c3607e467719ebf15b31bba460e03f5a3b0a636dd1e87a4e31f3a94d9fc07",
+   "text": "On the way out, repeated use is itself something the advantage of a shorter incubation might help explain."
+  },
+  {
+   "id": "e64",
+   "kind": "edu",
+   "n": 18,
+   "sha256": "93c6c6d65cbff80410d069cbb27779a4cd5ed26a2e37fdcac643d66127e13125",
+   "text": "I’d likened the pleasure of a natural history documentary to that of the reveal in a detective story."
+  },
+  {
+   "id": "e65",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "fe9899b9fb68987dc884b2a28afd738355bc7d626fb92065be104e464b82f6e1",
+   "text": "Here the comparison comes with a difficulty."
+  },
+  {
+   "id": "e66",
+   "kind": "edu",
+   "n": 11,
+   "sha256": "2a35ef027ecf2f33817aca8d2f3c35f32ad3e09c374b950999bbf40d7cdcc017",
+   "text": "A detective novelist is at liberty to settle who did it."
+  },
+  {
+   "id": "e67",
+   "kind": "edu",
+   "n": 24,
+   "sha256": "5896b6eb92aaff729f1db3d707f0e63e1b5571cfd4cdc530cef056951481fa78",
+   "text": "The account of the nursery in the programme has a degree of finality to it that I can’t find in the researchers’ own account."
+  },
+  {
+   "id": "e68",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "2d35dcf29d8587bebe547cc9ec24670f18f2359fc30fa23ae5ee935a446ff8f3",
+   "text": "The preprint by Cherisse Du Preez and colleagues shares a contributor with the programme,"
+  },
+  {
+   "id": "e69",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "c2228a4a50cdc9a199d4c0bfd6b5451a8bf26814d1d3b21885600722a1b6a4b3",
+   "text": "so even the agreement between them needs a little care."
+  },
+  {
+   "id": "e70",
+   "kind": "edu",
+   "n": 13,
+   "sha256": "825c13d6fa65d9aa1ed78ce715613266774122fab523444c5ebb8f7175378269",
+   "text": "The film assigns a ten-year wait for hatching to the cold seabed below."
+  },
+  {
+   "id": "e71",
+   "kind": "edu",
+   "n": 17,
+   "sha256": "e7f89c371b39379758cd96fa158a45bb76059977792a9a9f707868f34f510dcf",
+   "text": "In the calculation, ten years is the estimate for ordinary water at the nursery, at 2.24 °C."
+  },
+  {
+   "id": "e72",
+   "kind": "edu",
+   "n": 17,
+   "sha256": "14d0046f16c3a5f16c45c1eeec3bc97a338f211359264536de2007368a24f909",
+   "text": "The extra degree near the vents could bring that down to about five and a half years."
+  },
+  {
+   "id": "e73",
+   "kind": "edu",
+   "n": 13,
+   "sha256": "dedf66a8a4b0c4b1197f24bedaab0552c7c96e89b6cdc15d8444c41bf5aaf35c",
+   "text": "Both durations come from an equation fitted to another species, the Alaska skate."
+  },
+  {
+   "id": "e74",
+   "kind": "edu",
+   "n": 15,
+   "sha256": "cc7ff4b7fe848451382f2ddece7506254ccc08b2b657b17e0de20105e7fa25ef",
+   "text": "There’s a possibility in the paper I particularly wish had made it into the film."
+  },
+  {
+   "id": "e75",
+   "kind": "edu",
+   "n": 16,
+   "sha256": "5fe6d72f72939c890a44187c53fa7420f4f523a06533809afced994c33b09bef",
+   "text": "The current the mother struggles against might bring oxygen to the egg and carry waste away."
+  },
+  {
+   "id": "e76",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "a76e09aa639245052f115bf110e78de467482b75e75f1629d9cadeee606093c9",
+   "text": "That’s a proposed benefit of currents at nurseries."
+  },
+  {
+   "id": "e77",
+   "kind": "edu",
+   "n": 11,
+   "sha256": "5888b961e742bb4770fc9117ed768ce495648c9b896d77fda6044f2c380a8888",
+   "text": "The study gives no measurement of that benefit to this egg,"
+  },
+  {
+   "id": "e78",
+   "kind": "edu",
+   "n": 18,
+   "sha256": "ac61ee27192b726e17bdb2b03337e5e56e217fe4821c91376813eb1cc9783e99",
+   "text": "and the effects of water flow, terrain and warmth on the choice of site remain to be disentangled."
+  },
+  {
+   "id": "e79",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "8fb7dc1af7be81c9b52ff948e2a50f4106785d39ada2c9e98f382bdeb633f662",
+   "text": "I’d keep the current exactly where it is on the way up."
+  },
+  {
+   "id": "e80",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "3aa9782a3c70f2e3fed983d5df5d3e8972a9f1c6be9581d839da3edde24d9748",
+   "text": "It’s after she’s gone that I’d like to come back to it."
+  },
+  {
+   "id": "e81",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "28eb44a7699427af46a5369ed7364c6cee10fc85ef8c159f97def2f58aad4761",
+   "text": "Getting out of prose"
+  },
+  {
+   "id": "e82",
+   "kind": "edu",
+   "n": 19,
+   "sha256": "11dd8deef6e6b783a634cbd65e55f7fd7085df9c4daf4053c3dc13a4030b8e73",
+   "text": "That last edit is the sort I was trying to get at when I started thinking about the tutorial."
+  },
+  {
+   "id": "e83",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "eb99d0b17e5f261256516ce502db8af447bb7fa571bf5e81fd09741799283998",
+   "text": "I’d been wondering what had become of the author’s voice."
+  },
+  {
+   "id": "e84",
+   "kind": "edu",
+   "n": 24,
+   "sha256": "d74f84564193773adc196311ce3c211933d1befc4748cc1e4e0a563c9f35a624",
+   "text": "There’s a fair amount of my voice in the decision to go back for the current, before I’ve written a word of the sentence."
+  },
+  {
+   "id": "e85",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "f6713d85d8a176b544a32427cb71ee174c94b13cd1077ea2b06a1b011d6445a0",
+   "text": "I’d recently made a film about decompression."
+  },
+  {
+   "id": "e86",
+   "kind": "edu",
+   "n": 19,
+   "sha256": "a9dcd1574f33b0c5fc6ab176a9882bee1d7fc5e8328719f5f21bdddcc76c6013",
+   "text": "I had to work out where to draw a number of paths through a table and where they met."
+  },
+  {
+   "id": "e87",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "053c476da2b0eac0aa47d0cac95471cd283665d2af3500d00656a0bf55cf34af",
+   "text": "That meant going back to the implementation."
+  },
+  {
+   "id": "e88",
+   "kind": "edu",
+   "n": 21,
+   "sha256": "452f96edc320f8b826cdf64d8c3b951800885dd87c63201202722e129b382433",
+   "text": "By the time I came to put the movements into words again I had something quite definite to struggle to express."
+  },
+  {
+   "id": "e89",
+   "kind": "edu",
+   "n": 21,
+   "sha256": "c83a2283195c547227886f0a4a7aedd64139e9dbaf870895561c49a7237f210f",
+   "text": "I wanted a way of doing that without having to make a film every time I got stuck on a paragraph."
+  },
+  {
+   "id": "e90",
+   "kind": "edu",
+   "n": 17,
+   "sha256": "59d3001c301da78627735b4dc0fa5a0929f96447d30cb318c4835dee278b0d14",
+   "text": "I thought of it as lifting an account out of prose and lowering it back in again."
+  },
+  {
+   "id": "e91",
+   "kind": "edu",
+   "n": 13,
+   "sha256": "c65dfe86a676fbce2d097fba158ee519f965eccef6875f97d2022769209d5e36",
+   "text": "For the skate I’d put the observations in the order we encounter them"
+  },
+  {
+   "id": "e92",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "57ede7bee1afa47e92967af8afea303ad63f0a75dc58f14cbe5600079b4d16ca",
+   "text": "and set beside each the explanations it might bear on."
+  },
+  {
+   "id": "e93",
+   "kind": "edu",
+   "n": 18,
+   "sha256": "0ade503db3858623c37fe922baa079c7f7076f4e61f3fd2d1547c2aa51c24b32",
+   "text": "I can move the proposed benefit of the current up to the first mention of her difficulty swimming."
+  },
+  {
+   "id": "e94",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "a835b27f61b0e54f83a4a7ec584ab39b6fefdacec96167c588a93e829209e00c",
+   "text": "It makes for a neat contrast there."
+  },
+  {
+   "id": "e95",
+   "kind": "edu",
+   "n": 13,
+   "sha256": "33783e0372869701fc6e4d886409821702717e02423a85f34591c7e5f72caa2b",
+   "text": "It also gives away, rather early, that there’s going to be an egg."
+  },
+  {
+   "id": "e96",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "62c70365e5ecd97d661c3d796827d1b9053642c7e3634618c73a8b739d8c339e",
+   "text": "For a program I can do considerably more."
+  },
+  {
+   "id": "e97",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "1f6f5a36f40bba66f6acb2dbc8303e9e43a0845bb9fd80ff823a46752752109b",
+   "text": "I can run it twice,"
+  },
+  {
+   "id": "e98",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "f1b3022e9238066e978abf3882ae7bb50277bcb079015644f6be8329fab4f588",
+   "text": "lay out the results side by side,"
+  },
+  {
+   "id": "e99",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "40b5cb222d78f5c815081d96c9c0dc78a8f7cdbce6d93c5d5646b676d9213f4d",
+   "text": "cover up a column"
+  },
+  {
+   "id": "e100",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "a77799109a47604c96a8a47d7b24483acbdbe65ff15f4ec2967147961ab13ff7",
+   "text": "and find out whether I can still tell which run is which."
+  },
+  {
+   "id": "e101",
+   "kind": "edu",
+   "n": 16,
+   "sha256": "cd026d1fadf9564344e2fd83a8d78ac901c910faadf43f935679b41e0dc7bd35",
+   "text": "Sometimes it’s in deciding which column to cover that I find an example worth writing about."
+  },
+  {
+   "id": "e102",
+   "kind": "edu",
+   "n": 17,
+   "sha256": "ec9f53c28de5716fe6afa7d3b5c6a938125f89a7c8b575611d51ec9e525296ff",
+   "text": "Lowering involves choosing how much of that investigation to let someone else do, and in what order."
+  },
+  {
+   "id": "e103",
+   "kind": "edu",
+   "n": 9,
+   "sha256": "b9c473d2914c5b7990a97e04834c69e7549e9b05fffde06f34f4ba91e17fb04e",
+   "text": "I’ve been calling the quality I’m after manifest density."
+  },
+  {
+   "id": "e104",
+   "kind": "edu",
+   "n": 21,
+   "sha256": "19acb11834f3e553fb7e7441964a02956388728819764634fd46d769d4015fb0",
+   "text": "My hunch is that some of the pleasure of a reveal comes from how many earlier details acquire a use together."
+  },
+  {
+   "id": "e105",
+   "kind": "edu",
+   "n": 18,
+   "sha256": "185244687d0b7c656e1ebbbb0eb3265e9ae267646113b6cd960e7b75281fb769",
+   "text": "On that account a writer might take considerable pains to introduce a detail early, quite unencumbered by explanation."
+  },
+  {
+   "id": "e106",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "442b968858dc6020b6ab7f90320438ede56400ac406e90c5a0ea6408345fa401",
+   "text": "What I wanted to check"
+  },
+  {
+   "id": "e107",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "6b56397d899e86c6b206aa288a0dabd6edf9e144b4f92f4d36c2906a3ed63b66",
+   "text": "We started dens to see how much of this work we could make systematic."
+  },
+  {
+   "id": "e108",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "67f842e9a28784a1b2ae6f3d62cf12b6a392add67c387c144aaf90f111734eaf",
+   "text": "Suppose I shorten the passage about the nursery to say"
+  },
+  {
+   "id": "e109",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "b77bfb200e56eeaf160cc910a00a3ae646c7a04a5b040b8e710f5e3dd0bd6a2e",
+   "text": "that the skates go there"
+  },
+  {
+   "id": "e110",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "426fe4a5a8b86ac08ab290deb33ab8dc852ed00cd737e4c8d5206a56baee7d70",
+   "text": "because the eggs hatch sooner."
+  },
+  {
+   "id": "e111",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "fa4e367138d9473c823201039b2bafe7dbb0d0fb3992d7530cf9923c108b605c",
+   "text": "I’ve kept a connection, presented a conjecture as a fact"
+  },
+  {
+   "id": "e112",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "34098dda143f93849dbae2cf140848aab2af33cb598aff53fc4cd782a5c43e9c",
+   "text": "and lost the question of what else the current might be doing."
+  },
+  {
+   "id": "e113",
+   "kind": "edu",
+   "n": 22,
+   "sha256": "46aec818829eab089a005cf57188bea06f00def0b84ebd738bae77f8602d14a6",
+   "text": "To catch an edit like that we need separate accounts of how the sentences fit together and of what the evidence supports."
+  },
+  {
+   "id": "e114",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "4a22aa707f791a744652f333701b6d2801d8ca3471145844b93add3fcf8d5a71",
+   "text": "A word like because is excellent evidence for the first."
+  },
+  {
+   "id": "e115",
+   "kind": "edu",
+   "n": 15,
+   "sha256": "43726e61bfa608b88efb2d213d3b2d2686e216ff1c22b40a1f91e6a02bb1b611",
+   "text": "For the second I need to know, among other things, where the temperature was taken."
+  },
+  {
+   "id": "e116",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "ede11c877bc90dac81f0980dcd2afd03b75a0caedafaccdc6fecad1ce53af8f9",
+   "text": "Enhanced Rhetorical Structure Theory gives us a way of describing the first of these."
+  },
+  {
+   "id": "e117",
+   "kind": "edu",
+   "n": 20,
+   "sha256": "6048ce21c3571a64e665f420e967c0b7fcbd53ad71c188de8b0f0d6fafbe9f36",
+   "text": "It lets us mark which stretch of text offers a reason for which other stretch, and what signals the connection."
+  },
+  {
+   "id": "e118",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "636cde9bbf1be49ab29c97ed880964b0266fb8299bb601c08a7fbb0bf2c295de",
+   "text": "We can already plan a passage"
+  },
+  {
+   "id": "e119",
+   "kind": "edu",
+   "n": 9,
+   "sha256": "25d05acf826a62eada70e4d655a92722c92c53175552e369d530abc1075c1f9f",
+   "text": "and check a draft against a set of questions."
+  },
+  {
+   "id": "e120",
+   "kind": "edu",
+   "n": 11,
+   "sha256": "1134f42fd0346a60c5863eed1a9fbf1df94ec0d3fff6fc0180f00b46cd83936f",
+   "text": "For each question we write down what an answer depends on"
+  },
+  {
+   "id": "e121",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "2ea401518a87b267ca92af2128567e663cee608a8eb19565b482f7d82026e82e",
+   "text": "and what we assume the intended reader knows."
+  },
+  {
+   "id": "e122",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "8d7227d7ad6588a9c40bc91664306e8553bf3da05d0cb239e6615287d47e8091",
+   "text": "Someone has to mark where the text supplies each part."
+  },
+  {
+   "id": "e123",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "68e2c77434cf15599d95a5e6e81b82015d394d885df5603bbaf637cccde235c7",
+   "text": "The program can then work out where the last necessary part arrives,"
+  },
+  {
+   "id": "e124",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "5cf3e1516e07ec0d8d56d669cd695abb8da01ae28a110e5b7f1d16e0975d0300",
+   "text": "or which part a cut has cost us."
+  },
+  {
+   "id": "e125",
+   "kind": "edu",
+   "n": 15,
+   "sha256": "43b283629d89e5826f8ee071dbb547f4369374fa97c3973d1463b11c9d92544d",
+   "text": "In drafting this essay I found I’d given a perfectly serviceable replacement for the filename"
+  },
+  {
+   "id": "e126",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "498bc310eac2be4040756871b16b05396ce6b96540e58fca58f6abc41a80bd3a",
+   "text": "and left out the rule for choosing one."
+  },
+  {
+   "id": "e127",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "ea7c678a15c4505cec2adc9fa32e5b8163fbb8e61262ebeaf3998385bfccbe6e",
+   "text": "The check picked up the missing rule"
+  },
+  {
+   "id": "e128",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "f71a4330ed4e9982d04c64d3c4e03c67fec59c0cb7ea0e8367652a6d76341223",
+   "text": "because I’d asked for an explanation that would apply to a different naming scheme."
+  },
+  {
+   "id": "e129",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "3fd94deeba5f302a683149209a6464e4d5db9a02d08bfad49ca7b4c7f306c534",
+   "text": "It depends on the accuracy of those marks,"
+  },
+  {
+   "id": "e130",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "b425e5a2ce62454889e242fb5065ebbda05e873b61a426ad23e79690623df7c6",
+   "text": "and the questions were chosen for this essay."
+  },
+  {
+   "id": "e131",
+   "kind": "edu",
+   "n": 25,
+   "sha256": "0fc239d2ef22eb4e1105d3cfa0384fea8bd0f613377d8d45bff03ed803434a31",
+   "text": "So the check establishes only what the draft offers on that reading. Whether people can use the rule on a fresh problem still needs testing."
+  },
+  {
+   "id": "e132",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "c85cd5edea7b67a36d5c622d0ad34d2614d83b1dba1f322386b0c33a672bb9b3",
+   "text": "Two ways to tell it"
+  },
+  {
+   "id": "e133",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "fc06aca393d6393c35f9262f1e5d096fce57a5a8797e55c32c19a32bbdb003bc",
+   "text": "Here’s how I’d put the witness back in the tutorial"
+  },
+  {
+   "id": "e134",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "fcb5a269ae27b9585c4dc06d4d10fd694fe30038875b1cd47c4713a6e0269973",
+   "text": "if I wanted the reason apparent straight away."
+  },
+  {
+   "id": "e135",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "f8462f7bb4773e4c3b7f1cf0a6ec2a7fa416e878c55221e3c2966230834e7513",
+   "text": "The two runs must use different source files."
+  },
+  {
+   "id": "e136",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "aaff2171c38b328fa8d681ebb09bb287b371097c82d6be269c4b9e686570bb3f",
+   "text": "Wend leaves the pickup months free to agree or differ."
+  },
+  {
+   "id": "e137",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "8368f81d6e85568ee5313d231c4965d21ed46abb2fab060ba4df26e08d23b3ef",
+   "text": "In one result it calls the two file months a and b"
+  },
+  {
+   "id": "e138",
+   "kind": "edu",
+   "n": 11,
+   "sha256": "127e527634f39d5df8fea153a3050d5573c5d7f2f4f45188c940dbcd323fbdef",
+   "text": "and gives both runs pickup month 01 in the same year."
+  },
+  {
+   "id": "e139",
+   "kind": "edu",
+   "n": 3,
+   "sha256": "98ccce2a61f18e9b49a818eec54285e2725c1e65a721a999ec72d766511af205",
+   "text": "Those are stand-ins."
+  },
+  {
+   "id": "e140",
+   "kind": "edu",
+   "n": 9,
+   "sha256": "18924dd66d23814e8bfaf6ab5cd2aec8c30870c1f359ec48a570f56e075590f5",
+   "text": "We can give them actual dates from the exercise."
+  },
+  {
+   "id": "e141",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "ce9c818d73b3f34efc3d890ecc5e0df2f6bcb13543a4d5e27779184116390f32",
+   "text": "January’s file and February’s file each have a trip on 31 January."
+  },
+  {
+   "id": "e142",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "3a63e7e3264e4940b199b2a915c78775decb6517aea0e43befde80b6f3a3c43d",
+   "text": "Both parts go into January’s directory"
+  },
+  {
+   "id": "e143",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "800ab023626ba4994590e8e98adf210d45c0b169a8ce674ea965e52b34e337c4",
+   "text": "and both are called part-0.csv."
+  },
+  {
+   "id": "e144",
+   "kind": "edu",
+   "n": 16,
+   "sha256": "2990ddf6d0bb93fd060d1083fbd3437df2a2a878caa5f255e505a5cb54fd4197",
+   "text": "Within this dataset the pickup year and month are all that can vary in the path."
+  },
+  {
+   "id": "e145",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "f85ac1fb4310dc4f1a82d8c5f0e15a6b1114aab4c60c56eb5165577bfdb70ebd",
+   "text": "That’s the precise sense of sometimes."
+  },
+  {
+   "id": "e146",
+   "kind": "edu",
+   "n": 17,
+   "sha256": "9ad615aedbdc92dcd12a1495b9d1db10d74406f15e24111f20c010c00ebb0159",
+   "text": "The paths coincide exactly when the pickup months coincide, counting the year as part of the month."
+  },
+  {
+   "id": "e147",
+   "kind": "edu",
+   "n": 11,
+   "sha256": "f92ba912c0ed97dbc7f10c8f539b934cc2e24a44cc97e656f3fa8d5d0eb80db0",
+   "text": "In this example the second write opens the file for replacement,"
+  },
+  {
+   "id": "e148",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "b0749e2e428c4740603b13c9f74385128678abbf24040ae47ba6d5baa89440fc",
+   "text": "so the first contribution disappears."
+  },
+  {
+   "id": "e149",
+   "kind": "edu",
+   "n": 11,
+   "sha256": "a950c3c41ebd2277d968a9e21ca3c98f99d1a8632ec28881ff9de95bb92f0e4d",
+   "text": "If we appended the rows instead, the paths would still coincide"
+  },
+  {
+   "id": "e150",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "7b00dd8024b6f16f2da0a7f68c0ea445dabda2c9fdc015a28b3640d832a44c68",
+   "text": "and both contributions would survive this run."
+  },
+  {
+   "id": "e151",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "b4120edb23293b30ff446763e196ee67077ec1961be3e6576bd2684eed0c46e9",
+   "text": "It’s tempting to vary the filename with the pickup month."
+  },
+  {
+   "id": "e152",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "04d75386a655b48e912c8cd08a5f2cf5af634baa29972aae3cbe611afae4a7da",
+   "text": "Both files would obligingly write part-01.csv."
+  },
+  {
+   "id": "e153",
+   "kind": "edu",
+   "n": 17,
+   "sha256": "47eebce64e5a04cfccdbde98bb0ab9a30e6930ebc6c87463dd859f5ada386ed3",
+   "text": "To keep the parts apart we need something in the name guaranteed to differ between the contributors."
+  },
+  {
+   "id": "e154",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "242fe8c61185f8f8bf72b28d47421f8ab1eb06ce581edf8b1e2b4433f864ce4c",
+   "text": "Here there’s one input file per publication month,"
+  },
+  {
+   "id": "e155",
+   "kind": "edu",
+   "n": 13,
+   "sha256": "3d53fb107220e738c2d3117399a6e2644d166761108d0ac4b602e70855abb0cb",
+   "text": "so we can use from-2024-01.csv and from-2024-02.csv in the very same January directory."
+  },
+  {
+   "id": "e156",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "b2ddc4513bbb81d2213ad99a2b2f607c20f06f7b72dff630d5bd38882791dd97",
+   "text": "I could also begin with the wreckage."
+  },
+  {
+   "id": "e157",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "e0ffb5d4392c8da53e1cceb9ced97209b4a112890411670f84dc3f2c7ef26373",
+   "text": "Three January trips have vanished"
+  },
+  {
+   "id": "e158",
+   "kind": "edu",
+   "n": 3,
+   "sha256": "7656a9ef9dccaa4d71026de0961aa68ce77a6873ba992a6107afe978a2b8e234",
+   "text": "and one remains."
+  },
+  {
+   "id": "e159",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "7e45f883e450fe63b81cc35a8746c7b2d79951ee3b593dc98f262c49da731134",
+   "text": "The directory contains a single file called part-0.csv."
+  },
+  {
+   "id": "e160",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "8daffbc4ec77d53c38af73f99b1e9bcbc8840e305dfc2be9f1267f220d38189c",
+   "text": "The surviving contribution came from February’s file."
+  },
+  {
+   "id": "e161",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "225b99a24bd8acb9dfedbf603c60c916db302e1be226354c4236d96a8d0edcb9",
+   "text": "What was it doing in January’s directory?"
+  },
+  {
+   "id": "e162",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "a4fb5e57a0bb9129422cde4a21bf42a7bec6febe30ceda78f248b5f116f980df",
+   "text": "The pickup month alone determines the path,"
+  },
+  {
+   "id": "e163",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "192250887a1693cf4e3bec4951100de1d387cfba15f0bc59da9933f4f9ac1dd7",
+   "text": "and February’s file has that one trip on 31 January."
+  },
+  {
+   "id": "e164",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "d5660e66a3b2fbc9ce2bcc3a3e61cb4bba6b4acc36cc2763637962f2d036cca5",
+   "text": "So the two runs had to write to exactly the same place."
+  },
+  {
+   "id": "e165",
+   "kind": "edu",
+   "n": 15,
+   "sha256": "89fad445856287b98ade9d9910a0d13435889cbead4c30e377c9eb96d16b4703",
+   "text": "With the witness at the end, the odd date near the beginning supplies the answer."
+  },
+  {
+   "id": "e166",
+   "kind": "edu",
+   "n": 19,
+   "sha256": "568ee9d099f97f029b96168c302593ea5f99e03a97266e22ca01297597ebdad4",
+   "text": "There’s a further use for the file labels if I want to make a puzzle of diagnosing the fault."
+  },
+  {
+   "id": "e167",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "14dc4d560ddd7b377ff65b9e43edc7a64e0c29ff89d73425d69e3896e07b80cd",
+   "text": "There’s a second way of losing trips."
+  },
+  {
+   "id": "e168",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "55d4a7cf2ba657ee84e07853d6088c16da85ec55771197a868d7a51dbd121fce",
+   "text": "We might join the parts for January"
+  },
+  {
+   "id": "e169",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "fba469298ef0b0b768ca56888a1f3457f45e6671192f9bbf59db2ae0f02a9a65",
+   "text": "as soon as we finish splitting January’s file."
+  },
+  {
+   "id": "e170",
+   "kind": "edu",
+   "n": 13,
+   "sha256": "f3e2fa1283ae405b000cd15f0cc6942c91e3722f2c4a6991fe075f2e1a44d0b1",
+   "text": "Then February’s contribution arrives too late to be counted, even with impeccable filenames."
+  },
+  {
+   "id": "e171",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "186edeefd691613759cac152a5f55d18c7a2afaa1920f99c5e1422a6afe5f4b0",
+   "text": "The workbench experiment searches subsets of the nine trips in the tutorial."
+  },
+  {
+   "id": "e172",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "863e3c90ac16541624029c2ed0949a0c96366e0028c7958cee403512008a98dd",
+   "text": "It has these particular faults built into it."
+  },
+  {
+   "id": "e173",
+   "kind": "edu",
+   "n": 16,
+   "sha256": "71a09b42eab772b44abea232d3403e62d72454c33f051c8d0b23f6db7ddd7d3f",
+   "text": "I’d like eventually to be able to ask for a telling example in an unfamiliar program."
+  },
+  {
+   "id": "e174",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "c0d1e75daae69f570f1ebb72492f64b41fa79af72fe54809983f516352acb718",
+   "text": "For an immediate distinction, February will do beautifully."
+  },
+  {
+   "id": "e175",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "278a31d85d12b174b75c5e5ddf004011564e8cfccd3907c89945f3323206b8ab",
+   "text": "February’s file supplies two February trips"
+  },
+  {
+   "id": "e176",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "284706774721eaff4e8e81b0c0d91dff9171dcc5efdaa7ea5804b2f67a979f85",
+   "text": "and March’s supplies a third."
+  },
+  {
+   "id": "e177",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "624ffe4bf865b40f4dd6422417f0d8287046709fb69fe62fec3e6b7a652474bf",
+   "text": "A correct count gives three,"
+  },
+  {
+   "id": "e178",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "d29fa71401b3ec5bc96d7fa8018b685694e294af5772b788880d35a94f40d678",
+   "text": "an early join gives two"
+  },
+  {
+   "id": "e179",
+   "kind": "edu",
+   "n": 9,
+   "sha256": "b7a21455362e51e9029121f6834832c3cfa557a92d4d5a184532e8cc9345d6eb",
+   "text": "and a replacement by March’s contribution leaves just one."
+  },
+  {
+   "id": "e180",
+   "kind": "edu",
+   "n": 17,
+   "sha256": "f803c1185d698b329752d5a081f602dc492daa2333ccc0b1eb910978ff78e25c",
+   "text": "For a puzzle we can pare the data down to the two trips made on 31 January."
+  },
+  {
+   "id": "e181",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "e90e37c03ddb447b2e4f30859380c0963ec685d72c78e0fe4f3471bceae44b76",
+   "text": "We process January’s file first."
+  },
+  {
+   "id": "e182",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "2e8309c85d74f3eb95920043401d31559d46f807e84cc589477a862eb0dbb39d",
+   "text": "Suppose we find just one of the two trips in the output."
+  },
+  {
+   "id": "e183",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "cf6a51b6da221c698857e58c986ecaee9331a2d104abc4a5aa6471f4ae695012",
+   "text": "It’s dated 31 January."
+  },
+  {
+   "id": "e184",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "395febd14a71cfe3f2e46cd73f56038cdeaa26d93e891f043d5df065c0fb0818",
+   "text": "Which mistake have we made?"
+  },
+  {
+   "id": "e185",
+   "kind": "edu",
+   "n": 9,
+   "sha256": "9b5926fa68504263a9d8f4b6795a1946acaef1bcb4b51de06c928439c26b091f",
+   "text": "Here’s what happens as we put the columns back."
+  },
+  {
+   "id": "x1",
+   "kind": "exhibit",
+   "n": 26,
+   "sha256": "95d10b89338fef0fcbcb6688d04f47878e08c1951072530f7ac4123593c91d9e",
+   "text": "Each fault leaves one trip. Both surviving dates are 31 January. The early join keeps the trip from January’s file. Replacement keeps the one from February’s."
+  },
+  {
+   "id": "e186",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "fa585ad09c0e4b0bbd29f861d67befef38a2aefda8d14acf1c8b7285779f797f",
+   "text": "I’d have to keep a record of the source file to answer that question."
+  },
+  {
+   "id": "e187",
+   "kind": "edu",
+   "n": 9,
+   "sha256": "2cbd6407fbd693a497516794eb20e404ef492a1b4583a854f9e94df492807cff",
+   "text": "The dates alone in the output can’t tell me."
+  },
+  {
+   "id": "e188",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "6db60c313c818c54baa0afaa9442633ba222aeebeeb40d306ef3c84391cad67d",
+   "text": "If the trip came from January’s file"
+  },
+  {
+   "id": "e189",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "22d2ebc4be490e598b811dcd809e539d605230c51feb8719bf2e1379aa0c4c89",
+   "text": "we counted too soon."
+  },
+  {
+   "id": "e190",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "5a45041e1b37c897df1be0fe6d12d368cfec72729f0ca97b2133abfcc4db6853",
+   "text": "If it came from February’s"
+  },
+  {
+   "id": "e191",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "0c04b3b91532e729547b1b501f21ec78839971eb3490c08ff7fc78d979a27440",
+   "text": "we overwrote the first part."
+  },
+  {
+   "id": "e192",
+   "kind": "edu",
+   "n": 13,
+   "sha256": "e52d469501e8992cf497f0e5fcf8fdb70d00c1e3f9e9908d00168b68616fe62c",
+   "text": "It’s the very distinction that disappeared from the path in the original example."
+  },
+  {
+   "id": "e193",
+   "kind": "edu",
+   "n": 15,
+   "sha256": "3dc6a91cedba312505b021010c98c61d0f2e3617b1e931706df6fc2d40fad758",
+   "text": "I’d first wanted the file of origin back to show how two writes could coincide."
+  },
+  {
+   "id": "e194",
+   "kind": "edu",
+   "n": 21,
+   "sha256": "bca00a2d0e276da7f8ef25f6b02e32c0ce0b96ff06fcbabc2b35d7591f21d696",
+   "text": "Now I have a reason to leave it out for a couple of sentences, and a place to put it back."
+  }
+ ],
+ "title": "What ‘sometimes’ leaves out · revision",
+ "situation": "Essay for a technically curious writer or programmer. Local amendments to the first reading."
+}

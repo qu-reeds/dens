@@ -1,0 +1,807 @@
+{
+ "claims": [
+  {
+   "id": "p_two",
+   "gloss": "two different input files were always published for different months",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "p_mix",
+   "gloss": "files published for different months can hold trips from the same pickup month",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "p_replace",
+   "gloss": "writing a file to a path that has one replaces it",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "p_fixed",
+   "gloss": "with the fixed name, the path a part is written to contains the pickup month and nothing about the input file",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "p_pub",
+   "gloss": "in the good version, the path also contains the month the input file was published for",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "p_descr",
+   "gloss": "wend compares descriptions of paths, before any data is read",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "c_free",
+   "gloss": "the two files may have a pickup month in common, or not",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "c_same",
+   "gloss": "with the fixed name, two input files can be given one path to write",
+   "kind": "derived",
+   "status": "verified",
+   "evidence": [
+    "ev_wit",
+    "ev_z3"
+   ]
+  },
+  {
+   "id": "c_when",
+   "gloss": "they collide exactly when they hold trips from the same pickup month",
+   "kind": "derived",
+   "status": "verified",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "c_over",
+   "gloss": "one file's part can overwrite the other's",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "c_never",
+   "gloss": "with the published month in the name, no two input files are ever given one path",
+   "kind": "derived",
+   "status": "verified",
+   "evidence": [
+    "ev_wit",
+    "ev_z3"
+   ]
+  },
+  {
+   "id": "c_rule",
+   "gloss": "a part's name prevents overwriting only if it contains something that must differ between two input files",
+   "kind": "derived",
+   "status": "supported",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "c_pickup",
+   "gloss": "naming each part by its pickup month would not stop the overwriting",
+   "kind": "derived",
+   "status": "verified",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "c_declared",
+   "gloss": "wend knows only what each step says it writes; code that writes elsewhere is not noticed",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "w_sees",
+   "gloss": "wend would notice code that writes somewhere other than the path its step gives",
+   "kind": "fact",
+   "status": "contradicted",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "w_pickup",
+   "gloss": "naming each part by its pickup month would stop the overwriting",
+   "kind": "fact",
+   "status": "contradicted",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "p_stray",
+   "gloss": "February's file holds a trip picked up in January",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "s_usual",
+   "gloss": "white skates mostly live near the sea floor, about a kilometre deeper than the summit",
+   "kind": "observation",
+   "status": "supported",
+   "evidence": [
+    "ev_pre"
+   ]
+  },
+  {
+   "id": "s_climb",
+   "gloss": "A female ascends the seamount.",
+   "kind": "observation",
+   "status": "supported",
+   "evidence": [
+    "ev_pre"
+   ]
+  },
+  {
+   "id": "s_case",
+   "gloss": "she is carrying an egg case",
+   "kind": "observation",
+   "status": "supported",
+   "evidence": [
+    "ev_pre"
+   ]
+  },
+  {
+   "id": "s_lay",
+   "gloss": "she lays it at the summit",
+   "kind": "observation",
+   "status": "supported",
+   "evidence": [
+    "ev_pre"
+   ]
+  },
+  {
+   "id": "s_many",
+   "gloss": "about two million egg cases lie on the summit (the estimate is 1.84 ± 3.23 million)",
+   "kind": "observation",
+   "status": "modelled",
+   "evidence": [
+    "ev_pre"
+   ]
+  },
+  {
+   "id": "s_used",
+   "gloss": "many females have laid here, over a long time",
+   "kind": "derived",
+   "status": "supported",
+   "evidence": [
+    "ev_pre"
+   ]
+  },
+  {
+   "id": "s_ten",
+   "gloss": "The model estimates about ten years in ambient water at the nursery.",
+   "kind": "fact",
+   "status": "modelled",
+   "evidence": [
+    "ev_pre",
+    "ev_hoff"
+   ],
+   "note": "the preprint's ten years is for the nursery's own ambient temperature, 2.24 °C; the text puts it on the seafloor below"
+  },
+  {
+   "id": "s_half",
+   "gloss": "in the vents' warmest water it would take about half as long",
+   "kind": "derived",
+   "status": "modelled",
+   "evidence": [
+    "ev_pre",
+    "ev_hoff"
+   ]
+  },
+  {
+   "id": "s_oxy",
+   "gloss": "the currents over the summit bring oxygen to the eggs",
+   "kind": "derived",
+   "status": "conditional",
+   "evidence": [
+    "ev_pre"
+   ]
+  },
+  {
+   "id": "s_open",
+   "gloss": "other features of the summit might explain the choice as well, and have not been ruled out",
+   "kind": "fact",
+   "status": "supported",
+   "evidence": [
+    "ev_pre"
+   ]
+  },
+  {
+   "id": "s_old",
+   "gloss": "most of the egg cases are old: about one in twenty is new",
+   "kind": "fact",
+   "status": "supported",
+   "evidence": [
+    "ev_pre"
+   ]
+  },
+  {
+   "id": "w_only",
+   "gloss": "warmth has been shown to be the reason she chose this summit",
+   "kind": "fact",
+   "status": "unsupported",
+   "evidence": []
+  },
+  {
+   "id": "s_current",
+   "gloss": "strong currents run over the slope and the summit",
+   "kind": "fact",
+   "status": "supported",
+   "evidence": [
+    "ev_pre"
+   ]
+  },
+  {
+   "id": "s_vent",
+   "gloss": "around the vents the water is about a degree warmer than the rest of the summit",
+   "kind": "fact",
+   "status": "supported",
+   "evidence": [
+    "ev_pre"
+   ]
+  },
+  {
+   "id": "s_fast",
+   "gloss": "the young grow faster in the vents' warmer water",
+   "kind": "derived",
+   "status": "modelled",
+   "evidence": [
+    "ev_pre",
+    "ev_hoff"
+   ]
+  },
+  {
+   "id": "p_example",
+   "kind": "fact",
+   "gloss": "The result pairs distinct file bindings with one common output path.",
+   "status": "verified",
+   "evidence": [
+    "ev_full"
+   ]
+  },
+  {
+   "id": "p_field",
+   "kind": "fact",
+   "gloss": "The tutorial prints only the equality verdict from that comparison.",
+   "status": "verified",
+   "evidence": [
+    "ev_page"
+   ]
+  },
+  {
+   "id": "c_omit",
+   "kind": "fact",
+   "gloss": "The example is discarded in this display.",
+   "status": "verified",
+   "evidence": [
+    "ev_full"
+   ]
+  },
+  {
+   "id": "p_late",
+   "kind": "fact",
+   "gloss": "The film presents the accumulation before it offers the incubation mechanism.",
+   "status": "supported",
+   "evidence": [
+    "ev_story"
+   ]
+  },
+  {
+   "id": "p_pair",
+   "kind": "fact",
+   "gloss": "Restrict the input to one 31 January trip per source, January first.",
+   "status": "verified",
+   "evidence": [
+    "ev_full"
+   ]
+  },
+  {
+   "id": "p_early",
+   "kind": "fact",
+   "gloss": "An early join captures only the first contribution.",
+   "status": "verified",
+   "evidence": [
+    "ev_demo"
+   ]
+  },
+  {
+   "id": "p_last",
+   "kind": "fact",
+   "gloss": "A replacing write leaves only the second contribution for a later join.",
+   "status": "verified",
+   "evidence": [
+    "ev_demo"
+   ]
+  },
+  {
+   "id": "c_tie",
+   "kind": "derived",
+   "gloss": "Both faults leave one trip on the same date.",
+   "status": "verified",
+   "evidence": [
+    "ev_demo"
+   ]
+  },
+  {
+   "id": "c_origin",
+   "kind": "derived",
+   "gloss": "Recording the surviving source distinguishes these two faults.",
+   "status": "verified",
+   "evidence": [
+    "ev_demo"
+   ]
+  },
+  {
+   "id": "p_counts",
+   "kind": "fact",
+   "gloss": "The uncut February counts are three, two and one in the correct, early and replacing runs.",
+   "status": "verified",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "p_map",
+   "kind": "fact",
+   "gloss": "The comparison depends on supplied annotations.",
+   "status": "verified",
+   "evidence": [
+    "ev_check"
+   ]
+  },
+  {
+   "id": "c_limit",
+   "kind": "fact",
+   "gloss": "The check establishes coverage under assumptions only.",
+   "status": "verified",
+   "evidence": [
+    "ev_check"
+   ]
+  },
+  {
+   "id": "w_learning",
+   "kind": "fact",
+   "gloss": "A passing check demonstrates human comprehension.",
+   "status": "unsupported",
+   "evidence": []
+  },
+  {
+   "id": "w_tie",
+   "kind": "fact",
+   "gloss": "The date diagnoses the fault in the two-row example.",
+   "status": "contradicted",
+   "evidence": [
+    "ev_full"
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "R_same",
+   "type": "entails",
+   "premises": [
+    "p_fixed",
+    "p_mix",
+    "c_free"
+   ],
+   "conclusion": "c_same",
+   "status": "verified",
+   "gloss": "the path depends on the pickup month alone, and two files can have a pickup month in common, so both can be given one path",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "R_when",
+   "type": "entails",
+   "premises": [
+    "p_fixed"
+   ],
+   "conclusion": "c_when",
+   "status": "verified",
+   "gloss": "nothing else in the path varies",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "R_over",
+   "type": "causes",
+   "premises": [
+    "c_same",
+    "p_replace"
+   ],
+   "conclusion": "c_over",
+   "status": "verified",
+   "gloss": "the second write to a shared path replaces the first",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "R_never",
+   "type": "entails",
+   "premises": [
+    "p_pub",
+    "p_two"
+   ],
+   "conclusion": "c_never",
+   "status": "verified",
+   "gloss": "the published month is part of the path and differs between the two files, so the paths differ",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "R_rule",
+   "type": "entails",
+   "premises": [
+    "p_two",
+    "p_mix"
+   ],
+   "conclusion": "c_rule",
+   "status": "supported",
+   "gloss": "published months must differ and pickup months need not, so only the first can keep names apart",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "R_pickup",
+   "type": "entails",
+   "premises": [
+    "c_rule",
+    "p_mix"
+   ],
+   "conclusion": "c_pickup",
+   "status": "verified",
+   "gloss": "two files can have the same pickup month, so they could still get one name",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "R_declared",
+   "type": "entails",
+   "premises": [
+    "p_descr"
+   ],
+   "conclusion": "c_declared",
+   "status": "verified",
+   "gloss": "it compares descriptions, so it can't see what the code does",
+   "evidence": [
+    "ev_wit"
+   ]
+  },
+  {
+   "id": "T_half",
+   "type": "causes",
+   "premises": [
+    "s_vent"
+   ],
+   "conclusion": "s_fast",
+   "status": "modelled",
+   "gloss": "embryos grow faster in warmer water",
+   "evidence": [
+    "ev_pre",
+    "ev_hoff"
+   ]
+  },
+  {
+   "id": "T_site",
+   "type": "history",
+   "premises": [
+    "s_fast"
+   ],
+   "conclusion": "s_used",
+   "status": "conditional",
+   "gloss": "laying where eggs develop faster is why this site is used",
+   "evidence": [
+    "ev_pre",
+    "ev_gal"
+   ],
+   "conditions": "in part: depth, oxygen-bearing currents, terrain that holds the cases, little sediment and few predators are proposed as well, and not separated from heat"
+  },
+  {
+   "id": "T_used",
+   "type": "evidences",
+   "premises": [
+    "s_many"
+   ],
+   "conclusion": "s_used",
+   "status": "supported",
+   "gloss": "so many cases can't be one female's",
+   "evidence": [
+    "ev_pre"
+   ]
+  },
+  {
+   "id": "T_oxy",
+   "type": "causes",
+   "premises": [
+    "s_current"
+   ],
+   "conclusion": "s_oxy",
+   "status": "conditional",
+   "gloss": "the strong currents she swims against also bring oxygen to the eggs and carry waste away",
+   "evidence": [
+    "ev_pre"
+   ],
+   "conditions": "proposed for skate nurseries in general; not measured on these eggs"
+  },
+  {
+   "id": "T_only",
+   "type": "evidences",
+   "premises": [
+    "s_fast"
+   ],
+   "conclusion": "w_only",
+   "status": "unsupported",
+   "gloss": "that eggs develop faster here shows that warmth is why she came",
+   "evidence": []
+  },
+  {
+   "id": "T_fig",
+   "type": "entails",
+   "premises": [
+    "s_ten",
+    "s_fast"
+   ],
+   "conclusion": "s_half",
+   "status": "modelled",
+   "evidence": [
+    "ev_pre",
+    "ev_hoff"
+   ],
+   "gloss": "a degree of warming, by Hoff's equation, turns about ten years into about five and a half"
+  },
+  {
+   "id": "R_drop",
+   "type": "entails",
+   "premises": [
+    "p_example",
+    "p_field"
+   ],
+   "conclusion": "c_omit",
+   "gloss": "Selecting the verdict omits the example.",
+   "evidence": [
+    "ev_full"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "R_tie",
+   "type": "entails",
+   "premises": [
+    "p_pair",
+    "p_early",
+    "p_last"
+   ],
+   "conclusion": "c_tie",
+   "gloss": "Each surviving row has the same date.",
+   "evidence": [
+    "ev_full"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "R_origin",
+   "type": "entails",
+   "premises": [
+    "p_pair",
+    "p_early",
+    "p_last"
+   ],
+   "conclusion": "c_origin",
+   "gloss": "The early join keeps January’s row and replacement keeps February’s.",
+   "evidence": [
+    "ev_full"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "R_limit",
+   "type": "constrains",
+   "premises": [
+    "p_map"
+   ],
+   "conclusion": "c_limit",
+   "gloss": "A check on supplied tags cannot establish learning.",
+   "evidence": [
+    "ev_check"
+   ],
+   "status": "verified"
+  }
+ ],
+ "rivals": [
+  {
+   "id": "v_data",
+   "gloss": "wend found these answers by looking at the nine trips",
+   "excluded_by": [
+    [
+     "p_descr"
+    ]
+   ]
+  },
+  {
+   "id": "v_order",
+   "gloss": "the overwriting comes from doing things in the wrong order",
+   "excluded_by": [
+    [
+     "c_when"
+    ]
+   ]
+  },
+  {
+   "id": "v_once",
+   "gloss": "this female happened to stop here",
+   "excluded_by": [
+    [
+     "s_many"
+    ]
+   ]
+  },
+  {
+   "id": "v_current",
+   "gloss": "the summit is chosen for its oxygen-bearing currents",
+   "excluded_by": []
+  },
+  {
+   "id": "v_terrain",
+   "gloss": "egg cases collect here because the terrain holds them and little sediment buries them",
+   "excluded_by": []
+  },
+  {
+   "id": "v_safe",
+   "gloss": "the summit is chosen because few predators reach it",
+   "excluded_by": []
+  },
+  {
+   "id": "v_empty",
+   "gloss": "The comparison supplies only a verdict.",
+   "excluded_by": [
+    [
+     "p_example"
+    ]
+   ]
+  },
+  {
+   "id": "v_date",
+   "gloss": "Dates separate the surviving rows.",
+   "excluded_by": [
+    [
+     "c_tie"
+    ]
+   ]
+  },
+  {
+   "id": "v_style",
+   "gloss": "The original difficulty might be a problem of wording alone.",
+   "excluded_by": []
+  }
+ ],
+ "evidence": [
+  {
+   "id": "ev_wit",
+   "kind": "run",
+   "source": "cases/wend-catch/witness.py",
+   "anchor": "witness.json",
+   "supports": "runs the tutorial's code on wend 0.6.1, and the changed cases it doesn't cover",
+   "limits": "the nine-trip example"
+  },
+  {
+   "id": "ev_z3",
+   "kind": "code",
+   "source": "lmmx/wend@b009db4 (v0.6.1)",
+   "anchor": "relate_runs",
+   "supports": "the solver's answer covers every value of the declared types",
+   "limits": "taken from the documentation and the results; the solver was not audited"
+  },
+  {
+   "id": "ev_pre",
+   "kind": "paper",
+   "source": "Du Preez et al., 'Millions of eggs on volcanic summits reveal extraordinary deep-sea reproductive strategies', preprint, 1 November 2026, doi:10.21203/rs.3.rs-11247248/v1",
+   "anchor": "abstract; 'The specificity of these egg-case nurseries'; Hoff Eq. passage",
+   "supports": "the site, the behaviour, 1.84 ± 3.23 million cases (0.09 ± 0.16 million new), and 'could nearly halve incubation from ~10 to 5.5 years'",
+   "limits": "a preprint by the scientists in the sequence, with a co-author from the BBC Natural History Unit, so it is not independent of the film. The halving uses the ~1 °C mean warming at vents, and an equation fitted to another species"
+  },
+  {
+   "id": "ev_hoff",
+   "kind": "paper",
+   "source": "Hoff (2008), Fish. Bull. 106, 233-244",
+   "anchor": "temperature and incubation in the Alaska skate",
+   "supports": "incubation shortens as temperature rises",
+   "limits": "cited through the preprint"
+  },
+  {
+   "id": "ev_gal",
+   "kind": "paper",
+   "source": "Salinas-de-León et al. (2018), Sci. Rep., doi:10.1038/s41598-018-20046-4",
+   "anchor": "abstract",
+   "supports": "58% of 157 egg cases within about 20 m of smokers, 89% in water above the background temperature; 'We hypothesize that this behavior is directly targeted to accelerate embryo development'",
+   "limits": "proximity, and a hypothesis; another species"
+  },
+  {
+   "id": "ev_full",
+   "kind": "run",
+   "source": "cases/what-sometimes-leaves-out/witness.py",
+   "anchor": "witness.json",
+   "supports": "symbolic bindings and two labelled dates",
+   "limits": "reduced histories simulated, not a trace of real taxis"
+  },
+  {
+   "id": "ev_page",
+   "kind": "code",
+   "source": "cases/wend-catch/edus.txt",
+   "anchor": "first exhibit",
+   "supports": "projection onto same",
+   "limits": "tutorial at 9fbaece"
+  },
+  {
+   "id": "ev_demo",
+   "kind": "code",
+   "source": "journal/2026-12-30-chatgpt-explanation-workbench/dens-rehearsal.html",
+   "anchor": "observation modes",
+   "supports": "which outputs distinguish faults",
+   "limits": "specified models only"
+  },
+  {
+   "id": "ev_check",
+   "kind": "code",
+   "source": "src/dens/semantics.py",
+   "anchor": "objective checks",
+   "supports": "coverage relative to supplied map",
+   "limits": "no test on people"
+  },
+  {
+   "id": "ev_story",
+   "kind": "code",
+   "source": "cases/bp3-e05-skate/M.json",
+   "anchor": "m12–m23 and times in case.json",
+   "supports": "order of the account",
+   "limits": "speech only"
+  }
+ ]
+}
