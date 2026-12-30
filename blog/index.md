@@ -4,4 +4,4 @@ Finished essays about what makes connections in writing visible, and what dens h
 
 Work in progress lives elsewhere. The [research journal](<https://qu-reeds.github.io/dens/research/#journal-and-proposals>) keeps dated conjectures, negative results and competing interpretations as they were written, and later entries revise earlier ones.
 
-No essays have been published yet. The [research record](<https://qu-reeds.github.io/dens/research/index.md>) is open to read in the meantime.
+[30 December 2026What ‘sometimes’ leaves outKeeping the example behind a verdict gives a writer the choice of explaining it immediately or saving it for a reveal.](<https://qu-reeds.github.io/dens/blog/2026-12-30-what-sometimes-leaves-out/index.md>)
