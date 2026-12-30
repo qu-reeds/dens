@@ -82,7 +82,24 @@ def test_a_contract_after_its_data_fails(repo):
     repo.commit(files={RESULTS: "{}"})
     repo.commit(files={CONTRACT: "predict"})
     code, out = repo.check()
-    assert code == 1 and "already held" in out
+    assert code == 1 and "come after it" in out
+
+
+def test_data_on_another_branch_fails(repo):
+    repo.git("checkout", "-q", "-b", "topic")
+    repo.commit(files={CONTRACT: "predict"})
+    assert repo.check()[0] == 0
+    repo.git("checkout", "-q", "master")
+    repo.commit(files={RESULTS: "{}"})
+    repo.git("merge", "-q", "--no-ff", "-m", "m", "topic")
+    assert repo.check()[0] == 1
+
+
+def test_data_deleted_before_the_contract_fails(repo):
+    repo.commit(files={RESULTS: "{}"})
+    repo.commit(files={RESULTS: None})
+    repo.commit(files={CONTRACT: "predict"})
+    assert repo.check()[0] == 1
 
 
 def test_restoring_the_words_does_not_hide_an_edit(repo):

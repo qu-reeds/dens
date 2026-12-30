@@ -2,7 +2,7 @@
 """Check that every experiment's contract came first and never changed (CONTRIBUTING.md, "Experiments").
 
 For each experiments/**/CONTRACT.md anywhere in the history of HEAD:
-  - the commit that added it added nothing else, and the experiment's folder was empty before it;
+  - the commit that added it added nothing else, and every other commit in the experiment's folder builds on it;
   - no commit or merge since has edited, replaced or removed it, even for a while.
 This shows the order of commits in that folder. It can't see data kept elsewhere, or never committed.
 
@@ -46,8 +46,16 @@ def changes():
     return out
 
 
-def files(commit, folder=""):
-    return fields(git("ls-tree", "-r", "-z", "--name-only", "--full-tree", commit, *([folder] if folder else [])))
+def files(commit):
+    return fields(git("ls-tree", "-r", "-z", "--name-only", "--full-tree", commit))
+
+
+def comes_after(commit, contract):
+    """Is `commit` the one that added the contract, or built on it?"""
+    done = subprocess.run(["git", "merge-base", "--is-ancestor", contract, commit], capture_output=True)
+    if done.returncode > 1:
+        raise ValueError(f"{contract}..{commit}: {done.stderr.decode(errors='replace')}")
+    return done.returncode == 0
 
 
 def contract_problems(path, history):
@@ -68,10 +76,10 @@ def contract_problems(path, history):
         others = [p for p in fields(git("show", "--no-renames", "--format=", "--name-only", "-z", commit)) if p != path]
         if others:
             found.append(f"{commit[:12]} adds it together with {len(others)} other file(s), such as {others[0]}")
-        parent = git("rev-list", "--parents", "-n1", commit).split()[1:]
-        before = files(parent[0], folder) if parent else []
-        if before:
-            found.append(f"{commit[:12]} adds it to a folder that already held {before[0]}")
+    earlier = [c for c in git("rev-list", "--full-history", "--no-merges", "HEAD", "--", f":(top,literal){folder}").split()
+               if added and not any(comes_after(c, a) for a in added)]
+    if earlier:
+        found.append(f"{len(earlier)} commit(s) in its folder don't come after it, such as {earlier[-1][:12]}")
     return list(dict.fromkeys(found))
 
 
@@ -81,6 +89,8 @@ def main():
             raise ValueError("a shallow clone hides commits: fetch the full history")
         history, now = changes(), files("HEAD")
         excused = json.loads(git("show", f"HEAD:{EXCEPTIONS}")) if EXCEPTIONS in now else {}
+        if not isinstance(excused, dict):
+            raise ValueError(f"{EXCEPTIONS} must be an object of paths and reasons")
         found = {p: contract_problems(p, h) for p, h in sorted(history.items())}
         for p in now:
             if p.startswith("experiments/") and p.rpartition("/")[2].lower() == "contract.md" and p not in history:
