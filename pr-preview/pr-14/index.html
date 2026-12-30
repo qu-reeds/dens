@@ -58,11 +58,11 @@
       
     
     
-      <link rel="stylesheet" href="./assets/stylesheets/extra.css?v=58cf9aaf9e19">
+      <link rel="stylesheet" href="./assets/stylesheets/extra.css?v=a3893a7c354c">
     
-      <link rel="stylesheet" href="./assets/stylesheets/blog.css?v=58cf9aaf9e19">
+      <link rel="stylesheet" href="./assets/stylesheets/blog.css?v=a3893a7c354c">
     
-      <link rel="stylesheet" href="./assets/stylesheets/annotations.css?v=58cf9aaf9e19">
+      <link rel="stylesheet" href="./assets/stylesheets/annotations.css?v=a3893a7c354c">
     
     <script>__md_scope=new URL(".",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -466,6 +466,17 @@
       On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#test-the-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Test the connection
+      </span>
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#from-text-to-analysis" class="md-nav__link">
@@ -918,6 +929,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#test-the-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Test the connection
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#from-text-to-analysis" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -954,7 +976,7 @@
 
 
   
-    <a href="https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/docs/site/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/docs/site/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
     </a>
@@ -967,14 +989,31 @@
 <div class="home-intro">
 <h1 id="does-that-really-follow">dens<a class="headerlink" href="#does-that-really-follow" title="Permanent link">&para;</a></h1>
 <p>Trace what a passage lets readers infer and check it against the evidence.</p>
-<p><a class="home-action" href="getting-started/">Get started</a></p>
+<p class="home-entry"><a class="home-action" href="getting-started/">Get started</a> <a href="cases/blue-planet-iii/#skate-episode-5">Skate case</a></p>
 </div>
 <div class="home-visual">
+  <img src="assets/images/skate-egg.webp" width="1536" height="1024" fetchpriority="high" alt="A translucent amber skate egg case backlit by blue and white blooms in dark water.">
+</div>
+</div>
+<section aria-labelledby="test-the-connection" class="home-example">
+<div>
+<h2 id="test-the-connection">Test the connection<a class="headerlink" href="#test-the-connection" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p>The counter reached 8,<br><span class="proof-word proof-query">so</span> the lamp lit.</p>
+<p>The counter reached 8, <span class="proof-word example-signal">so</span> the lamp lit.</p>
 </blockquote>
 </div>
-</div>
+<fieldset class="example-rules">
+<legend>Lamp rule</legend>
+<div class="example-choices">
+    <label><input type="radio" name="lamp-rule" value="threshold" aria-describedby="result-threshold" checked> On at 8 or above</label>
+    <label><input type="radio" name="lamp-rule" value="always" aria-describedby="result-always"> Always on</label>
+  </div>
+<div aria-live="polite" class="example-result">
+    <p id="result-threshold"><strong>Warranted.</strong> Reaching 8 turns the lamp on.</p>
+    <p id="result-always"><strong>Contradicted.</strong> The lamp is on at any count.</p>
+  </div>
+</fieldset>
+</section>
 <h2 id="from-text-to-analysis">How it works<a class="headerlink" href="#from-text-to-analysis" title="Permanent link">&para;</a></h2>
 <ol class="home-workflow" role="list">
 <li><a href="getting-started/#1-cut-the-passage"><span class="home-step-number" aria-hidden="true">01</span><span class="home-step-label">Segment the text</span></a></li>
@@ -1107,11 +1146,11 @@
     
       <script src="./assets/javascripts/bundle.a2388154.min.js"></script>
       
-        <script src="./assets/javascripts/accessibility.js?v=58cf9aaf9e19"></script>
+        <script src="./assets/javascripts/accessibility.js?v=a3893a7c354c"></script>
       
-        <script src="./assets/javascripts/annotations.js?v=58cf9aaf9e19"></script>
+        <script src="./assets/javascripts/annotations.js?v=a3893a7c354c"></script>
       
-        <script src="./assets/javascripts/blog.js?v=58cf9aaf9e19"></script>
+        <script src="./assets/javascripts/blog.js?v=a3893a7c354c"></script>
       
     
   </body>

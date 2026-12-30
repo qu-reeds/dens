@@ -260,7 +260,7 @@ Secondary edges, outside the tree
 - **joint-sequence** over e26–e31 — a node only annotator b built
 - **elaboration-additional** (nucleus first) over e30–e31 — a node only annotator b built
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e01-clownfish/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e01-clownfish/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e01-clownfish/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e01-clownfish/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e01-clownfish/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e01-clownfish/D.b.json>)
 
 ## Eelpout, episode 3
 
@@ -476,7 +476,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275
         - nucleus e30 6 words, 25:50–25:53 · text private
       - part 5 of 5 e31 7 words, 25:59–26:03 · text private
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e03-eelpout/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e03-eelpout/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e03-eelpout/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e03-eelpout/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e03-eelpout/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e03-eelpout/D.b.json>)
 
 ## Skate, episode 5
 
@@ -834,7 +834,7 @@ Secondary edges, outside the tree
 - **elaboration-additional** (nucleus first) over e27–e30 — a node only annotator b built
 - **causal-cause** (nucleus first) over e39–e41 — a node only annotator b built
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e05-skate/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e05-skate/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e05-skate/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e05-skate/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e05-skate/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e05-skate/D.b.json>)
 
 ## Grounded graph, clownfish
 
@@ -895,7 +895,7 @@ Boxes are claims and rounded labels are relations. Lines run from premises to co
 - `ev_red` paper: 2023 Red Sea heatwave, PMC12432162 (abstract). Supports: all anemones bleached, 94-100% of anemonefish and 66-94% of anemones died. Limits: a more severe event; read as abstract and search extract.
 - `ev_film` broadcast: blue-planet-iii/s01e01 (42:40-48:00). Supports: that the event was filmed. Limits: the text under study: used only for the existence of what it shows.
 
-Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e01-clownfish/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e01-clownfish/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e01-clownfish/audience.json>). The first also keeps the annotators’ gap and review notes
+Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e01-clownfish/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e01-clownfish/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e01-clownfish/audience.json>). The first also keeps the annotators’ gap and review notes
 
 ### What the clownfish sequence conveys
 
@@ -944,7 +944,7 @@ Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b
 - [`K_wind`](<#bp3-e01-clownfish-K_wind>): first annotator states, reviewer no entry
 - [`k_wind`](<#bp3-e01-clownfish-k_wind>): first annotator states, reviewer no entry
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e01-clownfish/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e01-clownfish/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e01-clownfish/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e01-clownfish/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e01-clownfish/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e01-clownfish/M.b.json>)
 
 ## Grounded graph, skate
 
@@ -1008,7 +1008,7 @@ Boxes are claims and rounded labels are relations. Lines run from premises to co
 - `ev_gal` paper: Salinas-de-León et al. (2018), Sci. Rep., doi:10.1038/s41598-018-20046-4 (abstract). Supports: 58% of 157 egg cases within about 20 m of smokers, 89% in water above the background temperature; 'We hypothesize that this behavior is directly targeted to accelerate embryo development'. Limits: proximity, and a hypothesis; another species.
 - `ev_oct` paper: Barry et al. (2023), Sci. Adv., doi:10.1126/sciadv.adg3247 (octopus nursery at warm seeps). Supports: shorter brooding in warm water, argued to reduce losses. Limits: octopus, which guard their eggs.
 
-Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e05-skate/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e05-skate/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e05-skate/audience.json>). The first also keeps the annotators’ gap and review notes
+Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e05-skate/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e05-skate/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e05-skate/audience.json>). The first also keeps the annotators’ gap and review notes
 
 ### What the skate sequence conveys
 
@@ -1046,4 +1046,4 @@ Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b
 - [`T_warm`](<#bp3-e05-skate-T_warm>): first annotator states, reviewer implies
 - [`w_only`](<#bp3-e05-skate-w_only>): first annotator implies, reviewer no entry
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e05-skate/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e05-skate/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/cases/bp3-e05-skate/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e05-skate/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e05-skate/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/cases/bp3-e05-skate/M.b.json>)

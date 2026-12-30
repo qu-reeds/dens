@@ -60,11 +60,11 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/extra.css?v=58cf9aaf9e19">
+      <link rel="stylesheet" href="../assets/stylesheets/extra.css?v=a3893a7c354c">
     
-      <link rel="stylesheet" href="../assets/stylesheets/blog.css?v=58cf9aaf9e19">
+      <link rel="stylesheet" href="../assets/stylesheets/blog.css?v=a3893a7c354c">
     
-      <link rel="stylesheet" href="../assets/stylesheets/annotations.css?v=58cf9aaf9e19">
+      <link rel="stylesheet" href="../assets/stylesheets/annotations.css?v=a3893a7c354c">
     
     <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -1062,7 +1062,7 @@
 
 
   
-    <a href="https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/docs/site/getting-started/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/docs/site/getting-started/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
     </a>
@@ -1074,9 +1074,9 @@
 <blockquote>
 <p>The counter reached 8, so the lamp lit.</p>
 </blockquote>
-<p>Does the word “so” give a reason we can check? We’ll record what this sentence says, run the little program it describes and compare the two. The <a href="https://github.com/qu-reeds/dens/tree/345c746a9a28c7b275df925f02b98b7844ac47a2/examples/lamp">example files</a> let you replay every annotation offline. For your own text, use a fresh directory and replace each example decision.</p>
+<p>Does the word “so” give a reason we can check? We’ll record what this sentence says, run the little program it describes and compare the two. The <a href="https://github.com/qu-reeds/dens/tree/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/examples/lamp">example files</a> let you replay every annotation offline. For your own text, use a fresh directory and replace each example decision.</p>
 <h2 id="install-from-the-checkout">Install from the checkout<a class="headerlink" href="#install-from-the-checkout" title="Permanent link">&para;</a></h2>
-<p>Use a POSIX shell and Python 3.11 or newer. The editable install keeps the <a href="https://github.com/qu-reeds/dens/tree/345c746a9a28c7b275df925f02b98b7844ac47a2/runbook">runbook</a> beside the code that reads it. The command line has no runtime dependencies.</p>
+<p>Use a POSIX shell and Python 3.11 or newer. The editable install keeps the <a href="https://github.com/qu-reeds/dens/tree/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/runbook">runbook</a> beside the code that reads it. The command line has no runtime dependencies.</p>
 <div class="language-bash highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/qu-reeds/dens.git
 <span class="nb">cd</span><span class="w"> </span>dens
 python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
@@ -1095,7 +1095,7 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 dens<span class="w"> </span>packet<span class="w"> </span>discourse<span class="w"> </span>work/lamp<span class="w"> </span>&gt;<span class="w"> </span>work/discourse.md
 </code></pre></div>
 <h2 id="2-get-the-discourse-graph">2. Get the discourse graph<a class="headerlink" href="#2-get-the-discourse-graph" title="Permanent link">&para;</a></h2>
-<p><strong>dens assembles a prompt.</strong> Open <code>work/discourse.md</code>. It contains the <a href="https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/runbook/discourse.md">eRST instructions</a>, relation inventory, output format and numbered passage. No model has been called.</p>
+<p><strong>dens assembles a prompt.</strong> Open <code>work/discourse.md</code>. It contains the <a href="https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/runbook/discourse.md">eRST instructions</a>, relation inventory, output format and numbered passage. No model has been called.</p>
 <div class="language-text highlight"><pre><span></span><code>[1] e1: The counter reached 8,
 [2] e2: so the lamp lit.
 </code></pre></div>
@@ -1122,9 +1122,9 @@ dens<span class="w"> </span>packet<span class="w"> </span>discourse<span class="
 <div class="language-bash highlight"><pre><span></span><code>dens<span class="w"> </span>check-d<span class="w"> </span>work/lamp<span class="w"> </span>work/D.a.json<span class="w"> </span><span class="o">&amp;&amp;</span>
 <span class="w">  </span>cp<span class="w"> </span>work/D.a.json<span class="w"> </span>work/lamp/D.json
 </code></pre></div>
-<p>That copy adopts one reading for this tutorial. In a study, obtain a second independent response, check it too, then run <code>dens agree work/D.a.json work/D.b.json --list</code>. Keep both first submissions. Resolve differences using the <a href="https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/runbook/README.md#adjudication">adjudication rules</a> and write the final <code>D.json</code> with reasons.</p>
+<p>That copy adopts one reading for this tutorial. In a study, obtain a second independent response, check it too, then run <code>dens agree work/D.a.json work/D.b.json --list</code>. Keep both first submissions. Resolve differences using the <a href="https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/runbook/README.md#adjudication">adjudication rules</a> and write the final <code>D.json</code> with reasons.</p>
 <h2 id="3-ground-the-account">3. Ground the account<a class="headerlink" href="#3-ground-the-account" title="Permanent link">&para;</a></h2>
-<p><strong>You check independent sources.</strong> Work without D. Read <a href="https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/examples/lamp/circuit.py">circuit.py</a> and run it.</p>
+<p><strong>You check independent sources.</strong> Work without D. Read <a href="https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/examples/lamp/circuit.py">circuit.py</a> and run it.</p>
 <div class="language-bash highlight"><pre><span></span><code>python<span class="w"> </span>examples/lamp/circuit.py
 </code></pre></div>
 <div class="language-python highlight"><pre><span></span><code><span class="sd">"""A toy indicator, completely specified here. No hardware is involved."""</span>
@@ -1133,7 +1133,7 @@ dens<span class="w"> </span>packet<span class="w"> </span>discourse<span class="
 <span class="nb">print</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">lit</span><span class="p">)</span>
 </code></pre></div>
 <p>The output <code>8 True</code> establishes the two observations. To check the connection, look at the assignment <code>lit = count &gt;= 8</code>. That rule explains why the lamp is on in this simulation. The output alone could equally come from a lamp that is always on.</p>
-<p>Write three files following the <a href="https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/runbook/ground.md">grounding guide</a>. These copies supply the worked decisions.</p>
+<p>Write three files following the <a href="https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/runbook/ground.md">grounding guide</a>. These copies supply the worked decisions.</p>
 <table>
 <thead>
 <tr>
@@ -1143,15 +1143,15 @@ dens<span class="w"> </span>packet<span class="w"> </span>discourse<span class="
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/examples/lamp/audience.json">audience.json</a></td>
+<td><a href="https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/examples/lamp/audience.json">audience.json</a></td>
 <td>The observer has no prior claims or rules about this circuit.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/examples/lamp/U.json">U.json</a></td>
+<td><a href="https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/examples/lamp/U.json">U.json</a></td>
 <td>Claims <code>count</code> and <code>lamp</code> are joined by a verified mechanism <code>switch</code>. Cite the code, location and scope.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/examples/lamp/Q.json">Q.json</a></td>
+<td><a href="https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/examples/lamp/Q.json">Q.json</a></td>
 <td>Freeze “Why did the lamp light?” before mapping. The goal is the relation <code>switch</code>, so naming the outcome alone won’t answer it.</td>
 </tr>
 </tbody>
@@ -1199,7 +1199,7 @@ dens<span class="w"> </span>packet<span class="w"> </span>map<span class="w"> </
 </code></pre></div>
 <p>Validation checks the layers present. An <code>ok</code> here still leaves the map to do. For a study include rival explanations, wrong answers and transfer questions. Keep the same audience, U and Q across comparable drafts.</p>
 <h2 id="4-map-wording-to-evidence">4. Map wording to evidence<a class="headerlink" href="#4-map-wording-to-evidence" title="Permanent link">&para;</a></h2>
-<p><strong>An annotator reads the map packet.</strong> Save their JSON as <code>M.a.json</code> in the case. In the <a href="https://github.com/qu-reeds/dens/blob/345c746a9a28c7b275df925f02b98b7844ac47a2/examples/lamp/M.json">worked map</a>, <code>e1</code> states <code>count</code>, <code>e2</code> states <code>lamp</code>, and the edge <code>r1</code> states <code>switch</code>. This treats “so” as explicitly crediting the count. The sentence never tells us exactly where the threshold is.</p>
+<p><strong>An annotator reads the map packet.</strong> Save their JSON as <code>M.a.json</code> in the case. In the <a href="https://github.com/qu-reeds/dens/blob/8a660c54a641e2cd0b37d1b51a95ee7e481f4aeb/examples/lamp/M.json">worked map</a>, <code>e1</code> states <code>count</code>, <code>e2</code> states <code>lamp</code>, and the edge <code>r1</code> states <code>switch</code>. This treats “so” as explicitly crediting the count. The sentence never tells us exactly where the threshold is.</p>
 <div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"annotator"</span><span class="p">:</span><span class="w"> </span><span class="s2">"worked example"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"map"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -1359,11 +1359,11 @@ dens<span class="w"> </span>stress<span class="w"> </span>work/lamp
     
       <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
       
-        <script src="../assets/javascripts/accessibility.js?v=58cf9aaf9e19"></script>
+        <script src="../assets/javascripts/accessibility.js?v=a3893a7c354c"></script>
       
-        <script src="../assets/javascripts/annotations.js?v=58cf9aaf9e19"></script>
+        <script src="../assets/javascripts/annotations.js?v=a3893a7c354c"></script>
       
-        <script src="../assets/javascripts/blog.js?v=58cf9aaf9e19"></script>
+        <script src="../assets/javascripts/blog.js?v=a3893a7c354c"></script>
       
     
   </body>

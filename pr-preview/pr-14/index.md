@@ -2,10 +2,19 @@
 
 Trace what a passage lets readers infer and check it against the evidence.
 
-[Get started](<https://qu-reeds.github.io/dens/pr-preview/pr-14/getting-started/index.md>)
+[Get started](<https://qu-reeds.github.io/dens/pr-preview/pr-14/getting-started/index.md>) [Skate case](<https://qu-reeds.github.io/dens/pr-preview/pr-14/cases/blue-planet-iii/#skate-episode-5>)
 
-> The counter reached 8,  
-> so the lamp lit.
+## Test the connection
+
+> The counter reached 8, so the lamp lit.
+
+ Lamp rule
+
+On at 8 or above  Always on
+
+**Warranted.** Reaching 8 turns the lamp on.
+
+**Contradicted.** The lamp is on at any count.
 
 ## How it works
 
