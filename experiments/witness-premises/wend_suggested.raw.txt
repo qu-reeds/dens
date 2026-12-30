@@ -1,0 +1,7 @@
+With trips/year={year}/month={month}/part-0.csv, January has 3 pickups in 2024-01 and 1 in 2024-02 on the 9-trip fixture, so writing 2024-01 then 2024-02 leaves only 1 January trip instead of 4.
+Overwriting is not caused by running files in the wrong order, since two files collide if and only if they share a pickup month, regardless of run order.
+Wend catches this statically when relate_runs compares two runs under Same("lake"), Differ("file_year", "file_month") with pickup year and month unconstrained, returning 'sometimes' because different files can target one partition.
+Pickup year, month, or both still collide when 2024-01 and 2024-02 share pickup 2024-01, file_year alone collides on 2024-01 and 2024-02 sharing 2024, and file_month alone collides on 2024-01 and 2025-01 sharing month 1.
+Writing to trips/year={year}/month={month}/from-{file_year}-{file_month}.csv embeds the minimal separating key of file_year and file_month, so distinct runs always write distinct paths and relate_runs returns 'never'.
+In general, an output path template prevents cross-run overwrites whenever it embeds an injective key that uniquely identifies each run.
+Even then, Wend only sees the paths declared by each step, not arbitrary undeclared writes in user code.

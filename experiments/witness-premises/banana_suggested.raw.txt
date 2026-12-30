@@ -1,0 +1,5 @@
+A first-return word, from symbolic dynamics, is the bytes the ordinary walk writes from a kept row until first hitting any kept row, not necessarily itself.
+Each kept row stores the next kept row index and a dictionary code, since rows share words.
+Words do not determine destinations: rows 13 and 14 both emit "a banana," yet jump to 1 and 2, so destinations stay per row, not in the dictionary.
+Whole-word hops come from each entry covering that full walk, not packing; two separate u32 arrays yield identical words, destinations, and steps per row.
+Packing into one 32-bit integer only cuts entries from 8 to 4 bytes, keeping more in cache and fetching both halves in one memory read.
