@@ -123,6 +123,7 @@ See [site maintenance and Pages setup](docs/SITE.md).
 | [projects/](projects/README.md) | reproducible `dens.project.v1` example projects (mibz2 drafting sequence and complete Blue Planet III episode) |
 | [series/](series/README.md) | all six episodes of Blue Planet III, sequence by sequence |
 | [experiments/](experiments) | parser, connectives, series, robustness, readers, construction |
+| [skills/dens/](skills/dens/SKILL.md) | the writing skill for coding agents: copy the folder to an agent's skills directory to use it elsewhere |
 | [src/dens/](src/dens) | the package |
 
 The research programme this belongs to is set out in

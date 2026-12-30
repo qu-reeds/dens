@@ -46,7 +46,7 @@ The builder reads only `cases/`, even when `DENS_CORPUS` is set. A case is prote
 
 The [blog](site/blog/index.md) holds finished essays for a general reader. The [journal](../journal/README.md) holds dated research records, including conjectures, negative results and competing interpretations. A journal entry never becomes a post by being copied. An essay makes its own argument and links to the records it rests on. Later evidence goes in a new journal entry, and the essay is corrected to match.
 
-The writing itself has skills in [.claude/skills](../.claude/skills). [compose-with-dens](../.claude/skills/compose-with-dens/SKILL.md) builds an essay's argument from its sources. [write-blog-post](../.claude/skills/write-blog-post/SKILL.md) covers the text and figures, [register](../.claude/skills/register/SKILL.md) the voice, [link-and-gloss](../.claude/skills/link-and-gloss/SKILL.md) the links and asides, and [publish-page](../.claude/skills/publish-page/SKILL.md) the last checks.
+The writing itself has skills in [.claude/skills](../.claude/skills). [dens](../skills/dens/SKILL.md) is the general one for writing with the instrument, and works in any project. [compose-with-dens](../.claude/skills/compose-with-dens/SKILL.md) builds an essay's argument from its sources. [write-blog-post](../.claude/skills/write-blog-post/SKILL.md) covers the text and figures, [register](../.claude/skills/register/SKILL.md) the voice, [link-and-gloss](../.claude/skills/link-and-gloss/SKILL.md) the links and asides, and [publish-page](../.claude/skills/publish-page/SKILL.md) the last checks.
 
 To add a post:
 

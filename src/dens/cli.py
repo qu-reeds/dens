@@ -450,6 +450,8 @@ def cmd_project_compare(a):
     od = dq.get("objective_diff") or {}
     if od.get("preserved_capability_regressed"):
         print("  CAPABILITY LOST :", ", ".join(od["preserved_capability_regressed"]))
+    if lost := [x for x in od.get("regressed", []) if x not in set(od.get("preserved_capability_regressed", []))]:
+        print("  objectives lost :", ", ".join(lost))
     pre_unmet = [x for x in od.get("preserved_capability_unsatisfied", []) if x not in set(od.get("preserved_capability_regressed", []))]
     if pre_unmet:
         print("  capability unmet:", ", ".join(pre_unmet))
