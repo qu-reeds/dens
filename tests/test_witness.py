@@ -289,3 +289,13 @@ def test_suggest_cli(capsys):
     out = capsys.readouterr().out
     assert "question-blind" in out
     assert "q_pickup" not in out
+
+
+def test_witness_comparison_receipt(wbinary):
+    data = subprocess.check_output(
+        [os.sys.executable, "experiments/witness-premises/compare.py"],
+        cwd=ROOT,
+        env={**os.environ, "PYTHONPATH": "src", "DENS_WREPLAY": str(wbinary)},
+        text=True,
+    )
+    assert data == (ROOT / "experiments/witness-premises/RESULTS.md").read_text()
