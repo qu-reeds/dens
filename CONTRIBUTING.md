@@ -1,0 +1,124 @@
+# Contributing to dens
+
+How work gets from a question to `master`. The short rules are in [AGENTS.md](AGENTS.md).
+
+## Set up
+
+```bash
+git config user.name "Louis Maddox"
+git config user.email louismmx@gmail.com
+python -m pip install -e '.[test]'
+python -m pytest
+```
+
+Set the identity in this clone only. A contribution from someone else's fork keeps its own human author.
+
+## Branches
+
+| Work | Branch | How it lands |
+|---|---|---|
+| A line of research | `research/<question>` | a merge commit, which keeps its checkpoints |
+| A fix, a page or tooling | `docs/<topic>`, `fix/<topic>` or similar | a squash, with a title and message written for it |
+| A journal entry alone | none needed | an ordinary commit to `master`, after the local check |
+
+Give each investigation its own branch. If two disagree, keep both and let a journal entry compare them. A branch that ends in a
+negative result still lands its record. Never force-push or delete a branch that holds the only copy of something.
+
+## Journal
+
+The [journal](journal/README.md) is the dated research record. Finished essays are not journal entries.
+
+- **One file per entry:** `journal/YYYY-MM-DD-topic.md`, or a folder of that name when it has attachments. Add it to the index.
+- **Open with** the date, the status (conjecture, exploratory, confirmed, refuted, superseded) and the entry it follows.
+- **Say what was believed, what the evidence was and what changed.** Mark each claim as from a source (cited exactly), measured
+  here (with the command and commit) or conjectured.
+- **Keep negative results,** and say what would reopen the question.
+- **Don't rewrite an old entry's conclusions.** Add a new entry and link the two. Fixing a typo or a dead link is fine.
+
+### Provenance
+
+Research provenance says where an idea, annotation or reading came from. Git authorship says who is responsible for the
+repository. Keep them apart.
+
+- Name the model, and what it had seen, wherever that bears on the result. Annotators and experimental readers always count.
+- File a chatbot's analysis only when Louis asks. Use a dated folder with `NN-response-verbatim.md`, the words unchanged, an
+  *Origin* line giving the source and time, and a `README.md` saying what was asked, what is omitted and what not to rely on.
+  [The explanatory-effects reviews](journal/2026-12-30-explanatory-effects-review/README.md) are the model to follow.
+- Don't name a model in a commit message or pull request unless the change is about that provenance.
+
+## Experiments
+
+Exploratory work needs no contract. Label it exploratory, and don't report it as a test. A confirmatory claim needs one.
+
+1. Copy [experiments/CONTRACT-TEMPLATE.md](experiments/CONTRACT-TEMPLATE.md) to `experiments/<name>/CONTRACT.md` and fill it in.
+2. **Commit that file alone and push it, before any data it judges exists.** Its commit is the evidence that it came first.
+3. Run the experiment. Cite the contract's commit beside the results, and report every outcome it named.
+4. **Never edit the contract.** Record a departure in `AMENDMENTS.md` beside it, dated, with what had been seen by then. Results
+   that depend on an amendment are exploratory.
+
+Land a contract with a merge commit, since a squash erases the order. [The pilot's predictions](docs/PREREGISTRATION.md) were
+committed together with later work, so Git can't show they came first. This procedure fixes that.
+
+## Protected text
+
+Documentary narration, subtitles, transcripts, packets that contain them and private annotations live only in the private corpus.
+Annotate there and publish the text-free half with `dens publish` ([how](docs/EXTENDING.md#subtitles-and-protected-text)). With the
+corpus checked out, run this before pushing anything that touches those cases or the site:
+
+```bash
+DENS_CORPUS=../dens-corpus dens leakcheck . --allow corpus/leak-allow.json
+```
+
+It prints the words it finds, so never paste its output in public. If protected text reaches a public branch, tell Louis at once.
+Deleting it in a later commit doesn't remove it.
+
+## Review
+
+A pull request that changes the instrument, a formal claim, a finding, a contract or a check gets an independent review.
+Corrections to prose don't need one.
+
+- **Independent** means someone, or a fresh session, that didn't write the change and isn't told what the author expects.
+- **Exact head.** The review names the full commit it read. A later push makes it stale for whatever that push changed.
+- **Reproduce, don't just read.** Run the commands the pull request gives, and list what was not run.
+- **Findings first,** each with a location and a consequence. Separate errors from disagreements of interpretation. The second
+  kind is recorded, not forced to consensus.
+- One round, then corrections, then a decision. The author answers each finding in the pull request.
+
+## Integration
+
+1. Rebase or merge `master`, then run the tests and the local attribution check:
+
+   ```bash
+   python3 .github/attribution/check.py range origin/master..HEAD
+   ```
+
+2. Open the pull request. Say what can now be inferred or edited that couldn't before, how to reproduce it and what it doesn't
+   establish. Leave out any footer your tool wants to add.
+3. Wait for the checks and the review **at the head you will merge**. A red or missing check holds the merge.
+4. Merge that exact commit, with a message you wrote. Never let GitHub compose a squash message from the commits.
+
+   ```bash
+   gh api -X PUT repos/qu-reeds/dens/pulls/N/merge -f sha=FULL_HEAD_SHA -f merge_method=squash \
+     -f commit_title='…' -f commit_message='…'
+   ```
+
+5. Look at the checks on `master` afterwards.
+
+Push when there is something to check, since every push runs CI. Re-run a failed job rather than pushing an empty commit.
+
+## The attribution check
+
+[check.py](.github/attribution/check.py) runs on every pull request, including edits to its title or body, and on every push to
+`master`. It reads:
+
+- **commits:** author, committer and message, for everything the branch adds. The repository's own branches need the identity
+  above, or GitHub's version of it on a merge. On a fork, and on `master` afterwards, only an AI tool's identity is refused;
+- **the pull request's live title and body.** A footer that a tool appended to the body is removed first. A title is never edited;
+- **tracked files,** for whole-line footers. Prose that names a model passes. Files under `journal/` with `verbatim` in their name
+  are not scanned.
+
+Anything it can't read is a failure. `[skip ci]` is refused, because it would skip the check.
+
+**Its limits.** It reports a violation pushed straight to `master` but can't prevent it, so run the local check first. It doesn't
+judge history from before it was added: five commits there carry an AI identity, and they stay, because published history
+isn't rewritten. A pull request runs its own copy of the check, so review any change to it closely.
