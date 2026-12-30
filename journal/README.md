@@ -5,3 +5,4 @@ Chronological research notes, preserving conjectures, their origins and subseque
 - [2026-12-29 — Manifest density: originating research brief and plan](2026-12-29-manifest-density.md)
 - [2026-12-30 — How true: towards a type-and-effect calculus for discourse](2026-12-30-inferential-effects.md)
 - [2026-12-30 — Is the explanatory-effects work doing anything? Two reviews, verbatim](2026-12-30-explanatory-effects-review/README.md)
+- [2026-12-30 — What can the reader work out now? ChatGPT reviews of the pilot and the calculus](2026-12-30-chatgpt-explanatory-effects-review/README.md)
