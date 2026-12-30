@@ -109,8 +109,11 @@ See [site maintenance and Pages setup](docs/SITE.md).
 | [docs/METHODOLOGY.md](docs/METHODOLOGY.md) | the layers, the correspondence rules, every measure |
 | [docs/PARSERS.md](docs/PARSERS.md) | which parts of eRST can be parsed automatically, and how well |
 | [docs/PREREGISTRATION.md](docs/PREREGISTRATION.md) | predictions written before annotation |
+| [docs/ARTIFACT-SPEC.md](docs/ARTIFACT-SPEC.md) | versioned `dens.project.v1` explanation project artifact and `dens.analysis.v1` receipts |
+| [docs/PIPELINE.md](docs/PIPELINE.md) | executable annotation pipeline from prose or timed subtitles into validated artifacts |
 | [runbook/](runbook/README.md) | the annotation guidelines, one self-contained prompt for each stage |
 | [cases/](cases) | the annotated texts, with their evidence and runnable checks |
+| [projects/](projects/README.md) | reproducible `dens.project.v1` example projects (mibz2 drafting sequence and complete Blue Planet III episode) |
 | [series/](series/README.md) | all six episodes of Blue Planet III, sequence by sequence |
 | [experiments/](experiments) | parser, connectives, series, robustness, readers, construction |
 | [src/dens/](src/dens) | the package |

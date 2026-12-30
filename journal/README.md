@@ -7,3 +7,4 @@ Chronological research notes, preserving conjectures, their origins and subseque
 - [2026-12-30 — Is the explanatory-effects work doing anything? Two reviews, verbatim](2026-12-30-explanatory-effects-review/README.md)
 - [2026-12-30 — What can the reader work out now? ChatGPT reviews of the pilot and the calculus](2026-12-30-chatgpt-explanatory-effects-review/README.md)
 - [2026-12-30 — Which example should I show? An explanation workbench and interactive Wend demonstration](2026-12-30-chatgpt-explanation-workbench/README.md)
+- [2026-12-30 — A versioned, portable artifact for explanation projects](2026-12-30-explanation-artifact.md)
