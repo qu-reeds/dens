@@ -103,23 +103,31 @@ def decode(name, data):
         raise Unreadable(f"{name} is not UTF-8 text, so it can't be checked") from e
 
 
-def blobs(names):
-    """[(name, bytes)] for {object: name}"""
-    if not names:
-        return
-    out, at = git("cat-file", "--batch", stdin="\n".join(names).encode()), 0
-    for sha, name in names.items():
+def blobs(files):
+    """[(path, bytes)] for [(path, object)]. One object can have many paths, and each is checked."""
+    objects = list(dict.fromkeys(sha for _, sha in files))
+    out, at, data = git("cat-file", "--batch", stdin="".join(f"{o}\n" for o in objects).encode()), 0, {}
+    for sha in objects:
         end = out.index(b"\n", at)
-        kind, size = out[at:end].split()[1:]
-        at = end + 1 + int(size) + 1
-        if kind == b"blob":
-            yield name, out[end + 1:at - 1]
+        size = int(out[at:end].split()[2])
+        data[sha], at = out[end + 1:end + 1 + size], end + size + 2
+    return [(path, data[sha]) for path, sha in files]
 
 
 def tree(revision, *paths):
-    """{object: path} for the files of a commit"""
+    """[(path, object)] for the files of a commit"""
     entries = [e.split("\t", 1) for e in git("ls-tree", "-r", "-z", "--full-tree", revision, "--", *paths).decode().split("\0") if e]
-    return {meta.split()[2]: path for meta, path in entries if meta.split()[1] == "blob"}
+    return [(path, meta.split()[2]) for meta, path in entries if meta.split()[1] == "blob"]
+
+
+def changed(revisions):
+    """[(path, object)] for every version of a file that a commit or merge in the range wrote"""
+    log = git("log", "-m", "--raw", "--no-renames", "--no-abbrev", "-z", "--format=", revisions, "--").decode()
+    fields = [f.strip("\n") for f in log.split("\0") if f.strip("\n")]
+    if len(fields) % 2:
+        raise Unreadable("the changes in the range could not be parsed")
+    pairs = ((meta.split(), path) for meta, path in zip(fields[::2], fields[1::2]))
+    return list(dict.fromkeys((path, m[3]) for m, path in pairs if m[4] != "D" and m[1] != "160000"))
 
 
 def committed(revisions):
@@ -130,8 +138,8 @@ def committed(revisions):
     if revisions:
         for commit in git("rev-list", revisions, "--").decode().split():
             yield f"the message of commit {commit[:12]}", git("show", "-s", "--format=%B", commit), ""
-        objects = (line.split(" ", 1) for line in git("rev-list", "--objects", revisions, "--").decode().splitlines())
-        for path, data in blobs({o[0]: o[1] for o in objects if len(o) == 2 and o[1] and o[0] not in now}):
+        seen = set(now)
+        for path, data in blobs([f for f in changed(revisions) if f not in seen]):
             yield path, data, " (an earlier version)"
 
 
@@ -143,8 +151,15 @@ def built(folder):
     return ((f"{root.name}/{p.relative_to(root)}", p.read_bytes(), "") for p in files)
 
 
-def is_protected(data):
-    case = json.loads(data)
+def parse(path, data):
+    try:
+        return json.loads(data)
+    except ValueError as e:
+        raise Unreadable(f"{path} is not JSON: {e}") from e
+
+
+def is_protected(path, data):
+    case = parse(path, data)
     return (case.get("source") or {}).get("repo") == "qu-reeds/dens-corpus" or str(case.get("rights", "")).startswith("protected")
 
 
@@ -158,7 +173,7 @@ def bare(path, data):
             return any(k == "text" and isinstance(v, str) or text(v) for k, v in o.items())
         return isinstance(o, list) and any(map(text, o))
 
-    obj = json.loads(data)
+    obj = parse(path, data)
     if isinstance(obj, dict):
         if any(not isinstance(item, dict) for key in ("units", "signals") for item in obj.get(key, [])):
             return True
@@ -176,7 +191,7 @@ def problems(corpus, revisions=None, folders=(), show=False):
     cases = [(p, d) for p, d, _ in sources if p.startswith("cases/") and p.endswith("/case.json")]
     if revisions:
         cases += [(p, d) for p, d in blobs(tree(revisions.partition("..")[0], "cases")) if p.endswith("/case.json")]
-    private = tuple({p.rpartition("/")[0] + "/" for p, d in cases if is_protected(d)})
+    private = tuple({p.rpartition("/")[0] + "/" for p, d in cases if is_protected(p, d)})
     found = []
     for path, data, note in sources:
         hits = {h for h in runs(decode(path, data), protected) if (path, h) not in allow}

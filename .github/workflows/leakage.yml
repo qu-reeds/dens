@@ -12,8 +12,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: leakage-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+  # On master every push has its own range, so none may replace another
+  group: leakage-${{ github.ref == 'refs/heads/master' && github.sha || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   leakage:

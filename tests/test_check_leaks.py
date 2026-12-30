@@ -126,6 +126,15 @@ def test_short_text_stays_found_once_removed(world):
     assert world.check("--range", "base..HEAD") == 1 and "earlier version" in world.out
 
 
+def test_a_copy_elsewhere_does_not_hide_it(world):
+    text = json.dumps({"nodes": [{"text": "It sinks."}]})
+    world.commit(**{"cases/x/T.json": text, "runbook/z.json": text})
+    assert world.check() == 1
+    world.commit(**{"cases/x/T.json": "{}"})
+    assert world.check() == 0
+    assert world.check("--range", "base..HEAD") == 1
+
+
 def test_a_case_cannot_stop_being_protected(world):
     world.commit(**{"cases/x/case.json": json.dumps({"units": [{"id": "e1", "text": "It sinks."}]})})
     assert world.check("--range", "base..HEAD") == 1
