@@ -39,12 +39,17 @@ def validate(case):
         raise CaseError("; ".join(bad))
 
 
+def _scoped(c):
+    # Even supported records can carry conditions (e.g. Wend c_all).
+    return c["status"] in {"conditional", "modelled"} or bool(c.get("conditions"))
+
+
 def theory(case, *, assume=(), withhold=()):
     """Assumptions name qualified U records. No conditional scope is implicit."""
     validate(case)
     claims, rules = ground.index(case.U)
     sources = {e["id"] for e in case.U.get("evidence", [])}
-    scoped = {x for x, c in (claims | rules).items() if c["status"] in {"conditional", "modelled"}}
+    scoped = {x for x, c in (claims | rules).items() if _scoped(c)}
     keys = scoped if assume == "all" else set(assume)
     if keys - scoped or set(withhold) - sources:
         raise CaseError("unknown scope or evidence key")
@@ -185,7 +190,7 @@ def project(case, frames, *, budget=3, assume=(), withhold=()):
     scope = {
         c["id"]: c.get("conditions") or c.get("note") or c["gloss"]
         for c in case.U["claims"] + case.U["relations"]
-        if c["status"] in {"conditional", "modelled"}
+        if _scoped(c)
     }
     return {
         "case": case.id,

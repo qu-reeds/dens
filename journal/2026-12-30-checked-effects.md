@@ -152,3 +152,61 @@ a conditional history cannot introduce s_used. Its earlier disclosure was
 only implied. This is a real difference in assumptions about reasoning.
 With no scope assumptions even the charitable posted film draft loses q_pack
 and q_wait. The footprint link R_fit remains. See the reproducible examples below.
+
+## 5. From an ID to a witness
+
+[Generated slices](../formal/Dens/Slices.lean) are projections of the actual
+case certificates (including undisclosed alternatives). A test regenerates
+them byte for byte. [Examples](../formal/Dens/Examples.lean) checks focused
+traces by kernel reduction. These are small projections or interventions.
+The previous section checks the complete observed maps.
+
+**Film.** Checked the [drafting record](https://github.com/lmmx/mibz2/blob/cd9d5c51fcde14a1a34f096ae3f1b96729369d67/research/explainer-film/SOCIAL-DRAFTING.md#L1496-L1597).
+053 is Louis's turn (possibly pasted), 054 ChatGPT's objection about enabling,
+059 Louis's request for the packing rationale, 060 and 062 ChatGPT's revisions.
+062 is the published wording in the case. At
+[open.rs](https://github.com/lmmx/mibz2/blob/29ce1ebc82/src/open.rs#L3273-L3308)
+the extra array changes the code lookup before spelling the word.
+[Domain](../formal/Dens/Domain.lean) uses the six entries in
+[witness.json](../cases/mibz2-post9/witness.json), destinations as ranks
+in [0,1,2,12,13,14]. Unpacking works for any natural code and destination below
+8, using unbounded arithmetic. Both walks emit the same six complete words and
+visit the same ranks. Rows 13 and 14 emit equal bytes and land at 1 and 2.
+The split walk refutes necessity. It does not refute a reading as juxtaposition,
+or every performance hypothesis. The stronger necessity reading X_need is
+*implied* in M. Rejecting X_enable itself relies on U's adjudication.
+For the 4 versus 8 byte payload model only packed fits precisely for
+4n ≤ b < 8n. This proves nothing about actual residency, misses or time.
+R_why and R_why2 explain the same packing choice by capacity and combined load.
+They are later rationales, not evidence of initial intent. The latter is a
+controlled addition, absent from 062. Both answer the same disjunctive q_pack.
+
+**Wend.** Checked [9fbaece, lines 211–242](https://github.com/lmmx/wend/blob/9fbaece/docs/site/tutorial/taxi-dataset.md#L211-L242)
+and [0.6.1 receipt](../cases/wend-catch/witness.json). At one root, with faithful
+formatting, the fixed path agrees iff pickup months agree. Including the
+publication year-month separates distinct sources. January counts in the small
+list model are 4 gathered, 3 early and 1 overwritten. [TaxiModel](../formal/Dens/TaxiModel.lean)
+discharges Model.sound for both actual entailments in the slice for arbitrary
+paired file situations, then instantiates it for January/February. The proof
+uses the path comparison allowing matching pickups separately from the data
+having a shared pickup. No universal claim about user code. Inspection also
+found c_all carries a condition despite status supported. The bridge now
+requires scope keys for **any** explicit conditions, even on individual claims.
+
+**Skate.** The [preprint](https://doi.org/10.21203/rs.3.rs-11247248/v1)
+(Hoff equation and nursery specificity passages) uses a 2.24 °C ambient
+*nursery* baseline, not the deeper seafloor. Roughly 1 °C local warming
+could take modelled time from about 10 to 5.5 years. The source shares
+personnel with the programme. The independent [Galápagos study](https://doi.org/10.1038/s41598-018-20046-4)
+reports proximity (58% within 20 m) and proposes incubation as a hypothesis
+in another species. Neither establishes site selection by heat alone.
+At e29 (2131.16 s) abundance bears on prior use, an evidential direction.
+At e36 (2195.4 s) modelled faster development provides a shared **conditional**
+reason for abundance and use, a historical direction. Lean's `reveal` splits
+that unit into observations then links, keeping all facts fixed for the second
+part. It proves the shared premise property becomes true. The actual e36
+also supplies facts. The volcanic link T_warm arrives at e41 (2210.64 s).
+q_risk targets exposure duration, not the unlicensed T_risk. Currents,
+terrain and safety remain live in the pilot. Enabling all keys is a sensitivity
+run on qualified U, especially for s_ten. It cannot repair the narration's
+baseline mismatch. No claim about filmed images or phylogeny.

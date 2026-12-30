@@ -149,3 +149,18 @@ def test_bridge_rejects_bad_inputs():
         effects.evaluate(c)
     with pytest.raises(CaseError, match="unknown"):
         effects.theory(case(TAXI), assume=["typo"])
+
+
+def test_kernel_examples_use_actual_u():
+    data = subprocess.check_output(
+        [os.sys.executable, "experiments/effects/slices.py"],
+        cwd=ROOT, env={**os.environ, "PYTHONPATH": "src"}, text=True,
+    )
+    assert data == (ROOT / "formal/Dens/Slices.lean").read_text()
+
+
+def test_supported_but_scoped(binary):
+    no_scope = effects.check(effects.evaluate(case(TAXI)), binary)
+    assert "R_all" not in at(no_scope, "e15")["witnesses"]
+    enabled = effects.check(effects.evaluate(case(TAXI), assume=["c_all"]), binary)
+    assert "q_all" in at(enabled, "e15")["answers"]
