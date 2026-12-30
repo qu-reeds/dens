@@ -1,0 +1,4 @@
+A first-return word, from symbolic dynamics, is the byte sequence the ordinary walk writes after leaving a kept row until first hitting any kept row, not necessarily itself.
+The 33-byte banana example keeps six rows: 13 and 14 emit "a banana," (to 1 and 2); 1 and 2 emit a space (to 12 and 13); 12 emits "a banana!!!!" (to 0); and 0 emits "\x02" (to 14).
+To emit a whole word per hop while sharing repeated words, each table entry stores the next kept row index and a short dictionary code.
+mibz2 packs them into one 32-bit integer (4 bytes versus 8 for two u32 arrays), keeping more entries in cache and fetching both halves in one memory read.

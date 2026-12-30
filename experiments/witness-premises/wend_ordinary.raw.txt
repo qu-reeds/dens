@@ -1,0 +1,8 @@
+When each split output goes to trips/year={year}/month={month}/part-0.csv, two different monthly files can target the exact same path whenever they share a pickup month.
+On the 9-trip fixture, January has 3 pickups in 2024-01 and 1 in 2024-02 for 4 total, so writing 2024-01 then 2024-02 with part-0.csv overwrites the earlier file and leaves only 1 January trip.
+Wend catches this bug before running code when relate_runs compares two runs constrained by Same("lake"), Differ("file_year", "file_month") while leaving pickup year and month unconstrained.
+Because the two runs can still share the same year and month values, both can resolve to identical part-0.csv paths, so relate_runs returns 'sometimes'.
+The revised version fixes this by writing to trips/year={year}/month={month}/from-{file_year}-{file_month}.csv instead.
+Now the output filename embeds file_year and file_month, the exact inputs that Differ("file_year", "file_month") forces to differ across the two runs.
+Even when both runs write into the same pickup year and month directory, their filenames cannot match, so relate_runs confirms they never collide and returns 'never'.
+Remember that Wend only sees the paths declared by each step, not arbitrary undeclared writes in user code.

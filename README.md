@@ -71,6 +71,13 @@ To write from a graph, run `dens plan cases/wend-catch`, tag a draft, then run
 `dens verify cases/wend-catch experiments/construct/wend-catch.v2.dens.md --planned` on the supplied example.
 Strip tags with `dens plain` and have another annotator analyse the prose independently. Verification trusts the tags.
 
+## Checked inferential effects
+
+The [Lean extension](formal/README.md) checks when a reason for an already accepted
+claim becomes available. Try the [four passage results](experiments/effects/RESULTS.md)
+or the [research journal](journal/2026-12-30-checked-effects.md). Only the new
+`dens effects` command requires Lean.
+
 ## Two drafts from the pilot
 
 Two drafts of one social post about a decompression library, from [the pilot](docs/FINDINGS.md):

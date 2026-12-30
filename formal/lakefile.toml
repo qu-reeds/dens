@@ -1,0 +1,13 @@
+name = "dens"
+defaultTargets = ["Dens", "replay", "wreplay"]
+
+[[lean_lib]]
+name = "Dens"
+
+[[lean_exe]]
+name = "replay"
+root = "Main"
+
+[[lean_exe]]
+name = "wreplay"
+root = "WMain"
