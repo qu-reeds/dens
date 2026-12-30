@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which example should I show? · dens</title>
+<style>
+:root{--bg:#f8f6f0;--ink:#182e2a;--blue:#2c5488;--jade:#006858;--muted:#51655f;--paper:#fffefa;--rule:#d1d7cf;--rust:#93411d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1050px;padding:28px 34px 70px;margin:auto}header,.line,.choices{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{border-bottom:2px solid;padding-bottom:12px}.wordmark{font:bold italic 32px Georgia;letter-spacing:-2px}.cap,small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}h1,h2,blockquote{font:normal 1em/1.1 Georgia,serif;letter-spacing:-.035em}h1{font-size:clamp(38px,5.2vw,64px);margin:30px 0 12px}p{max-width:77ch;margin:8px 0 16px}h2{font-size:30px;margin:10px 0 12px}.intro{font-size:18px}.choices{justify-content:flex-start}button{font:600 14px/1.25 system-ui;color:var(--ink);border:1px solid #a2afa7;border-radius:6px;background:var(--paper);padding:10px 13px;cursor:pointer}button:hover{border-color:var(--jade);box-shadow:0 0 0 1px var(--jade)}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button:not(.trip)[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button.action{background:var(--jade);color:white;border-color:var(--jade)}button:disabled{opacity:.45;cursor:default}#intents{margin:20px 0}.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:15px}.card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:22px;min-width:0}.muted,.note,details{color:var(--muted);font-size:14px}.note{margin:14px 0 0}#months{margin:14px 0 20px}#months button{flex-grow:1}#rows{display:grid;gap:6px;margin:9px 0 15px}.trip{display:flex;width:100%;text-align:left;align-items:center;justify-content:space-between;gap:8px;background:#f2f6f4}.trip em{font:500 13px system-ui;color:var(--muted)}.trip.off{background:transparent;color:#717a72;border-style:dashed}.off span{text-decoration:line-through}.trip i{display:inline-block;color:var(--jade);width:20px;font-style:normal}.trip.off i{color:var(--muted)}.mode{display:flex;gap:5px;margin:14px 0 12px}.mode button{flex:1;padding:9px 2px}.out{border-bottom:1px solid var(--rule);padding:10px 0;display:flex;gap:12px;justify-content:space-between;align-items:center}.out div{min-width:0}.out b{display:block;font-size:15px}.out small{font:13px/1.3 system-ui;letter-spacing:normal;text-transform:none}.out strong{font:28px Georgia;letter-spacing:-.04em;white-space:nowrap}.out .data{font:600 14px/1.5 ui-monospace,monospace;text-align:right;color:var(--blue);white-space:normal;max-width:52%}.out.same strong{color:var(--rust)}.flag{display:inline-block;font-size:13px;line-height:1.4;color:var(--jade);font-weight:650}.warn{color:var(--rust)}.feedback{background:#e4eee8;border-left:4px solid var(--jade);padding:12px 17px;margin:16px 0 0}.feedback.issue{background:#f8eadc;border-color:var(--rust)}.feedback p{margin:4px 0;font-size:15px}.article{margin:20px 0 16px;background:#fffefa;padding:22px;border:1px solid var(--rule);border-radius:12px}blockquote{font-size:clamp(21px,3vw,28px);line-height:1.35;letter-spacing:-.012em;margin:15px 0 20px;max-width:60ch}#comparison{border-top:1px solid var(--rule);padding-top:12px;margin:10px 0 0}details{border-top:1px solid var(--rule);padding:14px 0}summary{font-weight:650;color:var(--ink);cursor:pointer}a{color:var(--jade)}table{width:100%;max-width:670px;border-collapse:collapse;text-align:right;margin:10px 0}th,td{border-bottom:1px solid var(--rule);padding:7px 3px}th:first-child,td:first-child{text-align:left}code{font-size:14px}#suggest{margin-top:16px}#why{margin:0 0 12px}textarea{width:100%;min-height:170px;font:18px/1.45 Georgia;padding:12px;color:var(--ink);background:var(--paper);border:1px solid #94aaa0}#own{margin-top:14px}
+@media(max-width:740px){main{padding:18px 14px 44px}.grid{grid-template-columns:1fr}.card,.article{padding:16px}.choices button{flex-grow:1}header .cap{font-size:10px}.trip{font-size:14px}.out b{font-size:14px}.mode button{font-size:13px}}
+</style></head><body><main>
+<header><span class="wordmark">dens</span><span class="cap">Writing experiment &nbsp; / &nbsp; Wend 0.6.1</span></header>
+<h1>Which example should I show?</h1>
+<p class="intro">Two mistakes can make trips disappear. A job might count the trips before the next file arrives. Or that file might overwrite the first. Can a reader tell which happened?</p>
+<div class="choices" id="intents"><button id="direct" aria-pressed="true">Make the difference obvious</button><button id="reveal" aria-pressed="false">Save it for a reveal</button></div>
+<p id="why"></p>
+<div class="grid">
+<section class="card"><span class="cap">01 &nbsp; Choose the material</span>
+<div id="months" class="choices"></div>
+<div class="line"><strong>Pickup date</strong><span class="muted">File of origin</span></div>
+<div id="rows"></div>
+<div class="line"><span class="flag" id="status"></span><button id="undo">Restore month</button></div>
+<p class="note">Click a trip to cut or restore it. Keep one on-time trip. Files arrive in calendar order.</p>
+</section>
+<section class="card"><span class="cap">02 &nbsp; What the reader sees</span>
+<div class="mode"><button id="count">Count</button><button id="date">Dates</button><button id="source">File labels</button></div>
+<div id="out"></div>
+<p class="note" id="observation"></p>
+</section></div>
+<div role="status" aria-live="polite" class="feedback" id="feedback"><strong id="verdict"></strong><p id="reason"></p></div>
+<div id="suggest" class="choices"><button id="best" class="action">Find the smallest example</button><button id="second">Try a shorter edit</button></div>
+<section class="article"><div class="line"><span class="cap">03 &nbsp; A possible passage</span><span class="muted" id="wordcount"></span></div>
+<blockquote id="passage"></blockquote>
+<div class="choices"><button id="rewrite">Write my version</button><button id="copy">Copy passage</button></div>
+<div hidden id="own"><textarea aria-label="My version of the passage" id="draft"></textarea><p class="note">Your words stay here while you explore. The checks above apply to the selected data. This prototype does not interpret free text.</p></div>
+</section>
+<details open><summary>How the example was chosen</summary>
+<p id="search"></p>
+<table><thead><tr><th>Uncut month</th><th>Correct</th><th>Early</th><th>Overwrite</th></tr></thead><tbody id="receipt"></tbody></table>
+<p>The table shows recorded counts. The editor above recomputes them with a small model. For two contributing files carrying a and b trips respectively, the outputs are a + b, a and b. Counts distinguish all three exactly when both contributions are positive and unequal. With one contributing file in this fixture all three runs agree. A file label is an extra observation the author can add.</p>
+<p>For the reveal, search for a pair of mistakes that give identical counts and dates but different source labels. The matching pickups both fall on 31 January. One came from the January file and one from February. Their source labels resolve a tie that a second look at the dates cannot.</p>
+</details>
+<details><summary>Scope and sources</summary><p>Inputs come from the <a href="https://github.com/qu-reeds/dens/blob/1f7e5fbd5d0e7b75d3c8226eb7e7bd85f82d9498/cases/wend-catch/witness.py">Wend fixture</a>. Uncut counts match <a href="https://github.com/qu-reeds/dens/blob/1f7e5fbd5d0e7b75d3c8226eb7e7bd85f82d9498/cases/wend-catch/witness.json">the stored results</a>. These are 2024 dates. The early join sees the files through the pickup month. Replacement retains the last nonempty contribution. For the two-file examples the earlier file must contribute. Cases with only a later file are excluded. Changes to rows are simulations, not new runs of Wend. File labels are reconstructed for display.</p>
+<p>The search compares just three specified runs. It cannot diagnose arbitrary failures, prove an interpretation of prose or predict comprehension. The passages are local templates. This independent demonstration does not invoke the Lean checker or an LLM.</p></details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const months=['January','February','March'];
+const names=['Correct','Early join','Overwrite'];
+const desc=['Wait for every file, keep both parts','Count before later files arrive','Last writer replaces the earlier part'];
+const rows=[[[5,0],[20,0],[31,0],[31,1]],[[3,1],[14,1],[29,2]],[[2,2],[9,2]]];
+function example(m,mask){
+ const input=rows[m].filter((r,i)=>mask&(1<<i));
+ const early=input.filter(r=>r[1]<=m);
+ const last=input.filter(r=>r[1]===input.at(-1)[1]);
+ return {m,mask,input,runs:[input,early,last],full:input.length===rows[m].length};
+}
+const full=m=>example(m,(1<<rows[m].length)-1);
+const pool=rows.flatMap((a,m)=>Array.from({length:(1<<a.length)-1},(_,i)=>example(m,i+1))).filter(e=>e.runs[1].length>0);
+function output(run,view){
+ if(view==='count')return String(run.length);
+ return run.map(([d,f])=>view==='date'?d:months[f].slice(0,3)).sort(view==='date'?(a,b)=>a-b:undefined).join(' · ');
+}
+const distinct=(e,v)=>new Set(e.runs.map(r=>output(r,v))).size;
+const puzzle=e=>distinct(e,'date')===2&&distinct(e,'source')===3&&output(e.runs[1],'date')===output(e.runs[2],'date');
+function select(intent,view){
+ const options=pool.filter(e=>intent==='direct'?distinct(e,view)===3:puzzle(e));
+ options.sort((a,b)=>a.input.length-b.input.length||Number(b.full)-Number(a.full)||a.m-b.m||a.mask-b.mask);
+ return options[0];
+}
+let intent='direct',view='count',e=select(intent,view);
+function passage(e,view,intent){
+ const [all,a,b]=e.runs, m=months[e.m], n=all.length, later=months[e.m+1], many=k=>k===1?'one trip':k+' trips';
+ if(b.length===n)return 'Only one file contributes to '+m+'. Every run returns '+many(n)+'. On this example both bugs pass unnoticed.';
+ const setup=m+'’s file lists '+many(a.length)+' from '+m+'. '+later+'’s file adds '+(b.length===1?'one':b.length)+' more.';
+ if(puzzle(e)&&intent==='reveal')return 'Two trips, both on 31 January. One turns up in January’s file, the other in February’s. Both broken runs leave a single trip dated 31 January. Which one survived? Check the file. An early join keeps January’s trip. An overwrite keeps February’s.';
+ if(view==='source')return setup+' Look at the surviving file labels. A correct run keeps both sources. The early join sees only '+m+'’s file. The overwrite leaves only '+later+'’s.';
+ if(view==='date')return setup+' The early join leaves '+a.map(r=>r[0]+' '+m).join(' and ')+'. The overwrite leaves '+b.map(r=>r[0]+' '+m).join(' and ')+'. '+(distinct(e,view)<3?'Even the dates agree. Which file supplied the trip?':'The dates tell you which part went missing.');
+ if(a.length===b.length)return setup+' The correct total is '+n+'. Both mistakes leave '+many(a.length)+'. The count tells you something went wrong. Which file did the surviving '+(a.length===1?'trip':'trips')+' come from?';
+ return setup+' Count too early and you get '+a.length+'. Let '+later+'’s file overwrite '+m+'’s and you get '+b.length+'. The correct total is '+n+'.';
+}
+function setPressed(id,b){$(id).setAttribute('aria-pressed',String(b))}
+function render(){
+ const m=months[e.m], n=e.input.length, target=select(intent,view), ok=distinct(e,view)===3, tie=puzzle(e), rev=intent==='reveal';
+ for(const key of ['direct','reveal'])setPressed(key,intent===key);
+ for(const key of ['count','date','source'])setPressed(key,view===key);
+ $('why').textContent=rev?'Keep the cause uncertain through the dates. Reveal the source files last.':'Try one trip per file and compare the counts. What does the shorter example lose?';
+ $('months').innerHTML=months.map((x,i)=>'<button aria-pressed="'+(i===e.m)+'" onclick="choose('+i+')">'+x+'</button>').join('');
+ $('rows').innerHTML=rows[e.m].map(([d,f],i)=>{
+ const on=!!(e.mask&(1<<i)), other=e.input.some(r=>r[1]===e.m&&r!==rows[e.m][i]);
+ return '<button aria-pressed="'+on+'" class="trip '+(on?'':'off')+'" '+(on&&f===e.m&&!other?'disabled':'')+' onclick="cut('+i+')"><span><i>'+(on?'✓':'＋')+'</i>'+d+' '+m+'</span><em>'+months[f]+' file</em></button>';
+ }).join('');
+ $('undo').disabled=e.full;
+ $('status').textContent=e.full?'Full fixture · '+n+' trips':'Simulated cut · '+n+(n===1?' trip':' trips');
+ const v=e.runs.map(r=>output(r,view));
+ $('out').innerHTML=names.map((name,i)=>'<div class="out '+(v.filter(x=>v[i]===x).length>1?'same':'')+'"><div><b>'+name+'</b><small>'+(i===0?'Wait and keep every contribution':desc[i])+'</small></div><strong class="'+(view==='count'?'':'data')+'">'+v[i]+'</strong></div>').join('');
+ $('observation').textContent={count:'Total trips in the output for '+m+'.',date:'Day of pickup in '+m+' for each surviving trip.',source:'Month of the file each surviving trip came from.'}[view];
+ let title,reason,good=rev?tie:ok;
+ if(rev&&tie){
+ title=view==='source'?'The labels settle it.':'The two mistakes are still indistinguishable.';
+ reason=view==='source'?'The early join missed the later trip. The overwrite erased the earlier one. The surviving dates alone could never show the difference.':'Both mistakes leave one trip on 31 January. Try the file labels when you want to give the reader the clue.';
+ }else if(rev){title='This version loses the reveal.';reason=distinct(e,'date')===3?'The dates already give it away. You need two trips on the same date from different files.':'Even the source labels cannot separate these runs. Try two contributions from different files.'}
+ else if(ok){title='The three outcomes are distinct.';reason=n>target.input.length?'You can do this with '+target.input.length+' trips. Try the smallest example.':view==='count'?'Three trips are enough. With two trips and one from each file, both mistakes would leave one.':'You can separate the two mistakes even when the output counts tie. The extra detail is doing work.'}
+ else if(distinct(e,view)===1){title='Both mistakes look correct.';reason='Only one file contributes. Changing the order or replacing a part has no visible effect here. Try another month.'}
+ else{title='The shorter example hides which mistake happened.';reason=distinct(e,'date')===3?'Both mistakes leave the same count. Show the dates or restore a trip.':'Even the pickup dates coincide. Show the source labels, or restore an unequal split.'}
+ $('feedback').className='feedback'+(good?'':' issue');$('verdict').textContent=title;$('reason').textContent=reason;
+ $('best').textContent=rev?'Find a reveal':'Find the smallest example';
+ $('second').textContent=rev?(view==='source'?'Hide the file labels':'Reveal the file labels'):'Try one trip per file';
+ let t=passage(e,view,intent);
+ $('passage').textContent=t;$('wordcount').textContent=t.split(/\s+/).length+' words · template';
+ $('search').textContent='The search tests '+pool.length+' subsets of the fixture with at least one on-time trip. '+(rev?'It keeps the cases in which both faults agree on dates and differ on file labels.':'It keeps the cases where all three outputs differ for the selected view.')+' It prefers the fewest trips, breaking ties in favour of uncut months, then calendar and input order.';
+ $('copy').textContent=$('own').hidden?'Copy passage':'Copy my draft';
+}
+function choose(m){e=full(m);render()}
+function cut(i){e=example(e.m,e.mask^(1<<i));render()}
+function best(){e=select(intent,view);render()}
+for(const i of ['direct','reveal'])$(i).onclick=()=>{intent=i;view='count';best()};
+for(const v of ['count','date','source'])$(v).onclick=()=>{view=v;render()};
+$('undo').onclick=()=>choose(e.m);$('best').onclick=best;
+$('second').onclick=()=>{if(intent==='reveal')view=view==='source'?'count':'source';else{e=example(e.m===0?0:1,e.m===0?9:5);view='count'}render()};
+$('receipt').innerHTML=months.map((x,m)=>'<tr><td>'+x+'</td>'+full(m).runs.map(r=>'<td>'+r.length+'</td>').join('')+'</tr>').join('');
+$('rewrite').onclick=()=>{const own=$('own');own.hidden=!own.hidden;if(!own.hidden){if(!$('draft').value)$('draft').value=$('passage').textContent;$('draft').focus()}$('rewrite').textContent=own.hidden?'Write my version':'Close my draft';$('copy').textContent=own.hidden?'Copy passage':'Copy my draft'};
+$('copy').onclick=async()=>{let v=$('own').hidden?$('passage').textContent:$('draft').value;try{await navigator.clipboard.writeText(v);$('copy').textContent='Copied'}catch{let a=document.createElement('textarea');a.value=v;document.body.append(a);a.select();let copied=document.execCommand('copy');a.remove();$('copy').textContent=copied?'Copied':'Select the text to copy'}};
+render();
+</script></body></html>
