@@ -147,7 +147,7 @@ body[data-md-color-scheme] {
 .md-typeset:has(.home-hero)::before { display: none; }
 .md-typeset:has(.home-hero) > .md-content__button {
   position: absolute;
-  bottom: 3.65rem;
+  bottom: .9rem;
   right: var(--gutter);
 }
 .md-typeset:has(.home-hero) > [rel="edit"] { margin-right: 2rem; }
@@ -335,3 +335,23 @@ body[data-md-color-scheme="slate"] {
   .plate-head label span { padding-inline: .35rem; }
   .trace span { width: 36%; font-size: .58rem; }
 }
+
+/* Leave room for copy controls when commands span the full phone width. */
+.md-typeset .highlight pre > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-right: 2.45rem;
+}
+.md-typeset .md-code__button { color: var(--md-default-fg-color--light); }
+.md-typeset .md-code__nav { background: var(--md-code-bg-color); }
+.md-typeset .try .highlight code { padding-right: 2rem; }
+@media (max-width: 32em) {
+  .md-typeset .try .highlight code { font-size: .62rem; }
+}
+.md-typeset details.example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: .78rem;
+}
+.md-typeset .example > summary::before { background-color: var(--md-primary-fg-color); }
+.md-typeset .example > summary::after { color: var(--md-primary-fg-color); }

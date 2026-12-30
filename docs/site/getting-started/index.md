@@ -49,6 +49,12 @@ dens packet discourse work/lamp > work/discourse.md
 
 **A person or LLM reads the text.** Give only this packet to a fresh session authorised to see it. Save the returned JSON object without Markdown fences as `work/D.a.json`. The annotator records a causal result even if the circuit later disproves it. In this reading, the first clause is the nucleus, the second the satellite and “so” signals their relation.
 
+??? example "See the complete D.json response"
+
+    ```json
+    --8<-- "D.json"
+    ```
+
 **Replay only** — use this line instead of obtaining a response.
 
 ```bash
@@ -72,6 +78,10 @@ That copy adopts one reading for this tutorial. In a study, obtain a second inde
 python examples/lamp/circuit.py
 ```
 
+```python
+--8<-- "circuit.py"
+```
+
 The output `8 True` establishes the two observations. To check the connection, look at the assignment `lit = count >= 8`. That rule explains why the lamp is on in this simulation. The output alone could equally come from a lamp that is always on.
 
 Write three files following the [grounding guide](https://github.com/qu-reeds/dens/blob/master/runbook/ground.md). These copies supply the worked decisions.
@@ -81,6 +91,26 @@ Write three files following the [grounding guide](https://github.com/qu-reeds/de
 | [audience.json](https://github.com/qu-reeds/dens/blob/master/examples/lamp/audience.json) | The observer has no prior claims or rules about this circuit. |
 | [U.json](https://github.com/qu-reeds/dens/blob/master/examples/lamp/U.json) | Claims `count` and `lamp` are joined by a verified mechanism `switch`. Cite the code, location and scope. |
 | [Q.json](https://github.com/qu-reeds/dens/blob/master/examples/lamp/Q.json) | Freeze “Why did the lamp light?” before mapping. The goal is the relation `switch`, so naming the outcome alone won’t answer it. |
+
+??? example "Inspect the audience, evidence and question files"
+
+    **audience.json**
+
+    ```json
+    --8<-- "audience.json"
+    ```
+
+    **U.json**
+
+    ```json
+    --8<-- "U.json"
+    ```
+
+    **Q.json**
+
+    ```json
+    --8<-- "Q.json"
+    ```
 
 ```bash
 cp examples/lamp/audience.json examples/lamp/U.json examples/lamp/Q.json work/lamp/
@@ -95,7 +125,7 @@ Validation checks the layers present. An `ok` here still leaves the map to do. F
 **An annotator reads the map packet.** Save their JSON as `M.a.json` in the case. In the [worked map](https://github.com/qu-reeds/dens/blob/master/examples/lamp/M.json), `e1` states `count`, `e2` states `lamp`, and the edge `r1` states `switch`. This treats “so” as explicitly crediting the count. The sentence never tells us exactly where the threshold is.
 
 ```json
-{"id": "m3", "edge": "r1", "act": "states", "u": ["switch"]}
+--8<-- "M.json"
 ```
 
 **For the replay**, adopt the sample map and check the complete case. Look for `2 EDUs  DUMQ text`.

@@ -12,7 +12,7 @@ just docs-build
 just docs-check
 ```
 
-The first command serves a live preview at the URL Zensical prints. The second rebuilds `site/` from scratch in strict mode. The third builds and checks navigation, links and anchors, repository references, page metadata, Markdown exports, rendering and the runnable examples. It executes the tutorial shell blocks in temporary folders. Review changes to those blocks before running them.
+The first command serves a live preview at the URL Zensical prints. The second rebuilds `site/` from scratch in strict mode. The third builds and checks navigation, links and anchors, repository references, page metadata, Markdown exports, rendering and the runnable examples. It executes the documented Bash examples (apart from installation) in temporary folders. Review changes to those blocks before running them.
 
 Without just, use the same commands as CI.
 
