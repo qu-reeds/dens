@@ -210,3 +210,26 @@ q_risk targets exposure duration, not the unlicensed T_risk. Currents,
 terrain and safety remain live in the pilot. Enabling all keys is a sensitivity
 run on qualified U, especially for s_ten. It cannot repair the narration's
 baseline mismatch. No claim about filmed images or phylogeny.
+
+## 6. Constructing a passage
+
+[Orderer](../src/dens/effect_plan.py) takes PR 1's plan for q_same, q_loss,
+q_never and q_pickup. It scans the proposed moves for the first one that
+actually succeeds at the current prefix. Within this monotone fragment an
+enabled addition cannot disable another. This is scheduling a selected finite
+pool, not optimal selection, writing or a search over all interpretations.
+The pilot proposal stalls at R_over. The endpoint c_over is missing, since
+PR 1 expected the causal rule to introduce it. Supply the independently
+observed loss instead of weakening the rule.
+
+In [the tagged experiment](../experiments/effects/wend.dens.md) first show
+the collision, then the shared pickup and the path scheme. The two filenames
+make the ambiguity inspectable. Show the count before accounting for replacement.
+Finally switch which month goes into the filename. Direct construction can
+derive c_same without stating it. Reveal construction first gives it and then
+shows why. Both meet the four goals. The tagged passage adds R_free to make
+the query explicit. Lines e7, e9, e11 and e14 meet the respective goals.
+Removing c_over from the tags passes the pilot verifier and fails the new
+check. The last answer follows at height two via R_rule and R_pickup. The
+last line gives a strong hint. This is a construction check, not a blinded
+transfer test. No independent annotation of this new prose was attempted.

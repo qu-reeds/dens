@@ -154,7 +154,9 @@ def test_bridge_rejects_bad_inputs():
 def test_kernel_examples_use_actual_u():
     data = subprocess.check_output(
         [os.sys.executable, "experiments/effects/slices.py"],
-        cwd=ROOT, env={**os.environ, "PYTHONPATH": "src"}, text=True,
+        cwd=ROOT,
+        env={**os.environ, "PYTHONPATH": "src"},
+        text=True,
     )
     assert data == (ROOT / "formal/Dens/Slices.lean").read_text()
 
@@ -164,3 +166,34 @@ def test_supported_but_scoped(binary):
     assert "R_all" not in at(no_scope, "e15")["witnesses"]
     enabled = effects.check(effects.evaluate(case(TAXI), assume=["c_all"]), binary)
     assert "q_all" in at(enabled, "e15")["answers"]
+
+
+def test_construction_and_unrepaired_plan(binary):
+    from dens.effect_plan import arrange, verify_account
+
+    c = case(TAXI)
+    qs = [q for q in c.Q["questions"] if q["id"] in {"q_same", "q_loss", "q_never", "q_pickup"}]
+    with pytest.raises(CaseError, match="R_over.*needs c_over"):
+        arrange(c, qs, explain=["c_same"], binary=binary)
+    proposal, r = arrange(c, qs, explain=["c_same"], observations=["c_over"], binary=binary)
+    order = [row["ids"][0] for row in r["trace"][1:]]
+    assert order[0] == "c_same"
+    assert order.index("c_free") < order.index("R_same")
+    assert order.index("c_over") < order.index("R_over")
+    _, direct = arrange(c, qs, policy="direct", observations=["c_over"], binary=binary)
+    assert "c_same" not in [x for row in direct["trace"] for x in row["ids"]]
+    assert direct["trace"][-1]["answers"] == r["trace"][-1]["answers"]
+    text = (ROOT / "experiments/effects/wend.dens.md").read_text()
+    audit, report = verify_account(c, text, qs, proposal, binary=binary)
+    assert not audit["warnings"]
+    assert at(report, "e7")["gains"][0]["known"]
+    assert "c_pickup" not in [x for row in report["trace"] for x in row["ids"]]
+    assert at(report, "e14")["depths"]["c_pickup"] == 2
+    # The pilot accepts this edit, but the causal use now precedes the outcome.
+    with pytest.raises(CaseError, match="R_over needs c_over"):
+        verify_account(c, text.replace("{c_over}", "{}"), qs, proposal, binary=binary)
+    # Changing untagged wording alone cannot affect the calculus.
+    _, alt = verify_account(
+        c, text.replace("Which two?", "Can you find the pair?"), qs, proposal, binary=binary
+    )
+    assert report == alt

@@ -1,4 +1,5 @@
 """Emit only the public U records used in small kernel-reduced examples."""
+
 import json
 import re
 from pathlib import Path
@@ -23,7 +24,7 @@ def literal(x):
 
 
 def cert(c):
-    return f'⟨{literal(c["id"])}, .{c["status"]}, {literal(c["evidence"])}, {literal(c["scope"])}⟩'
+    return f"⟨{literal(c['id'])}, .{c['status']}, {literal(c['evidence'])}, {literal(c['scope'])}⟩"
 
 
 def generate():
@@ -38,8 +39,8 @@ def generate():
         for x in ids:
             r = by_id[x]
             claims.update([*r["premises"], r["conclusion"]])
-            yield f'def {x} : Rule := ⟨{cert(r["cert"])}, .{r["kind"]},'
-            yield f'  {literal(r["premises"])}, {literal(r["conclusion"])}⟩'
+            yield f"def {x} : Rule := ⟨{cert(r['cert'])}, .{r['kind']},"
+            yield f"  {literal(r['premises'])}, {literal(r['conclusion'])}⟩"
         facts = [f for f in u["facts"] if f["id"] in claims]
         records = facts + [by_id[x]["cert"] for x in ids]
         yield "def u : Theory := {"
