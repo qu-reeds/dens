@@ -5,7 +5,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import agree, artifact, construct, disclose, effects, erst, focus, ground, inventory as I, measures, packets, pipeline, redact, semantics, sequences, signals, stress, suggest
+from . import agree, artifact, binding, construct, disclose, effects, erst, focus, ground, inventory as I, measures, packets, pipeline, redact, semantics, sequences, signals, stress, suggest
 from .ingest import marked, missing, srt, timed_units
 from .model import Case, CaseError, dumps, read, write
 
@@ -122,9 +122,42 @@ def cmd_timeline(a):
 
 def cmd_audit(a):
     c = Case(a.case, annotator=a.annotator)
+    if why := unbound(c):
+        sys.exit(why)
     for r in disclose.audit(c):
         tag = "overstated " if r["overstated"] else "" if r["presented"] else "implied only "
         print(f"{r['edge']:8} {r['rel']:24} {r['verdict']:14}{tag}{','.join(r['u']) or '-':24} {r['note']}")
+
+
+def unbound(c):
+    """Why this case's map can't be read with the graph it was loaded with, or None."""
+    if not c.M:
+        return None
+    if c.D_name != "D.json" and binding.references(c.M) and not c.M.get("graph"):
+        own = Case(c.path).D_sha
+        if own and own != c.D_sha:
+            return (f"graph binding mismatch: M.json is written against D.json ({own}), and {c.D_name} is {c.D_sha}. "
+                    "The same edge ids name other edges there. Compare the graphs with dens agree --list")
+    return binding.file_problem(c.M, c.D, c.D_sha, c.D_name)
+
+
+def cmd_bind(a):
+    """Record which D a case's map was written against, or move it to a changed D after checking each edge."""
+    folder = Path(a.case)
+    f = folder / (f"M.{a.annotator}.json" if a.annotator else "M.json")
+    M, D = read(f), read(folder / a.graph)
+    diff = []
+    if not (M.get("graph") or {}).get("sha256"):
+        M["graph"], did = binding.file_record(M, D, a.graph), "bound"
+    elif not (why := binding.file_problem(M, D, name=a.graph)):
+        print(f"{f}: already bound to {a.graph} {M['graph']['sha256'][:12]}")
+        return
+    elif not a.rebind:
+        sys.exit(f"{f}: {why}. If the map is to follow the change, use --rebind")
+    else:
+        (M["graph"], diff), did = binding.rebind_file(M, D, a.accept or (), a.graph), "moved"
+    write(f, M)
+    print(f"{f}: {did} to {a.graph} {M['graph']['sha256'][:12]}, {len(M['graph']['edges'])} edge(s)" + (f", accepted as changed: {', '.join(diff)}" if diff else ""))
 
 
 def cmd_profile(a):
@@ -457,7 +490,7 @@ def cmd_pipeline_machine(a):
 
 
 def cmd_pipeline_packet(a):
-    path = pipeline.build_packet(a.workspace, a.stage, scene_id=a.scene, include_machine_hints=not a.no_hints)
+    path = pipeline.build_packet(a.workspace, a.stage, scene_id=a.scene, include_machine_hints=not a.no_hints, graph=a.graph)
     print(f"wrote packet {path}")
 
 
@@ -471,6 +504,8 @@ def cmd_pipeline_ingest(a):
         actor_kind=a.actor_kind,
         actor_id=a.actor_id,
         model=a.model,
+        graph=a.graph,
+        accept_changed=a.accept_changed or (),
         notes=a.notes,
     )
     print(f"ingested & validated {a.stage} ({a.annotator}): {res.get('stage')}")
@@ -541,6 +576,10 @@ def main(argv=None):
     add("agree", cmd_agree, "agreement between two discourse files", (("a",), {}), (("b",), {}), (("--list",), {"action": "store_true"}))
     add("agree-m", cmd_agree_m, "agreement between two maps", (("a",), {}), (("b",), {}))
     add("audit", cmd_audit, "what each presented dependency corresponds to", one, ann)
+    add("bind", cmd_bind, "record which D a map was written against, or move it to a changed one", one,
+        (("--annotator",), {"help": "bind M.<name>.json"}), (("--graph",), {"default": "D.json", "help": "the graph file"}),
+        (("--rebind",), {"action": "store_true", "help": "move a bound map to this graph, checking every edge it uses"}),
+        (("--accept",), {"nargs": "*", "metavar": "EDGE", "help": "edges that changed and whose entries you have re-read"}))
     effects.arguments(sub.add_parser("effects", help="check scoped witnesses and their disclosure order in Lean"))
     suggest.arguments(sub.add_parser("suggest", help="discover question-independent explanatory opportunities"))
     focus.arguments(sub.add_parser("focus", help="check bounded focus, retrieval costs and callbacks in Lean"))
@@ -602,11 +641,14 @@ def main(argv=None):
         (("workspace",), {}), (("--parser-python",), {}), (("--threshold",), {"type": float, "default": 0.4}), parent=qsub)
     add("packet", cmd_pipeline_packet, "generate a self-contained blind annotation packet for Stage 3",
         (("workspace",), {}), (("--stage",), {"choices": ["discourse", "map", "review"], "required": True}),
-        (("--scene",), {}), (("--no-hints",), {"action": "store_true"}), parent=qsub)
+        (("--scene",), {}), (("--no-hints",), {"action": "store_true"}),
+        (("--graph",), {"help": "for map and review: the discourse annotator whose graph to map against (default: adjudicated)"}), parent=qsub)
     add("ingest", cmd_pipeline_ingest, "validate and persist an annotator submission for Stage 3",
         (("workspace",), {}), (("--stage",), {"choices": ["discourse", "domain", "map", "cross_links"], "required": True}),
         (("--input",), {"required": True}), (("--annotator",), {"default": "a"}), (("--scene",), {}),
-        (("--actor-kind",), {"default": "model"}), (("--actor-id",), {}), (("--model",), {}), (("--notes",), {}), parent=qsub)
+        (("--actor-kind",), {"default": "model"}), (("--actor-id",), {}), (("--model",), {}), (("--notes",), {}),
+        (("--graph",), {"help": "for a map: the discourse annotator whose graph it was written against (default: the one in its packet)"}),
+        (("--accept-changed",), {"nargs": "*", "metavar": "EDGE", "help": "for a map: edges that changed since this annotator's last map"}), parent=qsub)
     add("agree", cmd_pipeline_agree, "compute pre-adjudication agreement between two persisted annotator files",
         (("workspace",), {}), (("--stage",), {"choices": ["discourse", "map"], "required": True}),
         (("--a",), {"default": "a"}), (("--b",), {"default": "b"}), (("--scene",), {}), parent=qsub)

@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from . import agree, erst, ingest, inventory as I, packets, parsers, sequences, signals
+from . import agree, binding, erst, ingest, inventory as I, packets, parsers, sequences, signals
 from .artifact import (
     _legacy_discourse_to_v1,
     _legacy_map_to_v1,
@@ -639,6 +639,7 @@ def build_packet(
     *,
     scene_id: str | None = None,
     include_machine_hints: bool = True,
+    graph: str | None = None,
     timestamp: str | None = None,
 ) -> Path:
     """Build a self-contained, stage-isolated blind prompt packet from runbook + persisted stages."""
@@ -673,6 +674,7 @@ def build_packet(
     c.acts = None
     c._index()
 
+    summary: dict[str, Any] = {}
     inputs = [{"ref": "stages/01_units.json", "sha256": sha((ws / "stages/01_units.json").read_text(encoding="utf-8"))}]
     if stage == "discourse":
         body = packets.discourse(c)
@@ -696,15 +698,13 @@ def build_packet(
         c.U = dom["U"]
         c.Q = dom.get("Q")
         c.audience = dom.get("audience") or {}
-        # Look for adjudicated or first annotator discourse
-        d_candidates = (
-            [ws / f"stages/03_discourse.{scene_id}.adjudicated.json", *sorted((ws / "stages").glob(f"03_discourse.{scene_id}.*.json"))]
-            if scene_id
-            else [ws / "stages/03_discourse.adjudicated.json", *sorted((ws / "stages").glob("03_discourse.*.json"))]
-        )
-        d_file = next((p for p in d_candidates if p.exists() and not p.name.endswith(".packet.md")), None)
-        if d_file is None:
-            raise CaseError("stage 'map'/'review' requires a validated discourse file first")
+        graphs = _named_graphs(ws, manifest, u_data)
+        name = graph or _only_graph(graphs)
+        d_file = ws / (f"stages/03_discourse.{scene_id}.{name}.json" if scene_id else f"stages/03_discourse.{name}.json")
+        if name not in graphs or not d_file.exists():
+            raise CaseError(f"stage 'map'/'review' requires a validated discourse file first; no graph {name!r}")
+        # What the annotator is about to map against. Their submission is bound to this and to nothing newer.
+        summary = {"graph": name, "graph_sha256": binding.graph_digest(graphs[name])}
         c.D = read(d_file)["legacy_D"]
         inputs.append({"ref": str(dom_path.relative_to(ws)), "sha256": sha(dom_path.read_text(encoding="utf-8"))})
         inputs.append({"ref": str(d_file.relative_to(ws)), "sha256": sha(d_file.read_text(encoding="utf-8"))})
@@ -726,6 +726,7 @@ def build_packet(
         protocol={"name": f"runbook/{stage}.md", "version": "1.0", "blind_to": blind_to},
         inputs=inputs,
         target={"rendering_id": manifest["rendering_id"], "scene_id": scene_id, "layer": f"{stage}_packet"},
+        summary=summary,
         timestamp=timestamp,
     )
     return out_path
@@ -743,10 +744,16 @@ def ingest_stage(
     model: str | None = None,
     protocol_name: str | None = None,
     blind_to: list[str] | tuple[str, ...] = (),
+    graph: str | None = None,
+    accept_changed: list[str] | tuple[str, ...] = (),
     notes: str | None = None,
     timestamp: str | None = None,
 ) -> dict[str, Any]:
-    """Validate and persist a human or LLM submission for `discourse`, `domain`, `map`, or `cross_links`."""
+    """Validate and persist a human or LLM submission for `discourse`, `domain`, `map`, or `cross_links`.
+
+    A map is bound to the graph it was written against: the one named by `graph`, or the one its file records, or the one
+    in the packet. `accept_changed` names edges that mean something else than they did in this annotator's previous map.
+    """
     t0 = time.perf_counter()
     ws = Path(workspace_dir)
     manifest = _load_manifest(ws)
@@ -773,6 +780,7 @@ def ingest_stage(
         errs = erst.check(raw, len(edus))
         if errs:
             raise CaseError("discourse submission failed eRST validation: " + "; ".join(errs[:8]))
+        file_sha = binding.file_digest(raw)  # as submitted: a map's own record of its graph uses this
         # Locate signal offsets when text is available
         legacy_edus = [
             {"id": u["id"], "text": u["text"]} for u in edus if u.get("text") is not None
@@ -785,7 +793,7 @@ def ingest_stage(
         v1_graph = _legacy_discourse_to_v1(
             raw, edus, annotator=annotator, scope="per_scene" if scene_id else "rendering", scene_id=scene_id
         )
-        out_obj = {"stage": "discourse", "annotator": annotator, "scene_id": scene_id, "legacy_D": raw, "v1_graph": v1_graph}
+        out_obj = {"stage": "discourse", "annotator": annotator, "scene_id": scene_id, "legacy_D": raw, "file_sha256": file_sha, "v1_graph": v1_graph}
         rel_out = f"stages/03_discourse.{scene_id}.{annotator}.json" if scene_id else f"stages/03_discourse.{annotator}.json"
         summary = {"relations": len(raw.get("relations", [])), "secondary": len(raw.get("secondary", [])), "signals": len(raw.get("signals", []))}
     elif stage == "domain":
@@ -880,7 +888,21 @@ def ingest_stage(
         tmp_proj["domain"] = copy.deepcopy(dom["v1_domain"])
         tmp_proj["audiences"] = copy.deepcopy(dom["v1_audiences"])
         tmp_proj["objectives"] = copy.deepcopy(dom["v1_objectives"])
-        d_graphs = _collect_discourse_graphs(ws, manifest, u_data, preferred="adjudicated", fallback=annotator)
+        rel_out = f"stages/05_map.{annotator}.json"
+        name, target_graph = _graph_for_map(ws, manifest, u_data, raw, v1_map, graph)
+        changed_edges: list[str] = []
+        if target_graph:
+            v1_map["graph_binding"] = binding.bind(v1_map, target_graph, name)
+            if (ws / rel_out).exists():
+                old = read(ws / rel_out)["v1_map"].get("graph_binding") or {}
+                shared = [x for x in binding.references(v1_map) if x in old.get("edges", {})]
+                changed_edges = binding.check_changes(old.get("edges", {}), target_graph, shared, accept_changed, f"map {annotator}")
+                if old.get("sha256") and old["sha256"] != v1_map["graph_binding"]["sha256"]:
+                    v1_map["graph_binding"]["rebound"] = [*old.get("rebound", []), {
+                        "digest": binding.DIGEST, "from": old["sha256"], "to": v1_map["graph_binding"]["sha256"], "changed": changed_edges}]
+        checked = copy.deepcopy(v1_map)
+        if checked["graph_binding"] and target_graph:
+            checked["graph_binding"]["graph"] = "primary"
         tmp_proj["renderings"] = [{
             "id": manifest["rendering_id"],
             "title": manifest["title"],
@@ -893,8 +915,8 @@ def ingest_stage(
             "rights": {"status": "protected" if manifest["protected"] else "public", "text_policy": "inline"},
             "scenes": u_data.get("scenes", []),
             "units": u_data["units"],
-            "discourse": {"status": "adjudicated" if d_graphs["primary"] else "unannotated", "primary": d_graphs["primary"], "drafts": {}, "extensions": {}},
-            "correspondence": {"status": "draft", "primary": v1_map, "drafts": {}, "extensions": {}},
+            "discourse": {"status": "adjudicated" if target_graph else "unannotated", "primary": target_graph, "drafts": {}, "extensions": {}},
+            "correspondence": {"status": "draft", "primary": checked, "drafts": {}, "extensions": {}},
             "disclosure": {"order": [u["id"] for u in u_data["units"]], "policy": "charitable", "custom_schedules": {}, "extensions": {}},
             "cross_links": [],
             "extensions": {},
@@ -903,8 +925,8 @@ def ingest_stage(
         if errs:
             raise CaseError("map submission failed validation: " + "; ".join(errs[:8]))
         out_obj = {"stage": "map", "annotator": annotator, "legacy_M": raw, "v1_map": v1_map}
-        rel_out = f"stages/05_map.{annotator}.json"
-        summary = {"entries": len(v1_map["entries"])}
+        summary = {"entries": len(v1_map["entries"]), "graph": name, "changed_edges": changed_edges,
+                   "graph_sha256": (v1_map["graph_binding"] or {}).get("sha256")}
     elif stage == "cross_links":
         links = raw.get("cross_links") if isinstance(raw, dict) else raw
         if not isinstance(links, list):
@@ -1091,6 +1113,81 @@ def _collect_discourse_graphs(
     return {"primary": primary, "drafts": drafts}
 
 
+def _named_graphs(ws: Path, manifest: dict[str, Any], u_data: dict[str, Any]) -> dict[str, Any]:
+    """Every submitted graph by annotator, with per-scene graphs merged as assembly merges them."""
+    got = _collect_discourse_graphs(ws, manifest, u_data)
+    out = dict(got["drafts"])
+    if got["primary"] and got["primary"].get("annotator") == "adjudicated":
+        out["adjudicated"] = got["primary"]
+    return out
+
+
+def _only_graph(graphs: dict[str, Any]) -> str:
+    """The adjudicated graph, or the only one there is. With several and none adjudicated, someone has to say."""
+    if "adjudicated" in graphs:
+        return "adjudicated"
+    if len(graphs) == 1:
+        return next(iter(graphs))
+    raise CaseError(
+        f"several graphs and none adjudicated ({', '.join(sorted(graphs))}): name one with --graph" if graphs
+        else "stage 'map'/'review' requires a validated discourse file first"
+    )
+
+
+def _graph_for_map(
+    ws: Path, manifest: dict[str, Any], u_data: dict[str, Any], raw: dict[str, Any], v1_map: dict[str, Any], named: str | None
+) -> tuple[str | None, dict[str, Any] | None]:
+    """The graph a submitted map was written against, from something that says so. Never guessed from ids that resolve."""
+    graphs = _named_graphs(ws, manifest, u_data)
+    record = (raw.get("graph") or {}).get("sha256")
+    if named and named not in graphs:
+        raise CaseError(f"no graph {named!r}; submitted: {', '.join(sorted(graphs)) or 'none'}")
+    if record:
+        stage_files = [read(f) for f in sorted((ws / "stages").glob("03_discourse.*.json"))]
+        match = [o["annotator"] for o in stage_files if o.get("file_sha256") == record and not o.get("scene_id")]
+        if not match or (named and named not in match):
+            raise CaseError(f"map submission: graph binding mismatch. It was written against {record}, "
+                            f"which is not {'graph ' + named if named else 'any submitted graph'}")
+        name = named or ("adjudicated" if "adjudicated" in match else match[0])
+        return name, graphs[name]
+    if named:
+        return named, graphs[named]
+    packets_made = [h["summary"] for h in manifest["history"]
+                    if h["status"] == "packet_generated" and (h.get("summary") or {}).get("graph_sha256")]
+    given = {(p["graph"], p["graph_sha256"]) for p in packets_made}
+    if len(given) == 1:
+        name, digest = given.pop()
+        now = binding.graph_digest(graphs[name]) if name in graphs else "absent"
+        if now != digest:
+            raise CaseError(f"map submission: graph binding mismatch. Its packet showed {name} at {digest}, which is now {now}. "
+                            "Make a new packet, or name the graph with --graph if the map was written against the new one")
+        return name, graphs[name]
+    if not binding.references(v1_map):
+        name = "adjudicated" if "adjudicated" in graphs else (next(iter(graphs)) if len(graphs) == 1 else None)
+        return name, graphs.get(name) if name else None
+    if (raw.get("graph") or {}).get("unbound"):
+        raise CaseError("map submission says it is unbound: name the graph it was written against with --graph")
+    raise CaseError(
+        "map submission has edge references and nothing says which graph they were written against"
+        + (" (packets showed more than one)" if given else "") + ": name it with --graph"
+    )
+
+
+def _place_binding(cmap: dict[str, Any], graphs: dict[str, Any], prefer: str, label: str) -> None:
+    """Point a map's binding at where its graph sits in the project. The digest is matched, never replaced."""
+    bound = cmap.get("graph_binding")
+    if not bound or not bound.get("sha256"):
+        return
+    held = {k: binding.graph_digest(g) for k, g in graphs.items() if g}
+    order = [prefer] if label == "primary" else [prefer, bound["graph"], *sorted(held)]
+    name = next((k for k in order if held.get(k) == bound["sha256"]), None)
+    if name is None:
+        have = ", ".join(f"{k} {held[k]}" for k in dict.fromkeys(order) if k in held) or "no graph"
+        raise CaseError(f"map {label}: graph binding mismatch. It was written against {bound['graph']} at {bound['sha256']}; "
+                        f"the project has {have}. Submit the map again against the graph it is to be read with")
+    bound["graph"] = name
+
+
 def assemble_project(
     workspace_dir: str | Path,
     *,
@@ -1156,6 +1253,11 @@ def assemble_project(
     if m_primary is None and m_drafts:
         first_k = next(iter(m_drafts))
         m_primary = copy.deepcopy(m_drafts[first_k])
+    placed = {**d_drafts, **({"primary": d_primary} if d_primary else {})}
+    if m_primary:
+        _place_binding(m_primary, placed, "primary", "primary")
+    for ann, m_draft in m_drafts.items():
+        _place_binding(m_draft, placed, "primary", ann)
     m_status = "adjudicated" if (m_primary and m_primary.get("annotator") == "adjudicated") else ("complete" if m_primary else "unannotated")
 
     # Cross-links

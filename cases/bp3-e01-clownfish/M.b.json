@@ -146,5 +146,17 @@
    "Also close: m27, K_cool as 'implies' and not 'states' (sequence without a connective), and m21/m22, where the edge gives only the first half of the U relation."
   ],
   "against": "[quotes the text; see the private copy]"
+ },
+ "graph": {
+  "file": "D.json",
+  "sha256": "935129a2ffd891b034d555f83c58405158d9696ee91de4f9156d4d86a476b5e6",
+  "edges": {
+   "r14": {"rel": "causal-result", "nucleus": [18, 19], "satellite": [20, 20]},
+   "r15": {"rel": "mode-means", "nucleus": [22, 22], "satellite": [21, 21]},
+   "r16": {"rel": "causal-result", "nucleus": [21, 22], "satellite": [23, 23]},
+   "r19": {"rel": "causal-cause", "nucleus": [17, 23], "satellite": [16, 16]},
+   "r22": {"rel": "causal-result", "nucleus": [26, 26], "satellite": [27, 27]},
+   "r8": {"rel": "causal-cause", "nucleus": [12, 13], "satellite": [11, 11]}
+  }
  }
 }

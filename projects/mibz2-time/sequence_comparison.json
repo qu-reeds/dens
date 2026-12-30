@@ -1,6 +1,32 @@
 {
   "derived": true,
   "epistemic_limits": "Derived quantities are computed deterministically from the supplied domain model (U), correspondence (M), discourse graph (D), audience prior and objectives. They do not establish human comprehension, verify the truth of ungrounded claims, or define a universal density score.",
+  "graphs": {
+    "first": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "eb804d7cb5ad26527a91f0703549a4a978692861391957d058400a7568680ece"
+      }
+    ],
+    "last": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "c8d21e5c829a14fcaa5ba4d8cb595a3d91661b5ac74afd2afcb26f1fff168c6e"
+      }
+    ],
+    "rejected": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "09df909a8a1035d42d5877c00ada5d9882fb2c56f385cf9b3f75963624a24014"
+      }
+    ]
+  },
   "kind": "sequence_comparison",
   "matrix": [
     {
@@ -40,7 +66,7 @@
       "rendering": "last"
     }
   ],
-  "project_digest": "0a60ac13b6c200e32e39feb4d8149d183271650d124411892125d89513eccaa9",
+  "project_digest": "6812eccd613bd00c5310280c9fe24ebaa7d5fe8379c7276ed2eef126c07dc3b9",
   "project_id": "mibz2-time",
   "renderings": [
     "first",
@@ -52,6 +78,7 @@
     "id": "closure.v1",
     "options": {
       "annotator": null,
+      "map_annotator": null,
       "threshold": "conditional"
     },
     "version": "1.0"

@@ -19,7 +19,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from . import erst, ground, inventory as I, redact
+from . import binding, erst, inventory as I, redact
 from .disclose import options as goal_options
 from .model import Case, CaseError, read, sha, write
 
@@ -449,6 +449,42 @@ def resolve_schedule(rendering: dict[str, Any], schedule: str | None = None) -> 
     return order_ids, (order_ids != canonical)
 
 
+def graphs_of(rendering: dict[str, Any]) -> dict[str, Any]:
+    """Every discourse graph of a rendering by the name a map's binding uses: `primary`, or a draft's key."""
+    disc = rendering.get("discourse") or {}
+    out = {k: g for k, g in (disc.get("drafts") or {}).items() if g}
+    if disc.get("primary"):
+        out["primary"] = disc["primary"]
+    return out
+
+
+def select_layers(
+    rendering: dict[str, Any], annotator: str | None = None, map_annotator: str | None = None
+) -> tuple[str, dict[str, Any] | None, str, dict[str, Any] | None]:
+    """The graph and map an analysis reads, as `(graph name, graph, map name, map)`. Refuses a pair that isn't bound.
+
+    `annotator` picks a draft graph, and that annotator's map if there is one. `map_annotator` picks a draft map
+    alone, which leaves it on the primary graph. The binding then decides whether the pair may be read together.
+    """
+    rid = rendering.get("id", "?")
+    gname = annotator or "primary"
+    graphs = graphs_of(rendering)
+    if annotator and annotator not in graphs:
+        raise CaseError(f"rendering {rid!r}: no discourse draft {annotator!r}; available: {sorted(set(graphs) - {'primary'})}")
+    corr = rendering.get("correspondence") or {}
+    drafts = corr.get("drafts") or {}
+    if map_annotator and not drafts.get(map_annotator):
+        raise CaseError(f"rendering {rid!r}: no map draft {map_annotator!r}; available: {sorted(drafts)}")
+    mname = map_annotator or (annotator if annotator and drafts.get(annotator) else "primary")
+    cmap = corr.get("primary") if mname == "primary" else drafts[mname]
+    graph = graphs.get(gname)
+    if cmap:
+        layer = "M.primary" if mname == "primary" else f"M.drafts.{mname}"
+        if bad := binding.problem(cmap, graph, f"D.{gname}", f"rendering {rid}/{layer}"):
+            raise CaseError(bad)
+    return gname, graph, mname, cmap
+
+
 # --- In-memory bridge to legacy Case -------------------------------------------------------------
 
 
@@ -457,6 +493,7 @@ def to_case(
     rendering_id: str | None = None,
     *,
     annotator: str | None = None,
+    map_annotator: str | None = None,
     audience_id: str | None = None,
     schedule: str | None = None,
 ) -> Case:
@@ -474,17 +511,7 @@ def to_case(
     order_ids, _ = resolve_schedule(rendering, schedule)
     active_unit_set = set(order_ids)
 
-    disc_layer = rendering.get("discourse") or {}
-    if annotator:
-        graph = (disc_layer.get("drafts") or {}).get(annotator)
-    else:
-        graph = disc_layer.get("primary")
-
-    corr_layer = rendering.get("correspondence") or {}
-    if annotator and annotator in (corr_layer.get("drafts") or {}):
-        cmap = corr_layer["drafts"][annotator]
-    else:
-        cmap = corr_layer.get("primary")
+    _, graph, _, cmap = select_layers(rendering, annotator, map_annotator)
 
     dom = project.get("domain") or {}
     has_u = bool(dom.get("claims") or dom.get("relations"))
@@ -1056,7 +1083,6 @@ def validate_project(
         d_status = disc.get("status", "unannotated")
         if d_status not in COMPLETENESS:
             bad.append(f"rendering {rid}: invalid discourse.status {d_status!r}")
-        primary_edge_ids: set[str] = set()
         primary_edges_by_id: dict[str, dict[str, Any]] = {}
         if disc.get("primary"):
             bad.extend(
@@ -1071,7 +1097,6 @@ def validate_project(
             )
             for e in [*disc["primary"].get("relations", []), *disc["primary"].get("secondary", [])]:
                 if e.get("id"):
-                    primary_edge_ids.add(e["id"])
                     primary_edges_by_id[e["id"]] = e
         for dkey, dgraph in (disc.get("drafts") or {}).items():
             if dgraph:
@@ -1092,7 +1117,17 @@ def validate_project(
         if m_status not in CORRESPONDENCE_COMPLETENESS:
             bad.append(f"rendering {rid}: invalid correspondence.status {m_status!r}")
 
-        def _check_map(cmap: dict[str, Any], mlabel: str, edge_set: set[str], check_coverage: bool) -> None:
+        graphs = graphs_of(rend)
+
+        def _check_map(cmap: dict[str, Any], mlabel: str, primary: bool, check_coverage: bool) -> None:
+            bound = cmap.get("graph_binding") or {}
+            gname = bound.get("graph", "primary")
+            if primary and gname != "primary":
+                bad.append(f"{mlabel}: bound to D.{gname}, but a primary map is read with the primary graph")
+            waived = bound.get("unbound") is True and not (primary and m_status in ("complete", "adjudicated"))
+            if not waived and (why := binding.problem(cmap, graphs.get(gname), f"D.{gname}", mlabel)):
+                bad.append(why)
+            edge_set = set(binding.edges(graphs.get(gname)))
             mids: set[str] = set()
             mapped_edges: set[str] = set()
             for entry in cmap.get("entries", []):
@@ -1111,7 +1146,7 @@ def validate_project(
                     if uid not in unit_ids:
                         bad.append(f"{mlabel}/{mid}: unit {uid!r} does not exist")
                 if has_edge:
-                    if edge_set and entry["edge_id"] not in edge_set:
+                    if not waived and entry["edge_id"] not in edge_set:
                         bad.append(f"{mlabel}/{mid}: discourse has no edge {entry['edge_id']!r}")
                     mapped_edges.add(entry["edge_id"])
                 urefs = entry.get("u_refs", [])
@@ -1138,16 +1173,12 @@ def validate_project(
             _check_map(
                 corr["primary"],
                 f"rendering {rid}/M.primary",
-                primary_edge_ids,
+                primary=True,
                 check_coverage=strict and d_status in ("complete", "adjudicated") and m_status in ("complete", "adjudicated"),
             )
         for mkey, mmap in (corr.get("drafts") or {}).items():
             if mmap:
-                d_draft = (disc.get("drafts") or {}).get(mkey)
-                edge_set = primary_edge_ids
-                if d_draft and not primary_edge_ids:
-                    edge_set = {e["id"] for e in [*d_draft.get("relations", []), *d_draft.get("secondary", [])] if e.get("id")}
-                _check_map(mmap, f"rendering {rid}/M.drafts.{mkey}", edge_set, check_coverage=False)
+                _check_map(mmap, f"rendering {rid}/M.drafts.{mkey}", primary=False, check_coverage=False)
 
         # Disclosure order & custom schedules
         disc_ord = rend.get("disclosure") or {}
@@ -1292,16 +1323,70 @@ def _legacy_map_to_v1(
             "note": m.get("note"),
             "extensions": {},
         })
-    legacy_extra = {k: copy.deepcopy(v) for k, v in M.items() if k not in ("annotator", "map", "reviewer_differs")}
+    legacy_extra = {k: copy.deepcopy(v) for k, v in M.items() if k not in ("annotator", "map", "reviewer_differs", "graph")}
     out: dict[str, Any] = {
         "annotator": annotator or M.get("annotator", "adjudicated"),
         "provenance_ref": provenance_ref,
+        "graph_binding": {"unbound": True} if (M.get("graph") or {}).get("unbound") else None,
         "entries": entries,
         "reviewer_differs": copy.deepcopy(M.get("reviewer_differs", {})),
     }
     if legacy_extra:
         out["legacy_extra"] = legacy_extra
     return out
+
+
+def _bind_migrated(
+    case_dir: Path,
+    ann: str | None,
+    cmap: dict[str, Any],
+    d_primary: dict[str, Any] | None,
+    d_drafts: dict[str, Any],
+    provenance: list[dict[str, Any]],
+) -> None:
+    """Bind a migrated map to the converted form of the graph file it belongs with.
+
+    A map file that records its graph (`dens bind`, or an export) must find that digest in the folder. `M.json` without a
+    record belongs with `D.json`. An annotator's map without one could have been written against `D.json`, which is what the
+    runbook gives them, or against their own graph, and the repository holds both. Where the edges it uses are the same in
+    the two, that makes no difference. Where they aren't, the map stays an unbound draft until someone runs `dens bind`.
+    """
+    mfile = case_dir / (f"M.{ann}.json" if ann else "M.json")
+    record = read(mfile).get("graph") or {}
+    if record.get("unbound"):
+        return
+    graphs = {**({"primary": d_primary} if d_primary else {}), **d_drafts}
+    files = {k: case_dir / ("D.json" if k == "primary" else f"D.{k}.json") for k in graphs}
+    if record.get("sha256"):
+        found = {k: binding.file_digest(read(f)) for k, f in files.items()}
+        # A primary map is read with the primary graph, so it can't fall back to a draft that happens to match
+        order = ["primary"] if ann is None else ["primary", *sorted(d_drafts)]
+        name = next((k for k in order if found.get(k) == record["sha256"]), None)
+        if name is None:
+            have = ", ".join(f"{files[k].name} {found[k]}" for k in order if k in found) or "no graph"
+            raise CaseError(f"{mfile}: graph binding mismatch. It was written against {record['sha256']}; found {have}")
+        how = "by the digest recorded in the map"
+    else:
+        name = "primary" if d_primary else (ann if ann in d_drafts else None)
+        if name is None:
+            if binding.references(cmap):
+                raise CaseError(f"{mfile}: it references edges, and there is no graph to bind it to")
+            return
+        if ann in d_drafts and d_primary:
+            own = binding.changed(binding.edges(d_primary), d_drafts[ann], binding.references(cmap))
+            if own:
+                why = f"no recorded digest, and {', '.join(own)} differ between D.json and D.{ann}.json"
+                cmap["graph_binding"] = {"unbound": True, "why": why}
+                return
+        how = "by its place in the folder, since the map records no digest"
+    try:
+        cmap["graph_binding"] = binding.bind(cmap, graphs[name], name)
+    except CaseError as exc:
+        raise CaseError(f"{mfile}: {exc}") from exc
+    if record.get("rebound"):
+        cmap["graph_binding"]["rebound"] = copy.deepcopy(record["rebound"])
+    note = next(p for p in provenance if p["id"] == cmap["provenance_ref"])
+    note["notes"] = f"Bound to {files[name].name} {how}."
 
 
 def _source_from_meta(src_id: str, meta_source: Any, protected: bool) -> dict[str, Any] | None:
@@ -1482,6 +1567,9 @@ def _migrate_single_rendering(
         m_drafts[ann] = _legacy_map_to_v1(m_raw, annotator=ann, provenance_ref=pid)
 
     m_status = "adjudicated" if m_primary else ("draft" if m_drafts else "unannotated")
+    for ann, cmap in [(None, m_primary), *m_drafts.items()]:
+        if cmap:
+            _bind_migrated(case_dir, ann, cmap, d_primary, d_drafts, provenance_list)
 
     medium = "documentary_scene" if any(u["timecode"]["t_start"] is not None for u in units) else (
         "social_post" if "post" in meta.get("title", "").lower() or "social" in meta.get("situation", "").lower() else "tutorial"
@@ -1859,33 +1947,54 @@ def export_legacy_case(
 
         disc = rend.get("discourse") or {}
         d_primary = disc.get("primary")
-        exported_edge_ids: set[str] = set()
+        exported: dict[str, dict[str, Any]] = {}  # graph name -> the graph file as written
         if d_primary and (d_primary.get("scope", "rendering") == "rendering" or scene_id is not None):
             d_leg = _discourse_to_legacy(d_primary, scene_id=scene_id)
             if d_leg and (d_leg["relations"] or d_leg["secondary"]):
                 write(rdir / "D.json", d_leg)
                 written.append(rdir / "D.json")
-                exported_edge_ids = {e["id"] for e in [*d_leg["relations"], *d_leg["secondary"]]}
+                exported["primary"] = d_leg
         for ann, dgraph in sorted((disc.get("drafts") or {}).items()):
             if dgraph and (dgraph.get("scope", "rendering") == "rendering" or scene_id is not None):
                 d_leg = _discourse_to_legacy(dgraph, scene_id=scene_id)
                 if d_leg and (d_leg["relations"] or d_leg["secondary"]):
                     write(rdir / f"D.{ann}.json", d_leg)
                     written.append(rdir / f"D.{ann}.json")
+                    exported[ann] = d_leg
+        graphs = graphs_of(rend)
 
-        def _filter_map_for_export(cmap: dict[str, Any]) -> dict[str, Any]:
+        def _filter_map_for_export(cmap: dict[str, Any], mlabel: str) -> dict[str, Any]:
+            """The map in its legacy form, carrying the digest of the graph file written beside it. A map that doesn't
+            fit its graph is refused here: writing the pair out would give the mismatch a clean new record."""
             leg = _correspondence_to_legacy(cmap)
-            if scene_id is None and (not d_primary or d_primary.get("scope", "rendering") == "rendering"):
+            bound = cmap.get("graph_binding") or {}
+            gname = bound.get("graph", "primary")
+            if bound.get("unbound"):
+                leg["graph"] = {"unbound": True}
                 return leg
+            if why := binding.problem(cmap, graphs.get(gname), f"D.{gname}", f"rendering {rend['id']}/{mlabel}"):
+                raise CaseError(f"cannot export. {why}")
+            graph = graphs.get(gname)
+            leg = _restrict_map(leg, graph, exported.get(gname))
+            if gname in exported and bound.get("sha256"):
+                leg["graph"] = binding.file_record(leg, exported[gname], "D.json" if gname == "primary" else f"D.{gname}.json")
+                if bound.get("rebound"):
+                    leg["graph"]["rebound"] = copy.deepcopy(bound["rebound"])
+            return leg
+
+        def _restrict_map(leg: dict[str, Any], graph: dict[str, Any] | None, written_graph: dict[str, Any] | None) -> dict[str, Any]:
+            if scene_id is None and (not graph or graph.get("scope", "rendering") == "rendering"):
+                return leg
+            exported_edge_ids = set(binding.edges(written_graph))
             # When exporting a single scene or a per_scene rendering without rendering-wide D,
             # convert unexported edge refs to unit refs if possible, or restrict to scene units.
             d_edge_units: dict[str, list[str]] = {}
-            if d_primary:
-                for e in d_primary.get("relations", []):
+            if graph:
+                for e in graph.get("relations", []):
                     us = [u for p in (e.get("parts_units") or []) for u in p] if "parts_units" in e else [*(e.get("nucleus_units") or []), *(e.get("satellite_units") or [])]
                     if us:
                         d_edge_units[e["id"]] = us
-                for e in d_primary.get("secondary", []):
+                for e in graph.get("secondary", []):
                     us = [*(e.get("source_units") or []), *(e.get("target_units") or [])]
                     if us:
                         d_edge_units[e["id"]] = us
@@ -1907,11 +2016,11 @@ def export_legacy_case(
 
         corr = rend.get("correspondence") or {}
         if corr.get("primary"):
-            write(rdir / "M.json", _filter_map_for_export(corr["primary"]))
+            write(rdir / "M.json", _filter_map_for_export(corr["primary"], "M.primary"))
             written.append(rdir / "M.json")
         for ann, mmap in sorted((corr.get("drafts") or {}).items()):
             if mmap:
-                write(rdir / f"M.{ann}.json", _filter_map_for_export(mmap))
+                write(rdir / f"M.{ann}.json", _filter_map_for_export(mmap, f"M.drafts.{ann}"))
                 written.append(rdir / f"M.{ann}.json")
 
     return written
@@ -2303,12 +2412,29 @@ def apply_update(
             target_key = op.get("draft")
             mode = op.get("mode", "replace")
             cmap = copy.deepcopy(op["correspondence"])
+            mlabel = f"{rend['id']}/M.{f'drafts.{target_key}' if target_key else 'primary'}"
             if mode == "merge":
                 dest = rend["correspondence"]["drafts"].get(target_key) if target_key else rend["correspondence"].get("primary")
                 if dest:
+                    held = dest.get("graph_binding") or {}
+                    if held.get("sha256"):
+                        # New entries join a map that must still fit its graph. They don't move it to another.
+                        graph = graphs_of(rend).get(held["graph"])
+                        if why := binding.problem(dest, graph, f"D.{held['graph']}", mlabel):
+                            raise CaseError(f"set_correspondence: {why}")
+                        if op.get("graph", held["graph"]) != held["graph"]:
+                            raise CaseError(f"set_correspondence: {mlabel} is bound to {held['graph']}, not {op['graph']}")
+                        if binding.references(cmap) and not op.get("graph"):
+                            raise CaseError(f"set_correspondence: {mlabel}: entries that name an edge need `graph`, the graph they were written against")
                     for entry in cmap.get("entries", []):
                         _upsert_by_id(dest["entries"], entry)
                     cmap = dest
+                    if held.get("sha256"):
+                        cmap["graph_binding"] = {**held, **binding.bind(cmap, graph, held["graph"])}
+            if op.get("graph") and not (cmap.get("graph_binding") or {}).get("sha256"):
+                if op["graph"] not in graphs_of(rend):
+                    raise CaseError(f"set_correspondence: {rend['id']} has no graph {op['graph']!r}")
+                cmap["graph_binding"] = binding.bind(cmap, graphs_of(rend)[op["graph"]], op["graph"])
             if target_key:
                 rend["correspondence"]["drafts"][target_key] = cmap
                 if rend["correspondence"]["status"] == "unannotated":
@@ -2317,6 +2443,18 @@ def apply_update(
                 rend["correspondence"]["primary"] = cmap
                 rend["correspondence"]["status"] = op.get("status", "adjudicated")
             touched.append(f"correspondence:{rend['id']}:{target_key or 'primary'}")
+        elif kind == "rebind_correspondence":
+            rend = get_rendering(updated, op["rendering_id"])
+            target_key, gname = op.get("draft"), op.get("graph", "primary")
+            corr = rend["correspondence"]
+            cmap = (corr.get("drafts") or {}).get(target_key) if target_key else corr.get("primary")
+            graph = graphs_of(rend).get(gname)
+            what = f"{rend['id']}/M.{f'drafts.{target_key}' if target_key else 'primary'}"
+            if cmap is None or graph is None:
+                raise CaseError(f"rebind_correspondence: {what} or the graph {gname!r} does not exist")
+            old = (cmap.get("graph_binding") or {}).get("sha256", "")
+            cmap["graph_binding"], diff = binding.rebind(cmap, graph, gname, op.get("accept_changed", ()), what)
+            touched.append(f"rebind:{what}:{old[:12]}->{cmap['graph_binding']['sha256'][:12]}:changed={'+'.join(diff) or 'none'}")
         elif kind == "set_disclosure_schedule":
             rend = get_rendering(updated, op["rendering_id"])
             name = op.get("name")

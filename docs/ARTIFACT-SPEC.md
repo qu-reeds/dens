@@ -178,6 +178,7 @@ Each rendering contains:
    - `primary`: optional map object (`null` if unannotated):
      - `annotator`, `provenance_ref`, `reviewer_differs` (preserved from legacy `M.json`),
      - `entries[]`: each has `id`, `act` (`I.ACTS`), `unit_ids` (list of unit IDs; corresponds to legacy `at`), `edge_id` (optional D edge ID; corresponds to legacy `edge`), `u_refs` (list of U claim/relation IDs; corresponds to legacy `u`), `hedged` (`bool|null`), `presents` (`list[str]|null`), `verdict` (MUST be `null`/omitted whenever `u_refs` is non-empty; otherwise `"organisational" | "unsupported" | "indeterminate"`), `uncertainty`, `alternatives`, `note`, `extensions`.
+     - `graph_binding`: the exact graph the `edge_id`s were written against ([2.6](#26-graph-bindings)).
    - `drafts`: mapping `{annotator_key: <map object>}` preserving `M.a`, `M.b` losslessly!
    - `extensions`: object.
 6. **`disclosure` (explicit disclosure order & alternative schedules):**
@@ -188,7 +189,26 @@ Each rendering contains:
 7. **`cross_links[]` (cross-scene / cross-post explanatory and rhetorical links):**
    - `id`, `kind` (`"instantiation" | "callback" | "premise_setup" | "contrast" | "elaboration" | "escalation" | "reinterpretation"`), `from_scene`, `to_scene`, `from_units`, `to_units`, `u_refs` (U elements connected across scenes), `signal_basis` (`"explicit_dm" | "lexical_repetition" | "thematic_callback" | "visual_contrast" | "unstated"`), `uncertainty`, `note`, `provenance_ref`, `extensions`.
 
-### 2.6 `provenance` (annotation and pipeline audit ledger)
+### 2.6 Graph bindings
+
+Two annotators number their edges independently, so an edge ID can exist in both graphs and name different edges. Every map therefore records the graph it was written against:
+
+```json
+"graph_binding": {
+  "graph": "primary", "digest": "dens.graph.v1", "sha256": "…",
+  "edges": {"r32": {"rel": "explanation-evidence", "nucleus": [34, 34], "satellite": [35, 37], "nucleus_units": ["e34"], "satellite_units": ["e35", "e36", "e37"]}}
+}
+```
+
+- **What the digest covers.** `dens.graph.v1` hashes every edge's ID, label, spans, unit IDs and scene, and every signal's ID, edge, type, unit and offsets. It leaves out signal text, notes, alternatives, uncertainty and the annotator's name, so redaction and hydration keep a binding. It isn't the digest of a case folder's `D.json`, which includes notes. It doesn't cover the wording of units: after `edit_unit_text`, re-read the entries at that unit.
+- **Validation and analysis refuse a mismatch,** even when every ID resolves. The error names the map and both digests. A primary map is always read with the primary graph.
+- **Unbound maps.** A map with edge references needs a binding. A draft may instead say `{"unbound": true}`. It then validates and can't be analysed.
+- **Nothing refreshes a binding.** After `set_discourse`, or a unit added or removed, the same update needs `rebind_correspondence` for each map on that graph. It compares every referenced edge with the recorded one. An edge that changed must be listed in `accept_changed`. The move is kept in `graph_binding.rebound` and in the update's provenance.
+- **`set_correspondence`** takes `graph`, the name of the graph the map was written against. With `mode: "merge"`, new entries that name an edge need it too.
+- **Migration** uses the digest a map file records under `graph` (written by `dens bind` and by export), and refuses one that matches no graph in the folder. Without a record, `M.json` is bound to `D.json`. An annotator's map is bound to `D.json` only if the edges it uses are the same in that annotator's own graph. Otherwise it stays an unbound draft.
+- **Receipts** list each graph read in `graphs`, with its role and digest and the map bound to it. `--opt annotator=b` reads `b`'s graph with `b`'s map, and `--opt map_annotator=b` reads `b`'s map with the primary graph. The binding decides which of the two is allowed.
+
+### 2.7 `provenance` (annotation and pipeline audit ledger)
 
 Append-only list of provenance records. Research provenance names models, parsers, runbooks, and blinded inputs; it is strictly distinct from Git authorship.
 
@@ -253,6 +273,8 @@ Every post-annotation evaluation or comparison produces a separate JSON receipt 
 - `"derived": true`
 - `"project_id"`, `"project_digest"` (canonical SHA-256 of the input project artifact)
 - `"semantics": {"id": ..., "version": ..., "options": ...}`
+- `"graphs"`: each discourse graph read, with its role and digest ([2.6](#26-graph-bindings))
+- `"not_honoured"`: present when the project carries a witness requirement that this evaluator ignores
 - `"annotated_evidence"`: counts and provenance pointers of the annotated inputs (never conflated with computed outputs)
 - `"derived_quantities"`: computed timelines, link verdicts, question states, objective checks, leverage, bridges, cross-scene lags, or rendering diffs
 - `"epistemic_limits"`: explicit reminder that results are relative to the declared domain model, audience, and objectives; no universal density score or human comprehension claim is implied.

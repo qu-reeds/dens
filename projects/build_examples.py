@@ -510,6 +510,7 @@ def build_bp3_s01e05(corpus_dir: Path) -> dict:
 
     def _remap_m(raw_m: dict, prefix: str) -> dict:
         m = copy.deepcopy(raw_m)
+        m.pop("graph", None)  # the record names the case's own D.json; here the graph is named at ingest
         for entry in m.get("map", []):
             if entry.get("at"):
                 entry["at"] = [f"{prefix}_{uid}" for uid in entry["at"]]
@@ -542,10 +543,10 @@ def build_bp3_s01e05(corpus_dir: Path) -> dict:
     ]
     ep_m_adj["map"].extend(ep_extra_map)
 
-    pipeline.ingest_stage(private_ws, "map", _remap_m(skate_ma, "e05s14"), annotator="a", actor_kind="model", actor_id="pilot_map_a", timestamp=DETERMINISTIC_TS)
-    pipeline.ingest_stage(private_ws, "map", _remap_m(skate_mb, "e05s14"), annotator="b", actor_kind="model", actor_id="pilot_map_b", timestamp=DETERMINISTIC_TS)
+    pipeline.ingest_stage(private_ws, "map", _remap_m(skate_ma, "e05s14"), annotator="a", graph="adjudicated", actor_kind="model", actor_id="pilot_map_a", timestamp=DETERMINISTIC_TS)
+    pipeline.ingest_stage(private_ws, "map", _remap_m(skate_mb, "e05s14"), annotator="b", graph="adjudicated", actor_kind="model", actor_id="pilot_map_b", timestamp=DETERMINISTIC_TS)
     skate_m_agree = pipeline.score_agreement(private_ws, "map", "a", "b", timestamp=DETERMINISTIC_TS)
-    pipeline.ingest_stage(private_ws, "map", ep_m_adj, annotator="adjudicated", actor_kind="adjudicated", actor_id="episode_map_adjudication", timestamp=DETERMINISTIC_TS)
+    pipeline.ingest_stage(private_ws, "map", ep_m_adj, annotator="adjudicated", graph="adjudicated", actor_kind="adjudicated", actor_id="episode_map_adjudication", timestamp=DETERMINISTIC_TS)
 
     # Cross-scene links across the full 59m 48s episode
     cross_links = [

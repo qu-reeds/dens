@@ -1056,7 +1056,7 @@
         }
       ],
       "metrics": null,
-      "notes": null,
+      "notes": "Bound to D.json by its place in the folder, since the map records no digest.",
       "protocol": {
         "blind_to": [],
         "name": "dens.project.v1",
@@ -1086,7 +1086,7 @@
         }
       ],
       "metrics": null,
-      "notes": null,
+      "notes": "Bound to D.json by its place in the folder, since the map records no digest.",
       "protocol": {
         "blind_to": [],
         "name": "dens.project.v1",
@@ -1116,7 +1116,7 @@
         }
       ],
       "metrics": null,
-      "notes": null,
+      "notes": "Bound to D.json by its place in the folder, since the map records no digest.",
       "protocol": {
         "blind_to": [],
         "name": "dens.project.v1",
@@ -1236,7 +1236,7 @@
         }
       ],
       "metrics": null,
-      "notes": null,
+      "notes": "Bound to D.json by its place in the folder, since the map records no digest.",
       "protocol": {
         "blind_to": [],
         "name": "dens.project.v1",
@@ -1266,7 +1266,7 @@
         }
       ],
       "metrics": null,
-      "notes": null,
+      "notes": "Bound to D.json by its place in the folder, since the map records no digest.",
       "protocol": {
         "blind_to": [],
         "name": "dens.project.v1",
@@ -1296,7 +1296,7 @@
         }
       ],
       "metrics": null,
-      "notes": null,
+      "notes": "Bound to D.json by its place in the folder, since the map records no digest.",
       "protocol": {
         "blind_to": [],
         "name": "dens.project.v1",
@@ -1416,7 +1416,7 @@
         }
       ],
       "metrics": null,
-      "notes": null,
+      "notes": "Bound to D.json by its place in the folder, since the map records no digest.",
       "protocol": {
         "blind_to": [],
         "name": "dens.project.v1",
@@ -1446,7 +1446,7 @@
         }
       ],
       "metrics": null,
-      "notes": null,
+      "notes": "Bound to D.json by its place in the folder, since the map records no digest.",
       "protocol": {
         "blind_to": [],
         "name": "dens.project.v1",
@@ -1476,7 +1476,7 @@
         }
       ],
       "metrics": null,
-      "notes": null,
+      "notes": "Bound to D.json by its place in the folder, since the map records no digest.",
       "protocol": {
         "blind_to": [],
         "name": "dens.project.v1",
@@ -1727,6 +1727,69 @@
                 "verdict": null
               }
             ],
+            "graph_binding": {
+              "digest": "dens.graph.v1",
+              "edges": {
+                "r1": {
+                  "parts": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ],
+                  "parts_units": [
+                    [
+                      "e1"
+                    ],
+                    [
+                      "e2"
+                    ]
+                  ],
+                  "rel": "adversative-contrast"
+                },
+                "r2": {
+                  "nucleus": [
+                    5,
+                    5
+                  ],
+                  "nucleus_units": [
+                    "e5"
+                  ],
+                  "rel": "causal-cause",
+                  "satellite": [
+                    4,
+                    4
+                  ],
+                  "satellite_units": [
+                    "e4"
+                  ]
+                },
+                "r3": {
+                  "nucleus": [
+                    3,
+                    3
+                  ],
+                  "nucleus_units": [
+                    "e3"
+                  ],
+                  "rel": "elaboration-additional",
+                  "satellite": [
+                    4,
+                    5
+                  ],
+                  "satellite_units": [
+                    "e4",
+                    "e5"
+                  ]
+                }
+              },
+              "graph": "primary",
+              "sha256": "eb804d7cb5ad26527a91f0703549a4a978692861391957d058400a7568680ece"
+            },
             "provenance_ref": "prov_mig_first_m_a",
             "reviewer_differs": {}
           },
@@ -1990,6 +2053,51 @@
                 "verdict": null
               }
             ],
+            "graph_binding": {
+              "digest": "dens.graph.v1",
+              "edges": {
+                "r1": {
+                  "parts": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ],
+                  "parts_units": [
+                    [
+                      "e1"
+                    ],
+                    [
+                      "e2"
+                    ]
+                  ],
+                  "rel": "adversative-contrast"
+                },
+                "r2": {
+                  "nucleus": [
+                    5,
+                    5
+                  ],
+                  "nucleus_units": [
+                    "e5"
+                  ],
+                  "rel": "causal-cause",
+                  "satellite": [
+                    4,
+                    4
+                  ],
+                  "satellite_units": [
+                    "e4"
+                  ]
+                }
+              },
+              "graph": "primary",
+              "sha256": "eb804d7cb5ad26527a91f0703549a4a978692861391957d058400a7568680ece"
+            },
             "legacy_extra": {
               "review": {
                 "against": "The measures will probably show a clean text with no false element. The case for the opposite: it is clean partly because it leaves things out. It never says that the gain is less than tenfold, so a reader coming from post 13 with '900,000 steps to 90,000 hops' may keep the belief that decoding is ten times faster, and will not see why the cost of building is being reported. The two halves are not joined, 'cheaper' does not say than what, and all questions on IDs stay open.",
@@ -2245,6 +2353,69 @@
               "verdict": null
             }
           ],
+          "graph_binding": {
+            "digest": "dens.graph.v1",
+            "edges": {
+              "r1": {
+                "parts": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "parts_units": [
+                  [
+                    "e1"
+                  ],
+                  [
+                    "e2"
+                  ]
+                ],
+                "rel": "adversative-contrast"
+              },
+              "r2": {
+                "nucleus": [
+                  5,
+                  5
+                ],
+                "nucleus_units": [
+                  "e5"
+                ],
+                "rel": "causal-cause",
+                "satellite": [
+                  4,
+                  4
+                ],
+                "satellite_units": [
+                  "e4"
+                ]
+              },
+              "r3": {
+                "nucleus": [
+                  3,
+                  3
+                ],
+                "nucleus_units": [
+                  "e3"
+                ],
+                "rel": "elaboration-additional",
+                "satellite": [
+                  4,
+                  5
+                ],
+                "satellite_units": [
+                  "e4",
+                  "e5"
+                ]
+              }
+            },
+            "graph": "primary",
+            "sha256": "eb804d7cb5ad26527a91f0703549a4a978692861391957d058400a7568680ece"
+          },
           "legacy_extra": {
             "changed": []
           },
@@ -3281,6 +3452,52 @@
                 "verdict": null
               }
             ],
+            "graph_binding": {
+              "digest": "dens.graph.v1",
+              "edges": {
+                "r1": {
+                  "parts": [
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      3,
+                      3
+                    ]
+                  ],
+                  "parts_units": [
+                    [
+                      "e2"
+                    ],
+                    [
+                      "e3"
+                    ]
+                  ],
+                  "rel": "adversative-contrast"
+                },
+                "r2": {
+                  "nucleus": [
+                    1,
+                    1
+                  ],
+                  "nucleus_units": [
+                    "e1"
+                  ],
+                  "rel": "explanation-evidence",
+                  "satellite": [
+                    2,
+                    3
+                  ],
+                  "satellite_units": [
+                    "e2",
+                    "e3"
+                  ]
+                }
+              },
+              "graph": "primary",
+              "sha256": "09df909a8a1035d42d5877c00ada5d9882fb2c56f385cf9b3f75963624a24014"
+            },
             "provenance_ref": "prov_mig_rejected_m_a",
             "reviewer_differs": {}
           },
@@ -3524,6 +3741,52 @@
                 "verdict": null
               }
             ],
+            "graph_binding": {
+              "digest": "dens.graph.v1",
+              "edges": {
+                "r1": {
+                  "parts": [
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      3,
+                      3
+                    ]
+                  ],
+                  "parts_units": [
+                    [
+                      "e2"
+                    ],
+                    [
+                      "e3"
+                    ]
+                  ],
+                  "rel": "adversative-contrast"
+                },
+                "r2": {
+                  "nucleus": [
+                    1,
+                    1
+                  ],
+                  "nucleus_units": [
+                    "e1"
+                  ],
+                  "rel": "explanation-evidence",
+                  "satellite": [
+                    2,
+                    3
+                  ],
+                  "satellite_units": [
+                    "e2",
+                    "e3"
+                  ]
+                }
+              },
+              "graph": "primary",
+              "sha256": "09df909a8a1035d42d5877c00ada5d9882fb2c56f385cf9b3f75963624a24014"
+            },
             "legacy_extra": {
               "review": {
                 "against": "The measures will probably show a text with no false element and correct names. The case for the opposite: its last line may mislead more than the map says. '32 walks instead' never says instead of what or over what, and a reader fresh from post 13, with its 12 walks over the shortcuts, can come away believing that prose gets the same shortcuts with more walks. The post also gives no hint of why prose differs, and it gives the shares without the one-thread condition they need.",
@@ -3759,6 +4022,52 @@
               "verdict": null
             }
           ],
+          "graph_binding": {
+            "digest": "dens.graph.v1",
+            "edges": {
+              "r1": {
+                "parts": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "parts_units": [
+                  [
+                    "e2"
+                  ],
+                  [
+                    "e3"
+                  ]
+                ],
+                "rel": "adversative-contrast"
+              },
+              "r2": {
+                "nucleus": [
+                  1,
+                  1
+                ],
+                "nucleus_units": [
+                  "e1"
+                ],
+                "rel": "explanation-evidence",
+                "satellite": [
+                  2,
+                  3
+                ],
+                "satellite_units": [
+                  "e2",
+                  "e3"
+                ]
+              }
+            },
+            "graph": "primary",
+            "sha256": "09df909a8a1035d42d5877c00ada5d9882fb2c56f385cf9b3f75963624a24014"
+          },
           "legacy_extra": {
             "changed": [
               "w_32: left out; possible, not the readier reading (test 1, wrong readings)"
@@ -5040,6 +5349,31 @@
                 "verdict": null
               }
             ],
+            "graph_binding": {
+              "digest": "dens.graph.v1",
+              "edges": {
+                "r2": {
+                  "nucleus": [
+                    1,
+                    1
+                  ],
+                  "nucleus_units": [
+                    "e1"
+                  ],
+                  "rel": "explanation-evidence",
+                  "satellite": [
+                    2,
+                    3
+                  ],
+                  "satellite_units": [
+                    "e2",
+                    "e3"
+                  ]
+                }
+              },
+              "graph": "primary",
+              "sha256": "c8d21e5c829a14fcaa5ba4d8cb595a3d91661b5ac74afd2afcb26f1fff168c6e"
+            },
             "provenance_ref": "prov_mig_last_m_a",
             "reviewer_differs": {}
           },
@@ -5339,6 +5673,31 @@
                 "verdict": null
               }
             ],
+            "graph_binding": {
+              "digest": "dens.graph.v1",
+              "edges": {
+                "r2": {
+                  "nucleus": [
+                    1,
+                    1
+                  ],
+                  "nucleus_units": [
+                    "e1"
+                  ],
+                  "rel": "explanation-evidence",
+                  "satellite": [
+                    2,
+                    3
+                  ],
+                  "satellite_units": [
+                    "e2",
+                    "e3"
+                  ]
+                }
+              },
+              "graph": "primary",
+              "sha256": "c8d21e5c829a14fcaa5ba4d8cb595a3d91661b5ac74afd2afcb26f1fff168c6e"
+            },
             "legacy_extra": {
               "review": {
                 "against": "The measures will probably show a text that misleads on the IDs. The case for the opposite: it is the most connected of texts for its size. It says why ten times fewer hops is not ten times faster, says that short runs are what sends prose to the full table, and names that table. A reader who takes 'as in prose' as the limit of the last sentence, and recalls from post 13 that Wikidata takes the shortcuts, is not misled about where the 32 walks are used, and 'random IDs' for 'statement IDs' changes nothing they would do.",
@@ -5639,6 +5998,31 @@
               "verdict": null
             }
           ],
+          "graph_binding": {
+            "digest": "dens.graph.v1",
+            "edges": {
+              "r2": {
+                "nucleus": [
+                  1,
+                  1
+                ],
+                "nucleus_units": [
+                  "e1"
+                ],
+                "rel": "explanation-evidence",
+                "satellite": [
+                  2,
+                  3
+                ],
+                "satellite_units": [
+                  "e2",
+                  "e3"
+                ]
+              }
+            },
+            "graph": "primary",
+            "sha256": "c8d21e5c829a14fcaa5ba4d8cb595a3d91661b5ac74afd2afcb26f1fff168c6e"
+          },
           "legacy_extra": {
             "changed": [
               "w_walk: left out, since a walk is made of hops, which write (test 1, wrong readings)",

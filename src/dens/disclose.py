@@ -5,6 +5,7 @@ a reader draws them.
 """
 from dataclasses import dataclass, field
 
+from . import binding
 from . import inventory as I
 from .erst import extent
 from .ground import closure, index
@@ -34,6 +35,8 @@ def validate(case):
     C, R = index(case.U)
     known = set(C) | set(R)
     E = edges(case)
+    if why := binding.file_problem(case.M, case.D, getattr(case, "D_sha", None), getattr(case, "D_name", "D")):
+        bad.append(why)
     for m in case.M["map"]:
         mid = m.get("id", "?")
         if m["act"] not in I.ACTS:

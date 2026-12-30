@@ -100,14 +100,33 @@
   "epistemic_limits": "Derived quantities are computed deterministically from the supplied domain model (U), correspondence (M), discourse graph (D), audience prior and objectives. They do not establish human comprehension, verify the truth of ungrounded claims, or define a universal density score.",
   "from_rendering": "v062",
   "from_schedule": "order",
+  "graphs": {
+    "from": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "6b2ab1ab1f9b1abf142a7becf4eb53867593f33a0d7c2f8aabcdbdbe20f50e21"
+      }
+    ],
+    "to": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "6b2ab1ab1f9b1abf142a7becf4eb53867593f33a0d7c2f8aabcdbdbe20f50e21"
+      }
+    ]
+  },
   "kind": "rendering_comparison",
-  "project_digest": "7de68303a95c0962ebdff3b55ad0dfb61ea581c34f5d3e975483e5e5efca8da9",
+  "project_digest": "8627eb27c1ffcae056104611d671d5877c44f161521b8befe4b86bd78b250675",
   "project_id": "mibz2-post9",
   "schema_version": "dens.analysis.v1",
   "semantics": {
     "id": "closure.v1",
     "options": {
       "annotator": null,
+      "map_annotator": null,
       "threshold": "conditional"
     },
     "version": "1.0"

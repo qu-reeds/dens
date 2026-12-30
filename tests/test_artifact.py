@@ -566,7 +566,11 @@ def test_b5_pipeline_map_validates_against_adjudicated_discourse(tmp_path):
     }
     pipeline.ingest_stage(ws, "domain", dom, timestamp="2026-12-30T00:00:00Z")
     m_a = {"map": [{"id": "m1", "edge": "r_adj_only", "act": "states", "u": ["R1"]}]}
-    res = pipeline.ingest_stage(ws, "map", m_a, annotator="a", timestamp="2026-12-30T00:00:00Z")
+    with pytest.raises(CaseError, match="nothing says which graph"):
+        pipeline.ingest_stage(ws, "map", m_a, annotator="a", timestamp="2026-12-30T00:00:00Z")
+    with pytest.raises(CaseError, match="no edge r_adj_only"):
+        pipeline.ingest_stage(ws, "map", m_a, annotator="a", graph="a", timestamp="2026-12-30T00:00:00Z")
+    res = pipeline.ingest_stage(ws, "map", m_a, annotator="a", graph="adjudicated", timestamp="2026-12-30T00:00:00Z")
     assert res["v1_map"]["entries"][0]["edge_id"] == "r_adj_only"
 
 

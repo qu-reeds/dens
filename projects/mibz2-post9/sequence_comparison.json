@@ -1,6 +1,80 @@
 {
   "derived": true,
   "epistemic_limits": "Derived quantities are computed deterministically from the supplied domain model (U), correspondence (M), discourse graph (D), audience prior and objectives. They do not establish human comprehension, verify the truth of ungrounded claims, or define a universal density score.",
+  "graphs": {
+    "posted-with-film": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "6b2ab1ab1f9b1abf142a7becf4eb53867593f33a0d7c2f8aabcdbdbe20f50e21"
+      }
+    ],
+    "v050": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "64fafcede8958d5923c06663d786fa5343f37aa2203aeea106a1bf66e0baf0bf"
+      }
+    ],
+    "v051b": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "45e4c052048dc0b2846c9f3d44603ab9799f25bbf1abad5af196bcefa4237020"
+      }
+    ],
+    "v053": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "434360259d1c6bda8230b2d089f9485e82a776504c5d357fe68b6b7a2f12291b"
+      }
+    ],
+    "v054": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "4b33dfb91d709a6e06ffa45cc32f946fac660f1753f9dc6a0526566e70d90913"
+      }
+    ],
+    "v056": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "8c7f81df957321c40d9cfb6f9262999174b7d691acf42621f89ce15e881e1a59"
+      }
+    ],
+    "v058": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "829af6fe8b827f94cebe1b2aa2efc98eaf44697c9d8c97b61cb74cb77db7c9dc"
+      }
+    ],
+    "v060": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "9d57750964efe452a1592931f2999fb0ab07a5e3f0bfdda7a245e24c869c0771"
+      }
+    ],
+    "v062": [
+      {
+        "graph": "primary",
+        "map": "primary",
+        "role": "correspondence",
+        "sha256": "6b2ab1ab1f9b1abf142a7becf4eb53867593f33a0d7c2f8aabcdbdbe20f50e21"
+      }
+    ]
+  },
   "kind": "sequence_comparison",
   "matrix": [
     {
@@ -112,7 +186,7 @@
       "rendering": "posted-with-film"
     }
   ],
-  "project_digest": "7de68303a95c0962ebdff3b55ad0dfb61ea581c34f5d3e975483e5e5efca8da9",
+  "project_digest": "8627eb27c1ffcae056104611d671d5877c44f161521b8befe4b86bd78b250675",
   "project_id": "mibz2-post9",
   "renderings": [
     "v050",
@@ -130,6 +204,7 @@
     "id": "closure.v1",
     "options": {
       "annotator": null,
+      "map_annotator": null,
       "threshold": "conditional"
     },
     "version": "1.0"

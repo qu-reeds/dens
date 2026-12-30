@@ -1604,11 +1604,11 @@
       "inputs": [
         {
           "ref": "stages/03_discourse.e05s14.a.json",
-          "sha256": "d6fb87edddaf1ff1d55e1b4912b37d515c57dd998ac6b7e1300d91e20474a64d"
+          "sha256": "e38dc1ab0fe118e8d015b2d1be0b7d4dda07deb34d50c29d4403eab8e982636c"
         },
         {
           "ref": "stages/03_discourse.e05s14.b.json",
-          "sha256": "0e0c7dda84051dcdf2f541a218e8ce54bb852c4c18df7531b08de7fcd1a6195a"
+          "sha256": "3a73b41505817905878d184c8d9a86aa0ab9bba53388bd809e83018616965a7e"
         }
       ],
       "metrics": {},
@@ -1782,11 +1782,11 @@
       "inputs": [
         {
           "ref": "stages/05_map.a.json",
-          "sha256": "8cb141349b43b26a0ac17305bf8b6fac3d56e34b8d8b3d280a3b079394d4b9bb"
+          "sha256": "252bbc52033af0307de0695f88a4c7ae32995beed93db0c3c7a109b8f389cd33"
         },
         {
           "ref": "stages/05_map.b.json",
-          "sha256": "761824940ebc767131ec948618010bb99522e0c33304763ecdffd81a50816d9e"
+          "sha256": "25cd07645fbf8d7a53156379737469ffe7293274452ea0c9c2fd865ae1db5279"
         }
       ],
       "metrics": {},
@@ -1876,7 +1876,7 @@
       "inputs": [
         {
           "ref": "project:bp3-s01e05",
-          "sha256": "5ea1789e9329a4f9a313a54851e2f0754e1578d807933f7e5d44b79a8ec5fa43"
+          "sha256": "96c22255d112780fba1498d77fb571f47c2f9fa8532d7b035780162d8a8975b0"
         }
       ],
       "metrics": {
@@ -1909,7 +1909,7 @@
       "inputs": [
         {
           "ref": "project:bp3-s01e05",
-          "sha256": "d943573b26232d522f1427bbf206462b455984f4d5f34a76821a2889df676ab0"
+          "sha256": "11a3a4ac96bdbe39eadebbb2dfb99f78c3dcd7ecdb6e185a83fb6d14ba09f146"
         }
       ],
       "metrics": null,
@@ -2361,6 +2361,87 @@
                 "verdict": null
               }
             ],
+            "graph_binding": {
+              "digest": "dens.graph.v1",
+              "edges": {
+                "r14": {
+                  "nucleus": [
+                    19,
+                    19
+                  ],
+                  "nucleus_units": [
+                    "e05s14_e19"
+                  ],
+                  "rel": "purpose-attribute",
+                  "satellite": [
+                    20,
+                    20
+                  ],
+                  "satellite_units": [
+                    "e05s14_e20"
+                  ],
+                  "scene_id": "e05s14"
+                },
+                "r33": {
+                  "nucleus": [
+                    39,
+                    39
+                  ],
+                  "nucleus_units": [
+                    "e05s14_e39"
+                  ],
+                  "rel": "contingency-condition",
+                  "satellite": [
+                    38,
+                    38
+                  ],
+                  "satellite_units": [
+                    "e05s14_e38"
+                  ],
+                  "scene_id": "e05s14"
+                },
+                "r34": {
+                  "nucleus": [
+                    40,
+                    40
+                  ],
+                  "nucleus_units": [
+                    "e05s14_e40"
+                  ],
+                  "rel": "purpose-attribute",
+                  "satellite": [
+                    41,
+                    41
+                  ],
+                  "satellite_units": [
+                    "e05s14_e41"
+                  ],
+                  "scene_id": "e05s14"
+                },
+                "r35": {
+                  "nucleus": [
+                    38,
+                    39
+                  ],
+                  "nucleus_units": [
+                    "e05s14_e38",
+                    "e05s14_e39"
+                  ],
+                  "rel": "causal-cause",
+                  "satellite": [
+                    40,
+                    41
+                  ],
+                  "satellite_units": [
+                    "e05s14_e40",
+                    "e05s14_e41"
+                  ],
+                  "scene_id": "e05s14"
+                }
+              },
+              "graph": "primary",
+              "sha256": "e8014783b4cb25a63a6aa4163b2d579c961048cdd54176ec97e2685628d65f7c"
+            },
             "provenance_ref": null,
             "reviewer_differs": {}
           },
@@ -2951,6 +3032,87 @@
                 "verdict": null
               }
             ],
+            "graph_binding": {
+              "digest": "dens.graph.v1",
+              "edges": {
+                "r14": {
+                  "nucleus": [
+                    19,
+                    19
+                  ],
+                  "nucleus_units": [
+                    "e05s14_e19"
+                  ],
+                  "rel": "purpose-attribute",
+                  "satellite": [
+                    20,
+                    20
+                  ],
+                  "satellite_units": [
+                    "e05s14_e20"
+                  ],
+                  "scene_id": "e05s14"
+                },
+                "r33": {
+                  "nucleus": [
+                    39,
+                    39
+                  ],
+                  "nucleus_units": [
+                    "e05s14_e39"
+                  ],
+                  "rel": "contingency-condition",
+                  "satellite": [
+                    38,
+                    38
+                  ],
+                  "satellite_units": [
+                    "e05s14_e38"
+                  ],
+                  "scene_id": "e05s14"
+                },
+                "r34": {
+                  "nucleus": [
+                    40,
+                    40
+                  ],
+                  "nucleus_units": [
+                    "e05s14_e40"
+                  ],
+                  "rel": "purpose-attribute",
+                  "satellite": [
+                    41,
+                    41
+                  ],
+                  "satellite_units": [
+                    "e05s14_e41"
+                  ],
+                  "scene_id": "e05s14"
+                },
+                "r35": {
+                  "nucleus": [
+                    38,
+                    39
+                  ],
+                  "nucleus_units": [
+                    "e05s14_e38",
+                    "e05s14_e39"
+                  ],
+                  "rel": "causal-cause",
+                  "satellite": [
+                    40,
+                    41
+                  ],
+                  "satellite_units": [
+                    "e05s14_e40",
+                    "e05s14_e41"
+                  ],
+                  "scene_id": "e05s14"
+                }
+              },
+              "graph": "primary",
+              "sha256": "e8014783b4cb25a63a6aa4163b2d579c961048cdd54176ec97e2685628d65f7c"
+            },
             "legacy_extra": {
               "review": {
                 "against": "[quotes the text; see the private copy]",
@@ -3712,6 +3874,87 @@
               "verdict": null
             }
           ],
+          "graph_binding": {
+            "digest": "dens.graph.v1",
+            "edges": {
+              "r14": {
+                "nucleus": [
+                  19,
+                  19
+                ],
+                "nucleus_units": [
+                  "e05s14_e19"
+                ],
+                "rel": "purpose-attribute",
+                "satellite": [
+                  20,
+                  20
+                ],
+                "satellite_units": [
+                  "e05s14_e20"
+                ],
+                "scene_id": "e05s14"
+              },
+              "r33": {
+                "nucleus": [
+                  39,
+                  39
+                ],
+                "nucleus_units": [
+                  "e05s14_e39"
+                ],
+                "rel": "contingency-condition",
+                "satellite": [
+                  38,
+                  38
+                ],
+                "satellite_units": [
+                  "e05s14_e38"
+                ],
+                "scene_id": "e05s14"
+              },
+              "r34": {
+                "nucleus": [
+                  40,
+                  40
+                ],
+                "nucleus_units": [
+                  "e05s14_e40"
+                ],
+                "rel": "purpose-attribute",
+                "satellite": [
+                  41,
+                  41
+                ],
+                "satellite_units": [
+                  "e05s14_e41"
+                ],
+                "scene_id": "e05s14"
+              },
+              "r35": {
+                "nucleus": [
+                  38,
+                  39
+                ],
+                "nucleus_units": [
+                  "e05s14_e38",
+                  "e05s14_e39"
+                ],
+                "rel": "causal-cause",
+                "satellite": [
+                  40,
+                  41
+                ],
+                "satellite_units": [
+                  "e05s14_e40",
+                  "e05s14_e41"
+                ],
+                "scene_id": "e05s14"
+              }
+            },
+            "graph": "primary",
+            "sha256": "e8014783b4cb25a63a6aa4163b2d579c961048cdd54176ec97e2685628d65f7c"
+          },
           "provenance_ref": null,
           "reviewer_differs": {
             "T_climb": {

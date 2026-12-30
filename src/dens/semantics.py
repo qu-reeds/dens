@@ -14,7 +14,7 @@ from __future__ import annotations
 import importlib.metadata
 from typing import Any, Protocol, runtime_checkable
 
-from . import disclose, erst, ground, inventory as I, measures
+from . import binding, disclose, ground, inventory as I, measures
 from .artifact import (
     ANALYSIS_VERSION,
     _discourse_to_legacy,
@@ -23,6 +23,7 @@ from .artifact import (
     get_audience,
     get_rendering,
     resolve_schedule,
+    select_layers,
     to_case,
 )
 from .model import Case, CaseError
@@ -154,7 +155,7 @@ def _make_receipt(
     options: dict[str, Any],
     derived_quantities: dict[str, Any],
 ) -> dict[str, Any]:
-    return {
+    out = {
         "schema_version": ANALYSIS_VERSION,
         "derived": True,
         "project_id": project["project"]["id"],
@@ -167,18 +168,33 @@ def _make_receipt(
             "version": semantics.version,
             "options": options,
         },
+        "graphs": graph_roles(rendering, options.get("annotator"), options.get("map_annotator")),
         "annotated_evidence": annotated_evidence_summary(project, rendering),
         "derived_quantities": derived_quantities,
         "epistemic_limits": EPISTEMIC_LIMITS,
     }
+    if ignored := sorted(
+        r["id"] for r in project["domain"]["relations"] if (r.get("extensions") or {}).get("witness_premises")
+    ):
+        out["not_honoured"] = [{"extension": "witness_premises", "on": ignored,
+                                "effect": f"{semantics.id} reads these relations without their witness requirement"}]
+    return out
+
+
+def graph_roles(rendering: dict[str, Any], annotator: str | None = None, map_annotator: str | None = None) -> list[dict[str, Any]]:
+    """Which graph an analysis read, in which role, and the map bound to it. An engine that reads a second graph,
+    such as one for retrieval costs, adds a row with its own role."""
+    gname, graph, mname, cmap = select_layers(rendering, annotator, map_annotator)
+    if not graph:
+        return []
+    return [{"role": "correspondence", "graph": gname, "sha256": binding.graph_digest(graph), "map": mname if cmap else None}]
 
 
 # --- Helpers: per-scene discourse audit, cross-scene reach, authorial objectives -----------------
 
 
-def _per_scene_discourse_audit(project: dict[str, Any], rendering: dict[str, Any], case: Case) -> list[dict[str, Any]]:
+def _per_scene_discourse_audit(rendering: dict[str, Any], disc: dict[str, Any] | None, case: Case) -> list[dict[str, Any]]:
     """Audit per-scene eRST edges when a multi-scene rendering uses `scope='per_scene'`."""
-    disc = (rendering.get("discourse") or {}).get("primary")
     if not disc or disc.get("scope", "rendering") != "per_scene" or not case.U or not case.M:
         return []
     scenes_by_id = {s["id"]: s for s in rendering.get("scenes", [])}
@@ -506,21 +522,22 @@ class ClosureSemantics:
         opts = dict(options or {})
         threshold = opts.get("threshold", I.WARRANTED)
         annotator = opts.get("annotator")
+        map_annotator = opts.get("map_annotator")
         include_timeline = opts.get("include_timeline", True)
 
         rend = get_rendering(project, rendering_id)
         aud = get_audience(project, audience_id, rend)
-        case = to_case(project, rend["id"], annotator=annotator, audience_id=aud["id"], schedule=schedule)
+        case = to_case(project, rend["id"], annotator=annotator, map_annotator=map_annotator, audience_id=aud["id"], schedule=schedule)
         order_ids, is_custom_order = resolve_schedule(rend, schedule)
         order_arg = order_ids if is_custom_order else None
 
         # Surface measures: for per_scene partial discourse, normalize eRST rates by annotated EDUs
         raw_surface = measures.surface(case)
         total_edus = len(case.edus)
-        d_primary = (rend.get("discourse") or {}).get("primary")
-        if d_primary and case.D:
-            if d_primary.get("scope", "rendering") == "per_scene":
-                ann_scenes = {r.get("scene_id") for r in d_primary.get("relations", []) if r.get("scene_id")}
+        _, graph, _, _ = select_layers(rend, annotator, map_annotator)
+        if graph and case.D:
+            if graph.get("scope", "rendering") == "per_scene":
+                ann_scenes = {r.get("scene_id") for r in graph.get("relations", []) if r.get("scene_id")}
                 units_by_id = {u["id"]: u for u in rend.get("units", [])}
                 ann_edus = sum(
                     1
@@ -650,7 +667,7 @@ class ClosureSemantics:
                 ]
 
         # Per-scene eRST audit if episode uses scope='per_scene'
-        per_scene = _per_scene_discourse_audit(project, rend, case)
+        per_scene = _per_scene_discourse_audit(rend, graph, case)
         if per_scene:
             derived["per_scene_discourse"] = per_scene
             all_scene_audit = [row for sc in per_scene for row in sc["audit"]]
@@ -665,7 +682,7 @@ class ClosureSemantics:
             if not (case.U and case.M):
                 aud_cache[other_aud_id] = None
                 return None
-            other_case = to_case(project, rend["id"], annotator=annotator, audience_id=other_aud_id, schedule=schedule)
+            other_case = to_case(project, rend["id"], annotator=annotator, map_annotator=map_annotator, audience_id=other_aud_id, schedule=schedule)
             tc = disclose.timeline(other_case, threshold, order=order_arg, acts=I.DISCLOSING)
             ts = disclose.timeline(other_case, threshold, order=order_arg, acts=I.STRICT)
             res = (
@@ -696,7 +713,7 @@ class ClosureSemantics:
             semantics=self,
             audience_id=aud["id"],
             schedule=schedule,
-            options={"threshold": threshold, "annotator": annotator},
+            options={"threshold": threshold, "annotator": annotator, "map_annotator": map_annotator},
             derived_quantities=derived,
         )
 
@@ -742,10 +759,11 @@ class ScopedWitnessSemantics:
         withhold = {raw_withhold} if isinstance(raw_withhold, str) else set(raw_withhold)
         include_trace = bool(opts.get("include_trace", True))
         annotator = opts.get("annotator")
+        map_annotator = opts.get("map_annotator")
 
         rend = get_rendering(project, rendering_id)
         aud = get_audience(project, audience_id, rend)
-        case = to_case(project, rend["id"], annotator=annotator, audience_id=aud["id"], schedule=schedule)
+        case = to_case(project, rend["id"], annotator=annotator, map_annotator=map_annotator, audience_id=aud["id"], schedule=schedule)
         if not case.U or not case.M:
             raise CaseError(f"rendering {rend['id']!r}: scoped-witness.v1 requires domain (U) and correspondence (M)")
 
@@ -899,6 +917,8 @@ class ScopedWitnessSemantics:
                 "assume": sorted(assumed),
                 "withhold": sorted(withhold),
                 "include_trace": include_trace,
+                "annotator": annotator,
+                "map_annotator": map_annotator,
             },
             derived_quantities=derived,
         )
@@ -1014,6 +1034,7 @@ def _diff_from_evals(
         "from_schedule": schedule_a or "order",
         "to_schedule": schedule_b or "order",
         "audience_id": eval_a["audience_id"],
+        "graphs": {"from": eval_a.get("graphs", []), "to": eval_b.get("graphs", [])},
         "derived_quantities": {
             "questions": {
                 "gained": sorted(q for q in all_qs if ans_b.get(q) == "licensed" and ans_a.get(q) != "licensed"),
@@ -1113,6 +1134,7 @@ def compare_sequence(
         "project_digest": canonical_hash(project),
         "semantics": evals[rids[0]]["semantics"],
         "renderings": rids,
+        "graphs": {rid: evals[rid].get("graphs", []) for rid in rids},
         "matrix": rows,
         "steps": [
             {

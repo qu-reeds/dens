@@ -203,7 +203,15 @@
     "withheld": []
   },
   "epistemic_limits": "Derived quantities are computed deterministically from the supplied domain model (U), correspondence (M), discourse graph (D), audience prior and objectives. They do not establish human comprehension, verify the truth of ungrounded claims, or define a universal density score.",
-  "project_digest": "833732087cfcc70e4e240a45acafb4595b55b5df394021925a58223c3898ec24",
+  "graphs": [
+    {
+      "graph": "primary",
+      "map": "primary",
+      "role": "correspondence",
+      "sha256": "e8014783b4cb25a63a6aa4163b2d579c961048cdd54176ec97e2685628d65f7c"
+    }
+  ],
+  "project_digest": "e1ed59bb424c95708ad6eee14c5d07a2ddf099845fa5a4b4d58b3471086daa81",
   "project_id": "bp3-s01e05",
   "rendering_id": "broadcast",
   "schedule": "order",
@@ -211,6 +219,7 @@
   "semantics": {
     "id": "scoped-witness.v1",
     "options": {
+      "annotator": null,
       "assume": [
         "T_fig",
         "T_half",
@@ -228,6 +237,7 @@
       ],
       "budget": 3,
       "include_trace": false,
+      "map_annotator": null,
       "strict": false,
       "withhold": []
     },
