@@ -94,6 +94,9 @@ Only structural data is needed for the documentary.
 | Does the denotation describe execution? | [Effects](Dens/Effects.lean) · `adequacy`, `compose`, quantale laws and failed joins |
 | Which stronger laws hold for deterministic passages? | [Replay](Dens/Replay.lean) · `leftRegular`, `idempotent` |
 | What do these proofs say about the examples? | [Domain](Dens/Domain.lean), [Examples](Dens/Examples.lean), [TaxiModel](Dens/TaxiModel.lean) |
+| How do persistent knowledge, focus, and retrieval separate? | [Focus](Dens/Focus.lean) · `focusChecked`, `sound_kernel_run`, `focus_truth_sound`, `zeroCost_run_iff`, `withinFocus_sound` |
+| When do callbacks and soft eRST costs change derivations? | [FocusLaws](Dens/FocusLaws.lean) · `runFocus_monotone`, `fifo_not_monotone`, `leftRegular_fails`, `idempotent_passage_fails`, `recall_necessary_for_gain`, `soft_cost_never_hard_gate` |
 
 See the [dated research record](../journal/2026-12-30-checked-effects.md)
+and the [focus-and-retrieval journal](../journal/2026-12-30-focus-retrieval.md)
 for the source readings, rejected designs, scope and trust boundary.
