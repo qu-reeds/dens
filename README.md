@@ -75,3 +75,5 @@ The annotators so far are language models, and no human reader has been tested.
 
 Documentary narration is protected, and none of it is in this repository. Those cases have times, lengths, hashes and
 structure here, and their text is in a private corpus.
+
+See the [research journal](journal/README.md), starting with the [original research brief](journal/2026-12-29-manifest-density.md) and [inferential effects and ‘how true’](journal/2026-12-30-inferential-effects.md).
