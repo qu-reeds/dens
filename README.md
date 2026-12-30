@@ -17,6 +17,13 @@ From the two it works out what a reader could infer at each point, which "so" ha
 out, and which rival explanations are still standing. The same graph can be run the other way, to plan a passage and check
 that a draft carries what it was meant to.
 
+## Checked inferential effects
+
+The [Lean extension](formal/README.md) checks when a reason for an already accepted
+claim becomes available. Try the [four passage results](experiments/effects/RESULTS.md)
+or the [research journal](journal/2026-12-30-checked-effects.md). Only the new
+`dens effects` command requires Lean.
+
 ## An example
 
 Two drafts of one social post about a decompression library, from [the pilot](docs/FINDINGS.md):

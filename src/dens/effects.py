@@ -119,7 +119,7 @@ def project(case, frames, *, budget=3, assume=(), withhold=()):
     Pending offers can mature later. They never license an earlier use.
     """
     if budget < 0:
-        raise ValueError("negative reasoning budget")
+        raise CaseError("negative reasoning budget")
     u = theory(case, assume=assume, withhold=withhold)
     facts = {f["id"]: f for f in u["facts"]}
     rules = {r["cert"]["id"]: r for r in u["rules"]}
@@ -337,8 +337,7 @@ def focus(report, claim, unit=None):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def arguments(parser):
     parser.add_argument("case")
     parser.add_argument("--focus", help="show witnesses for a claim id")
     parser.add_argument("--at", help="focus at this unit (default: last)")
@@ -346,16 +345,24 @@ def main():
     parser.add_argument("--budget", type=int, default=3)
     parser.add_argument("--assume", action="append", default=[], help="qualified U id, or all")
     parser.add_argument("--withhold", action="append", default=[], help="evidence id")
-    args = parser.parse_args()
+    parser.set_defaults(fn=command)
+
+
+def command(args):
+    if args.at and not args.focus:
+        raise CaseError("--at requires --focus")
     assume = "all" if args.assume == ["all"] else args.assume
     report = evaluate(
         Case(args.case), strict=args.strict, budget=args.budget, assume=assume, withhold=args.withhold
     )
-    if args.at and not args.focus:
-        parser.error("--at requires --focus")
     check(report)
     print(json.dumps(focus(report, args.focus, args.at) if args.focus else report, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    arguments(parser)
+    try:
+        command(parser.parse_args())
+    except CaseError as exc:
+        parser.error(str(exc))

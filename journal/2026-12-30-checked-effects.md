@@ -277,3 +277,14 @@ pilot's explanatory kinds from other links such as evidence. It expands
 shortest proofs of derived premises by decreasing height. For a given,
 the shortest proof is just its disclosure, even when the reasons list is rich.
 Thus the shortest proof can stay exactly the same across a reveal.
+
+## 9. Reproduction
+
+[Instructions and theorem index](../formal/README.md) ·
+[receipt with the exact question sets and unit times](../experiments/effects/RESULTS.md).
+`dens effects` is opt-in. Existing pilot commands keep their semantics.
+A focused run of the 24 new tests and 27 original toy graph tests passed.
+The separate axiom audit covers declarations in Dens including generated
+theorems. The integration tests compare the generated Lean cases and the
+receipt byte for byte. No reannotation, reader sessions, private subtitles,
+episode inventory processing, parser benchmarking or publication was needed.

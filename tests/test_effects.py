@@ -239,3 +239,26 @@ def test_derivation_tree_and_offer_time():
     root = proof["via"][0]
     assert (root["offered"], root["accessible"]) == ("0", "1")
     assert root["premises"][0]["via"][0]["rule"]["id"] == "R_rule"
+
+
+def test_cli_focus(binary, monkeypatch, capsys):
+    import json
+
+    from dens.cli import main
+
+    monkeypatch.setenv("DENS_REPLAY", str(binary))
+    main(["effects", str(case(POST).path), "--focus", "c_hop", "--at", "e5"])
+    view = json.loads(capsys.readouterr().out)
+    assert view["accepted"]["given"] == "e5"
+    assert not view["reasons"]
+    assert view["blocked"] == {"X_enable": "contradicted"}
+
+
+def test_receipt(binary):
+    data = subprocess.check_output(
+        [os.sys.executable, "experiments/effects/receipt.py"],
+        cwd=ROOT,
+        env={**os.environ, "PYTHONPATH": "src", "DENS_REPLAY": str(binary)},
+        text=True,
+    )
+    assert data == (ROOT / "experiments/effects/RESULTS.md").read_text()
