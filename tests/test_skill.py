@@ -46,6 +46,7 @@ def test_skill_frontmatter_links_and_packaging():
     pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf8"))
     included = pyproject["tool"]["hatch"]["build"]["targets"]["wheel"]["force-include"]
     assert included.get("skills/dens") == "dens/skills/dens"
+    assert included.get("runbook") == "dens/runbook"     # `dens packet` reads it
 
 
 def test_skill_supported_commands_match_cli():
@@ -156,19 +157,21 @@ def test_the_documented_loop_runs(tmp_path):
     _dens("validate", piece)
 
     block = re.search(r"```json\n(\[\{\"op\".*?)```", SKILL_MD.read_text(encoding="utf8"), re.S)[1]
-    ops = [o for o in json.loads(block) if o["objective"]["kind"] != "delayed_reveal"]
+    ops = json.loads(block)
     ops[0]["objective"]["targets"] = {"questions": ["q_pack"]}
-    ops[1]["objective"]["targets"] = {"forbid": ["X_enable"]}
+    ops[1]["objective"]["targets"] = {"claims": ["c_pack"]}
+    ops[2]["objective"]["targets"] = {"forbid": ["X_enable"]}
     (piece / "objectives.json").write_text(json.dumps(ops))
     project = tmp_path / "piece.json"
     _dens("project", "migrate", piece, "--out", project)
     _dens("project", "update", project, "--ops", piece / "objectives.json")
     out = _dens("project", "compare", project, "v1", "v2")
-    assert "objectives won  : a_to_b, no_false_link" in out
+    assert "objectives won  : a_to_b, late_reason, no_false_link" in out
     assert out == _dens("project", "compare", project, "v1", "v2")
-    assert "v2" in _dens("project", "sequence", project)
+    back = _dens("project", "compare", project, "v2", "v1")
+    assert "CAPABILITY LOST : a_to_b" in back and "objectives lost : late_reason, no_false_link" in back
+    assert "v2" in _dens("project", "sequence", project)    # the empty brief folder is no obstacle
 
-    _dens("profile", piece)     # the empty brief folder is no obstacle
 
     # A changed relation is refused until the entry on it is named as re-read.
     f = piece / "v2" / "D.json"

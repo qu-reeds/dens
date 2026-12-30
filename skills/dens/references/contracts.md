@@ -15,7 +15,7 @@ The fields and closed vocabularies of each file, for creating or repairing one. 
   draft.dens.md
   v1/
     edus.txt                       # one clause a line; fenced blocks are exhibits
-    case.json                      # written by `dens units`
+    case.json                      # written by `dens units`; add "title" and "situation"
     D.json  M.json                 # never inherited; D.<name>.json and M.<name>.json for further annotators
 ```
 
@@ -79,6 +79,7 @@ The fields and closed vocabularies of each file, for creating or repairing one. 
   - *Explanatory* (can count as `explained` / `retro`): `entails`, `causes`, `mechanism`, `history`, `constrains`, `enables`, `motivates`.
   - *Non-explanatory on their own:* `evidences` (for effect -> cause diagnosis), `counterfactual`, `contrasts`, `cooccurs`.
 - **`status`** (strongest to weakest): `verified`, `supported`, `modelled`, `conditional` (must include non-empty `conditions`), `hypothesis`, `unsupported`, `contradicted`. Default warrant threshold is `conditional` (so `hypothesis` does not pass unless `--threshold hypothesis`).
+- **Evidence `kind`:** `run`, `code`, `proof`, `paper`, `document`, `broadcast`, `observation`, `stress`, `other`.
 - **Evidence required** for `verified`, `supported`, `modelled`, `conditional`, and `contradicted`.
 
 ### `audience.json` and `Q.json` (`dens validate <case>`)
@@ -96,6 +97,7 @@ The fields and closed vocabularies of each file, for creating or repairing one. 
 }
 ```
 
+- `kind`: `what`, `why`, `transfer`, `limit`, `other`. `dens project migrate` refuses any other, and `dens validate` does not notice.
 - `goal`: list of U claim/relation IDs; wrap alternatives in a nested list (`[["R1", "R2"]]`).
 - `wrong`: every ID listed must have status `unsupported` or `contradicted` in `U.json`.
 

@@ -93,6 +93,9 @@ dens bind cases/<essay>/source                  # records which D the map was wr
 dens validate cases/<essay>
 ```
 
+After `dens units`, give each new `case.json` a `title` and a `situation` (what the text is and who reads it). The packets show the
+situation, and the site can't draw a case without a title.
+
 Hand each packet to a fresh session with nothing else in view. Record who did which stage.
 
 ## 3. Find where the trajectory can be strengthened
@@ -199,6 +202,8 @@ dens project migrate cases/<essay> --out work/essay.json
 dens project update work/essay.json --ops cases/<essay>/objectives.json
 dens project compare work/essay.json source v2
 ```
+
+For an essay kept in the private corpus, publish first and run the three `project` commands on the published copy.
 
 For an edit after this reading, keep the entries it didn't touch
 ([what an edit costs](../../../skills/dens/SKILL.md#what-an-edit-costs)).

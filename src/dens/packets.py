@@ -5,7 +5,8 @@ from pathlib import Path
 from .disclose import edges
 from .model import dumps
 
-RUNBOOK = Path(__file__).resolve().parents[2] / "runbook"
+_CLONE = Path(__file__).resolve().parents[2] / "runbook"
+RUNBOOK = _CLONE if (_CLONE / "discourse.md").exists() else Path(__file__).resolve().parent / "runbook"    # the wheel carries a copy
 
 
 def guide(name):

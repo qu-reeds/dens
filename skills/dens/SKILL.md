@@ -73,6 +73,7 @@ the private corpus.
 ```
 
 ```bash
+mkdir -p work
 dens validate <piece>
 dens suggest <piece>/brief --brief                              # connections U offers, found without reading Q
 dens plan <piece>/brief                                         # premises before what uses them
@@ -120,6 +121,7 @@ The tags say what you meant. `D` and `M` record what the words present, so make 
 ```bash
 dens plain <piece>/draft.dens.md > work/v1.txt                  # polish this, then cut the result into clauses
 dens units --edus <piece>/v1/edus.txt --case <piece>/v1
+# give v1/case.json a "title" and a "situation": what the text is and who reads it. The packets show the situation.
 dens packet discourse <piece>/v1 > work/D.md                    # the answer is v1/D.json
 dens check-d <piece>/v1 <piece>/v1/D.json
 dens packet map <piece>/v1 > work/M.md                          # the answer is v1/M.json
@@ -147,10 +149,13 @@ dens project sequence work/piece.json                           # all versions i
 
 The project file is built from the folder. Rebuild it whenever the folder changes, and apply `objectives.json` again, because `migrate`
 starts without objectives. A version is called by its folder name when there are two or more, `brief` included. `compare` names what was gained, lost, newly misleading
-or newly regressed. Go down the arrows, not the totals: a version with fewer strict answers can be the better text.
+or regressed, delays and forbidden links included. Go down the arrows, not the totals: a version with fewer strict answers can be the better text.
 
-To compare two orders of the same clauses, add a schedule with the `set_disclosure_schedule` operation and give `--schedule-a` and
-`--schedule-b`.
+To compare two orders of the same clauses, add a schedule that lists every unit, then run `dens project compare FILE v1 v1 --schedule-b alt`:
+
+```json
+[{"op": "set_disclosure_schedule", "rendering_id": "v1", "name": "alt", "order": ["e3", "e1", "e2"]}]
+```
 
 ## What an edit costs
 
@@ -158,12 +163,12 @@ To compare two orders of the same clauses, add a schedule with the `set_disclosu
 |---|---|---|
 | words in the draft | the tags on those lines | everything else |
 | a claim, status or question | that entry in `U.json` or `Q.json`, then rerun | every D and M |
-| words of a clause in a version already read | copy the folder's D and M to a new version, run `units`, and re-read the entries on that clause | the other entries |
+| words of a clause in a version already read | copy the folder's D and M to a new version, run `units`, re-read the entries on that clause, and correct any signal that quoted the old words; then `check-d` and `dens bind <piece>/v2 --rebind` | the other entries |
 | a relation in D | that relation, then `dens bind <piece>/v2 --rebind`, which names the map entries to re-read; pass their edges to `--accept` | the other entries |
-| a clause added or removed in a version already read | shift the later clause numbers in the copied D and M with a short script, attach the new clause, then `check-d` and `--rebind` as above | the judgements themselves |
+| a clause added or removed in a version already read | shift the later clause numbers in the copied D and M with a short script, attach the new clause, then `check-d` and `--rebind`. It lists every later edge, because the numbers moved: check that each still joins the same clauses, then accept them | the judgements themselves |
 | most of the text | a new version, read afresh | U, Q, audience, objectives |
 
-`--accept` says that you re-read those entries. Never pass it just to clear the message. A map that no longer matches its graph is refused
+`--accept` says that you checked those entries. Never pass it unchecked to clear the message. A map that no longer matches its graph is refused
 by every command that uses both.
 
 ## Where to stop
