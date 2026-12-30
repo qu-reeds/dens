@@ -223,6 +223,33 @@ def test_snapshot_capacity_monotonicity():
                 prev_used = cur_used
 
 
+def test_height_budget_is_not_reported_as_a_rejected_step(focus_binary):
+    """A step left over when the rounds run out is open. The checker would accept it."""
+    c = Case(WEND_ORIG)
+    chain = _frames("p_fixed p_mix c_free p_replace c_over R_same R_over")
+    for height, used in ((0, []), (1, ["R_same"]), (2, ["R_over", "R_same"])):
+        for snapshot in (False, True):
+            r = focus.project_focus(
+                c, chain, model="perfect-memory", retrieval_budget=0, height_budget=height, assume="all",
+                auto_fire_evicts=not snapshot,
+            )
+            if not snapshot:
+                focus.check_focus(r, focus_binary)
+            assert r["trace"][-1]["state"]["used"] == used
+    one = focus.project_focus(c, chain, model="perfect-memory", retrieval_budget=0, height_budget=1, assume="all")
+    assert one["trace"][-1]["blocked"] == {"R_over": "height budget 1"}
+
+
+def test_height_budget_restarts_at_each_frame():
+    """Bounded focus counts rounds per frame, and the first engine counts the height of the whole argument."""
+    c = Case(WEND_ORIG)
+    steps = _frames("p_fixed p_mix c_free p_replace c_over R_same", "R_over")
+    here = focus.project_focus(c, steps, model="perfect-memory", retrieval_budget=0, height_budget=1, assume="all")
+    there = effects.project(c, steps, budget=1, assume="all")
+    assert "R_over" in here["trace"][-1]["state"]["used"]
+    assert "R_over" not in there["trace"][-1]["state"]["used"]
+
+
 def test_results_receipt_reproducible(focus_binary):
     """`experiments/focus/run_eval.py` reproduces `experiments/focus/RESULTS.md` byte for byte."""
     results_md = ROOT / "experiments/focus/RESULTS.md"

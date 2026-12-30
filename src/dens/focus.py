@@ -233,7 +233,9 @@ def project_focus(
     - `offer id` if `id` is a rule.
 
     Then evaluates candidate offered rules up to `height_budget` rounds under the
-    frame's focus and retrieval-cost constraint.
+    frame's focus and retrieval-cost constraint. The rounds start again at each frame, with
+    what earlier frames derived as givens. So `height_budget` limits work per frame, unlike the
+    height of a whole argument in `dens.effects`, and a small one can give more here than there.
 
     When `auto_fire_evicts=True` (default, directly verified by Lean's `focus-replay`),
     each accepted `use r` updates `focus` via `promote(cap, r.conclusion, focus)` just as
@@ -377,8 +379,12 @@ def project_focus(
                     blocked[x] = "needs " + ", ".join(sorted(missing))
                 else:
                     eval_focus = focus if auto_fire_evicts else snapshot_focus
-                    _, rc = can_access(r, eval_focus)
+                    accessible, rc = can_access(r, eval_focus)
                     rule_costs[x] = rc
+                    if accessible:
+                        # The rounds ran out first. The checker would accept this step, so it isn't a rejected probe.
+                        blocked[x] = f"height budget {height_budget}"
+                        continue
                     if model == "erst-hard-gate":
                         off = sorted(p for p in req_facts(r) if p not in eval_focus and p not in frontier_set)
                         blocked[x] = "hard-gate off-frontier: " + ", ".join(off)
