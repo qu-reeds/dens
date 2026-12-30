@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="520" viewBox="0 0 550 520" role="img" font-family="system-ui, sans-serif" font-size="14" fill="#222"><title>Skate sequence: which lines explain earlier ones</title><desc>Twelve moments in order from top to bottom. Grey arcs are early links. Orange arcs are links made once the volcano's warmth is introduced, and they cluster near the end. The strong currents have no arc.</desc>
+<rect width="550" height="520" fill="#fff"/>
+<g fill="none" stroke="#878787" stroke-width="2"><path d="M162 76C138 76 138 40 162 40"/><path d="M162 148C116 148 116 76 162 76"/></g>
+<g fill="none" stroke="#D85A30" stroke-width="2"><path d="M162 328C66 328 66 184 162 184"/><path d="M162 328C90 328 90 220 162 220"/><path d="M162 364C114 364 114 292 162 292"/><path d="M162 364C138 364 138 328 162 328"/><path d="M162 400C66 400 66 256 162 256"/><path d="M162 400C114 400 114 328 162 328"/><path d="M162 436C114 436 114 364 162 364"/></g>
+<g fill="#EFEFEF" stroke="#5E5E5E"><circle cx="170" cy="40" r="6"/><circle cx="170" cy="76" r="6"/><circle cx="170" cy="148" r="6"/><circle cx="170" cy="184" r="6"/><circle cx="170" cy="220" r="6"/><circle cx="170" cy="256" r="6"/><circle cx="170" cy="292" r="6"/></g>
+<circle cx="170" cy="112" r="6" fill="none" stroke="#E24B4A" stroke-width="2" stroke-dasharray="3 2"/>
+<g fill="#FAECE7" stroke="#993C1D"><circle cx="170" cy="328" r="6"/><circle cx="170" cy="364" r="6"/><circle cx="170" cy="400" r="6"/><circle cx="170" cy="436" r="6"/></g>
+<text x="190" y="45">Her kind lives a kilometre deeper</text>
+<text x="190" y="81">She swims hard up the slope, which is odd</text>
+<text x="190" y="117">She fights strong currents (never connected)</text>
+<text x="190" y="153">She has an egg and wants a place for it</text>
+<text x="190" y="189">Two million eggs lie at the summit</text>
+<text x="190" y="225">Why this peak?</text>
+<text x="190" y="261">The mountain is an active volcano</text>
+<text x="190" y="297">In the cold, hatching takes ten years</text>
+<g font-weight="500"><text x="190" y="333">Warmth speeds the young's growth</text>
+<text x="190" y="369">So they hatch in half the time</text>
+<text x="190" y="405">Because of the volcano</text>
+<text x="190" y="441">Half the time means half the exposure</text></g>
+<g font-size="12" fill="#555"><line x1="60" y1="484" x2="84" y2="484" stroke="#878787" stroke-width="2"/><text x="92" y="488">Early link</text>
+<line x1="180" y1="484" x2="204" y2="484" stroke="#D85A30" stroke-width="2"/><text x="212" y="488">Link in the reveal</text>
+<text x="366" y="488">Fact left unused</text></g>
+<circle cx="352" cy="484" r="6" fill="none" stroke="#E24B4A" stroke-width="2" stroke-dasharray="3 2"/>
+</svg>

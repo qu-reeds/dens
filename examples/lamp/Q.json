@@ -1,0 +1,6 @@
+{
+  "questions": [
+    {"id": "why", "text": "Why did the lamp light?", "kind": "why", "goal": ["switch"],
+     "answer": "The count of 8 turned it on.", "wrong": []}
+  ]
+}

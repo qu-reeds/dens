@@ -1,0 +1,8 @@
+{
+  "annotator": "worked example",
+  "map": [
+    {"id": "m1", "at": ["e1"], "act": "states", "u": ["count"]},
+    {"id": "m2", "at": ["e2"], "act": "states", "u": ["lamp"]},
+    {"id": "m3", "edge": "r1", "act": "states", "u": ["switch"]}
+  ]
+}

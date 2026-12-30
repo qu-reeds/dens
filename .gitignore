@@ -4,4 +4,8 @@ __pycache__/
 .pytest_cache/
 dist/
 /work/
+/site/
+/site-shots/
+/.cache/
+/docs/generated/
 /formal/.lake/

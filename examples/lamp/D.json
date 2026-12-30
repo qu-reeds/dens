@@ -1,0 +1,11 @@
+{
+  "annotator": "worked example",
+  "relations": [
+    {"id": "r1", "rel": "causal-result", "nucleus": [1, 1], "satellite": [2, 2]}
+  ],
+  "secondary": [],
+  "signals": [
+    {"id": "g1", "on": "r1", "type": "dm", "subtype": "dm", "edu": "e2", "text": "so"}
+  ],
+  "notes": []
+}
