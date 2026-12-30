@@ -1,0 +1,22 @@
+# dens
+
+> Compare the connections in a passage with the evidence behind them.
+
+dens compares eRST discourse graphs with evidence-backed claims and relations for a declared audience.
+
+## Documentation
+
+- [Home](<https://qu-reeds.github.io/dens/pr-preview/pr-3/index.md>): Compare the connections in a passage with the evidence behind them.
+- [Get started](<https://qu-reeds.github.io/dens/pr-preview/pr-3/getting-started/index.md>): Segment a sentence, prepare an eRST packet, check JSON, ground and map claims, then run the analysis.
+- [Construction](<https://qu-reeds.github.io/dens/pr-preview/pr-3/construct/index.md>): Plan a passage, verify tagged prose and commission an independent reading.
+- [Read the cases](<https://qu-reeds.github.io/dens/pr-preview/pr-3/cases/index.md>): Run the Wend, mibz2 and Blue Planet III cases and interpret their limits.
+- [Wend tutorial](<https://qu-reeds.github.io/dens/pr-preview/pr-3/cases/wend-catch/index.md>): Inspect the eRST tree and grounded graph of the Wend taxi tutorial section.
+- [mibz2 post 9](<https://qu-reeds.github.io/dens/pr-preview/pr-3/cases/mibz2-post9/index.md>): Inspect the eRST trees of nine versions of mibz2 post 9 and the grounded graph they share.
+- [mibz2 post 14](<https://qu-reeds.github.io/dens/pr-preview/pr-3/cases/mibz2-time/index.md>): Inspect the eRST trees of three drafts of mibz2 post 14 and the grounded graph they share.
+- [Blue Planet III](<https://qu-reeds.github.io/dens/pr-preview/pr-3/cases/blue-planet-iii/index.md>): Inspect the public eRST structure of three documentary sequences, with the narration withheld.
+- [Model](<https://qu-reeds.github.io/dens/pr-preview/pr-3/model/index.md>): How discourse, evidence, the map and audience determine what follows at each unit.
+- [Research](<https://qu-reeds.github.io/dens/pr-preview/pr-3/research/index.md>): The research brief, dated journal, pilot findings, methods, experiments and annotation runbook.
+
+## Blog
+
+- [Blog](<https://qu-reeds.github.io/dens/pr-preview/pr-3/blog/index.md>): Finished essays on inferential density, each linked to the dated research record behind it.

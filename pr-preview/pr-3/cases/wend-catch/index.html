@@ -1,0 +1,1163 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Inspect the eRST tree and grounded graph of the Wend taxi tutorial section.">
+      
+      
+        <meta name="author" content="qu-reeds">
+      
+      
+        <link rel="canonical" href="https://qu-reeds.github.io/dens/pr-preview/pr-3/cases/wend-catch/">
+      
+      
+        <link rel="describedby" href="../../llms.txt">
+        
+          <link rel="alternate" type="text/markdown" href="./index.md">
+        
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../mibz2-post9/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/dens.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Wend tutorial - dens</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e442bf79.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css?v=6f6495872ec9">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/blog.css?v=6f6495872ec9">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/annotations.css?v=6f6495872ec9">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta name="format-detection" content="telephone=no">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="dens">
+  <meta property="og:title" content="Wend tutorial">
+  <meta property="og:description" content="Inspect the eRST tree and grounded graph of the Wend taxi tutorial section.">
+  <meta property="og:url" content="https://qu-reeds.github.io/dens/pr-preview/pr-3/cases/wend-catch/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Wend tutorial">
+  <meta name="twitter:description" content="Inspect the eRST tree and grounded graph of the Wend taxi tutorial section.">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="dens" class="md-header__button md-logo" aria-label="dens" data-md-component="logo">
+      
+  <img src="../../assets/images/dens.svg" alt="dens">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            dens
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Wend tutorial
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/qu-reeds/dens" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    qu-reeds/dens
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  Get started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../construct/" class="md-tabs__link">
+        
+  
+  Construction
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Cases
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../model/" class="md-tabs__link">
+        
+  
+  Model
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../research/" class="md-tabs__link">
+        
+  
+  Research
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../blog/" class="md-tabs__link">
+          
+  
+  Blog
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="dens" class="md-nav__button md-logo" aria-label="dens" data-md-component="logo">
+      
+  <img src="../../assets/images/dens.svg" alt="dens">
+
+    </a>
+    dens
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/qu-reeds/dens" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    qu-reeds/dens
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Get started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../construct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cases
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Cases
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Read the cases
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wend tutorial
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wend tutorial
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#discourse-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Discourse tree
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grounded-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Grounded graph
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-text-conveys" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the text conveys
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mibz2-post9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  mibz2 post 9
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mibz2-time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  mibz2 post 14
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blue-planet-iii/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Blue Planet III
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Research
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../blog/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Blog
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#discourse-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Discourse tree
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grounded-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Grounded graph
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-text-conveys" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the text conveys
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+  <button type="button" title="Copy as Markdown" aria-label="Copy as Markdown" class="md-content__button md-icon" data-md-copy-url="./index.md">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"/></svg>
+  </button>
+
+
+  
+    <a href="https://github.com/qu-reeds/dens/blob/f4d37fd623ffb1daaae28b283e8c6d811e28e932/docs/site/cases/wend-catch.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="wend-a-missing-reason">Wend · A missing reason<a class="headerlink" href="#wend-a-missing-reason" title="Permanent link">&para;</a></h1>
+<p>The <a href="../../cases/#wend-a-missing-reason">taxi tutorial section</a> has 47 units and four code or table exhibits. It gives the tool’s verdict about overwriting and leaves the reader to recover why two files can collide.</p>
+<p><a href="../../cases/#inspect-the-annotations">How to read these annotations</a></p>
+<div class="erst-controls" data-erst-controls hidden></div>
+
+<h2 id="discourse-tree">Discourse tree<a class="headerlink" href="#discourse-tree" title="Permanent link">&para;</a></h2>
+<div class="erst" id="wend-catch-tree">
+<ul class="erst-tree" role="list"><li><details open id="wend-catch-r45"><summary> <span class="erst-rel">joint-sequence</span> <span class="erst-id">r45 · e1–e47</span></summary><details class="erst-why"><summary>2 signals, 2 alternatives<span class="erst-sr"> for r45</span></summary><ul><li>Signal: dm at e18: <samp>Now</samp></li><li>Signal: syntactic, parallel syntactic construction at e17: <samp>Catch the early join</samp></li><li>Alternative: <b>joint-list</b> — the parallel headings also read as a plain list of two checks</li><li>Alternative: <b>joint-list</b> — annotator b; kept a's label by adjudication rule 4</li></ul></details><ul role="list"><li><details open id="wend-catch-r15"><summary><span class="erst-role">part 1 of 2</span> <span class="erst-rel">organization-heading</span> <span class="erst-id">r15 · e1–e16</span></summary><details class="erst-why"><summary>1 signal<span class="erst-sr"> for r15</span></summary><ul><li>Signal: graphical, layout at e1: <samp>##</samp></li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e1"><span class="erst-role">satellite</span> <span class="erst-id">e1</span> <samp><mark>##</mark> Catch the overwriting</samp></li><li><details open id="wend-catch-r14"><summary><span class="erst-role">nucleus</span> <span class="erst-rel">topic-question</span> <span class="erst-id">r14 · e2–e16</span></summary><details class="erst-why"><summary>2 signals<span class="erst-sr"> for r14</span></summary><ul><li>Signal: graphical, question mark at e2: <samp>?</samp></li><li>Signal: lexical, indicative word at e3: <samp>answers</samp></li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e2"><span class="erst-role">satellite</span> <span class="erst-id">e2</span> <samp>Can splitting two *different* input files write the same path<mark>?</mark></samp></li><li><details open id="wend-catch-r13"><summary><span class="erst-role">nucleus</span> <span class="erst-rel">context-background</span> <span class="erst-id">r13 · e3–e16</span></summary><details class="erst-why"><summary>no signal, 2 alternatives<span class="erst-sr"> for r13</span></summary><ul><li>Alternative: <b>elaboration-additional</b> — e3 could be the nucleus, with the reading of the output saying more about it</li><li>Alternative: <b>elaboration-additional</b> (nucleus first) — annotator b; kept a's label by adjudication rule 4</li></ul></details><ul role="list"><li><details open id="wend-catch-r8"><summary><span class="erst-role">satellite</span> <span class="erst-rel">elaboration-additional</span> <span class="erst-id">r8 · e3–e11</span></summary><details class="erst-why"><summary>1 signal<span class="erst-sr"> for r8</span></summary><ul><li>Signal: semantic, repetition at e4: <samp>describes</samp></li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e3"><span class="erst-role">nucleus</span> <span class="erst-id">e3</span> <samp>[`relate_runs`][wend.relate_runs] <mark>answers</mark> that from the descriptions:</samp></li><li><details open id="wend-catch-r7"><summary><span class="erst-role">satellite</span> <span class="erst-rel">elaboration-additional</span> <span class="erst-id">r7 · e4–e11</span></summary><p class="erst-why">No signal recorded</p><ul role="list"><li class="erst-edu" id="wend-catch-e4"><span class="erst-role">nucleus</span> <span class="erst-id">e4</span> <samp>`two_files` <mark>describes</mark> the question.</samp></li><li><details open id="wend-catch-r6"><summary><span class="erst-role">satellite</span> <span class="erst-rel">joint-list</span> <span class="erst-id">r6 · e5–e11</span></summary><details class="erst-why"><summary>1 signal, 1 alternative<span class="erst-sr"> for r6</span></summary><ul><li>Signal: semantic, negation at e8: <samp>neither</samp></li><li>Alternative: <b>elaboration-additional</b> — 'neither' looks back at both arguments, so e8-e11 could be further detail on e5-e7</li></ul></details><ul role="list"><li><details open id="wend-catch-r2"><summary><span class="erst-role">part 1 of 2</span> <span class="erst-rel">joint-list</span> <span class="erst-id">r2 · e5–e7</span></summary><details class="erst-why"><summary>2 signals<span class="erst-sr"> for r2</span></summary><ul><li>Signal: dm at e7: <samp>and</samp></li><li>Signal: syntactic, parallel syntactic construction at e7: <samp>`Differ` that they have</samp></li></ul></details><ul role="list"><li><details open id="wend-catch-r1"><summary><span class="erst-role">part 1 of 2</span> <span class="erst-rel">attribution-positive</span> <span class="erst-id">r1 · e5–e6</span></summary><details class="erst-why"><summary>2 signals<span class="erst-sr"> for r1</span></summary><ul><li>Signal: semantic, attribution source at e5: <samp>`Same`</samp></li><li>Signal: syntactic, reported speech at e5: <samp>says</samp></li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e5"><span class="erst-role">satellite</span> <span class="erst-id">e5</span> <samp><mark>`Same`</mark> <mark>says</mark></samp></li><li class="erst-edu" id="wend-catch-e6"><span class="erst-role">nucleus</span> <span class="erst-id">e6</span> <samp>that both runs use one dataset,</samp></li></ul></details></li><li class="erst-edu" id="wend-catch-e7"><span class="erst-role">part 2 of 2</span> <span class="erst-id">e7</span> <samp><mark>and</mark> <mark>`Differ` that they have</mark> a different published year or month, or both.</samp></li></ul></details></li><li><details open id="wend-catch-r5"><summary><span class="erst-role">part 2 of 2</span> <span class="erst-rel">evaluation-comment</span> <span class="erst-id">r5 · e8–e11</span></summary><details class="erst-why"><summary>2 signals<span class="erst-sr"> for r5</span></summary><ul><li>Signal: syntactic, relative clause at e10: <samp>which</samp></li><li>Signal: lexical, indicative word at e10: <samp>right</samp></li></ul></details><ul role="list"><li><details open id="wend-catch-r3"><summary><span class="erst-role">nucleus</span> <span class="erst-rel">causal-cause</span> <span class="erst-id">r3 · e8–e9</span></summary><details class="erst-why"><summary>1 signal, 1 alternative<span class="erst-sr"> for r3</span></summary><ul><li>Signal: dm at e9: <samp>so</samp></li><li>Alternative: <b>causal-result</b> — 'so' marks a result; nucleus put on e9 because that is what 'which is right' takes up</li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e8"><span class="erst-role">satellite</span> <span class="erst-id">e8</span> <samp>`year` and `month` are in <mark>neither</mark>,</samp></li><li class="erst-edu" id="wend-catch-e9"><span class="erst-role">nucleus</span> <span class="erst-id">e9</span> <samp><mark>so</mark> they may be the same or not,</samp></li></ul></details></li><li><details open id="wend-catch-r4"><summary><span class="erst-role">satellite</span> <span class="erst-rel">explanation-evidence</span> <span class="erst-id">r4 · e10–e11</span></summary><details class="erst-why"><summary>1 signal, 1 alternative<span class="erst-sr"> for r4</span></summary><ul><li>Signal: graphical, colon at e10: <samp>:</samp></li><li>Alternative: <b>explanation-justify</b> — could be the grounds for calling it right rather than evidence that it is</li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e10"><span class="erst-role">nucleus</span> <span class="erst-id">e10</span> <samp><mark>which</mark> is <mark>right:</mark></samp></li><li class="erst-edu" id="wend-catch-e11"><span class="erst-role">satellite</span> <span class="erst-id">e11</span> <samp>two input files can hold trips from the same pickup month.</samp></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li><li><details open id="wend-catch-r12"><summary><span class="erst-role">nucleus</span> <span class="erst-rel">elaboration-additional</span> <span class="erst-id">r12 · e12–e16</span></summary><details class="erst-why"><summary>1 signal, 1 alternative<span class="erst-sr"> for r12</span></summary><ul><li>Signal: reference, demonstrative reference at e15: <samp>This</samp></li><li>Alternative: <b>adversative-contrast</b> — annotator b; kept a's label by adjudication rule 4</li></ul></details><ul role="list"><li><details open id="wend-catch-r10"><summary><span class="erst-role">nucleus</span> <span class="erst-rel">adversative-contrast</span> <span class="erst-id">r10 · e12–e14</span></summary><details class="erst-why"><summary>3 signals<span class="erst-sr"> for r10</span></summary><ul><li>Signal: semantic, antonymy at e14: <samp>never</samp></li><li>Signal: semantic, negation at e14: <samp>can't</samp></li><li>Signal: syntactic, parallel syntactic construction at e14: <samp>with the published month in the name</samp></li></ul></details><ul role="list"><li><details open id="wend-catch-r9"><summary><span class="erst-role">part 1 of 2</span> <span class="erst-rel">causal-result</span> <span class="erst-id">r9 · e12–e13</span></summary><details class="erst-why"><summary>1 signal<span class="erst-sr"> for r9</span></summary><ul><li>Signal: dm at e13: <samp>so</samp></li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e12"><span class="erst-role">nucleus</span> <span class="erst-id">e12</span> <samp>**`'sometimes'`**: with the fixed name, two input files can write one path,</samp></li><li class="erst-edu" id="wend-catch-e13"><span class="erst-role">satellite</span> <span class="erst-id">e13</span> <samp><mark>so</mark> one can overwrite the other.</samp></li></ul></details></li><li class="erst-edu" id="wend-catch-e14"><span class="erst-role">part 2 of 2</span> <span class="erst-id">e14</span> <samp>**`'<mark>never</mark>'`**: <mark>with the published month in the name</mark>, they <mark>can't</mark>.</samp></li></ul></details></li><li><details open id="wend-catch-r11"><summary><span class="erst-role">satellite</span> <span class="erst-rel">joint-list</span> <span class="erst-id">r11 · e15–e16</span></summary><details class="erst-why"><summary>1 signal, 1 alternative<span class="erst-sr"> for r11</span></summary><ul><li>Signal: reference, personal reference at e16: <samp>It</samp></li><li>Alternative: <b>adversative-concession</b> — the assumption in e16 could be a limit granted against the coverage in e15</li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e15"><span class="erst-role">part 1 of 2</span> <span class="erst-id">e15</span> <samp><mark>This</mark> covers every possible month, not only these three.</samp></li><li class="erst-edu" id="wend-catch-e16"><span class="erst-role">part 2 of 2</span> <span class="erst-id">e16</span> <samp><mark>It</mark> assumes ordinary values, of Python's builtin types.</samp></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li><li><details open id="wend-catch-r44"><summary><span class="erst-role">part 2 of 2</span> <span class="erst-rel">organization-heading</span> <span class="erst-id">r44 · e17–e47</span></summary><details class="erst-why"><summary>1 signal<span class="erst-sr"> for r44</span></summary><ul><li>Signal: graphical, layout at e17: <samp>##</samp></li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e17"><span class="erst-role">satellite</span> <span class="erst-id">e17</span> <samp><mark>##</mark> <mark>Catch the early join</mark></samp></li><li><details open id="wend-catch-r43"><summary><span class="erst-role">nucleus</span> <span class="erst-rel">joint-sequence</span> <span class="erst-id">r43 · e18–e47</span></summary><details class="erst-why"><summary>1 signal, 1 alternative<span class="erst-sr"> for r43</span></summary><ul><li>Signal: dm at e38: <samp>Now</samp></li><li>Alternative: <b>context-background</b> — the January question could be groundwork for the comparison in e38-e47</li></ul></details><ul role="list"><li><details open id="wend-catch-r29"><summary><span class="erst-role">part 1 of 3</span> <span class="erst-rel">elaboration-additional</span> <span class="erst-id">r29 · e18–e32</span></summary><details class="erst-why"><summary>1 signal<span class="erst-sr"> for r29</span></summary><ul><li>Signal: semantic, repetition at e23: <samp>this job</samp></li></ul></details><ul role="list"><li><details open id="wend-catch-r19"><summary><span class="erst-role">nucleus</span> <span class="erst-rel">elaboration-additional</span> <span class="erst-id">r19 · e18–e22</span></summary><details class="erst-why"><summary>no signal, 1 alternative<span class="erst-sr"> for r19</span></summary><ul><li>Alternative: <b>mode-means</b> — Step.bind and EffectGraph could be how the job gets listed</li></ul></details><ul role="list"><li><details open id="wend-catch-r16"><summary><span class="erst-role">nucleus</span> <span class="erst-rel">elaboration-additional</span> <span class="erst-id">r16 · e18–e19</span></summary><details class="erst-why"><summary>1 signal<span class="erst-sr"> for r16</span></summary><ul><li>Signal: graphical, colon at e18: <samp>:</samp></li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e18"><span class="erst-role">nucleus</span> <span class="erst-id">e18</span> <samp><mark>Now</mark> list the whole job<mark>:</mark></samp></li><li class="erst-edu" id="wend-catch-e19"><span class="erst-role">satellite</span> <span class="erst-id">e19</span> <samp>three files to split, three months to join and three files to delete.</samp></li></ul></details></li><li><details open id="wend-catch-r18"><summary><span class="erst-role">satellite</span> <span class="erst-rel">joint-list</span> <span class="erst-id">r18 · e20–e22</span></summary><details class="erst-why"><summary>1 signal<span class="erst-sr"> for r18</span></summary><ul><li>Signal: dm at e22: <samp>and</samp></li></ul></details><ul role="list"><li><details open id="wend-catch-r17"><summary><span class="erst-role">part 1 of 2</span> <span class="erst-rel">elaboration-attribute</span> <span class="erst-id">r17 · e20–e21</span></summary><details class="erst-why"><summary>1 signal<span class="erst-sr"> for r17</span></summary><ul><li>Signal: syntactic, relative clause at e21: <samp>that</samp></li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e20"><span class="erst-role">nucleus</span> <span class="erst-id">e20</span> <samp>[`Step.bind`][wend.conditions.Step.bind] fills in the blanks</samp></li><li class="erst-edu" id="wend-catch-e21"><span class="erst-role">satellite</span> <span class="erst-id">e21</span> <samp><mark>that</mark> are known in advance,</samp></li></ul></details></li><li class="erst-edu" id="wend-catch-e22"><span class="erst-role">part 2 of 2</span> <span class="erst-id">e22</span> <samp><mark>and</mark> an [`EffectGraph`][wend.effects.EffectGraph] compares every step's paths with every other's:</samp></li></ul></details></li></ul></details></li><li><details open id="wend-catch-r28"><summary><span class="erst-role">satellite</span> <span class="erst-rel">elaboration-additional</span> <span class="erst-id">r28 · e23–e32</span></summary><details class="erst-why"><summary>1 signal, 1 alternative<span class="erst-sr"> for r28</span></summary><ul><li>Signal: numerical, same count at e23: <samp>two</samp></li><li>Alternative: <b>context-background</b> — e23 could be a lead-in to the two explanations</li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e23"><span class="erst-role">nucleus</span> <span class="erst-id">e23</span> <samp>The <mark>two</mark> extra arguments tell wend about <mark>this job</mark>.</samp></li><li><details open id="wend-catch-r27"><summary><span class="erst-role">satellite</span> <span class="erst-rel">joint-list</span> <span class="erst-id">r27 · e24–e32</span></summary><details class="erst-why"><summary>1 signal<span class="erst-sr"> for r27</span></summary><ul><li>Signal: syntactic, parallel syntactic construction at e29: <samp>`existing=[root]` says</samp></li></ul></details><ul role="list"><li><details open id="wend-catch-r23"><summary><span class="erst-role">part 1 of 2</span> <span class="erst-rel">joint-list</span> <span class="erst-id">r23 · e24–e28</span></summary><details class="erst-why"><summary>1 signal, 1 alternative<span class="erst-sr"> for r23</span></summary><ul><li>Signal: dm at e25: <samp>and</samp></li><li>Alternative: <b>context-background</b> — e24 could be what the reader needs in order to follow what shared=False says</li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e24"><span class="erst-role">part 1 of 2</span> <span class="erst-id">e24</span> <samp>`partition` still has `year` and `month` blank,</samp></li><li><details open id="wend-catch-r22"><summary><span class="erst-role">part 2 of 2</span> <span class="erst-rel">elaboration-additional</span> <span class="erst-id">r22 · e25–e28</span></summary><details class="erst-why"><summary>1 signal, 1 alternative<span class="erst-sr"> for r22</span></summary><ul><li>Signal: graphical, colon at e26: <samp>:</samp></li><li>Alternative: <b>causal-result</b> — the two writes could be what follows from each run filling in its own values</li></ul></details><ul role="list"><li><details open id="wend-catch-r20"><summary><span class="erst-role">nucleus</span> <span class="erst-rel">attribution-positive</span> <span class="erst-id">r20 · e25–e26</span></summary><details class="erst-why"><summary>2 signals<span class="erst-sr"> for r20</span></summary><ul><li>Signal: semantic, attribution source at e25: <samp>`shared=False`</samp></li><li>Signal: syntactic, reported speech at e25: <samp>says</samp></li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e25"><span class="erst-role">satellite</span> <span class="erst-id">e25</span> <samp><mark>and</mark> <mark>`shared=False`</mark> <mark>says</mark></samp></li><li class="erst-edu" id="wend-catch-e26"><span class="erst-role">nucleus</span> <span class="erst-id">e26</span> <samp>that each run fills them in for itself<mark>:</mark></samp></li></ul></details></li><li><details open id="wend-catch-r21"><summary><span class="erst-role">satellite</span> <span class="erst-rel">adversative-contrast</span> <span class="erst-id">r21 · e27–e28</span></summary><details class="erst-why"><summary>1 signal, 1 alternative<span class="erst-sr"> for r21</span></summary><ul><li>Signal: dm at e28: <samp>while</samp></li><li>Alternative: <b>context-circumstance</b> — 'while' could be temporal: the two runs writing at the same time</li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e27"><span class="erst-role">part 1 of 2</span> <span class="erst-id">e27</span> <samp>February's file can write to January</samp></li><li class="erst-edu" id="wend-catch-e28"><span class="erst-role">part 2 of 2</span> <span class="erst-id">e28</span> <samp><mark>while</mark> March's writes to February.</samp></li></ul></details></li></ul></details></li></ul></details></li><li><details open id="wend-catch-r26"><summary><span class="erst-role">part 2 of 2</span> <span class="erst-rel">causal-result</span> <span class="erst-id">r26 · e29–e32</span></summary><details class="erst-why"><summary>1 signal<span class="erst-sr"> for r26</span></summary><ul><li>Signal: dm at e31: <samp>so</samp></li></ul></details><ul role="list"><li><details open id="wend-catch-r24"><summary><span class="erst-role">nucleus</span> <span class="erst-rel">attribution-positive</span> <span class="erst-id">r24 · e29–e30</span></summary><details class="erst-why"><summary>2 signals<span class="erst-sr"> for r24</span></summary><ul><li>Signal: semantic, attribution source at e29: <samp>`existing=[root]`</samp></li><li>Signal: syntactic, reported speech at e29: <samp>says</samp></li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e29"><span class="erst-role">satellite</span> <span class="erst-id">e29</span> <samp><mark>`existing=[root]` says</mark></samp></li><li class="erst-edu" id="wend-catch-e30"><span class="erst-role">nucleus</span> <span class="erst-id">e30</span> <samp>that the dataset's directory is there already,</samp></li></ul></details></li><li><details open id="wend-catch-r25"><summary><span class="erst-role">satellite</span> <span class="erst-rel">purpose-goal</span> <span class="erst-id">r25 · e31–e32</span></summary><details class="erst-why"><summary>1 signal, 1 alternative<span class="erst-sr"> for r25</span></summary><ul><li>Signal: syntactic, infinitival clause at e32: <samp>to make it</samp></li><li>Alternative: <b>elaboration-attribute</b> — 'to make it' completes 'wait for another' and is not clearly a purpose</li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e31"><span class="erst-role">nucleus</span> <span class="erst-id">e31</span> <samp><mark>so</mark> no step has to wait for another</samp></li><li class="erst-edu" id="wend-catch-e32"><span class="erst-role">satellite</span> <span class="erst-id">e32</span> <samp><mark>to make it</mark>.</samp></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li><li><details open id="wend-catch-r33"><summary><span class="erst-role">part 2 of 3</span> <span class="erst-rel">topic-question</span> <span class="erst-id">r33 · e33–e37</span></summary><details class="erst-why"><summary>1 signal<span class="erst-sr"> for r33</span></summary><ul><li>Signal: graphical, question mark at e33: <samp>?</samp></li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e33"><span class="erst-role">satellite</span> <span class="erst-id">e33</span> <samp>What does joining January have to wait for<mark>?</mark></samp></li><li><details open id="wend-catch-r32"><summary><span class="erst-role">nucleus</span> <span class="erst-rel">explanation-evidence</span> <span class="erst-id">r32 · e34–e37</span></summary><details class="erst-why"><summary>no signal, 1 alternative<span class="erst-sr"> for r32</span></summary><ul><li>Alternative: <b>causal-cause</b> — could be the cause of the waiting rather than grounds for believing the answer</li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e34"><span class="erst-role">nucleus</span> <span class="erst-id">e34</span> <samp>All three files, not only January's.</samp></li><li><details open id="wend-catch-r31"><summary><span class="erst-role">satellite</span> <span class="erst-rel">causal-cause</span> <span class="erst-id">r31 · e35–e37</span></summary><details class="erst-why"><summary>1 signal<span class="erst-sr"> for r31</span></summary><ul><li>Signal: dm at e37: <samp>and so</samp></li></ul></details><ul role="list"><li><details open id="wend-catch-r30"><summary><span class="erst-role">satellite</span> <span class="erst-rel">joint-list</span> <span class="erst-id">r30 · e35–e36</span></summary><p class="erst-why">No signal recorded</p><ul role="list"><li class="erst-edu" id="wend-catch-e35"><span class="erst-role">part 1 of 2</span> <span class="erst-id">e35</span> <samp>`compact` reads January's *directory*,</samp></li><li class="erst-edu" id="wend-catch-e36"><span class="erst-role">part 2 of 2</span> <span class="erst-id">e36</span> <samp>each `partition` may write a file inside any month's directory,</samp></li></ul></details></li><li class="erst-edu" id="wend-catch-e37"><span class="erst-role">nucleus</span> <span class="erst-id">e37</span> <samp><mark>and so</mark> any of the three may add to January.</samp></li></ul></details></li></ul></details></li></ul></details></li><li><details open id="wend-catch-r42"><summary><span class="erst-role">part 3 of 3</span> <span class="erst-rel">topic-question</span> <span class="erst-id">r42 · e38–e47</span></summary><details class="erst-why"><summary>1 signal, 2 alternatives<span class="erst-sr"> for r42</span></summary><ul><li>Signal: lexical, indicative word at e42: <samp>ask</samp></li><li>Alternative: <b>causal-result</b> — e44-e47 could be the outcome of doing what e38-e43 ask</li><li>Alternative: <b>elaboration-additional</b> (nucleus first) — annotator b; kept a's label by adjudication rule 4</li></ul></details><ul role="list"><li><details open id="wend-catch-r38"><summary><span class="erst-role">satellite</span> <span class="erst-rel">elaboration-additional</span> <span class="erst-id">r38 · e38–e43</span></summary><details class="erst-why"><summary>no signal, 1 alternative<span class="erst-sr"> for r38</span></summary><ul><li>Alternative: <b>mode-means</b> — e39-e43 could be how to hold the plan against the graph</li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e38"><span class="erst-role">nucleus</span> <span class="erst-id">e38</span> <samp><mark>Now</mark> hold your own plan against that.</samp></li><li><details open id="wend-catch-r37"><summary><span class="erst-role">satellite</span> <span class="erst-rel">explanation-motivation</span> <span class="erst-id">r37 · e39–e43</span></summary><details class="erst-why"><summary>2 signals, 1 alternative<span class="erst-sr"> for r37</span></summary><ul><li>Signal: dm at e41: <samp>so</samp></li><li>Signal: morphological, mood at e41: <samp>write down</samp></li><li>Alternative: <b>causal-cause</b> — 'so' with an imperative: reason for the action, or something to make the reader want to do it</li></ul></details><ul role="list"><li><details open id="wend-catch-r34"><summary><span class="erst-role">satellite</span> <span class="erst-rel">contingency-condition</span> <span class="erst-id">r34 · e39–e40</span></summary><details class="erst-why"><summary>1 signal<span class="erst-sr"> for r34</span></summary><ul><li>Signal: dm at e40: <samp>unless</samp></li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e39"><span class="erst-role">nucleus</span> <span class="erst-id">e39</span> <samp>wend doesn't see the month-by-month loop</samp></li><li class="erst-edu" id="wend-catch-e40"><span class="erst-role">satellite</span> <span class="erst-id">e40</span> <samp><mark>unless</mark> you show it,</samp></li></ul></details></li><li><details open id="wend-catch-r36"><summary><span class="erst-role">nucleus</span> <span class="erst-rel">joint-sequence</span> <span class="erst-id">r36 · e41–e43</span></summary><details class="erst-why"><summary>1 signal<span class="erst-sr"> for r36</span></summary><ul><li>Signal: dm at e42: <samp>and</samp></li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e41"><span class="erst-role">part 1 of 2</span> <span class="erst-id">e41</span> <samp><mark>so</mark> <mark>write down</mark> its order</samp></li><li><details open id="wend-catch-r35"><summary><span class="erst-role">part 2 of 2</span> <span class="erst-rel">attribution-positive</span> <span class="erst-id">r35 · e42–e43</span></summary><details class="erst-why"><summary>2 signals<span class="erst-sr"> for r35</span></summary><ul><li>Signal: lexical, indicative word at e42: <samp>ask</samp></li><li>Signal: syntactic, reported speech at e43: <samp>which of the needed steps come too late</samp></li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e42"><span class="erst-role">satellite</span> <span class="erst-id">e42</span> <samp><mark>and</mark> <mark>ask</mark></samp></li><li class="erst-edu" id="wend-catch-e43"><span class="erst-role">nucleus</span> <span class="erst-id">e43</span> <samp><mark>which of the needed steps come too late</mark>:</samp></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li><li><details open id="wend-catch-r41"><summary><span class="erst-role">nucleus</span> <span class="erst-rel">evaluation-comment</span> <span class="erst-id">r41 · e44–e47</span></summary><details class="erst-why"><summary>2 signals<span class="erst-sr"> for r41</span></summary><ul><li>Signal: reference, propositional reference at e46: <samp>That</samp></li><li>Signal: lexical, indicative word at e46: <samp>mistake</samp></li></ul></details><ul role="list"><li><details open id="wend-catch-r39"><summary><span class="erst-role">nucleus</span> <span class="erst-rel">context-circumstance</span> <span class="erst-id">r39 · e44–e45</span></summary><details class="erst-why"><summary>1 signal<span class="erst-sr"> for r39</span></summary><ul><li>Signal: dm at e45: <samp>after</samp></li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e44"><span class="erst-role">nucleus</span> <span class="erst-id">e44</span> <samp>February's and March's files would be split</samp></li><li class="erst-edu" id="wend-catch-e45"><span class="erst-role">satellite</span> <span class="erst-id">e45</span> <samp><mark>after</mark> January is joined.</samp></li></ul></details></li><li><details open id="wend-catch-r40"><summary><span class="erst-role">satellite</span> <span class="erst-rel">joint-list</span> <span class="erst-id">r40 · e46–e47</span></summary><details class="erst-why"><summary>1 signal, 1 alternative<span class="erst-sr"> for r40</span></summary><ul><li>Signal: dm at e47: <samp>and</samp></li><li>Alternative: <b>joint-other</b> — the two clauses are of different kinds: a verdict and a state of affairs</li></ul></details><ul role="list"><li class="erst-edu" id="wend-catch-e46"><span class="erst-role">part 1 of 2</span> <span class="erst-id">e46</span> <samp><mark>That</mark> is the first <mark>mistake</mark>,</samp></li><li class="erst-edu" id="wend-catch-e47"><span class="erst-role">part 2 of 2</span> <span class="erst-id">e47</span> <samp><mark>and</mark> nothing has run yet.</samp></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul>
+<details><summary>2 spans built by one annotator and not kept</summary><ul><li><b>context-background</b> (satellite first) over e4–e16 — a node only annotator b built</li><li><b>elaboration-additional</b> (nucleus first) over e14–e16 — a node only annotator b built</li></ul></details>
+<details><summary>4 exhibits beside the text, outside the tree</summary><ul><li id="wend-catch-x1"><span class="erst-id">x1</span><pre>&gt;&gt;&gt; from wend import Differ, Same, relate_runs
+&gt;&gt;&gt; two_files = Same("lake"), Differ("file_year", "file_month")
+&gt;&gt;&gt; relate_runs(fixed_name.paths["out"], fixed_name.paths["out"], *two_files).same
+'sometimes'
+&gt;&gt;&gt; relate_runs(partition.paths["out"], partition.paths["out"], *two_files).same
+'never'</pre></li><li id="wend-catch-x2"><span class="erst-id">x2</span><pre>from wend.effects import EffectGraph
+
+
+def plan(root, partition=partition):
+    runs = {}
+    for y, m in RAW:
+        source = {"lake": root, "file_year": y, "file_month": m}
+        runs[f"compact {y}-{m:02d}"] = compact.bind(lake=root, year=y, month=m)
+        runs[f"purge {y}-{m:02d}"] = purge.bind(source)
+        runs[f"partition {y}-{m:02d}"] = partition.bind(source)
+    return EffectGraph(runs, shared=False, existing=[root])
+
+
+graph = plan("planned")</pre></li><li id="wend-catch-x3"><span class="erst-id">x3</span><pre>&gt;&gt;&gt; needs = graph.dependencies()
+&gt;&gt;&gt; sorted(needs["compact 2024-01"])
+['partition 2024-01', 'partition 2024-02', 'partition 2024-03']</pre></li><li id="wend-catch-x4"><span class="erst-id">x4</span><pre>&gt;&gt;&gt; loop = [
+...     f"{kind} {y}-{m:02d}" for y, m in RAW for kind in ("partition", "compact", "purge")
+... ]
+&gt;&gt;&gt; joined = loop.index("compact 2024-01")
+&gt;&gt;&gt; [step for step in loop[joined:] if step in needs["compact 2024-01"]]
+['partition 2024-02', 'partition 2024-03']</pre></li></ul></details>
+<p class="erst-source">Records: <a href="https://github.com/qu-reeds/dens/blob/f4d37fd623ffb1daaae28b283e8c6d811e28e932/cases/wend-catch/D.json">adjudicated</a>, <a href="https://github.com/qu-reeds/dens/blob/f4d37fd623ffb1daaae28b283e8c6d811e28e932/cases/wend-catch/D.a.json">annotator a</a>, <a href="https://github.com/qu-reeds/dens/blob/f4d37fd623ffb1daaae28b283e8c6d811e28e932/cases/wend-catch/D.b.json">annotator b</a></p></div>
+
+<h2 id="grounded-graph">Grounded graph<a class="headerlink" href="#grounded-graph" title="Permanent link">&para;</a></h2>
+<div class="grounded" id="wend-catch-graph">
+<div class="grounded-scroll" tabindex="0" role="region" aria-label="Drawing of the grounded graph, wend-catch"><svg role="img" aria-label="17 relations joining 30 claims, premises on the left. The lists after the drawing give the same relations in words." width="1328" height="720" viewBox="0 0 1328 720"><defs><marker id="wend-catch-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z"/></marker></defs><path class="" data-edge="p_fixed R_same" d="M108 120C139 120 139 100 170 100H258C289 100 289 100 320 100H408C439 100 439 280 470 280" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_fixed R_when" d="M108 120C139 120 139 20 170 20" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_mix R_same" d="M108 360C139 360 139 180 170 180H258C289 180 289 180 320 180H408C439 180 439 280 470 280" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_mix R_rule" d="M108 360C139 360 139 420 170 420" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_mix R_pickup" d="M108 360C139 360 139 380 170 380H258C289 380 289 380 320 380H408C439 380 439 440 470 440" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_mix R_right" d="M108 360C139 360 139 540 170 540" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="c_free R_same" d="M408 140C439 140 439 280 470 280" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_same c_same" d="M558 280C589 280 589 280 620 280" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="c_same R_over" d="M708 280C739 280 739 320 770 320" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_when c_when" d="M258 20C289 20 289 20 320 20" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_replace R_over" d="M108 160C139 160 139 60 170 60H258C289 60 289 60 320 60H408C439 60 439 240 470 240H558C589 240 589 240 620 240H708C739 240 739 320 770 320" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_over c_over" d="M858 320C889 320 889 320 920 320" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_pub R_never" d="M108 480C139 480 139 460 170 460" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_two R_never" d="M108 440C139 440 139 460 170 460" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_two R_rule" d="M108 440C139 440 139 420 170 420" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_never c_never" d="M258 460C289 460 289 460 320 460" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="c_never R_all" d="M408 460C439 460 439 480 470 480" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_descr R_all" d="M108 520C139 520 139 500 170 500H258C289 500 289 500 320 500H408C439 500 439 480 470 480" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_descr R_march" d="M108 520C139 520 139 580 170 580" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_descr R_declared" d="M108 520C139 520 139 620 170 620" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_all c_all" d="M558 480C589 480 589 480 620 480" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_rule c_rule" d="M258 420C289 420 289 420 320 420" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="c_rule R_pickup" d="M408 420C439 420 439 440 470 440" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_pickup c_pickup" d="M558 440C589 440 589 440 620 440" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_blank R_may" d="M108 400C139 400 139 300 170 300" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_blank R_march" d="M108 400C139 400 139 580 170 580" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_may c_may" d="M258 300C289 300 289 300 320 300" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="c_may R_needs" d="M408 300C439 300 439 360 470 360" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_dir R_needs" d="M108 280C139 280 139 260 170 260H258C289 260 289 260 320 260H408C439 260 439 360 470 360" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_needs c_needs" d="M558 360C589 360 589 360 620 360" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="c_needs R_early" d="M708 360C739 360 739 360 770 360" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="c_late R_early" d="M108 240C139 240 139 220 170 220H258C289 220 289 220 320 220H408C439 220 439 320 470 320H558C589 320 589 320 620 320H708C739 320 739 360 770 360" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_early c_early" d="M858 360C889 360 889 360 920 360" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="c_early R_miss" d="M1008 360C1039 360 1039 360 1070 360" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_stray R_miss" d="M108 320C139 320 139 340 170 340H258C289 340 289 340 320 340H408C439 340 439 400 470 400H558C589 400 589 400 620 400H708C739 400 739 400 770 400H858C889 400 889 400 920 400H1008C1039 400 1039 360 1070 360" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_miss c_miss" d="M1158 360C1189 360 1189 360 1220 360" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_march c_march" d="M258 580C289 580 289 580 320 580" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_declared c_declared" d="M258 620C289 620 289 620 320 620" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="p_unsaid R_free" d="M108 200C139 200 139 140 170 140" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_free c_free" d="M258 140C289 140 289 140 320 140" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_right c_right" d="M258 540C289 540 289 540 320 540" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="c_root R_root" d="M108 560C139 560 139 660 170 660" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_root c_nowait" d="M258 660C289 660 289 660 320 660" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="c_order R_tell" d="M108 600C139 600 139 700 170 700" marker-end="url(#wend-catch-arrow)"/><path class="" data-edge="R_tell c_tell" d="M258 700C289 700 289 700 320 700" marker-end="url(#wend-catch-arrow)"/><g class="claim"><title>p_two (verified): two different input files were always published for different months</title><rect x="20" y="427" width="88" height="26" rx="3"/><text x="64" y="444">p_two</text></g><g class="claim"><title>p_mix (verified): files published for different months can hold trips from the same pickup month</title><rect x="20" y="347" width="88" height="26" rx="3"/><text x="64" y="364">p_mix</text></g><g class="claim"><title>p_replace (verified): writing a file to a path that has one replaces it</title><rect x="20" y="147" width="88" height="26" rx="3"/><text x="64" y="164">p_replace</text></g><g class="claim"><title>p_fixed (verified): with the fixed name, the path a part is written to contains the pickup month and nothing about the input file</title><rect x="20" y="107" width="88" height="26" rx="3"/><text x="64" y="124">p_fixed</text></g><g class="claim"><title>p_pub (verified): in the good version, the path also contains the month the input file was published for</title><rect x="20" y="467" width="88" height="26" rx="3"/><text x="64" y="484">p_pub</text></g><g class="claim"><title>p_blank (verified): splitting a file is described with its pickup month left blank, since the months in a file aren't known until it is opened</title><rect x="20" y="387" width="88" height="26" rx="3"/><text x="64" y="404">p_blank</text></g><g class="claim"><title>p_dir (verified): joining a month reads whatever is in that month's directory</title><rect x="20" y="267" width="88" height="26" rx="3"/><text x="64" y="284">p_dir</text></g><g class="claim"><title>p_descr (verified): wend compares descriptions of paths, before any data is read</title><rect x="20" y="507" width="88" height="26" rx="3"/><text x="64" y="524">p_descr</text></g><g class="claim"><title>c_free (verified): the two files may have a pickup month in common, or not</title><rect x="320" y="127" width="88" height="26" rx="3"/><text x="364" y="144">c_free</text></g><g class="claim"><title>c_same (verified): with the fixed name, two input files can be given one path to write</title><rect x="620" y="267" width="88" height="26" rx="3"/><text x="664" y="284">c_same</text></g><g class="claim"><title>c_when (verified): they collide exactly when they hold trips from the same pickup month</title><rect x="320" y="7" width="88" height="26" rx="3"/><text x="364" y="24">c_when</text></g><g class="claim"><title>c_over (verified): one file's part can overwrite the other's</title><rect x="920" y="307" width="88" height="26" rx="3"/><text x="964" y="324">c_over</text></g><g class="claim"><title>c_never (verified): with the published month in the name, no two input files are ever given one path</title><rect x="320" y="447" width="88" height="26" rx="3"/><text x="364" y="464">c_never</text></g><g class="claim"><title>c_all (supported): that holds for every possible month, and not only the three in the example</title><rect x="620" y="467" width="88" height="26" rx="3"/><text x="664" y="484">c_all</text></g><g class="claim"><title>c_rule (supported): a part's name prevents overwriting only if it contains something that must differ between two input files</title><rect x="320" y="407" width="88" height="26" rx="3"/><text x="364" y="424">c_rule</text></g><g class="claim"><title>c_pickup (verified): naming each part by its pickup month would not stop the overwriting</title><rect x="620" y="427" width="88" height="26" rx="3"/><text x="664" y="444">c_pickup</text></g><g class="claim"><title>c_may (verified): any of the three files may add a part to January's directory</title><rect x="320" y="287" width="88" height="26" rx="3"/><text x="364" y="304">c_may</text></g><g class="claim"><title>c_needs (verified): joining January has to wait until all three files are split</title><rect x="620" y="347" width="88" height="26" rx="3"/><text x="664" y="364">c_needs</text></g><g class="claim"><title>c_late (verified): in the loop, February's and March's files are split after January is joined</title><rect x="20" y="227" width="88" height="26" rx="3"/><text x="64" y="244">c_late</text></g><g class="claim"><title>c_early (verified): the loop joins January too early</title><rect x="920" y="347" width="88" height="26" rx="3"/><text x="964" y="364">c_early</text></g><g class="claim"><title>c_miss (verified): January's output would be missing a trip</title><rect x="1220" y="347" width="88" height="26" rx="3"/><text x="1264" y="364">c_miss</text></g><g class="claim"><title>c_march (verified): March's file is on the list because it might hold January trips, whether or not it does</title><rect x="320" y="567" width="88" height="26" rx="3"/><text x="364" y="584">c_march</text></g><g class="claim"><title>c_declared (verified): wend knows only what each step says it writes; code that writes elsewhere is not noticed</title><rect x="320" y="607" width="88" height="26" rx="3"/><text x="364" y="624">c_declared</text></g><g class="claim"><title>p_unsaid (verified): a blank that the question doesn't mention may take any value in either run</title><rect x="20" y="187" width="88" height="26" rx="3"/><text x="64" y="204">p_unsaid</text></g><g class="claim"><title>c_right (verified): the question is right to leave the pickup month open</title><rect x="320" y="527" width="88" height="26" rx="3"/><text x="364" y="544">c_right</text></g><g class="claim"><title>c_root (verified): the dataset's own directory already exists</title><rect x="20" y="547" width="88" height="26" rx="3"/><text x="64" y="564">c_root</text></g><g class="claim"><title>c_nowait (verified): no step has to wait for another to make that directory</title><rect x="320" y="647" width="88" height="26" rx="3"/><text x="364" y="664">c_nowait</text></g><g class="claim"><title>c_order (verified): the order you mean to run things in is not part of any description</title><rect x="20" y="587" width="88" height="26" rx="3"/><text x="64" y="604">c_order</text></g><g class="claim"><title>c_tell (verified): to have an order checked you have to write it down</title><rect x="320" y="687" width="88" height="26" rx="3"/><text x="364" y="704">c_tell</text></g><g class="claim"><title>p_stray (verified): February's file holds a trip picked up in January</title><rect x="20" y="307" width="88" height="26" rx="3"/><text x="64" y="324">p_stray</text></g><g class="relation"><title>R_same (entails, verified): the path depends on the pickup month alone, and two files can have a pickup month in common, so both can be given one path</title><rect x="470" y="267" width="88" height="26" rx="13"/><text x="514" y="284">R_same</text></g><g class="relation"><title>R_when (entails, verified): nothing else in the path varies</title><rect x="170" y="7" width="88" height="26" rx="13"/><text x="214" y="24">R_when</text></g><g class="relation"><title>R_over (causes, verified): the second write to a shared path replaces the first</title><rect x="770" y="307" width="88" height="26" rx="13"/><text x="814" y="324">R_over</text></g><g class="relation"><title>R_never (entails, verified): the published month is part of the path and differs between the two files, so the paths differ</title><rect x="170" y="447" width="88" height="26" rx="13"/><text x="214" y="464">R_never</text></g><g class="relation"><title>R_all (entails, supported): the comparison is of descriptions with the months left blank, so it is about every month</title><rect x="470" y="467" width="88" height="26" rx="13"/><text x="514" y="484">R_all</text></g><g class="relation"><title>R_rule (entails, supported): published months must differ and pickup months need not, so only the first can keep names apart</title><rect x="170" y="407" width="88" height="26" rx="13"/><text x="214" y="424">R_rule</text></g><g class="relation"><title>R_pickup (entails, verified): two files can have the same pickup month, so they could still get one name</title><rect x="470" y="427" width="88" height="26" rx="13"/><text x="514" y="444">R_pickup</text></g><g class="relation"><title>R_may (entails, verified): each split may write into any month's directory, so any of the three may add to January</title><rect x="170" y="287" width="88" height="26" rx="13"/><text x="214" y="304">R_may</text></g><g class="relation"><title>R_needs (constrains, verified): the join reads the directory, and any of the three may add to it, so it must wait for all three</title><rect x="470" y="347" width="88" height="26" rx="13"/><text x="514" y="364">R_needs</text></g><g class="relation"><title>R_early (entails, verified): steps January's join needs come after it</title><rect x="770" y="347" width="88" height="26" rx="13"/><text x="814" y="364">R_early</text></g><g class="relation"><title>R_miss (causes, verified): a January trip in a later file arrives after the output was written</title><rect x="1070" y="347" width="88" height="26" rx="13"/><text x="1114" y="364">R_miss</text></g><g class="relation"><title>R_march (entails, verified): wend goes by what a split may write, not by what March's file holds</title><rect x="170" y="567" width="88" height="26" rx="13"/><text x="214" y="584">R_march</text></g><g class="relation"><title>R_declared (entails, verified): it compares descriptions, so it can't see what the code does</title><rect x="170" y="607" width="88" height="26" rx="13"/><text x="214" y="624">R_declared</text></g><g class="relation"><title>R_free (entails, verified): the pickup month isn't mentioned, so it may be the same or not</title><rect x="170" y="127" width="88" height="26" rx="13"/><text x="214" y="144">R_free</text></g><g class="relation"><title>R_right (entails, verified): files really can have a pickup month in common</title><rect x="170" y="527" width="88" height="26" rx="13"/><text x="214" y="544">R_right</text></g><g class="relation"><title>R_root (entails, verified): the directory is there, so nothing has to make it first</title><rect x="170" y="647" width="88" height="26" rx="13"/><text x="214" y="664">R_root</text></g><g class="relation"><title>R_tell (constrains, verified): wend can't check an order it hasn't been given</title><rect x="170" y="687" width="88" height="26" rx="13"/><text x="214" y="704">R_tell</text></g></svg></div><p class="erst-source">Boxes are claims and rounded labels are relations. Lines run from premises to conclusions. A dashed outline is weaker than conditional. 4 claims in no relation are only in the list.</p>
+<details open><summary>17 relations</summary><ul><li id="wend-catch-R_same"><code>R_same</code> <span class="status status-verified">verified</span> the path depends on the pickup month alone, and two files can have a pickup month in common, so both can be given one path. <span class="grounded-link"><a href="#wend-catch-p_fixed"><code>p_fixed</code></a>, <a href="#wend-catch-p_mix"><code>p_mix</code></a>, <a href="#wend-catch-c_free"><code>c_free</code></a> <b>entails</b> <a href="#wend-catch-c_same"><code>c_same</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_when"><code>R_when</code> <span class="status status-verified">verified</span> nothing else in the path varies. <span class="grounded-link"><a href="#wend-catch-p_fixed"><code>p_fixed</code></a> <b>entails</b> <a href="#wend-catch-c_when"><code>c_when</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_over"><code>R_over</code> <span class="status status-verified">verified</span> the second write to a shared path replaces the first. <span class="grounded-link"><a href="#wend-catch-c_same"><code>c_same</code></a>, <a href="#wend-catch-p_replace"><code>p_replace</code></a> <b>causes</b> <a href="#wend-catch-c_over"><code>c_over</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_never"><code>R_never</code> <span class="status status-verified">verified</span> the published month is part of the path and differs between the two files, so the paths differ. <span class="grounded-link"><a href="#wend-catch-p_pub"><code>p_pub</code></a>, <a href="#wend-catch-p_two"><code>p_two</code></a> <b>entails</b> <a href="#wend-catch-c_never"><code>c_never</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_all"><code>R_all</code> <span class="status status-supported">supported</span> the comparison is of descriptions with the months left blank, so it is about every month. <span class="grounded-link"><a href="#wend-catch-p_descr"><code>p_descr</code></a>, <a href="#wend-catch-c_never"><code>c_never</code></a> <b>entails</b> <a href="#wend-catch-c_all"><code>c_all</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_rule"><code>R_rule</code> <span class="status status-supported">supported</span> published months must differ and pickup months need not, so only the first can keep names apart. <span class="grounded-link"><a href="#wend-catch-p_two"><code>p_two</code></a>, <a href="#wend-catch-p_mix"><code>p_mix</code></a> <b>entails</b> <a href="#wend-catch-c_rule"><code>c_rule</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_pickup"><code>R_pickup</code> <span class="status status-verified">verified</span> two files can have the same pickup month, so they could still get one name. <span class="grounded-link"><a href="#wend-catch-c_rule"><code>c_rule</code></a>, <a href="#wend-catch-p_mix"><code>p_mix</code></a> <b>entails</b> <a href="#wend-catch-c_pickup"><code>c_pickup</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_may"><code>R_may</code> <span class="status status-verified">verified</span> each split may write into any month's directory, so any of the three may add to January. <span class="grounded-link"><a href="#wend-catch-p_blank"><code>p_blank</code></a> <b>entails</b> <a href="#wend-catch-c_may"><code>c_may</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_needs"><code>R_needs</code> <span class="status status-verified">verified</span> the join reads the directory, and any of the three may add to it, so it must wait for all three. <span class="grounded-link"><a href="#wend-catch-p_dir"><code>p_dir</code></a>, <a href="#wend-catch-c_may"><code>c_may</code></a> <b>constrains</b> <a href="#wend-catch-c_needs"><code>c_needs</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_early"><code>R_early</code> <span class="status status-verified">verified</span> steps January's join needs come after it. <span class="grounded-link"><a href="#wend-catch-c_needs"><code>c_needs</code></a>, <a href="#wend-catch-c_late"><code>c_late</code></a> <b>entails</b> <a href="#wend-catch-c_early"><code>c_early</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_miss"><code>R_miss</code> <span class="status status-verified">verified</span> a January trip in a later file arrives after the output was written. <span class="grounded-link"><a href="#wend-catch-c_early"><code>c_early</code></a>, <a href="#wend-catch-p_stray"><code>p_stray</code></a> <b>causes</b> <a href="#wend-catch-c_miss"><code>c_miss</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_march"><code>R_march</code> <span class="status status-verified">verified</span> wend goes by what a split may write, not by what March's file holds. <span class="grounded-link"><a href="#wend-catch-p_blank"><code>p_blank</code></a>, <a href="#wend-catch-p_descr"><code>p_descr</code></a> <b>entails</b> <a href="#wend-catch-c_march"><code>c_march</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_declared"><code>R_declared</code> <span class="status status-verified">verified</span> it compares descriptions, so it can't see what the code does. <span class="grounded-link"><a href="#wend-catch-p_descr"><code>p_descr</code></a> <b>entails</b> <a href="#wend-catch-c_declared"><code>c_declared</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_free"><code>R_free</code> <span class="status status-verified">verified</span> the pickup month isn't mentioned, so it may be the same or not. <span class="grounded-link"><a href="#wend-catch-p_unsaid"><code>p_unsaid</code></a> <b>entails</b> <a href="#wend-catch-c_free"><code>c_free</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_right"><code>R_right</code> <span class="status status-verified">verified</span> files really can have a pickup month in common. <span class="grounded-link"><a href="#wend-catch-p_mix"><code>p_mix</code></a> <b>entails</b> <a href="#wend-catch-c_right"><code>c_right</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_root"><code>R_root</code> <span class="status status-verified">verified</span> the directory is there, so nothing has to make it first. <span class="grounded-link"><a href="#wend-catch-c_root"><code>c_root</code></a> <b>entails</b> <a href="#wend-catch-c_nowait"><code>c_nowait</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-R_tell"><code>R_tell</code> <span class="status status-verified">verified</span> wend can't check an order it hasn't been given. <span class="grounded-link"><a href="#wend-catch-c_order"><code>c_order</code></a> <b>constrains</b> <a href="#wend-catch-c_tell"><code>c_tell</code></a></span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li></ul></details>
+<details open><summary>34 claims</summary><ul><li id="wend-catch-p_two"><code>p_two</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> two different input files were always published for different months. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-p_mix"><code>p_mix</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> files published for different months can hold trips from the same pickup month. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-p_replace"><code>p_replace</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> writing a file to a path that has one replaces it. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-p_fixed"><code>p_fixed</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> with the fixed name, the path a part is written to contains the pickup month and nothing about the input file. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-p_pub"><code>p_pub</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> in the good version, the path also contains the month the input file was published for. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-p_blank"><code>p_blank</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> splitting a file is described with its pickup month left blank, since the months in a file aren't known until it is opened. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-p_dir"><code>p_dir</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> joining a month reads whatever is in that month's directory. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-p_loop"><code>p_loop</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> the month-by-month loop splits a file, joins that month, then goes on to the next file. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-p_descr"><code>p_descr</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> wend compares descriptions of paths, before any data is read. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_free"><code>c_free</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> the two files may have a pickup month in common, or not. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_same"><code>c_same</code> <span class="status status-verified">verified</span> <span class="grounded-kind">derived</span> with the fixed name, two input files can be given one path to write. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a>, <a href="#wend-catch-ev_z3"><code>ev_z3</code></a></span></li><li id="wend-catch-c_when"><code>c_when</code> <span class="status status-verified">verified</span> <span class="grounded-kind">derived</span> they collide exactly when they hold trips from the same pickup month. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_over"><code>c_over</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> one file's part can overwrite the other's. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_never"><code>c_never</code> <span class="status status-verified">verified</span> <span class="grounded-kind">derived</span> with the published month in the name, no two input files are ever given one path. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a>, <a href="#wend-catch-ev_z3"><code>ev_z3</code></a></span></li><li id="wend-catch-c_all"><code>c_all</code> <span class="status status-supported">supported</span> <span class="grounded-kind">fact</span> that holds for every possible month, and not only the three in the example. <span class="grounded-if">Condition: the blanks take ordinary values of Python's builtin types.</span> <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a>, <a href="#wend-catch-ev_z3"><code>ev_z3</code></a></span></li><li id="wend-catch-c_rule"><code>c_rule</code> <span class="status status-supported">supported</span> <span class="grounded-kind">derived</span> a part's name prevents overwriting only if it contains something that must differ between two input files. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_pickup"><code>c_pickup</code> <span class="status status-verified">verified</span> <span class="grounded-kind">derived</span> naming each part by its pickup month would not stop the overwriting. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_may"><code>c_may</code> <span class="status status-verified">verified</span> <span class="grounded-kind">derived</span> any of the three files may add a part to January's directory. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_needs"><code>c_needs</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> joining January has to wait until all three files are split. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_late"><code>c_late</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> in the loop, February's and March's files are split after January is joined. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_early"><code>c_early</code> <span class="status status-verified">verified</span> <span class="grounded-kind">derived</span> the loop joins January too early. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_miss"><code>c_miss</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> January's output would be missing a trip. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_march"><code>c_march</code> <span class="status status-verified">verified</span> <span class="grounded-kind">derived</span> March's file is on the list because it might hold January trips, whether or not it does. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_declared"><code>c_declared</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> wend knows only what each step says it writes; code that writes elsewhere is not noticed. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-w_sees"><code>w_sees</code> <span class="status status-contradicted">contradicted</span> <span class="grounded-kind">fact</span> wend would notice code that writes somewhere other than the path its step gives. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-w_pickup"><code>w_pickup</code> <span class="status status-contradicted">contradicted</span> <span class="grounded-kind">fact</span> naming each part by its pickup month would stop the overwriting. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-w_march"><code>w_march</code> <span class="status status-contradicted">contradicted</span> <span class="grounded-kind">fact</span> March's file holds a trip picked up in January. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-p_unsaid"><code>p_unsaid</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> a blank that the question doesn't mention may take any value in either run. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_right"><code>c_right</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> the question is right to leave the pickup month open. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_root"><code>c_root</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> the dataset's own directory already exists. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_nowait"><code>c_nowait</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> no step has to wait for another to make that directory. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_order"><code>c_order</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> the order you mean to run things in is not part of any description. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-c_tell"><code>c_tell</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> to have an order checked you have to write it down. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li><li id="wend-catch-p_stray"><code>p_stray</code> <span class="status status-verified">verified</span> <span class="grounded-kind">fact</span> February's file holds a trip picked up in January. <span class="erst-id">Evidence: <a href="#wend-catch-ev_wit"><code>ev_wit</code></a></span></li></ul></details>
+<details open><summary>2 rival explanations</summary><ul><li id="wend-catch-v_data"><code>v_data</code> wend found these answers by looking at the nine trips. Excluded by <a href="#wend-catch-p_descr"><code>p_descr</code></a>; or <a href="#wend-catch-c_all"><code>c_all</code></a>.</li><li id="wend-catch-v_order"><code>v_order</code> the overwriting comes from doing things in the wrong order. Excluded by <a href="#wend-catch-c_when"><code>c_when</code></a>.</li></ul></details>
+<details><summary>2 sources of evidence</summary><ul><li id="wend-catch-ev_wit"><code>ev_wit</code> run: cases/wend-catch/witness.py (witness.json). Supports: runs the tutorial's code on wend 0.6.1, and the changed cases it doesn't cover. Limits: the nine-trip example.</li><li id="wend-catch-ev_z3"><code>ev_z3</code> code: lmmx/wend@b009db4 (v0.6.1) (relate_runs). Supports: the solver's answer covers every value of the declared types. Limits: taken from the documentation and the results; the solver was not audited.</li></ul></details>
+<p class="erst-source">Records: <a href="https://github.com/qu-reeds/dens/blob/f4d37fd623ffb1daaae28b283e8c6d811e28e932/cases/wend-catch/U.json">grounded graph</a>, <a href="https://github.com/qu-reeds/dens/blob/f4d37fd623ffb1daaae28b283e8c6d811e28e932/cases/wend-catch/Q.json">questions</a>, <a href="https://github.com/qu-reeds/dens/blob/f4d37fd623ffb1daaae28b283e8c6d811e28e932/cases/wend-catch/audience.json">audience</a>. The first also keeps the annotators’ gap and review notes</p></div>
+
+<h2 id="what-the-text-conveys">What the text conveys<a class="headerlink" href="#what-the-text-conveys" title="Permanent link">&para;</a></h2>
+<div class="grounded"><div class="grounded-scroll" tabindex="0" role="region" aria-label="What Catch the overwriting, catch the early join conveys"><table class="grounded-map">
+<thead><tr><th>Where</th><th>Act</th><th>Claims and relations</th><th>Note</th></tr></thead>
+<tbody><tr><td><a href="#wend-catch-e7">e7</a></td><td>states</td><td><a href="#wend-catch-p_two"><code>p_two</code></a></td><td></td></tr><tr><td><a href="#wend-catch-e11">e11</a></td><td>states</td><td><a href="#wend-catch-p_mix"><code>p_mix</code></a></td><td></td></tr><tr><td><a href="#wend-catch-r3">r3</a></td><td>states</td><td><a href="#wend-catch-R_free"><code>R_free</code></a></td><td></td></tr><tr><td><a href="#wend-catch-e9">e9</a></td><td>states</td><td><a href="#wend-catch-c_free"><code>c_free</code></a></td><td></td></tr><tr><td><a href="#wend-catch-r4">r4</a></td><td>states</td><td><a href="#wend-catch-R_right"><code>R_right</code></a>, <a href="#wend-catch-c_right"><code>c_right</code></a></td><td></td></tr><tr><td><a href="#wend-catch-x1">x1</a></td><td>exhibits</td><td><a href="#wend-catch-c_same"><code>c_same</code></a>, <a href="#wend-catch-c_never"><code>c_never</code></a></td><td>the outputs, before they are explained</td></tr><tr><td><a href="#wend-catch-e12">e12</a></td><td>states</td><td><a href="#wend-catch-c_same"><code>c_same</code></a></td><td></td></tr><tr><td><a href="#wend-catch-e8">e8</a>, <a href="#wend-catch-e11">e11</a>, <a href="#wend-catch-e12">e12</a></td><td>implies</td><td><a href="#wend-catch-R_same"><code>R_same</code></a></td><td>that the pickup month is the only thing in the path that varies is left to the reader, who saw the path 100 lines earlier</td></tr><tr><td><a href="#wend-catch-r9">r9</a></td><td>states</td><td><a href="#wend-catch-R_over"><code>R_over</code></a></td><td></td></tr><tr><td><a href="#wend-catch-e13">e13</a></td><td>states</td><td><a href="#wend-catch-c_over"><code>c_over</code></a></td><td></td></tr><tr><td><a href="#wend-catch-e14">e14</a></td><td>states</td><td><a href="#wend-catch-c_never"><code>c_never</code></a></td><td></td></tr><tr><td><a href="#wend-catch-e7">e7</a>, <a href="#wend-catch-e14">e14</a></td><td>implies</td><td><a href="#wend-catch-R_never"><code>R_never</code></a></td><td>'with the published month in the name' gives the ingredient; that it always differs has to be fetched from the definition of Differ</td></tr><tr><td><a href="#wend-catch-e15">e15</a></td><td>states</td><td><a href="#wend-catch-c_all"><code>c_all</code></a></td><td></td></tr><tr><td><a href="#wend-catch-e3">e3</a>, <a href="#wend-catch-e15">e15</a></td><td>implies</td><td><a href="#wend-catch-R_all"><code>R_all</code></a></td><td>'from the descriptions' is ten lines away from 'every possible month'</td></tr><tr><td>nowhere</td><td>omits</td><td><a href="#wend-catch-c_when"><code>c_when</code></a>, <a href="#wend-catch-R_when"><code>R_when</code></a>, <a href="#wend-catch-c_rule"><code>c_rule</code></a>, <a href="#wend-catch-R_rule"><code>R_rule</code></a>, <a href="#wend-catch-c_pickup"><code>c_pickup</code></a>, <a href="#wend-catch-R_pickup"><code>R_pickup</code></a></td><td>nothing prompts the reader to ask what a name must contain to be safe</td></tr><tr><td><a href="#wend-catch-r26">r26</a></td><td>states</td><td><a href="#wend-catch-R_root"><code>R_root</code></a>, <a href="#wend-catch-c_root"><code>c_root</code></a>, <a href="#wend-catch-c_nowait"><code>c_nowait</code></a></td><td></td></tr><tr><td><a href="#wend-catch-r25">r25</a></td><td>states</td><td>organisational</td><td>the purpose of a wait that doesn't happen</td></tr><tr><td><a href="#wend-catch-x3">x3</a></td><td>exhibits</td><td><a href="#wend-catch-c_needs"><code>c_needs</code></a></td><td></td></tr><tr><td><a href="#wend-catch-e34">e34</a></td><td>states</td><td><a href="#wend-catch-c_needs"><code>c_needs</code></a></td><td></td></tr><tr><td><a href="#wend-catch-e35">e35</a></td><td>states</td><td><a href="#wend-catch-p_dir"><code>p_dir</code></a></td><td></td></tr><tr><td><a href="#wend-catch-e36">e36</a></td><td>states</td><td><a href="#wend-catch-p_blank"><code>p_blank</code></a></td><td></td></tr><tr><td><a href="#wend-catch-r31">r31</a></td><td>states</td><td><a href="#wend-catch-R_may"><code>R_may</code></a>, <a href="#wend-catch-c_may"><code>c_may</code></a></td><td></td></tr><tr><td><a href="#wend-catch-r32">r32</a></td><td>states</td><td><a href="#wend-catch-R_needs"><code>R_needs</code></a></td><td></td></tr><tr><td><a href="#wend-catch-e34">e34</a>, <a href="#wend-catch-e36">e36</a></td><td>implies</td><td><a href="#wend-catch-R_march"><code>R_march</code></a>, <a href="#wend-catch-c_march"><code>c_march</code></a></td><td>'may write' carries it; the text does not say that March's file holds no January trips</td></tr><tr><td><a href="#wend-catch-r34">r34</a></td><td>states</td><td><a href="#wend-catch-R_tell"><code>R_tell</code></a>, <a href="#wend-catch-c_order"><code>c_order</code></a></td><td></td></tr><tr><td><a href="#wend-catch-r37">r37</a></td><td>states</td><td><a href="#wend-catch-R_tell"><code>R_tell</code></a>, <a href="#wend-catch-c_tell"><code>c_tell</code></a></td><td></td></tr><tr><td><a href="#wend-catch-x4">x4</a></td><td>exhibits</td><td><a href="#wend-catch-c_late"><code>c_late</code></a></td><td></td></tr><tr><td><a href="#wend-catch-e44">e44</a>, <a href="#wend-catch-e45">e45</a></td><td>states</td><td><a href="#wend-catch-c_late"><code>c_late</code></a></td><td></td></tr><tr><td><a href="#wend-catch-e46">e46</a></td><td>states</td><td><a href="#wend-catch-c_early"><code>c_early</code></a></td><td></td></tr><tr><td><a href="#wend-catch-e43">e43</a>, <a href="#wend-catch-e45">e45</a>, <a href="#wend-catch-e46">e46</a></td><td>states</td><td><a href="#wend-catch-R_early"><code>R_early</code></a></td><td></td></tr><tr><td><a href="#wend-catch-e46">e46</a></td><td>implies</td><td><a href="#wend-catch-c_miss"><code>c_miss</code></a>, <a href="#wend-catch-R_miss"><code>R_miss</code></a></td><td>'the first mistake' points back to a section that says what is lost</td></tr><tr><td>nowhere</td><td>omits</td><td><a href="#wend-catch-c_declared"><code>c_declared</code></a>, <a href="#wend-catch-R_declared"><code>R_declared</code></a></td><td>wend 'doesn't see' the loop's order is said; that it doesn't see the writing code is not</td></tr></tbody></table></div>
+<details><summary>17 differences between the first map and the reviewer’s</summary><ul><li><a href="#wend-catch-R_all"><code>R_all</code></a>: first annotator implies, reviewer omits</li><li><a href="#wend-catch-R_free"><code>R_free</code></a>: first annotator states, reviewer no entry</li><li><a href="#wend-catch-R_miss"><code>R_miss</code></a>: first annotator implies, reviewer no entry</li><li><a href="#wend-catch-R_right"><code>R_right</code></a>: first annotator states, reviewer no entry</li><li><a href="#wend-catch-R_root"><code>R_root</code></a>: first annotator states, reviewer no entry</li><li><a href="#wend-catch-R_rule"><code>R_rule</code></a>: first annotator omits, reviewer implies</li><li><a href="#wend-catch-R_tell"><code>R_tell</code></a>: first annotator states, reviewer no entry</li><li><a href="#wend-catch-c_nowait"><code>c_nowait</code></a>: first annotator states, reviewer no entry</li><li><a href="#wend-catch-c_order"><code>c_order</code></a>: first annotator states, reviewer no entry</li><li><a href="#wend-catch-c_pickup"><code>c_pickup</code></a>: first annotator omits, reviewer implies</li><li><a href="#wend-catch-c_right"><code>c_right</code></a>: first annotator states, reviewer no entry</li><li><a href="#wend-catch-c_root"><code>c_root</code></a>: first annotator states, reviewer no entry</li><li><a href="#wend-catch-c_rule"><code>c_rule</code></a>: first annotator omits, reviewer implies</li><li><a href="#wend-catch-c_tell"><code>c_tell</code></a>: first annotator states, reviewer no entry</li><li><a href="#wend-catch-c_when"><code>c_when</code></a>: first annotator omits, reviewer implies</li><li><a href="#wend-catch-p_descr"><code>p_descr</code></a>: first annotator no entry, reviewer states</li><li><a href="#wend-catch-p_pub"><code>p_pub</code></a>: first annotator no entry, reviewer states</li></ul></details>
+<p class="erst-source">Records: <a href="https://github.com/qu-reeds/dens/blob/f4d37fd623ffb1daaae28b283e8c6d811e28e932/cases/wend-catch/M.json">adjudicated</a>, <a href="https://github.com/qu-reeds/dens/blob/f4d37fd623ffb1daaae28b283e8c6d811e28e932/cases/wend-catch/M.a.json">first annotator</a>, <a href="https://github.com/qu-reeds/dens/blob/f4d37fd623ffb1daaae28b283e8c6d811e28e932/cases/wend-catch/M.b.json">reviewer</a></p></div>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Read the cases">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Read the cases
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../mibz2-post9/" class="md-footer__link md-footer__link--next" aria-label="Next: mibz2 post 9">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                mibz2 post 9
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      dens is licensed under MIT
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/qu-reeds/dens" target="_blank" rel="noopener" title="dens on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.copy","content.action.edit","content.code.copy","content.tabs.link","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.tabs","navigation.tabs.sticky","navigation.top","search.highlight","search.suggest","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../../assets/javascripts/accessibility.js?v=6f6495872ec9"></script>
+      
+        <script src="../../assets/javascripts/annotations.js?v=6f6495872ec9"></script>
+      
+    
+  </body>
+</html>
