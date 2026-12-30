@@ -1,0 +1,51 @@
+{
+ "annotator": "adjudicated",
+ "map": [
+  {"id": "m1", "at": ["e1"], "act": "states", "u": ["k_live"]},
+  {"id": "m2", "at": ["e3"], "act": "states", "u": ["k_heat"]},
+  {"id": "m3", "at": ["e4", "e11"], "act": "states", "u": ["k_algae"]},
+  {"id": "m4", "at": ["e6"], "act": "states", "u": ["k_sugar"]},
+  {"id": "m5", "at": ["e9"], "act": "states", "u": ["k_toxic"]},
+  {"id": "m6", "at": ["e8", "e9"], "act": "states", "u": ["K_toxic"], "hedged": false},
+  {"id": "m7", "at": ["e10"], "act": "states", "u": ["k_eject"]},
+  {"id": "m8", "at": ["e9", "e10"], "act": "implies", "u": ["K_eject"], "note": "side by side, with no connective"},
+  {"id": "m9", "at": ["e12"], "act": "states", "u": ["k_starve"]},
+  {"id": "m10", "edge": "r8", "act": "states", "u": ["K_starve"]},
+  {"id": "m11", "at": ["e13"], "act": "states", "u": ["k_pale"]},
+  {"id": "m12", "at": ["e14"], "act": "states", "u": ["k_apale"]},
+  {"id": "m13", "act": "omits", "u": ["k_anemalg", "K_anem"], "note": "'also' invites the inference; the fact it needs is never given"},
+  {"id": "m14", "at": ["e15"], "act": "states", "u": ["k_weak"]},
+  {"id": "m15", "at": ["e16"], "act": "states", "u": ["k_eaten"]},
+  {"id": "m16", "edge": "r19", "act": "states", "u": ["K_tend"], "hedged": false},
+  {"id": "m17", "at": ["e18", "e21"], "act": "states", "u": ["k_tend"]},
+  {"id": "m18", "at": ["e20"], "act": "states", "u": ["k_plankton"]},
+  {"id": "m19", "edge": "r14", "act": "states", "u": ["K_clean"], "hedged": false},
+  {"id": "m20", "at": ["e22"], "act": "states", "u": ["k_oxygen"]},
+  {"id": "m21", "edge": "r15", "act": "states", "u": ["K_fan"]},
+  {"id": "m22", "edge": "r16", "act": "states", "u": ["K_oxy"], "hedged": true},
+  {"id": "m23", "at": ["e20", "e31"], "act": "implies", "u": ["K_food"]},
+  {"id": "m24", "edge": "r22", "act": "states", "u": ["K_wind"]},
+  {"id": "m25", "at": ["e26"], "act": "states", "u": ["k_wind"]},
+  {"id": "m26", "at": ["e27"], "act": "states", "u": ["k_cool"]},
+  {"id": "m27", "at": ["e30"], "act": "states", "u": ["k_recover"]},
+  {"id": "m28", "at": ["e27", "e29", "e30"], "act": "implies", "u": ["K_cool"]},
+  {"id": "m29", "at": ["e31"], "act": "states", "u": ["k_help"]},
+  {"id": "m30", "at": ["e28", "e31"], "act": "implies", "u": ["k_both"], "note": "[quotes the text; see the private copy]"},
+  {"id": "m31", "act": "omits", "u": ["k_waste", "K_waste", "k_regrow"]},
+  {
+   "act": "omits",
+   "u": ["K_pale"],
+   "note": "adjudicated to the reviewer: the text puts paleness down to lost food, and the colour was the algae's",
+   "id": "m32"
+  },
+  {"act": "omits", "u": ["w_care"], "note": "'helped' is weaker than this, and the reviewer agreed it is not said", "id": "m33"}
+ ],
+ "reviewer_differs": {
+  "K_clean": {"first": "states", "reviewer": "-"},
+  "K_fan": {"first": "states", "reviewer": "-"},
+  "K_food": {"first": "implies", "reviewer": "states"},
+  "K_pale": {"first": "implies", "reviewer": "omits"},
+  "K_wind": {"first": "states", "reviewer": "-"},
+  "k_wind": {"first": "states", "reviewer": "-"}
+ }
+}

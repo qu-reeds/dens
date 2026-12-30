@@ -1,0 +1,150 @@
+{
+ "map": [
+  {
+   "id": "m1",
+   "at": ["e1", "e16"],
+   "act": "states",
+   "u": ["k_live"],
+   "note": "the viewer has this already; the text states the dependence, and that it is protection only at e16"
+  },
+  {"id": "m2", "at": ["e3"], "act": "states", "u": ["k_heat"]},
+  {"id": "m3", "at": ["e4", "e5", "e6"], "act": "implies", "u": ["k_algae"], "note": "missing sentence: 'and the coral lives on that sugar'"},
+  {"id": "m4", "at": ["e4", "e5", "e11"], "act": "states", "u": ["k_algae"], "note": "e11 says that the algae were the main food"},
+  {"id": "m5", "at": ["e6"], "act": "states", "u": ["k_sugar"]},
+  {"id": "m6", "at": ["e8", "e9"], "act": "states", "u": ["k_toxic"]},
+  {
+   "id": "m7",
+   "at": ["e8", "e9"],
+   "act": "states",
+   "u": ["K_toxic"],
+   "hedged": false,
+   "note": "a generic 'when' joining the two inside one sentence; D has it as circumstance, but it commits the viewer to a regular dependence of the one on the other"
+  },
+  {"id": "m8", "at": ["e10"], "act": "states", "u": ["k_eject"], "note": "the text's verb is stronger than U's 'loses'"},
+  {
+   "id": "m9",
+   "at": ["e9", "e10"],
+   "act": "implies",
+   "u": ["K_eject"],
+   "hedged": false,
+   "note": "two sentences side by side, no connective. Missing sentence: 'because they have become harmful'. No new fact needed"
+  },
+  {"id": "m10", "at": ["e12"], "act": "states", "u": ["k_starve"]},
+  {"id": "m11", "at": ["e13"], "act": "states", "u": ["k_pale"], "note": "takes 'bleach' in its everyday sense; the word is not explained"},
+  {
+   "id": "m12",
+   "edge": "r8",
+   "act": "states",
+   "u": ["K_starve"],
+   "note": "the participial clause gives the loss of the main food as the cause of starving. The edge also covers e13, and there it presents the paleness as an effect of lost food; U has no element for that (see u_problems) and K_pale gives another reason"
+  },
+  {
+   "id": "m13",
+   "act": "omits",
+   "u": ["K_pale"],
+   "note": "loss and paleness are both given, and the reason (the colour was the algae's) is not; the viewer would need that fact"
+  },
+  {"id": "m14", "at": ["e14"], "act": "states", "u": ["k_apale"]},
+  {
+   "id": "m15",
+   "act": "omits",
+   "u": ["k_anemalg", "K_anem"],
+   "note": "missing sentence: 'anemones have the same algae in them'. That is a new fact, in neither the text nor the audience file. 'Also' in e14 says that the same thing happens, not why it can"
+  },
+  {"id": "m16", "at": ["e15"], "act": "states", "u": ["k_weak"]},
+  {"id": "m17", "at": ["e16"], "act": "states", "u": ["k_eaten"], "note": "put more strongly than U's 'likely'"},
+  {
+   "id": "m18",
+   "edge": "r19",
+   "act": "states",
+   "u": ["K_tend"],
+   "hedged": false,
+   "note": "'So' makes the danger the reason for the work; it credits the fish with acting on a forecast"
+  },
+  {"id": "m19", "at": ["e18", "e19", "e21"], "act": "states", "u": ["k_tend"]},
+  {"id": "m20", "at": ["e18", "e19", "e20"], "act": "states", "u": ["k_plankton"]},
+  {
+   "id": "m21",
+   "edge": "r14",
+   "act": "implies",
+   "u": ["K_food"],
+   "hedged": false,
+   "note": "the edge states cleaning -> catching plankton, the first half of K_food (U keeps it in the claim k_plankton). That this is food and helps it live is left to the viewer here"
+  },
+  {
+   "id": "m22",
+   "edge": "r15",
+   "act": "implies",
+   "u": ["K_oxy"],
+   "hedged": false,
+   "note": "states fanning -> oxygen-rich water, the first half of K_oxy; the benefit comes at e23"
+  },
+  {"id": "m23", "at": ["e21", "e22", "e23"], "act": "states", "u": ["k_oxygen"]},
+  {
+   "id": "m24",
+   "edge": "r16",
+   "act": "states",
+   "u": ["K_oxy"],
+   "hedged": false,
+   "note": "the benefit is named: it can breathe. No sign that this was shown only for healthy anemones"
+  },
+  {
+   "id": "m25",
+   "edge": "r22",
+   "act": "states",
+   "u": ["k_cool"],
+   "note": "commits the viewer to winds -> cooler water. U holds this only as a claim, so there is no relation to map to; the computed 'organisational' would be wrong"
+  },
+  {"id": "m26", "at": ["e30"], "act": "states", "u": ["k_recover"]},
+  {
+   "id": "m27",
+   "at": ["e8", "e27", "e28", "e29", "e30"],
+   "act": "implies",
+   "u": ["K_cool"],
+   "note": "missing sentence: 'because the water had cooled'. The text gives a sequence only, with 'luck' as a hint; heat was the cause of the harm in e8-e14, so no new fact is needed"
+  },
+  {"id": "m28", "at": ["e31"], "act": "states", "u": ["k_help"]},
+  {
+   "id": "m29",
+   "at": ["e18", "e19", "e20", "e31"],
+   "act": "states",
+   "u": ["K_food"],
+   "hedged": false,
+   "note": "e31 sums up the cleaning and fanning as care and credits it with survival"
+  },
+  {
+   "id": "m30",
+   "at": ["e18", "e21", "e27", "e29", "e30"],
+   "act": "implies",
+   "u": ["k_both"],
+   "note": "missing sentence: 'so we can't tell how much of this was the fish'. Both antecedents and their order are given, and the rest is ordinary reasoning. The next unit leads away from it"
+  },
+  {"id": "m31", "act": "omits", "u": ["k_waste", "K_waste"]}
+ ],
+ "review": {
+  "u_problems": [
+   "k_cool is compound and wrongly graded: the water cooled, and winds brought the cooler water. The second is a hypothesis; the first is not in the same doubt. Because the bundle is 'hypothesis' and is the only premise of K_cool, q_recover can't be licensed at the conditional threshold by any text, though K_cool itself is 'supported'. Split it, and put winds -> cooling in as a relation, which r22 needs.",
+   "No question in this case has a 'wrong' claim, and U has no unsupported or contradicted element at all. The text therefore can't be scored as misleading whatever it says. The obvious candidate is 'the fishes' cleaning and fanning is what saved the anemone' (or 'has been shown to have helped here'), which the end of the text pushes. If this case is compared with one that has such a claim, the comparison is unfair.",
+   "k_help does not say what the text says. U: living with its fish helped it survive, which includes the waste route. The text (e31): the care, that is cleaning and fanning, helped. The evidence for benefit in bleached anemones is for the waste; for fanning it is only for healthy ones; for cleaning there is none. Mapping e31 to k_help lends the text support that belongs to a route it omits. A separate claim is needed: 'the cleaning and fanning kept this anemone alive', unsupported or hypothesis.",
+   "k_help cites ev_red, in which most anemones and nearly all the fish died. That is, if anything, evidence against, and should be recorded as such.",
+   "K_waste is graded 'supported', but its evidence is faster return of algae in an aquarium, and its conclusion is survival in this event. The claim k_waste is supported; the relation to k_help is at best conditional.",
+   "K_cool is graded 'supported' on ev_red, a different and more severe event with very high mortality, read as an abstract. How that supports 'the heat ended, so the anemones could recover' is not explained.",
+   "k_toxic already contains its cause ('in water that is too warm'), so K_toxic (k_heat -> k_toxic) says the same thing twice. Its premise is also one reef's heatwave while its conclusion is about corals in general. Same fault in k_plankton ('with clean tentacles') and k_oxygen ('fanning brings'): the dependency sits inside the claim, so r14 and r15 have only half-fitting relations to map to.",
+   "K_tend's gloss says the fish act because the anemone is weak, but its premise is k_apale (it bleaches), not k_weak. And k_weak is used by no relation.",
+   "k_tend is compound: cleaning, and fanning. The evidence cited (fanning seen) covers only the second. It is also a premise of both K_oxy and K_food, so each inherits the half it doesn't need.",
+   "k_eject is weaker than the text: 'loses' against active expulsion. K_eject's gloss does have the coral throwing them out. Other routes of loss are what K_eject's conditions are about, so the stronger verb should be its own claim.",
+   "Missing: that the coral pales because it has lost its food. r8 joins starving and bleaching under one cause, lost nutrition, and U has only the correct reason (K_pale). There should be an unsupported or contradicted relation k_starve -> k_pale (or lost food -> k_pale) for it to point at.",
+   "k_both is compound (both came first; so the shares can't be told) and marked 'derived', but no relation in U derives it. Its evidence is another event, when it is really a matter of this event's order and the lack of a comparison. The first half the text states; the second it does not.",
+   "Observations are graded unevenly. k_heat is supported by the film; k_recover, reported in the same film, is a hypothesis with no evidence; k_apale, an observation of this one anemone, is 'supported' by an aquarium paper that can't bear on it.",
+   "Unused: the text says that anemones on the reef in general recover, not only the tended one. That is the best clue in the text that cooling and not care did it, and U has no relation from it to v_cool.",
+   "The coral claims rest on abstracts and search extracts (U says so). 'Supported' is fair for the loss of food, less so for the detail."
+  ],
+  "closest_calls": [
+   "m30, k_both as 'implies'. The other choice is 'omits': to conclude that the event CAN'T tell us, a viewer must also assume that the makers had no comparison, which the text does not say, and e31 speaks as if the contribution were known. I kept 'implies' because the declared answer needs only that the water cooled as well, and that is said plainly.",
+   "m15, k_anemalg and K_anem as 'omits'. The other choice is 'implies': bleaching has just been explained as losing algae, so 'also bleaches' invites the thought that the anemone has algae too. But that is a guess at a missing fact and not a recovery from given ones, and a viewer who knows that an anemone is not a coral has been given no reason why it should be so.",
+   "m13, K_pale as 'omits' while r8 is mapped to K_starve alone. The other choice is r8 'states' K_starve and K_pale, since in substance the text does say that a coral which has lost its algae goes pale. I refused it because the text describes what is lost as food, so the reason a viewer takes away is hunger and not colour. By the letter of test 3 one could also add an 'indeterminate' entry on r8; that would hide the well-supported half of the edge.",
+   "Also close: m27, K_cool as 'implies' and not 'states' (sequence without a connective), and m21/m22, where the edge gives only the first half of the U relation."
+  ],
+  "against": "[quotes the text; see the private copy]"
+ }
+}

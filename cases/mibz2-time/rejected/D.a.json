@@ -1,0 +1,23 @@
+{
+ "relations": [
+  {"id": "r1", "rel": "adversative-contrast", "parts": [[2, 2], [3, 3]]},
+  {"id": "r2", "rel": "explanation-evidence", "nucleus": [1, 1], "satellite": [2, 3]},
+  {"id": "r3", "rel": "adversative-contrast", "parts": [[4, 4], [5, 5]]},
+  {"id": "r4", "rel": "joint-other", "parts": [[1, 3], [4, 5], [6, 6]]}
+ ],
+ "secondary": [{"id": "s1", "rel": "adversative-contrast", "source": [6, 6], "target": [2, 3]}],
+ "signals": [
+  {"id": "g1", "on": "r1", "type": "dm", "subtype": "dm", "edu": "e3", "text": "vs"},
+  {"id": "g2", "on": "r2", "type": "semantic", "subtype": "lexical_chain", "edu": "e2", "text": "Building shortcuts"},
+  {"id": "g3", "on": "r3", "type": "dm", "subtype": "dm", "edu": "e5", "text": "but"},
+  {"id": "g4", "on": "r4", "type": "graphical", "subtype": "layout", "edu": "e4", "text": "In 6 Wikidata blocks"},
+  {"id": "g5", "on": "s1", "type": "orphan", "subtype": "orphan", "edu": "e6", "text": "instead"}
+ ],
+ "notes": [
+  {"on": "r1", "alt": "joint-list", "why": "'vs' could just set two figures side by side"},
+  {"on": "r2", "alt": "causal-cause", "why": "the cycles spent could be what makes it less than 10x faster; no connective decides"},
+  {"on": "r3", "alt": "adversative-concession", "why": "5% could be granted and 62% be the point"},
+  {"on": "r4", "alt": "joint-list", "why": "the three paragraphs could be a list of findings"},
+  {"on": "s1", "alt": "adversative-antithesis", "why": "shortcuts could be set aside in favour of the 32 walks"}
+ ]
+}

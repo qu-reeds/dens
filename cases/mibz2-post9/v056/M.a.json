@@ -1,0 +1,15 @@
+{
+ "annotator": "first",
+ "map": [
+  {"id": "m1", "at": ["e3"], "act": "states", "u": ["c_any", "c_first"]},
+  {"id": "m2", "at": ["e4"], "act": "states", "u": ["c_name"]},
+  {"id": "m3", "at": ["e3", "e4"], "act": "states", "u": ["R_name"]},
+  {"id": "m4", "at": ["e5", "e6"], "act": "states", "u": ["c_word"]},
+  {
+   "id": "m5",
+   "act": "omits",
+   "u": ["c_entry", "c_code", "c_pack", "c_hop", "R_hop", "c_term", "c_fit", "R_why", "c_share"],
+   "note": "the table entry has gone"
+  }
+ ]
+}

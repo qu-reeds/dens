@@ -1,0 +1,32 @@
+{
+ "annotator": "adjudicated: a, with the reviewer's reading wherever a test in map.md decides it",
+ "map": [
+  {"id": "m1", "at": ["e1"], "act": "states", "u": ["c_build"]},
+  {"id": "m2", "at": ["e2"], "act": "states", "u": ["c_use"], "note": "it names both halves: following the links and writing the words"},
+  {"id": "m3", "edge": "r1", "act": "states", "u": ["R_more"], "hedged": true, "note": "'vs' sets one cost against the other, and the test is named"},
+  {
+   "id": "m4",
+   "at": ["e2"],
+   "act": "implies",
+   "u": ["c_vary"],
+   "note": "the version and the thread count are given, so a reader can tell that the shares belong to one test"
+  },
+  {"id": "m5", "at": ["e3"], "act": "states", "u": ["c_block"]},
+  {"id": "m6", "at": ["e4"], "act": "states", "u": ["c_prose"], "note": "'often so short', with no number"},
+  {"id": "m7", "at": ["e5"], "act": "states", "u": ["c_slow", "c_32"], "note": "'cheaper' than building shortcuts"},
+  {"id": "m8", "at": ["e3", "e5"], "act": "implies", "u": ["c_full"], "note": "it chooses per block, and this is the cheaper way for prose"},
+  {"id": "m9", "edge": "r2", "act": "states", "u": ["R_slow"], "note": "'so short (that) it's cheaper'"},
+  {
+   "id": "m10",
+   "edge": "r3",
+   "act": "implies",
+   "u": ["R_block", "R_choice"],
+   "note": "the second sentence gives the reason for choosing, and no word says so"
+  },
+  {"id": "m11", "act": "omits", "u": ["c_not10", "R_costs"], "note": "it never says that ten times fewer hops is not ten times faster"},
+  {"id": "m12", "act": "omits", "u": ["c_rest", "R_rest"], "note": "the other 45% is not mentioned"},
+  {"id": "m13", "act": "omits", "u": ["c_ids", "R_hard"], "note": "nothing about IDs"}
+ ],
+ "changed": [],
+ "reviewer_differs": {"R_rule": ["-", "implies"], "c_more": ["-", "states"]}
+}

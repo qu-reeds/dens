@@ -1,0 +1,26 @@
+{"map": [
+ {"id": "m1", "at": ["e1", "e2", "e3", "e4", "e5"], "act": "states", "u": ["c_word"]},
+ {"id": "m2", "at": ["e1", "e4"], "act": "states", "u": ["c_any"], "note": "'a retained row': any of them. That it is not the row it left from is carried only by the indefinite article"},
+ {"id": "m3", "at": ["e4"], "act": "states", "u": ["c_first"]},
+ {"id": "m4", "at": ["e1", "e4", "e5"], "act": "implies", "u": ["c_name", "R_name"], "note": "'first reach a retained row again' paraphrases 'first return' just before the term; the link is not stated"},
+ {"id": "m5", "at": ["e6"], "act": "states", "u": ["c_pack"]},
+ {"id": "m6", "at": ["e6"], "act": "implies", "u": ["c_entry", "c_code"], "note": "that the two parts are a kept row's entry comes from p_kept and p_walk"},
+ {"id": "m7", "at": ["e4", "e5", "e6"], "act": "implies", "u": ["c_hop", "R_hop"], "note": "missing sentence: 'so following one entry writes the whole word'. No new fact is needed, but the text never mentions a hop"},
+ {"id": "m8", "act": "omits", "u": ["c_term"]},
+ {"id": "m9", "act": "omits", "u": ["c_layout", "R_layout"], "note": "nothing says what packing changes and what it leaves alone"},
+ {"id": "m10", "act": "omits", "u": ["c_fit", "R_why"], "note": "no purpose or effect of packing is given"},
+ {"id": "m11", "act": "omits", "u": ["c_wait", "R_wait"]},
+ {"id": "m12", "act": "omits", "u": ["c_share", "R_dict"]},
+ {"id": "m13", "act": "omits", "u": ["c_short"]}
+],
+"review": {
+ "u_problems": [
+  "As code2. c_any being compound decides this text's score: the first half is stated and the second is not, and one act has to cover both."
+ ],
+ "closest_calls": [
+  "c_any (m2), states. The other choice is implies, because 'again' leaves room for the same row and the second half of c_any is not said.",
+  "R_name (m4), implies. The other choice is omits: nothing says that this is why it has the name.",
+  "R_hop with c_hop (m7), implies. The other choice is omits: the text has the premises and never the conclusion."
+ ],
+ "against": "The measures will probably show this post as good on the term and empty on packing. The opposite case on the first: 'we first reach a retained row again' can still be read as coming back to the same row, and nothing says what is being returned to. On the second: silence about why the two are packed misleads nobody, and 'a single 32-bit integer' lets a programmer supply either benefit, both of which U holds to be real."
+}}

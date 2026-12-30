@@ -1,0 +1,88 @@
+{
+ "frozen": "2026-12-29, before any map",
+ "questions": [
+  {
+   "id": "q_same",
+   "text": "With the fixed name, why can two different input files end up writing one path?",
+   "kind": "why",
+   "goal": ["R_same"],
+   "wrong": [],
+   "answer": "The path contains only the pickup month, and two files can hold trips from the same pickup month."
+  },
+  {
+   "id": "q_loss",
+   "text": "What goes wrong when they do?",
+   "kind": "what",
+   "goal": ["R_over"],
+   "wrong": [],
+   "answer": "The second write replaces the first, so the first file's trips are lost."
+  },
+  {
+   "id": "q_never",
+   "text": "Why does putting the published month in the name make the answer 'never'?",
+   "kind": "why",
+   "goal": ["R_never"],
+   "wrong": [],
+   "answer": "Two different input files always differ in published month, and it is part of the path, so the paths always differ."
+  },
+  {
+   "id": "q_pickup",
+   "text": "Suppose each part were named by its pickup month instead, such as part-01.csv. Would that stop the overwriting? Why?",
+   "kind": "transfer",
+   "goal": ["c_pickup"],
+   "wrong": ["w_pickup"],
+   "answer": "No. Two files can hold trips from the same pickup month, so they would still get the same name.",
+   "lure": "Yes, it would stop the overwriting."
+  },
+  {
+   "id": "q_all",
+   "text": "Does 'never' cover only the three months in the example? How do you know?",
+   "kind": "why",
+   "goal": ["R_all"],
+   "wrong": [],
+   "answer": "No, every month: wend compares the descriptions with the months left blank, not these three values."
+  },
+  {
+   "id": "q_needs",
+   "text": "Why does joining January have to wait for all three files?",
+   "kind": "why",
+   "goal": ["R_needs", "R_may"],
+   "wrong": [],
+   "answer": "The join reads January's directory, and since any file may hold January trips, any of the three may still add to it."
+  },
+  {
+   "id": "q_march",
+   "text": "March's file holds no trips picked up in January. Why is it on the list?",
+   "kind": "transfer",
+   "goal": ["c_march"],
+   "wrong": ["w_march"],
+   "answer": "wend goes by what the step may write (its pickup month is left blank), not by what the file holds.",
+   "lure": "Because March's file has a January trip."
+  },
+  {
+   "id": "q_early",
+   "text": "What is wrong with the month-by-month loop?",
+   "kind": "why",
+   "goal": ["R_early"],
+   "wrong": [],
+   "answer": "It joins January before February's and March's files are split, and the join needs those."
+  },
+  {
+   "id": "q_miss",
+   "text": "What would January's output look like if you ran the loop?",
+   "kind": "what",
+   "goal": ["c_miss"],
+   "wrong": [],
+   "answer": "It would be missing the January trip that is in February's file (3 trips, not 4)."
+  },
+  {
+   "id": "q_declared",
+   "text": "If your code writes to a different path from the one its step describes, will these checks notice? Why?",
+   "kind": "limit",
+   "goal": ["c_declared"],
+   "wrong": ["w_sees"],
+   "answer": "No. They compare the descriptions only, and never look at what the code does.",
+   "lure": "Yes, wend would notice."
+  }
+ ]
+}

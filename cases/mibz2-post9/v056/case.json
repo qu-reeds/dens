@@ -1,0 +1,57 @@
+{
+ "id": "mibz2-v056",
+ "title": "Post 9, message 056",
+ "source": {
+  "repo": "lmmx/mibz2",
+  "commit": "cd9d5c51fcde14a1a34f096ae3f1b96729369d67",
+  "file": "research/explainer-film/SOCIAL-DRAFTING.md",
+  "message": "056",
+  "wording": "ChatGPT"
+ },
+ "situation": "One post in a social-media thread about how a decompression library works. A link that followed it is left out.",
+ "units": [
+  {
+   "id": "e1",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "4b70ca3d84f49d3b2e734f7085f3563bf9e497bd936a743b51e8e990825de767",
+   "text": "Starting at a retained row,"
+  },
+  {
+   "id": "e2",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "322f43799e601d432757252a28101331cb180871c84e6dc869662bbb11881fc3",
+   "text": "we follow the usual BWT walk"
+  },
+  {
+   "id": "e3",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "7af925c9317f2a9bcf716071e5c58a7b6547c835181e7c749ffa50bfa5ad8d42",
+   "text": "until we first encounter another retained row"
+  },
+  {
+   "id": "e4",
+   "kind": "edu",
+   "n": 11,
+   "sha256": "dc2d9e40250fd4b84e5a1dbbcce17d5d69268df37a85568ff6f0f5e0060fdf09",
+   "text": "This is our “first return” to the set of retained rows"
+  },
+  {"id": "e5", "kind": "edu", "n": 4, "sha256": "c15d387edf24f3e5542cd8911a3279511e1ac1c1e4e2ca509a99d636a9d35841", "text": "The sequence of bytes"},
+  {
+   "id": "e6",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "dc7da48daca033d66c76472c43af0d6c6814afe71f570b965debc5447630dee9",
+   "text": "we’ve written along the way"
+  },
+  {
+   "id": "e7",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "94268fe5692410d1cd13c11a3197d871e81876c0377979f2c50a15b47edf4fe1",
+   "text": "is called a “first-return word”"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "annotator": "adjudicated",
+ "map": [
+  {"id": "m1", "at": ["e1", "e3"], "act": "states", "u": ["c_word"]},
+  {"id": "m2", "at": ["e3"], "act": "implies", "u": ["c_any", "c_first"]},
+  {"id": "m3", "at": ["e4"], "act": "states", "u": ["c_hop"]},
+  {"id": "m4", "at": ["e1", "e3", "e4"], "act": "implies", "u": ["R_hop"], "note": "'now' ties the hop to the definition"},
+  {"id": "m5", "at": ["e5"], "act": "states", "u": ["c_code", "c_pack"]},
+  {"id": "m6", "at": ["e5"], "act": "implies", "u": ["c_entry"]},
+  {"id": "m7", "act": "omits", "u": ["c_name", "R_name", "c_term", "c_fit", "R_why", "c_share"]}
+ ],
+ "reviewer_differs": {"c_code": {"first": "states", "reviewer": "implies"}}
+}

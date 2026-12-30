@@ -1,0 +1,16 @@
+{
+ "relations": [
+  {"id": "r1", "rel": "context-circumstance", "nucleus": [2, 2], "satellite": [3, 3]},
+  {"id": "r2", "rel": "elaboration-attribute", "nucleus": [1, 1], "satellite": [2, 3]},
+  {"id": "r3", "rel": "same-unit", "parts": [[1, 3], [4, 4]]},
+  {"id": "r4", "rel": "context-background", "nucleus": [5, 5], "satellite": [1, 4]}
+ ],
+ "secondary": [],
+ "signals": [
+  {"id": "g1", "on": "r1", "type": "dm", "subtype": "dm", "edu": "e3", "text": "when"},
+  {"id": "g2", "on": "r2", "type": "syntactic", "subtype": "relative_clause", "edu": "e2", "text": "we’d normally write"},
+  {"id": "g3", "on": "r3", "type": "syntactic", "subtype": "interrupted_matrix_clause", "edu": "e4", "text": "is called"},
+  {"id": "g4", "on": "r4", "type": "semantic", "subtype": "repetition", "edu": "e5", "text": "the corresponding word"}
+ ],
+ "notes": [{"on": "r4", "alt": "elaboration-additional", "why": "the definition could be the main point, with the packing sentence saying more about it"}]
+}

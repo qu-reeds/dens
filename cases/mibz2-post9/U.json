@@ -1,0 +1,306 @@
+{
+ "claims": [
+  {
+   "id": "p_walk",
+   "gloss": "undoing the BWT means following a pointer per row, and each lookup names the next row",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "p_table",
+   "gloss": "a table with an entry for each of up to 900,000 rows is too big for the fastest cache, so the walk waits on memory",
+   "kind": "fact",
+   "status": "supported",
+   "evidence": ["ev_post6"]
+  },
+  {
+   "id": "p_kept",
+   "gloss": "the smaller table has entries only for rows in thin runs (the kept, or retained, rows)",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_open"]
+  },
+  {
+   "id": "p_cache",
+   "gloss": "data that fits in a nearer cache is fetched with less waiting",
+   "kind": "fact",
+   "status": "supported",
+   "evidence": ["ev_post6"]
+  },
+  {
+   "id": "c_word",
+   "gloss": "a first-return word is the bytes the ordinary walk writes between one kept row and the next kept row it meets",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_lean", "ev_wit"]
+  },
+  {
+   "id": "c_any",
+   "gloss": "the walk stops at any kept row, not only at the row it left from",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_lean", "ev_wit"]
+  },
+  {"id": "c_first", "gloss": "it stops the first time that happens", "kind": "fact", "status": "verified", "evidence": ["ev_lean"]},
+  {
+   "id": "c_name",
+   "gloss": "that is why it is called a first return: it is the walk's first time back among the kept rows",
+   "kind": "derived",
+   "status": "supported",
+   "evidence": ["ev_lean"]
+  },
+  {
+   "id": "c_term",
+   "gloss": "the term comes from symbolic dynamics, and is not mibz2's own",
+   "kind": "fact",
+   "status": "supported",
+   "evidence": ["ev_lean", "ev_lit"]
+  },
+  {
+   "id": "c_entry",
+   "gloss": "each kept row's entry says which kept row comes next and which word to write on the way",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_open", "ev_wit"]
+  },
+  {
+   "id": "c_code",
+   "gloss": "an entry holds a short code for the word, and the words themselves are kept in a dictionary",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_open"]
+  },
+  {"id": "c_share", "gloss": "many rows have the same word", "kind": "fact", "status": "supported", "evidence": ["ev_bands", "ev_wit"]},
+  {
+   "id": "c_pack",
+   "gloss": "the next row's index and the word's code can be packed in one 32-bit integer",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_open"]
+  },
+  {
+   "id": "c_small",
+   "gloss": "a packed entry takes 4 bytes, where two separate 32-bit numbers would take 8",
+   "kind": "derived",
+   "status": "verified",
+   "evidence": ["ev_wit", "ev_probe"]
+  },
+  {"id": "c_fit", "gloss": "more entries fit in cache", "kind": "fact", "status": "supported", "evidence": ["ev_probe"]},
+  {"id": "c_wait", "gloss": "a hop is less likely to wait on memory", "kind": "derived", "status": "modelled", "evidence": ["ev_probe"]},
+  {
+   "id": "c_load",
+   "gloss": "one memory read brings both the next row and the word's code",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_load"]
+  },
+  {"id": "c_hop", "gloss": "one hop writes a whole word", "kind": "fact", "status": "verified", "evidence": ["ev_wit", "ev_open"]},
+  {
+   "id": "c_layout",
+   "gloss": "a hop would write a whole word even if the row and the code were in two separate arrays",
+   "kind": "derived",
+   "status": "verified",
+   "evidence": ["ev_wit", "ev_open"]
+  },
+  {
+   "id": "c_short",
+   "gloss": "on real Wikidata blocks about four hops in five write a single byte",
+   "kind": "fact",
+   "status": "supported",
+   "evidence": ["ev_lit81"]
+  },
+  {
+   "id": "w_need",
+   "gloss": "without packing, a hop would not write a whole word",
+   "kind": "fact",
+   "status": "contradicted",
+   "evidence": ["ev_wit", "ev_open"]
+  },
+  {"id": "w_start", "gloss": "the walk returns to the row it started from", "kind": "fact", "status": "contradicted", "evidence": ["ev_wit"]},
+  {"id": "w_own", "gloss": "the term was made up for mibz2", "kind": "fact", "status": "contradicted", "evidence": ["ev_lean"]}
+ ],
+ "relations": [
+  {
+   "id": "R_name",
+   "type": "motivates",
+   "premises": ["c_any", "c_first"],
+   "conclusion": "c_name",
+   "status": "supported",
+   "gloss": "it is called a first return because the walk is back among the kept rows for the first time",
+   "evidence": ["ev_lean"]
+  },
+  {
+   "id": "R_hop",
+   "type": "entails",
+   "premises": ["c_word", "c_entry"],
+   "conclusion": "c_hop",
+   "status": "verified",
+   "gloss": "a hop writes a whole word because the entry stands for every step up to the next kept row",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_layout",
+   "type": "entails",
+   "premises": ["c_word", "c_entry"],
+   "conclusion": "c_layout",
+   "status": "verified",
+   "gloss": "neither what the word is nor what the entry says depends on how the two are laid out in memory",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_dict",
+   "type": "motivates",
+   "premises": ["c_share"],
+   "conclusion": "c_code",
+   "status": "supported",
+   "gloss": "the words go in a dictionary because many rows share them",
+   "evidence": ["ev_bands"]
+  },
+  {
+   "id": "R_small",
+   "type": "entails",
+   "premises": ["c_pack"],
+   "conclusion": "c_small",
+   "status": "verified",
+   "gloss": "packing halves the size of an entry",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_fit",
+   "type": "causes",
+   "premises": ["c_pack"],
+   "conclusion": "c_fit",
+   "status": "supported",
+   "gloss": "packed entries are smaller, so more of them fit in cache",
+   "evidence": ["ev_probe"]
+  },
+  {
+   "id": "R_why",
+   "type": "motivates",
+   "premises": ["c_fit"],
+   "conclusion": "c_pack",
+   "status": "conditional",
+   "gloss": "mibz2 packs entries so that more of them fit in cache",
+   "evidence": ["ev_probe"],
+   "conditions": "the footprint is recorded as a reason to keep the layout (27 November), and not in the commit that introduced it (19 November)"
+  },
+  {
+   "id": "R_why2",
+   "type": "motivates",
+   "premises": ["c_load"],
+   "conclusion": "c_pack",
+   "status": "conditional",
+   "gloss": "mibz2 packs entries so that one read brings both halves",
+   "evidence": ["ev_load"],
+   "conditions": "recorded in later comparisons of layouts, and not in the commit that introduced it"
+  },
+  {
+   "id": "R_wait",
+   "type": "causes",
+   "premises": ["c_fit", "p_cache"],
+   "conclusion": "c_wait",
+   "status": "modelled",
+   "gloss": "with more entries in cache, a hop waits on memory less often",
+   "evidence": ["ev_probe"]
+  },
+  {
+   "id": "X_enable",
+   "type": "enables",
+   "premises": ["c_pack"],
+   "conclusion": "c_hop",
+   "status": "contradicted",
+   "gloss": "packing the entry into one integer is what makes a hop write a whole word",
+   "evidence": ["ev_wit", "ev_open"]
+  },
+  {
+   "id": "X_need",
+   "type": "counterfactual",
+   "premises": ["c_pack"],
+   "conclusion": "w_need",
+   "status": "contradicted",
+   "gloss": "take the packing away and hops stop writing whole words",
+   "evidence": ["ev_wit", "ev_open"]
+  }
+ ],
+ "rivals": [
+  {"id": "v_load", "gloss": "the point of packing is that one read brings both halves, more than that the table is smaller", "excluded_by": []},
+  {"id": "v_enable", "gloss": "packing is what lets a hop write a word", "excluded_by": [["c_layout"]]}
+ ],
+ "evidence": [
+  {
+   "id": "ev_wit",
+   "kind": "run",
+   "source": "cases/mibz2-post9/witness.py",
+   "anchor": "witness.json",
+   "supports": "rebuilds the film's banana block: 6 kept rows, 6 hops with the table packed or in two arrays, the same 33 bytes",
+   "limits": "a 33-row block"
+  },
+  {
+   "id": "ev_open",
+   "kind": "code",
+   "source": "lmmx/mibz2@29ce1ebc82:src/open.rs",
+   "anchor": "emit(): `let code = if extra.is_empty() { edge >> bits } else { extra[j as usize] }`",
+   "supports": "the entry's two parts, the separate dictionary, and a second layout in which the code is in its own array and each hop still copies a whole word"
+  },
+  {
+   "id": "ev_lean",
+   "kind": "proof",
+   "source": "lmmx/mibz2@29ce1ebc82:research/lean-bwt/LeanBwt/FirstReturn.lean",
+   "anchor": "firstReturnTime",
+   "supports": "first-return maps and words for any permutation of a finite set and any subset, with no reference to the BWT"
+  },
+  {
+   "id": "ev_lit",
+   "kind": "paper",
+   "source": "https://www-igm.univ-mlv.fr/~perrin/Recherche/Publications/Articles/ita170002.pdf",
+   "anchor": "cited in message 062",
+   "supports": "return words in symbolic dynamics",
+   "limits": "cited from the transcript; not reread here"
+  },
+  {
+   "id": "ev_bands",
+   "kind": "document",
+   "source": "lmmx/mibz2@29ce1ebc82:docs/site/stages/wiring.md",
+   "anchor": "'a run of consecutive rows that ... share one return word'; 3,553 bands a block",
+   "supports": "about 24,000 kept rows and 3,553 bands a block, so words are shared several times over"
+  },
+  {
+   "id": "ev_probe",
+   "kind": "document",
+   "source": "lmmx/mibz2@29ce1ebc82:docs/journal/2026-11-27-explore/w4-v3-mlp-layout-probe.md",
+   "anchor": "line 16",
+   "supports": "4-byte entries; 'Widening `edges` to `u64` would double L3 footprint'",
+   "limits": "written after the layout was in use"
+  },
+  {
+   "id": "ev_load",
+   "kind": "document",
+   "source": "lmmx/mibz2@29ce1ebc82:docs/journal/2026-11-24-algorithm-level/computational-permutation-structure/README.md",
+   "anchor": "line 13",
+   "supports": "'Its 4-byte edge combines next and code in one load'; the same point in permutation-patterns/results.md line 208"
+  },
+  {
+   "id": "ev_lit81",
+   "kind": "document",
+   "source": "lmmx/mibz2@29ce1ebc82:docs/journal/2026-11-27-explore/w4-v3-mlp-layout-probe.md",
+   "anchor": "'81.58% 1B literals'",
+   "supports": "26.57 million hops over 233 blocks",
+   "limits": "the blocks this decoder is used for"
+  },
+  {
+   "id": "ev_post6",
+   "kind": "document",
+   "source": "lmmx/mibz2@29ce1ebc82:research/explainer-film/SOCIAL.md",
+   "anchor": "posts 4, 6 and 8",
+   "supports": "what a reader who followed the thread has been told"
+  }
+ ],
+ "review_pass": [
+  "c_any said the walk can't stop at the row it left from; it can, when no other kept row is on its cycle",
+  "a reason for a name is not an entailment",
+  "q_pack now accepts either documented reason for packing (R_why or R_why2)",
+  "q_hop now counts X_enable itself as a wrong answer: it concludes something true, so no wrong claim showed it",
+  "left alone, and noted: R_fit passes over c_small; the table's second, unpacked layout is not in U; fewer lookups per byte, the first reason for having words, is not in U"
+ ]
+}

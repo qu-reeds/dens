@@ -1,0 +1,6 @@
+{
+ "id": "thread-reader",
+ "description": "A programmer who has read posts 1 to 13 of the thread, without the videos. They know that the walk waits on memory, that only rows in short runs are kept, that a hop follows one link and writes one word, and, from post 13, that one Wikidata block went from about 900,000 steps to about 90,000 hops, with 12 walks at once on one thread.",
+ "claims": ["p_tenth", "p_kept"],
+ "relations": []
+}

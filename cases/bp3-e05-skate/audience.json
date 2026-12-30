@@ -1,0 +1,6 @@
+{
+ "id": "viewer",
+ "description": "A viewer with no specialist knowledge, who has only the narration. They know that a volcano is hot.",
+ "claims": ["p_heat"],
+ "relations": []
+}

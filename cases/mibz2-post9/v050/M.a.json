@@ -1,0 +1,10 @@
+{
+ "annotator": "first",
+ "map": [
+  {"id": "m1", "at": ["e1", "e4"], "act": "states", "u": ["c_word"]},
+  {"id": "m2", "at": ["e3"], "act": "implies", "u": ["c_any", "c_first"]},
+  {"id": "m3", "at": ["e5"], "act": "states", "u": ["c_code", "c_pack"]},
+  {"id": "m4", "at": ["e5"], "act": "implies", "u": ["c_entry"]},
+  {"id": "m5", "act": "omits", "u": ["c_name", "R_name", "c_term", "R_hop", "c_hop", "c_fit", "R_why", "c_share"]}
+ ]
+}

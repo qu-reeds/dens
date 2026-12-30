@@ -1,0 +1,27 @@
+{"map": [
+ {"id": "m1", "at": ["e1", "e2"], "act": "states", "u": ["c_word"], "note": "'text' for bytes, and 'we write' without saying that this is the ordinary walk"},
+ {"id": "m2", "at": ["e1", "e2"], "act": "implies", "u": ["c_any", "c_first"], "note": "'from one kept row to the next'; what 'return' refers to is not said"},
+ {"id": "m3", "at": ["e3"], "act": "states", "u": ["c_entry"]},
+ {"id": "m4", "at": ["e3", "e4"], "act": "states", "u": ["c_code"]},
+ {"id": "m5", "at": ["e1", "e2", "e3"], "act": "implies", "u": ["c_hop", "R_hop"], "note": "missing sentence: 'so one hop writes the whole word'. Both premises are stated and 'its word' joins them; the conclusion is left to the reader"},
+ {"id": "m6", "at": ["e5"], "act": "states", "u": ["c_share"]},
+ {"id": "m7", "edge": "r2", "act": "states", "u": ["R_dict"], "note": "'since'"},
+ {"id": "m8", "act": "omits", "u": ["c_name", "R_name"], "note": "needs the fact that the return is to the set of kept rows"},
+ {"id": "m9", "act": "omits", "u": ["c_term"]},
+ {"id": "m10", "act": "omits", "u": ["c_layout", "R_layout"], "note": "layout is not mentioned, so nothing says what packing would change"},
+ {"id": "m11", "act": "omits", "u": ["c_pack", "c_fit", "R_why"]},
+ {"id": "m12", "act": "omits", "u": ["c_wait", "R_wait"]},
+ {"id": "m13", "act": "omits", "u": ["c_short"]}
+],
+"review": {
+ "u_problems": [
+  "As code2.",
+  "q_layout and q_pack assume the reader has been told of the 32-bit integer. This text doesn't mention it, so 'open' there means the topic was not raised, not that it was raised and left unexplained."
+ ],
+ "closest_calls": [
+  "R_hop (m5), implies. The other choice is omits: no hop is mentioned. It is the strongest of the implied R_hop entries, as both premises are stated.",
+  "c_layout (m10), omits. The other choice is implies: the text says what an entry holds with no layout attached, and a programmer would see that the layout can't matter.",
+  "c_any (m2), implies. The other choice is states."
+ ],
+ "against": "The measures will probably credit this post for the table and the dictionary, with a stated reason and nothing false. The opposite case: the one reason it states explains the least important thing, why there is a dictionary. It never says that a hop writes a whole word or why the table being small helps, so the point of the design is missing. 'First-return' is used and not explained, and calling the word 'the text' may suggest readable text and not bytes."
+}}

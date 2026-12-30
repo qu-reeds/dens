@@ -1,0 +1,6 @@
+10x fewer hops isn’t 10x faster.
+29% of CPU cycles can go on their setup
++ 26% on the walk
+In 6 Wikidata blocks, random IDs made up 5% of the text
+but 62% of 1-row runs.
+With short runs, as in prose, we interleave 32 walks over the full table instead.

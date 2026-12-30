@@ -1,0 +1,29 @@
+{"map": [
+ {"id": "m1", "at": ["e1", "e2", "e3"], "act": "states", "u": ["c_word"]},
+ {"id": "m2", "at": ["e1", "e3"], "act": "implies", "u": ["c_any", "c_first"], "note": "'from one retained row to the next'; what 'return' refers to is not said"},
+ {"id": "m3", "at": ["e4"], "act": "states", "u": ["c_pack"]},
+ {"id": "m4", "at": ["e4"], "act": "implies", "u": ["c_entry", "c_code"], "note": "that the two parts are a kept row's entry comes from p_kept and p_walk"},
+ {"id": "m5", "at": ["e5"], "act": "states", "u": ["c_hop"]},
+ {"id": "m6", "edge": "r3", "act": "states", "u": ["X_enable"], "note": "'can pack ... into one 32-bit integer, so each hop writes a whole word': the main verb of the cause is the packing"},
+ {"id": "m7", "at": ["e4", "e5"], "act": "implies", "u": ["X_need"], "note": "a trusting reader told that packing is what makes it so will expect it to stop without packing"},
+ {"id": "m8", "at": ["e3", "e4", "e5"], "act": "implies", "u": ["R_hop"], "note": "by the standard used for the other posts: the definition and the entry's two parts are there, and 'a whole word' refers back. The true reason is inside e4, but the reader has to pick it out from the packing"},
+ {"id": "m9", "act": "omits", "u": ["c_name", "R_name"], "note": "needs the fact that the return is to the set of kept rows"},
+ {"id": "m10", "act": "omits", "u": ["c_term"]},
+ {"id": "m11", "act": "omits", "u": ["c_layout", "R_layout"], "note": "the text says the opposite"},
+ {"id": "m12", "act": "omits", "u": ["c_fit", "R_why"], "note": "the one benefit it gives for packing is the wrong one"},
+ {"id": "m13", "act": "omits", "u": ["c_wait", "R_wait"]},
+ {"id": "m14", "act": "omits", "u": ["c_share", "R_dict"]},
+ {"id": "m15", "act": "omits", "u": ["c_short"]}
+],
+"review": {
+ "u_problems": [
+  "As code2. The one about X_enable and X_need decides this text: X_enable alone leads to c_hop, which is true, so under the strict reading the text's one false 'so' misleads nobody. The verdict on the edge still shows it; the answers to the questions don't.",
+  "U has no way to say that a clause contains the true cause along with a false one. e4 states the entry's contents (which do explain c_hop) and their packing (which doesn't), and the edge has to be given to one of them."
+ ],
+ "closest_calls": [
+  "R_hop (m8), implies. The other choice is omits: the text offers a different reason, which takes the place of the right one. I kept it because the same premises are credited in the other posts, and here they stand closer to the result.",
+  "X_need (m7), implies. The other choice is to leave it out, since 'A, so B' does not strictly say 'without A, not B'.",
+  "r3 (m6) to X_enable. The other choice is R_hop, if 'so' is taken to follow from what the integer contains and not from its being one integer."
+ ],
+ "against": "The measures will probably mark this post as the one that misleads, because its only 'so' is contradicted. The strongest opposite case is that 'so' can be taken with the contents of e4 and not with the packing: the integer holds the next retained row's index and a code for the word, so a hop that reads it writes a whole word. Read that way it is the only post that joins what an entry says to what a hop does, which is R_hop, and the posts that score clean (code4, code6) do so by not mentioning the hop. In the packed layout the sentence also describes what happens. A reader asked why one hop can write several bytes would probably say 'because each entry has a code for the whole word', which is right. The false part shows only when someone asks about two separate arrays, which few readers would. I don't find this enough to clear it: the main verb is 'pack', 'one 32-bit integer' is in the stressed position just before 'so', and the real benefit of packing is left out, so the wrong one stands in for it."
+}}

@@ -1,0 +1,22 @@
+{"answers": [
+{"id": "q_same", "answer": "The fixed name says only the pickup month, and nothing about the file the trips came from. So two input files holding trips from the same pickup month are both given the same path, part-0.csv in that month's directory.", "basis": "text"},
+{"id": "q_loss", "answer": "The second part written to that path replaces the first, so the trips from the earlier file are gone. Nothing raises an error.", "basis": "text"},
+{"id": "q_never", "answer": "The name includes the published month, which differs for every input file, so no two files can produce the same path. relate_runs then reports 'never' because the two runs share a dataset but always differ in the published month.", "basis": "text"},
+{"id": "q_pickup", "answer": "No. Two files with January trips would both write part-01.csv in January's directory, so the overwriting would continue.", "basis": "text"},
+{"id": "q_all", "answer": "No. The pickup year and month are still blanks in the descriptions, so 'never' covers every month there could be, not only the three in the example. The text says so directly.", "basis": "text"},
+{"id": "q_needs", "answer": "compact reads January's whole directory, and each partition step may write into any month's directory. So any of the three files may add trips to January, and wend cannot rule out any of them.", "basis": "text"},
+{"id": "q_march", "answer": "wend cannot know that March's file holds no January trips without opening it. It decides by what the step may write, and March's partition may write to any month, including January.", "basis": "text"},
+{"id": "q_early", "answer": "It joins January before February's and March's files are split. Those later splits can write January trips after January's output was already written, so those trips are missing from it.", "basis": "text"},
+{"id": "q_miss", "answer": "It would have 3 of the 4 correct January trips. The one trip from February's file that is picked up in January would be missing.", "basis": "text"},
+{"id": "q_declared", "answer": "No. wend checks only the path descriptions that a step declares. It compares those descriptions and cannot see code that writes somewhere else, so it won't notice a mismatch.", "basis": "text"},
+{"id": "p_what", "answer": "The thread does not say what a first-return word contains, and I do not know this library's term. I can only guess that it is a word of decoded bytes stored in the smaller table.", "basis": "guess"},
+{"id": "p_return", "answer": "The thread does not say what the walk returns to. I can only guess that it returns to the start of the current run or the row where the walk began.", "basis": "guess"},
+{"id": "p_name", "answer": "The thread does not explain the name. I can only guess that it refers to the first time the walk comes back to a stored position.", "basis": "guess"},
+{"id": "p_origin", "answer": "I cannot tell from the thread whether the term is specific to this library. I do not know of it in other sources.", "basis": "guess"},
+{"id": "p_hop", "answer": "A table entry shortcuts through a whole thick run of identical characters, so one lookup can cover many rows at once. The word stored there would then describe several bytes of output. This is my inference from posts 7 and 8, not something the thread states.", "basis": "guess"},
+{"id": "p_layout", "answer": "The thread does not say. I would guess the hop still writes a whole word, since splitting the two values only changes how many memory reads a hop needs, not what it writes.", "basis": "guess"},
+{"id": "p_pack", "answer": "I would guess the packing lets one memory read return both the row index and the word code, so each hop needs only one lookup. The thread does not state this reason.", "basis": "prior"},
+{"id": "p_wait", "answer": "Post 6 says the slowness comes from waiting on memory during pointer chasing, and post 8 says a smaller table cuts that pointer chasing. Packing into one word, as I would guess, would also reduce the number of memory waits per hop.", "basis": "text"},
+{"id": "p_dict", "answer": "I would guess a short code takes fewer bytes per table entry than the word itself, so the table stays smaller and more of it fits in cache. The thread does not say this.", "basis": "prior"},
+{"id": "p_real", "answer": "The thread gives no measurement of bytes written per hop on real data. I cannot answer from the text.", "basis": "guess"}
+]}

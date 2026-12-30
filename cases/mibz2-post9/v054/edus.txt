@@ -1,0 +1,5 @@
+A “first-return word” is the sequence of bytes
+we’d write
+walking from one retained row to the next
+Each hop now gives us a whole word.
+mibz2 can pack the next retained row’s index and a dictionary code for the word into 32 bits

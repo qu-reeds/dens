@@ -1,0 +1,163 @@
+{
+ "map": [
+  {
+   "id": "m1",
+   "at": [
+    "e1"
+   ],
+   "act": "states",
+   "u": [
+    "c_not10",
+    "p_tenth"
+   ],
+   "note": "'10× fewer hops ≠ 10× faster'. Wikidata and decoding are not named; the audience has the tenfold figure from post 13."
+  },
+  {
+   "id": "m2",
+   "at": [
+    "e2"
+   ],
+   "act": "states",
+   "u": [
+    "c_build"
+   ],
+   "note": "'Building shortcuts took 29% of CPU cycles'. Dropped: Wikidata, one thread, the version."
+  },
+  {
+   "id": "m3",
+   "at": [
+    "e3"
+   ],
+   "act": "states",
+   "u": [
+    "c_use"
+   ],
+   "note": "'26% to use them'. Dropped: that this is following links and writing words. Nothing points to links only, so w_walk is not recorded."
+  },
+  {
+   "id": "m4",
+   "edge": "r1",
+   "act": "states",
+   "u": [
+    "R_more",
+    "c_more"
+   ],
+   "hedged": false,
+   "note": "'29% ... vs 26%' sets the two costs against each other, and which is larger cannot be missed. No limit is given (one thread, Wikidata, version)."
+  },
+  {
+   "id": "m5",
+   "edge": "r2",
+   "act": "states",
+   "u": [
+    "R_costs"
+   ],
+   "hedged": false,
+   "note": "The costs are given as the grounds for '≠ 10× faster'. No connective, but nothing else explains why they follow. The link is not hedged."
+  },
+  {
+   "id": "m6",
+   "at": [
+    "e4",
+    "e5"
+   ],
+   "act": "states",
+   "u": [
+    "c_ids"
+   ],
+   "note": "'In 6 Wikidata blocks, statement IDs made up 5% of the text but 62% of 1-row runs': the right name and both figures, so w_allids is ruled out."
+  },
+  {
+   "id": "m7",
+   "at": [
+    "e4",
+    "e5"
+   ],
+   "act": "implies",
+   "u": [
+    "c_hard",
+    "R_hard"
+   ],
+   "note": "Missing sentence: 'so the letters of IDs must still be visited'. The audience knows that rows in short runs are kept, and '1-row runs' is the short run at its shortest. The text does not say it."
+  },
+  {
+   "id": "m8",
+   "at": [
+    "e2",
+    "e3",
+    "e6"
+   ],
+   "act": "implies",
+   "u": [
+    "c_full",
+    "c_32"
+   ],
+   "note": "'For prose we often interleave 32 walks instead': within the post, 'instead' can only replace building and using the shortcuts (e2-e3), which leaves the full walk the audience knows. The full table is never named, so a careful reader could miss it. w_32 is not recorded: a reader who recalls the 12 walks of post 13 could take it as 32 instead of 12, but the post never mentions 12, and I do not find that reading the readier one."
+  },
+  {
+   "id": "m9",
+   "at": [
+    "e2",
+    "e3",
+    "e6"
+   ],
+   "act": "implies",
+   "u": [
+    "c_slow",
+    "R_choice"
+   ],
+   "note": "Missing sentence: 'because the shortcuts do not pay there'. The costs of the shortcuts and then 'For prose ... instead' lead to it. The text gives no reason and says nothing about speed on prose."
+  },
+  {
+   "id": "m10",
+   "act": "omits",
+   "u": [
+    "c_prose",
+    "R_slow",
+    "R_rule"
+   ],
+   "note": "Nothing says that prose has short runs. The runs in e5 are those of Wikidata, so the reader is not told what is different about prose."
+  },
+  {
+   "id": "m11",
+   "act": "omits",
+   "u": [
+    "c_rest",
+    "R_rest"
+   ],
+   "note": "The other 45% is not mentioned."
+  },
+  {
+   "id": "m12",
+   "act": "omits",
+   "u": [
+    "c_vary"
+   ],
+   "note": "The shares are given flatly, with no thread count, version or 'can'."
+  },
+  {
+   "id": "m13",
+   "act": "omits",
+   "u": [
+    "c_block"
+   ],
+   "note": "'For prose we often' says when, not that one method is chosen for a whole block."
+  }
+ ],
+ "review": {
+  "u_problems": [
+   "c_use is compound: a total (using the shortcuts took 26%) and its make-up (following links and writing words). A text that says only 'to use them' or 'on the walk' gives the first half, but q_walk asks for the second, so its goal can be met by a text that never says the 26% pays for two things.",
+   "c_vary is compound: it names two causes of change (number of threads, how the output is stored). A text can bring the reader to one and not the other, or only to 'it varies'.",
+   "R_hard and c_hard: that statement IDs hold 62% of the one-row runs does not entail that most letters of an ID are in short runs. That needs the share of ID letters in short runs, which no claim in U gives. 'entails' looks too strong.",
+   "Missing: 'every full Wikidata block takes the shortcuts'. The answer to q_where rests on it as much as on c_block, but it is only in ev_census, so c_block alone counts as answering.",
+   "Missing: a contradicted claim that all prose goes to the full table. The conditions of R_rule say some prose blocks stay under the limit, so an unqualified 'as in prose, we ...' overstates and U has nothing to map it to.",
+   "X_ids and w_ids32 are one mistake recorded twice (the link and its conclusion), so a count of false elements doubles it."
+  ],
+  "closest_calls": [
+   "w_32 at e6 left out, with c_full as implies. The other choice was w_32 as implies and c_full as omits: the audience knows that the shortcuts are walked 12 at a time, the full table is not named, and 32 is the only new thing in the sentence. This was the closest call in the three texts.",
+   "c_slow and R_choice at e6 as implies. The other choice was omits, since the post gives no reason for the exception.",
+   "R_costs at r2 as states. The other choice was implies: there is no connective, and 'vs' turns e2-e3 towards comparing building with use."
+  ],
+  "against": "The measures will probably show a text with no false element and correct names. The case for the opposite: its last line may mislead more than the map says. '32 walks instead' never says instead of what or over what, and a reader fresh from post 13, with its 12 walks over the shortcuts, can come away believing that prose gets the same shortcuts with more walks. The post also gives no hint of why prose differs, and it gives the shares without the one-thread condition they need."
+ }
+}

@@ -1,0 +1,16 @@
+{"relations": [
+  {"id": "r1", "rel": "adversative-contrast", "parts": [[1, 1], [2, 2]]},
+  {"id": "r2", "rel": "causal-cause", "nucleus": [5, 5], "satellite": [4, 4]},
+  {"id": "r3", "rel": "elaboration-additional", "nucleus": [3, 3], "satellite": [4, 5]},
+  {"id": "r4", "rel": "context-background", "nucleus": [3, 5], "satellite": [1, 2]}],
+ "secondary": [],
+ "signals": [
+  {"id": "g1", "on": "r1", "type": "dm", "subtype": "dm", "edu": "e2", "text": "vs"},
+  {"id": "g2", "on": "r2", "type": "dm", "subtype": "dm", "edu": "e4", "text": "so"},
+  {"id": "g3", "on": "r4", "type": "reference", "subtype": "comparative_reference", "edu": "e5", "text": "cheaper"}],
+ "notes": [
+  {"on": "r1", "alt": "joint-list", "why": "two cost shares side by side; 'vs' sets them against each other"},
+  {"on": "r2", "alt": "causal-result", "why": "'so short (that)' makes e5 the result clause in form; e5 is the part the writer could not drop, so it is the nucleus"},
+  {"on": "r3", "alt": "explanation-justify", "why": "the prose case could be the reason for choosing per block; the text only sets it beside the claim, as one case of the choice"},
+  {"on": "r4", "alt": "topic-solutionhood", "why": "the building cost could be the problem that choosing per block solves; the text gives the figures without calling them a problem"},
+  {"on": "r4", "alt": "adversative-contrast", "why": "'On Wikidata' and 'In prose' could be two contrasted cases, but e3 stands between them and goes with the second"}]}

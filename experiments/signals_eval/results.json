@@ -1,0 +1,76 @@
+{
+ "documents": {
+  "test2": 26,
+  "train": 211,
+  "test": 32,
+  "dev": 32
+ },
+ "forms": 124,
+ "train_edus": 27595,
+ "train_secondary_edges": 1082,
+ "dev": [
+  {
+   "threshold": 0.3,
+   "precision": 0.826,
+   "recall": 0.943,
+   "f1": 0.88,
+   "family_given_found": 0.776,
+   "gold": 929
+  },
+  {
+   "threshold": 0.4,
+   "precision": 0.842,
+   "recall": 0.927,
+   "f1": 0.882,
+   "family_given_found": 0.782,
+   "gold": 929
+  },
+  {
+   "threshold": 0.5,
+   "precision": 0.853,
+   "recall": 0.906,
+   "f1": 0.879,
+   "family_given_found": 0.785,
+   "gold": 929
+  },
+  {
+   "threshold": 0.6,
+   "precision": 0.855,
+   "recall": 0.897,
+   "f1": 0.875,
+   "family_given_found": 0.786,
+   "gold": 929
+  }
+ ],
+ "test": {
+  "threshold": 0.4,
+  "precision": 0.884,
+  "recall": 0.915,
+  "f1": 0.899,
+  "family_given_found": 0.799,
+  "gold": 955
+ },
+ "segmenter_test": {
+  "precision": 0.893,
+  "recall": 0.437,
+  "f1": 0.587,
+  "gold": 3522
+ },
+ "dms_per_relation": {
+  "adversative": 0.51,
+  "attribution": 0.01,
+  "causal": 0.56,
+  "context": 0.31,
+  "contingency": 0.93,
+  "elaboration": 0.05,
+  "evaluation": 0.0,
+  "explanation": 0.21,
+  "joint": 0.26,
+  "mode": 0.54,
+  "organization": 0.0,
+  "purpose": 0.16,
+  "restatement": 0.03,
+  "same-unit": 0.0,
+  "topic": 0.02
+ }
+}

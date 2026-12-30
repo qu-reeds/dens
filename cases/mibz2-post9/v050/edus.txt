@@ -1,0 +1,5 @@
+The sequence of bytes
+we’d normally write
+when walking from one retained row to the next
+is called a “first-return word”
+mibz2 can pack both the index of the next retained row and a dictionary code for the corresponding word into a single 32-bit integer

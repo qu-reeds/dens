@@ -1,0 +1,1558 @@
+{
+"about": {
+"n": 4,
+"p": {
+"i": 0.15,
+"m": 0.001,
+"s": 0.007
+},
+"rel": {
+"causal-cause": 1,
+"elaboration-attribute": 3
+}
+},
+"according to": {
+"n": 17,
+"p": {
+"i": 0.395,
+"m": 0.2,
+"s": 0.6
+},
+"rel": {
+"attribution-positive": 13,
+"explanation-evidence": 1,
+"explanation-justify": 1,
+"mode-manner": 2
+}
+},
+"additionally": {
+"n": 2,
+"p": {
+"i": 0.733,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"joint-list": 2
+}
+},
+"after": {
+"n": 79,
+"p": {
+"i": 0.675,
+"m": 0.079,
+"s": 0.32
+},
+"rel": {
+"context-circumstance": 76,
+"joint-sequence": 3
+}
+},
+"afterwards": {
+"n": 3,
+"p": {
+"i": 0.6,
+"m": 0.24,
+"s": 0.4
+},
+"rel": {
+"joint-sequence": 3
+}
+},
+"along with": {
+"n": 3,
+"p": {
+"i": 0.533,
+"m": 0.025,
+"s": 0.1
+},
+"rel": {
+"elaboration-additional": 1,
+"joint-list": 2
+}
+},
+"also": {
+"n": 236,
+"p": {
+"i": 0.918,
+"m": 0.782,
+"s": 0.727
+},
+"rel": {
+"elaboration-additional": 35,
+"elaboration-attribute": 7,
+"joint-list": 130,
+"joint-other": 57,
+"joint-sequence": 6,
+"restatement-repetition": 1
+}
+},
+"alternatively": {
+"n": 5,
+"p": {
+"i": 0.84,
+"m": 0.2,
+"s": 0.6
+},
+"rel": {
+"joint-disjunction": 5
+}
+},
+"although": {
+"n": 47,
+"p": {
+"i": 0.983,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"adversative-antithesis": 1,
+"adversative-concession": 45,
+"adversative-contrast": 1
+}
+},
+"and": {
+"n": 2295,
+"p": {
+"i": 0.93,
+"m": 0.001,
+"s": 0.169
+},
+"rel": {
+"causal-cause": 80,
+"causal-result": 159,
+"elaboration-additional": 274,
+"joint-list": 1073,
+"joint-other": 83,
+"joint-sequence": 467
+}
+},
+"and and": {
+"n": 15,
+"p": {
+"i": 0.7,
+"m": 0.2,
+"s": 0.1
+},
+"rel": {
+"adversative-concession": 1,
+"adversative-contrast": 1,
+"causal-cause": 1,
+"context-background": 1,
+"joint-list": 7,
+"joint-sequence": 2
+}
+},
+"and and and": {
+"n": 2,
+"p": {
+"i": 0.2,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"elaboration-additional": 1,
+"joint-list": 1
+}
+},
+"as": {
+"n": 253,
+"p": {
+"i": 0.697,
+"m": 0.004,
+"s": 0.088
+},
+"rel": {
+"attribution-positive": 8,
+"causal-cause": 20,
+"context-circumstance": 97,
+"explanation-evidence": 29,
+"explanation-justify": 11,
+"mode-manner": 80
+}
+},
+"as a result": {
+"n": 7,
+"p": {
+"i": 0.72,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"causal-cause": 2,
+"causal-result": 5
+}
+},
+"as a result of": {
+"n": 2,
+"p": {
+"i": 0.55,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"causal-cause": 2
+}
+},
+"as an example": {
+"n": 2,
+"p": {
+"i": 0.733,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"explanation-evidence": 2
+}
+},
+"as far as": {
+"n": 3,
+"p": {
+"i": 0.8,
+"m": 0.1,
+"s": 0.2
+},
+"rel": {
+"adversative-concession": 1,
+"contingency-condition": 1,
+"mode-manner": 1
+}
+},
+"as if": {
+"n": 14,
+"p": {
+"i": 0.943,
+"m": 0.067,
+"s": 0.6
+},
+"rel": {
+"adversative-concession": 1,
+"mode-manner": 13
+}
+},
+"as long as": {
+"n": 7,
+"p": {
+"i": 0.9,
+"m": 0.1,
+"s": 0.1
+},
+"rel": {
+"context-circumstance": 1,
+"contingency-condition": 6
+}
+},
+"as soon as": {
+"n": 9,
+"p": {
+"i": 0.92,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"context-circumstance": 9
+}
+},
+"as well": {
+"n": 6,
+"p": {
+"i": 0.025,
+"m": 0.1,
+"s": 0.2
+},
+"rel": {
+"elaboration-additional": 2,
+"joint-list": 3,
+"restatement-repetition": 1
+}
+},
+"as well as": {
+"n": 5,
+"p": {
+"i": 0.65,
+"m": 0.007,
+"s": 0.2
+},
+"rel": {
+"joint-list": 5
+}
+},
+"at the same time": {
+"n": 4,
+"p": {
+"i": 0.6,
+"m": 0.04,
+"s": 0.64
+},
+"rel": {
+"context-circumstance": 1,
+"joint-list": 3
+}
+},
+"because": {
+"n": 243,
+"p": {
+"i": 0.9,
+"m": 0.247,
+"s": 0.717
+},
+"rel": {
+"causal-cause": 152,
+"causal-result": 3,
+"elaboration-attribute": 1,
+"explanation-evidence": 10,
+"explanation-justify": 57,
+"explanation-motivation": 19
+}
+},
+"because of": {
+"n": 22,
+"p": {
+"i": 0.782,
+"m": 0.533,
+"s": 0.733
+},
+"rel": {
+"causal-cause": 21,
+"explanation-justify": 1
+}
+},
+"before": {
+"n": 62,
+"p": {
+"i": 0.909,
+"m": 0.031,
+"s": 0.2
+},
+"rel": {
+"context-circumstance": 54,
+"joint-sequence": 8
+}
+},
+"but": {
+"n": 619,
+"p": {
+"i": 0.934,
+"m": 0.089,
+"s": 0.729
+},
+"rel": {
+"adversative-antithesis": 67,
+"adversative-concession": 400,
+"adversative-contrast": 150,
+"explanation-justify": 1,
+"joint-other": 1
+}
+},
+"but also": {
+"n": 5,
+"p": {
+"i": 0.2,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"elaboration-additional": 1,
+"joint-list": 2,
+"joint-other": 2
+}
+},
+"by": {
+"n": 100,
+"p": {
+"i": 0.603,
+"m": 0.0,
+"s": 0.061
+},
+"rel": {
+"causal-cause": 1,
+"contingency-condition": 1,
+"mode-manner": 3,
+"mode-means": 95
+}
+},
+"cause": {
+"n": 31,
+"p": {
+"i": 0.944,
+"m": 0.006,
+"s": 0.171
+},
+"rel": {
+"causal-cause": 17,
+"explanation-evidence": 3,
+"explanation-justify": 9,
+"explanation-motivation": 2
+}
+},
+"consequently": {
+"n": 3,
+"p": {
+"i": 0.6,
+"m": 0.1,
+"s": 0.733
+},
+"rel": {
+"causal-result": 3
+}
+},
+"cuz": {
+"n": 3,
+"p": {
+"i": 0.64,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"causal-cause": 2,
+"explanation-evidence": 1
+}
+},
+"depending on": {
+"n": 5,
+"p": {
+"i": 0.52,
+"m": 0.067,
+"s": 0.2
+},
+"rel": {
+"contingency-condition": 5
+}
+},
+"despite": {
+"n": 32,
+"p": {
+"i": 0.947,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"adversative-antithesis": 3,
+"adversative-concession": 29
+}
+},
+"earlier": {
+"n": 2,
+"p": {
+"i": 0.1,
+"m": 0.122,
+"s": 0.1
+},
+"rel": {
+"joint-sequence": 2
+}
+},
+"either or": {
+"n": 9,
+"p": {
+"i": 0.2,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"joint-disjunction": 9
+}
+},
+"even": {
+"n": 2,
+"p": {
+"i": 0.035,
+"m": 0.002,
+"s": 0.011
+},
+"rel": {
+"adversative-concession": 2
+}
+},
+"even as": {
+"n": 2,
+"p": {
+"i": 0.733,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"adversative-concession": 2
+}
+},
+"even if": {
+"n": 16,
+"p": {
+"i": 0.953,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"adversative-concession": 14,
+"contingency-condition": 2
+}
+},
+"even though": {
+"n": 18,
+"p": {
+"i": 0.956,
+"m": 0.2,
+"s": 0.6
+},
+"rel": {
+"adversative-concession": 18
+}
+},
+"even when": {
+"n": 4,
+"p": {
+"i": 0.84,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"adversative-concession": 4
+}
+},
+"except": {
+"n": 5,
+"p": {
+"i": 0.743,
+"m": 0.022,
+"s": 0.2
+},
+"rel": {
+"adversative-concession": 4,
+"elaboration-additional": 1
+}
+},
+"finally": {
+"n": 14,
+"p": {
+"i": 0.871,
+"m": 0.109,
+"s": 0.2
+},
+"rel": {
+"joint-list": 4,
+"joint-other": 2,
+"joint-sequence": 8
+}
+},
+"for": {
+"n": 91,
+"p": {
+"i": 0.371,
+"m": 0.001,
+"s": 0.034
+},
+"rel": {
+"causal-cause": 24,
+"elaboration-attribute": 1,
+"explanation-justify": 7,
+"purpose-attribute": 35,
+"purpose-goal": 24
+}
+},
+"for example": {
+"n": 52,
+"p": {
+"i": 0.978,
+"m": 0.871,
+"s": 0.7
+},
+"rel": {
+"elaboration-additional": 33,
+"explanation-evidence": 19
+}
+},
+"for instance": {
+"n": 20,
+"p": {
+"i": 0.947,
+"m": 0.7,
+"s": 0.733
+},
+"rel": {
+"elaboration-additional": 14,
+"explanation-evidence": 6
+}
+},
+"from": {
+"n": 3,
+"p": {
+"i": 0.063,
+"m": 0.0,
+"s": 0.003
+},
+"rel": {
+"causal-cause": 2,
+"explanation-evidence": 1
+}
+},
+"further": {
+"n": 4,
+"p": {
+"i": 0.7,
+"m": 0.007,
+"s": 0.1
+},
+"rel": {
+"joint-list": 4
+}
+},
+"furthermore": {
+"n": 3,
+"p": {
+"i": 0.8,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"elaboration-additional": 1,
+"joint-list": 2
+}
+},
+"given": {
+"n": 14,
+"p": {
+"i": 0.617,
+"m": 0.013,
+"s": 0.05
+},
+"rel": {
+"causal-cause": 3,
+"context-circumstance": 6,
+"contingency-condition": 1,
+"explanation-evidence": 1,
+"explanation-justify": 3
+}
+},
+"hence": {
+"n": 7,
+"p": {
+"i": 0.867,
+"m": 0.2,
+"s": 0.733
+},
+"rel": {
+"causal-cause": 1,
+"causal-result": 4,
+"explanation-evidence": 1,
+"explanation-justify": 1
+}
+},
+"however": {
+"n": 84,
+"p": {
+"i": 0.97,
+"m": 0.968,
+"s": 0.733
+},
+"rel": {
+"adversative-antithesis": 7,
+"adversative-concession": 48,
+"adversative-contrast": 28,
+"contingency-condition": 1
+}
+},
+"if": {
+"n": 339,
+"p": {
+"i": 0.81,
+"m": 0.236,
+"s": 0.127
+},
+"rel": {
+"adversative-concession": 4,
+"context-circumstance": 1,
+"contingency-condition": 321,
+"explanation-justify": 10,
+"topic-question": 1,
+"topic-solutionhood": 2
+}
+},
+"if then": {
+"n": 33,
+"p": {
+"i": 0.2,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"contingency-condition": 33
+}
+},
+"in": {
+"n": 41,
+"p": {
+"i": 0.085,
+"m": 0.0,
+"s": 0.008
+},
+"rel": {
+"context-circumstance": 11,
+"elaboration-additional": 5,
+"elaboration-attribute": 5,
+"mode-manner": 8,
+"purpose-attribute": 4,
+"purpose-goal": 5
+}
+},
+"in addition": {
+"n": 13,
+"p": {
+"i": 0.733,
+"m": 0.05,
+"s": 0.2
+},
+"rel": {
+"joint-list": 11,
+"joint-other": 2
+}
+},
+"in case": {
+"n": 2,
+"p": {
+"i": 0.6,
+"m": 0.2,
+"s": 0.6
+},
+"rel": {
+"adversative-antithesis": 1,
+"explanation-justify": 1
+}
+},
+"in fact": {
+"n": 20,
+"p": {
+"i": 0.95,
+"m": 0.3,
+"s": 0.84
+},
+"rel": {
+"adversative-antithesis": 2,
+"elaboration-additional": 14,
+"explanation-evidence": 1,
+"joint-list": 2,
+"restatement-repetition": 1
+}
+},
+"in order": {
+"n": 23,
+"p": {
+"i": 0.967,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"purpose-attribute": 1,
+"purpose-goal": 22
+}
+},
+"in other words": {
+"n": 11,
+"p": {
+"i": 0.92,
+"m": 0.6,
+"s": 0.4
+},
+"rel": {
+"explanation-justify": 1,
+"restatement-partial": 4,
+"restatement-repetition": 6
+}
+},
+"in particular": {
+"n": 4,
+"p": {
+"i": 0.64,
+"m": 0.033,
+"s": 0.4
+},
+"rel": {
+"elaboration-additional": 4
+}
+},
+"in short": {
+"n": 2,
+"p": {
+"i": 0.733,
+"m": 0.1,
+"s": 0.1
+},
+"rel": {
+"restatement-partial": 2
+}
+},
+"in that": {
+"n": 3,
+"p": {
+"i": 0.533,
+"m": 0.014,
+"s": 0.067
+},
+"rel": {
+"elaboration-additional": 1,
+"mode-manner": 2
+}
+},
+"in the meantime": {
+"n": 2,
+"p": {
+"i": 0.733,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"joint-other": 2
+}
+},
+"indeed": {
+"n": 5,
+"p": {
+"i": 0.867,
+"m": 0.05,
+"s": 0.2
+},
+"rel": {
+"elaboration-additional": 3,
+"explanation-evidence": 1,
+"explanation-justify": 1
+}
+},
+"instead": {
+"n": 21,
+"p": {
+"i": 0.193,
+"m": 0.443,
+"s": 0.775
+},
+"rel": {
+"adversative-antithesis": 18,
+"adversative-contrast": 3
+}
+},
+"instead of": {
+"n": 20,
+"p": {
+"i": 0.8,
+"m": 0.12,
+"s": 0.1
+},
+"rel": {
+"adversative-antithesis": 20
+}
+},
+"later": {
+"n": 22,
+"p": {
+"i": 0.743,
+"m": 0.219,
+"s": 0.745
+},
+"rel": {
+"context-circumstance": 1,
+"joint-sequence": 21
+}
+},
+"lest": {
+"n": 2,
+"p": {
+"i": 0.6,
+"m": 0.2,
+"s": 0.6
+},
+"rel": {
+"purpose-goal": 2
+}
+},
+"like": {
+"n": 18,
+"p": {
+"i": 0.165,
+"m": 0.004,
+"s": 0.07
+},
+"rel": {
+"elaboration-additional": 3,
+"elaboration-attribute": 1,
+"mode-manner": 14
+}
+},
+"moreover": {
+"n": 6,
+"p": {
+"i": 0.886,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"elaboration-additional": 1,
+"joint-list": 4,
+"joint-other": 1
+}
+},
+"nevertheless": {
+"n": 6,
+"p": {
+"i": 0.886,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"adversative-concession": 6
+}
+},
+"next": {
+"n": 4,
+"p": {
+"i": 0.467,
+"m": 0.004,
+"s": 0.029
+},
+"rel": {
+"joint-sequence": 4
+}
+},
+"no matter": {
+"n": 4,
+"p": {
+"i": 0.84,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"adversative-concession": 4
+}
+},
+"nonetheless": {
+"n": 5,
+"p": {
+"i": 0.8,
+"m": 0.733,
+"s": 0.2
+},
+"rel": {
+"adversative-antithesis": 1,
+"adversative-concession": 3,
+"adversative-contrast": 1
+}
+},
+"nor": {
+"n": 7,
+"p": {
+"i": 0.8,
+"m": 0.067,
+"s": 0.2
+},
+"rel": {
+"elaboration-additional": 1,
+"joint-list": 6
+}
+},
+"not just but": {
+"n": 4,
+"p": {
+"i": 0.2,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"joint-list": 4
+}
+},
+"not only": {
+"n": 2,
+"p": {
+"i": 0.24,
+"m": 0.067,
+"s": 0.04
+},
+"rel": {
+"joint-list": 2
+}
+},
+"not only but": {
+"n": 7,
+"p": {
+"i": 0.2,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"joint-list": 7
+}
+},
+"not only but also": {
+"n": 11,
+"p": {
+"i": 0.2,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"joint-list": 11
+}
+},
+"now that": {
+"n": 6,
+"p": {
+"i": 0.775,
+"m": 0.2,
+"s": 0.1
+},
+"rel": {
+"causal-cause": 2,
+"context-circumstance": 4
+}
+},
+"on": {
+"n": 2,
+"p": {
+"i": 0.026,
+"m": 0.0,
+"s": 0.002
+},
+"rel": {
+"context-circumstance": 2
+}
+},
+"on the other hand": {
+"n": 11,
+"p": {
+"i": 0.92,
+"m": 0.4,
+"s": 0.6
+},
+"rel": {
+"adversative-antithesis": 1,
+"adversative-contrast": 9,
+"joint-list": 1
+}
+},
+"once": {
+"n": 20,
+"p": {
+"i": 0.808,
+"m": 0.007,
+"s": 0.05
+},
+"rel": {
+"context-circumstance": 16,
+"contingency-condition": 4
+}
+},
+"or": {
+"n": 137,
+"p": {
+"i": 0.822,
+"m": 0.0,
+"s": 0.014
+},
+"rel": {
+"adversative-antithesis": 6,
+"adversative-concession": 6,
+"joint-disjunction": 116,
+"joint-list": 2,
+"restatement-partial": 4,
+"restatement-repetition": 2
+}
+},
+"otherwise": {
+"n": 5,
+"p": {
+"i": 0.6,
+"m": 0.314,
+"s": 0.733
+},
+"rel": {
+"adversative-antithesis": 5
+}
+},
+"plus": {
+"n": 2,
+"p": {
+"i": 0.733,
+"m": 0.02,
+"s": 0.1
+},
+"rel": {
+"elaboration-additional": 1,
+"joint-list": 1
+}
+},
+"previously": {
+"n": 3,
+"p": {
+"i": 0.733,
+"m": 0.2,
+"s": 0.1
+},
+"rel": {
+"context-background": 1,
+"joint-sequence": 2
+}
+},
+"rather than": {
+"n": 18,
+"p": {
+"i": 0.91,
+"m": 0.018,
+"s": 0.2
+},
+"rel": {
+"adversative-antithesis": 18
+}
+},
+"regardless": {
+"n": 2,
+"p": {
+"i": 0.367,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"adversative-concession": 1,
+"mode-manner": 1
+}
+},
+"regardless of": {
+"n": 3,
+"p": {
+"i": 0.533,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"adversative-concession": 3
+}
+},
+"simultaneously": {
+"n": 2,
+"p": {
+"i": 0.2,
+"m": 0.1,
+"s": 0.733
+},
+"rel": {
+"joint-list": 2
+}
+},
+"since": {
+"n": 42,
+"p": {
+"i": 0.871,
+"m": 0.044,
+"s": 0.367
+},
+"rel": {
+"causal-cause": 16,
+"context-circumstance": 8,
+"explanation-justify": 15,
+"explanation-motivation": 2,
+"joint-sequence": 1
+}
+},
+"so": {
+"n": 334,
+"p": {
+"i": 0.63,
+"m": 0.007,
+"s": 0.435
+},
+"rel": {
+"causal-cause": 71,
+"causal-result": 92,
+"explanation-evidence": 20,
+"explanation-justify": 88,
+"explanation-motivation": 24,
+"purpose-goal": 28
+}
+},
+"so long as": {
+"n": 3,
+"p": {
+"i": 0.8,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"contingency-condition": 3
+}
+},
+"so that": {
+"n": 29,
+"p": {
+"i": 0.712,
+"m": 0.2,
+"s": 0.033
+},
+"rel": {
+"causal-cause": 2,
+"causal-result": 1,
+"mode-manner": 3,
+"purpose-goal": 23
+}
+},
+"specifically": {
+"n": 2,
+"p": {
+"i": 0.2,
+"m": 0.025,
+"s": 0.44
+},
+"rel": {
+"elaboration-additional": 2
+}
+},
+"still": {
+"n": 13,
+"p": {
+"i": 0.246,
+"m": 0.074,
+"s": 0.236
+},
+"rel": {
+"adversative-concession": 9,
+"adversative-contrast": 4
+}
+},
+"subsequently": {
+"n": 2,
+"p": {
+"i": 0.2,
+"m": 0.4,
+"s": 0.4
+},
+"rel": {
+"joint-sequence": 2
+}
+},
+"such as": {
+"n": 3,
+"p": {
+"i": 0.291,
+"m": 0.003,
+"s": 0.1
+},
+"rel": {
+"elaboration-additional": 2,
+"mode-manner": 1
+}
+},
+"than": {
+"n": 41,
+"p": {
+"i": 0.896,
+"m": 0.001,
+"s": 0.008
+},
+"rel": {
+"adversative-antithesis": 41
+}
+},
+"then": {
+"n": 245,
+"p": {
+"i": 0.589,
+"m": 0.484,
+"s": 0.941
+},
+"rel": {
+"causal-result": 17,
+"contingency-condition": 8,
+"elaboration-additional": 7,
+"explanation-justify": 7,
+"joint-list": 14,
+"joint-sequence": 181
+}
+},
+"thereby": {
+"n": 6,
+"p": {
+"i": 0.867,
+"m": 0.2,
+"s": 0.6
+},
+"rel": {
+"causal-result": 5,
+"purpose-goal": 1
+}
+},
+"therefore": {
+"n": 20,
+"p": {
+"i": 0.943,
+"m": 0.8,
+"s": 0.7
+},
+"rel": {
+"causal-cause": 5,
+"causal-result": 5,
+"explanation-evidence": 1,
+"explanation-justify": 5,
+"explanation-motivation": 4
+}
+},
+"though": {
+"n": 41,
+"p": {
+"i": 0.968,
+"m": 0.675,
+"s": 0.063
+},
+"rel": {
+"adversative-antithesis": 1,
+"adversative-concession": 34,
+"adversative-contrast": 6
+}
+},
+"thus": {
+"n": 22,
+"p": {
+"i": 0.958,
+"m": 0.3,
+"s": 0.8
+},
+"rel": {
+"causal-cause": 1,
+"causal-result": 10,
+"explanation-evidence": 1,
+"explanation-justify": 8,
+"mode-manner": 1,
+"organization-preparation": 1
+}
+},
+"till": {
+"n": 8,
+"p": {
+"i": 0.911,
+"m": 0.033,
+"s": 0.1
+},
+"rel": {
+"causal-result": 1,
+"context-circumstance": 6,
+"joint-sequence": 1
+}
+},
+"toward": {
+"n": 2,
+"p": {
+"i": 0.55,
+"m": 0.011,
+"s": 0.1
+},
+"rel": {
+"purpose-attribute": 2
+}
+},
+"ultimately": {
+"n": 3,
+"p": {
+"i": 0.1,
+"m": 0.04,
+"s": 0.64
+},
+"rel": {
+"causal-result": 1,
+"explanation-justify": 1,
+"joint-sequence": 1
+}
+},
+"unless": {
+"n": 12,
+"p": {
+"i": 0.938,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"contingency-condition": 12
+}
+},
+"until": {
+"n": 35,
+"p": {
+"i": 0.87,
+"m": 0.055,
+"s": 0.55
+},
+"rel": {
+"adversative-antithesis": 1,
+"causal-result": 1,
+"context-circumstance": 28,
+"contingency-condition": 4,
+"purpose-goal": 1
+}
+},
+"upon": {
+"n": 6,
+"p": {
+"i": 0.473,
+"m": 0.006,
+"s": 0.15
+},
+"rel": {
+"causal-cause": 1,
+"context-circumstance": 5
+}
+},
+"whatever": {
+"n": 3,
+"p": {
+"i": 0.32,
+"m": 0.007,
+"s": 0.029
+},
+"rel": {
+"adversative-concession": 3
+}
+},
+"when": {
+"n": 318,
+"p": {
+"i": 0.934,
+"m": 0.1,
+"s": 0.379
+},
+"rel": {
+"causal-cause": 1,
+"context-circumstance": 289,
+"contingency-condition": 27,
+"joint-sequence": 1
+}
+},
+"when when": {
+"n": 2,
+"p": {
+"i": 0.2,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"context-circumstance": 2
+}
+},
+"whenever": {
+"n": 4,
+"p": {
+"i": 0.64,
+"m": 0.067,
+"s": 0.4
+},
+"rel": {
+"context-circumstance": 3,
+"contingency-condition": 1
+}
+},
+"where": {
+"n": 23,
+"p": {
+"i": 0.155,
+"m": 0.028,
+"s": 0.092
+},
+"rel": {
+"adversative-contrast": 1,
+"context-circumstance": 16,
+"contingency-condition": 1,
+"elaboration-additional": 3,
+"elaboration-attribute": 1,
+"mode-manner": 1
+}
+},
+"whereas": {
+"n": 7,
+"p": {
+"i": 0.9,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"adversative-antithesis": 3,
+"adversative-contrast": 4
+}
+},
+"whether": {
+"n": 7,
+"p": {
+"i": 0.3,
+"m": 0.018,
+"s": 0.013
+},
+"rel": {
+"adversative-concession": 5,
+"contingency-condition": 2
+}
+},
+"while": {
+"n": 102,
+"p": {
+"i": 0.983,
+"m": 0.012,
+"s": 0.1
+},
+"rel": {
+"adversative-antithesis": 1,
+"adversative-concession": 36,
+"adversative-contrast": 16,
+"context-circumstance": 39,
+"elaboration-additional": 2,
+"joint-list": 7
+}
+},
+"whilst": {
+"n": 5,
+"p": {
+"i": 0.867,
+"m": 0.2,
+"s": 0.2
+},
+"rel": {
+"adversative-concession": 1,
+"context-circumstance": 3,
+"joint-list": 1
+}
+},
+"with": {
+"n": 42,
+"p": {
+"i": 0.431,
+"m": 0.0,
+"s": 0.003
+},
+"rel": {
+"causal-cause": 2,
+"context-circumstance": 5,
+"elaboration-additional": 16,
+"elaboration-attribute": 3,
+"explanation-evidence": 3,
+"mode-manner": 11
+}
+},
+"without": {
+"n": 51,
+"p": {
+"i": 0.965,
+"m": 0.033,
+"s": 0.6
+},
+"rel": {
+"adversative-antithesis": 1,
+"context-circumstance": 3,
+"contingency-condition": 2,
+"elaboration-additional": 1,
+"elaboration-attribute": 2,
+"mode-manner": 42
+}
+},
+"yet": {
+"n": 17,
+"p": {
+"i": 0.943,
+"m": 0.006,
+"s": 0.7
+},
+"rel": {
+"adversative-concession": 8,
+"adversative-contrast": 9
+}
+}
+}

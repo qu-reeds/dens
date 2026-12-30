@@ -1,0 +1,22 @@
+{"answers": [
+{"id": "q_same", "answer": "With the fixed name part-0.csv, the part's path does not include the published month of the input file, so every input file writes to the same path under a pickup month directory.", "basis": "text"},
+{"id": "q_loss", "answer": "The later file's part replaces the earlier one under the same name, so the earlier trips disappear from the output without any error.", "basis": "text"},
+{"id": "q_never", "answer": "With the published month in the name, the two runs are described as having different published year or month, so their paths always differ and cannot be the same.", "basis": "text"},
+{"id": "q_pickup", "answer": "No. The text says two input files can hold trips from the same pickup month, so two files with January trips would both write the same pickup-month-named part and overwrite each other.", "basis": "text"},
+{"id": "q_all", "answer": "No, it covers every possible month, because the check works on the symbolic descriptions with the months left as blanks rather than on the three values in the example. The text also says it assumes ordinary values of Python builtin types.", "basis": "text"},
+{"id": "q_needs", "answer": "The compact step reads January's directory, and any of the three partition steps may write a file into any month's directory, so any of them may add trips to January.", "basis": "text"},
+{"id": "q_march", "answer": "The partition step leaves year and month blank, so it may write to any month, including January. That makes March's split a step that could add to January's directory.", "basis": "text"},
+{"id": "q_early", "answer": "It joins January before February's and March's files are split, so January's directory is incomplete at join time and the late January trips arrive after its output is written.", "basis": "text"},
+{"id": "q_miss", "answer": "It would be missing the late trips from February's file, so the tiny example's January output would hold 3 trips instead of 4, and with the real green taxi files it would hold 56,549 instead of 56,555.", "basis": "text"},
+{"id": "q_declared", "answer": "Probably not for the checks themselves, since wend works from the paths each step describes and a write to an undeclared path would not appear in those descriptions. The text does not say directly how such a mismatch would be detected.", "basis": "guess"},
+{"id": "p_what", "answer": "It holds the bytes written between successive visits to retained BWT rows.", "basis": "text"},
+{"id": "p_return", "answer": "The walk returns to a retained BWT row, one whose entry is kept in the smaller lookup table.", "basis": "text"},
+{"id": "p_name", "answer": "The term is borrowed from symbolic dynamics, where the first return is the stretch between the start and the next visit to a chosen set, and here the set is the retained rows.", "basis": "text"},
+{"id": "p_origin", "answer": "No. The thread says the term is borrowed from symbolic dynamics, so it comes from that field rather than from this library.", "basis": "text"},
+{"id": "p_hop", "answer": "Because a hop covers the thin rows between two retained rows, and the word it writes is the bytes in that stretch, which can be several bytes long.", "basis": "text"},
+{"id": "p_layout", "answer": "Probably yes. The hop still has to output the word's bytes whatever the storage layout, and the packing is described as a way to fit more entries in cache rather than as a change to what a hop writes.", "basis": "prior"},
+{"id": "p_pack", "answer": "So that more table entries fit in cache, which makes the smaller table easier to keep close to the CPU.", "basis": "text"},
+{"id": "p_wait", "answer": "Pointer chasing stalls when the table does not fit in the fastest cache. A smaller table with more entries packed into 32 bits fits better, so each lookup is less likely to wait on memory.", "basis": "text"},
+{"id": "p_dict", "answer": "The thread says the entry packs a dictionary code together with the next row index into 32 bits, and a short code fits in those bits where the full word would not.", "basis": "text"},
+{"id": "p_real", "answer": "The thread does not say how many bytes a typical hop writes on real data. It only says that thick runs are a small share of runs but most of the rows.", "basis": "guess"}
+]}

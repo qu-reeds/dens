@@ -1,0 +1,22 @@
+{
+ "relations": [
+  {"id": "r1", "rel": "adversative-contrast", "parts": [[1, 1], [2, 2]]},
+  {"id": "r2", "rel": "causal-cause", "nucleus": [5, 5], "satellite": [4, 4]},
+  {"id": "r3", "rel": "elaboration-additional", "nucleus": [3, 3], "satellite": [4, 5]},
+  {"id": "r4", "rel": "joint-other", "parts": [[1, 2], [3, 5]], "alt": ["context-background"]}
+ ],
+ "secondary": [],
+ "signals": [
+  {"id": "g1", "on": "r1", "type": "dm", "subtype": "dm", "edu": "e2", "text": "vs"},
+  {"id": "g2", "on": "r2", "type": "dm", "subtype": "dm", "edu": "e4", "text": "so"},
+  {"id": "g3", "on": "r2", "type": "reference", "subtype": "personal_reference", "edu": "e5", "text": "it’s"},
+  {"id": "g4", "on": "r3", "type": "semantic", "subtype": "lexical_chain", "edu": "e4", "text": "runs"},
+  {"id": "g5", "on": "r4", "type": "graphical", "subtype": "layout", "edu": "e3", "text": "mibz2 chooses per block."}
+ ],
+ "notes": [
+  {"on": "r1", "alt": "joint-list", "why": "'vs' could just set two figures side by side"},
+  {"on": "r2", "alt": "causal-result", "why": "'so short (that) it's cheaper' could make the short runs the main clause and the cost its result"},
+  {"on": "r3", "alt": "explanation-evidence", "why": "the prose case could be given to show that the choice is made per block"},
+  {"on": "r4", "alt": "causal-cause", "why": "the cost of building could be meant as the reason for choosing, but nothing in the wording says so"}
+ ]
+}

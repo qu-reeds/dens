@@ -1,0 +1,6 @@
+10× fewer hops ≠ 10× faster.
+Building shortcuts took 29% of CPU cycles
+vs 26% to use them
+In 6 Wikidata blocks, statement IDs made up 5% of the text
+but 62% of 1-row runs
+For prose we often interleave 32 walks instead

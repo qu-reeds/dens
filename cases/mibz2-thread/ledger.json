@@ -1,0 +1,1960 @@
+{
+ "source": {
+  "repo": "lmmx/mibz2",
+  "commit": "8c7a3476f5b373cc31d70acfc487cc373b538bf3",
+  "file": "research/explainer-film/SOCIAL.md",
+  "numbering": "post is the number in SOCIAL.md's headings; 0 is the opening post, which has no number, so post 9 is 'The first return'"
+ },
+ "posts": [
+  {
+   "post": 0,
+   "heading": "The film",
+   "place_in_thread": 1,
+   "items": [
+    {
+     "id": "p0.1",
+     "kind": "claim",
+     "words": "the fast decompression library",
+     "says": "mibz2 decompresses bzip2 files quickly.",
+     "status": "supported",
+     "anchors": [
+      {
+       "file": "bench/release-scaling/2026-12-24-intel-r-core-tm-i9-10900k-cpu-3-70ghz-0.5.36/runs.jsonl",
+       "lines": "1-240",
+       "shows": "wall times of 0.5.36 and lbzip2 2.5 at 1 to 20 threads, ten rounds each"
+      }
+     ],
+     "note": "Medians on one Wikidata copy on an i9-10900K: lbzip2 takes 6 times as long at 2 threads and 10 to 12 times as long at 1, 4, 8 and 10. Only this kind of data and this machine."
+    },
+    {
+     "id": "p0.2",
+     "kind": "link",
+     "words": "inverts the Burrows-Wheeler transform using first-return induction",
+     "says": "First-return induction is how mibz2 inverts the BWT.",
+     "type": "mechanism",
+     "from": "first-return induction",
+     "to": "the inverse BWT",
+     "status": "conditional",
+     "anchors": [
+      {
+       "file": "src/open.rs",
+       "lines": "2434-2451",
+       "shows": "a block takes this method only if its run records are at least 1/64 and under 21/100 of its rows; others get none"
+      },
+      {"file": "src/open.rs", "lines": "2812-2853", "shows": "a refused block goes to the fallback, the ordinary walk"},
+      {
+       "file": "research/cost-map/results/all-corpora-blocks.tsv",
+       "lines": "433-440",
+       "shows": "all 8 blocks of the text corpus go to the ordinary walk"
+      }
+     ],
+     "note": "True of blocks with long runs, such as Wikidata's full blocks. If false: the ordinary walk of every row gives the same bytes, as it does on refused blocks."
+    },
+    {
+     "id": "p0.3",
+     "kind": "link",
+     "words": "how mibz2 speeds it up",
+     "says": "The method in the thread is what makes mibz2 fast.",
+     "type": "causes",
+     "from": "first-return induction",
+     "to": "mibz2's speed",
+     "status": "conditional",
+     "anchors": [
+      {
+       "file": "CHANGELOG.md",
+       "lines": "3989-4010",
+       "shows": "0.3.0 brings in the first induction: 1.16, 1.03 and 1.09 times faster at 1, 2 and 4 threads, and unchanged code from 6 threads, where it is still at least 3.8 times faster than lbzip2"
+      },
+      {"file": "CHANGELOG.md", "lines": "5253-5253", "shows": "0.1.0 already had block threads, 12 overlapped walks and SIMD"}
+     ],
+     "note": "It explains part of the speed. If false: mibz2 would still be several times faster than lbzip2, as it was at 8 threads and up in 0.3.0 with no induction there, but slower than it is now on Wikidata."
+    }
+   ]
+  },
+  {
+   "post": 1,
+   "heading": "The promise",
+   "place_in_thread": 2,
+   "items": [
+    {
+     "id": "p1.1",
+     "kind": "claim",
+     "words": "mibz2 decompresses bzip2 files",
+     "says": "mibz2 turns .bz2 data back into the original bytes.",
+     "status": "verified",
+     "anchors": [{"file": "src/lib.rs", "lines": "1379-1404", "shows": "decode: every block decoded in order, to the stream's end"}]
+    },
+    {
+     "id": "p1.2",
+     "kind": "link",
+     "words": "which use the Burrows-Wheeler Transform to compress the source data",
+     "says": "The BWT is a means by which bzip2 makes files smaller.",
+     "type": "enables",
+     "from": "the BWT",
+     "to": "smaller files",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/open.rs", "lines": "1-1621", "shows": "the 60,000 bytes used in the run below"},
+      {"file": "src/mtf.rs", "lines": "1-5", "shows": "the later step that the BWT feeds"}
+     ],
+     "note": "Run on that text, in bits a character: 4.36 as it is, 4.36 for the BWT's last column alone, 1.65 once move-to-front and zero runs follow, 4.40 for those two steps with no BWT. So the BWT shrinks nothing itself; it makes the next steps work. If false: those steps would do as well without it."
+    },
+    {
+     "id": "p1.3",
+     "kind": "link",
+     "words": "hence we need to invert it to get the data back out",
+     "says": "Because the file holds the transformed data, a decoder has to undo the transform.",
+     "type": "entails",
+     "from": "p1.2",
+     "to": "a decoder must invert the BWT",
+     "status": "verified",
+     "anchors": [{"file": "src/bwt.rs", "lines": "29-34", "shows": "the kernel's job: a block's text from its last column and its start row"}],
+     "note": "If false: if the file held the text in its own order, no inversion would be needed."
+    },
+    {
+     "id": "p1.4",
+     "kind": "claim",
+     "words": "the data as having been shuffled many times",
+     "says": "The data was rearranged over and over.",
+     "status": "conditional",
+     "anchors": [
+      {
+       "file": "research/lean-bwt/LeanBwt/BWT.lean",
+       "lines": "43-59",
+       "shows": "the transform is one sort, and LF is one fixed permutation of the rows"
+      },
+      {"file": "src/block.rs", "lines": "577-584", "shows": "a block header gives one start row, for one transform"}
+     ],
+     "note": "The block is rearranged once. 'You can consider' offers a way of looking at it, which holds if each step of the walk is counted as applying the same rearrangement again."
+    },
+    {
+     "id": "p1.5",
+     "kind": "link",
+     "words": "when undoing those rearrangements we want to find shortcuts",
+     "says": "There are many rearrangements to undo, so shortcuts are worth finding.",
+     "type": "motivates",
+     "from": "p1.4",
+     "to": "look for shortcuts",
+     "status": "conditional",
+     "anchors": [{"file": "src/bwt.rs", "lines": "866-878", "shows": "the plain walk: one dependent lookup for each of the block's n rows"}],
+     "note": "True only if 'rearrangements' means the steps of the walk. The post does not say that the steps are many because there is one for each byte, nor that each one waits. If false: with one cheap step to undo there would be nothing to shorten."
+    },
+    {
+     "id": "p1.6",
+     "kind": "claim",
+     "words": "taking 33 steps. It then crosses again in just 6 hops",
+     "says": "The tiny block takes 33 steps the ordinary way and 6 hops the new way.",
+     "status": "verified",
+     "anchors": [
+      {"file": "research/explainer-film/fixtures/mini.json", "lines": "16-16", "shows": "the walk's 33 rows"},
+      {"file": "research/explainer-film/fixtures/mini.json", "lines": "62-65", "shows": "6 kept rows"},
+      {"file": "research/explainer-film/fixtures/mini.json", "lines": "78-78", "shows": "the 6 hops"}
+     ],
+     "note": "Rebuilt from the text in Python: 33 steps, 6 hops, the same 33 bytes."
+    },
+    {
+     "id": "p1.7",
+     "kind": "claim",
+     "words": "most of them covering a whole “a banana” at once",
+     "says": "More than half of the 6 hops write 'a banana'.",
+     "status": "contradicted",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "76-78", "shows": "the words by row, and the order of the hops"}],
+     "note": "Three of the six do. The other three write one character each: a space, a space and the count."
+    }
+   ]
+  },
+  {
+   "post": 2,
+   "heading": "Sorting the rotations",
+   "place_in_thread": 3,
+   "items": [
+    {
+     "id": "p2.1",
+     "kind": "claim",
+     "words": "bzip2 splits files into blocks it compresses separately",
+     "says": "Each block can be decoded without the others.",
+     "status": "verified",
+     "anchors": [{"file": "src/block.rs", "lines": "558-660", "shows": "each block has its own checksum, start row, alphabet and code tables"}]
+    },
+    {
+     "id": "p2.2",
+     "kind": "link",
+     "words": "so all its rotations fit on screen",
+     "says": "The block is tiny so that the whole table can be shown.",
+     "type": "enables",
+     "from": "a tiny block",
+     "to": "every rotation can be drawn",
+     "status": "verified",
+     "anchors": [
+      {"file": "research/explainer-film/fixtures/mini.json", "lines": "6-6", "shows": "33 rows"},
+      {"file": "research/explainer-film/EVIDENCE.md", "lines": "74-74", "shows": "a real block's square would hold 8.1 × 10¹¹ letters"}
+     ],
+     "note": "If false: with a real block of about 900,000 letters the table could not be drawn."
+    },
+    {
+     "id": "p2.3",
+     "kind": "claim",
+     "words": "whose last two exclamation marks are replaced with a count, “+2”",
+     "says": "The six exclamation marks are stored as four and a count of 2.",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/rle.rs", "lines": "1-3", "shows": "four equal bytes, then a byte that counts 0 to 255 more"},
+      {"file": "research/explainer-film/fixtures/mini.json", "lines": "8-10", "shows": "the run of 6 in this block"}
+     ]
+    },
+    {
+     "id": "p2.4",
+     "kind": "claim",
+     "words": "sorted into a 33 by 33 table, with the original text at row 14",
+     "says": "The unrotated text is row 14 of 33.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "6-11", "shows": "n is 33 and the start row 14"}],
+     "note": "Rebuilt in Python: the same."
+    },
+    {
+     "id": "p2.5",
+     "kind": "link",
+     "words": "because “a” comes just before “n” in the text",
+     "says": "Rows that start with n end in a because the last letter of a rotation is the one before its first.",
+     "type": "entails",
+     "from": "in this text an a comes before every n",
+     "to": "every row starting with n ends in a",
+     "status": "verified",
+     "anchors": [
+      {
+       "file": "research/explainer-film/fixtures/mini.json",
+       "lines": "12-13",
+       "shows": "the first and last columns: rows 27 to 32 start with n and end in a"
+      }
+     ],
+     "note": "If false: with a word such as 'on' in the text, one of the n rows would end in o."
+    },
+    {
+     "id": "p2.6",
+     "kind": "claim",
+     "words": "Everything then disappears except the last column and the number 14",
+     "says": "The last column and the start row are what the file has to keep.",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/block.rs", "lines": "577-577", "shows": "the start row is read from the block's header, 24 bits"},
+      {"file": "src/bwt.rs", "lines": "29-34", "shows": "column and start row are the inverse's whole input"}
+     ],
+     "note": "The post text itself never says that the start row is stored."
+    }
+   ]
+  },
+  {
+   "post": 3,
+   "heading": "Packing the last column",
+   "place_in_thread": 4,
+   "items": [
+    {
+     "id": "p3.1",
+     "kind": "claim",
+     "words": "The BWT tends to bring identical chars together in the last column",
+     "says": "Equal characters end up next to each other more often in the last column than in the text.",
+     "status": "verified",
+     "anchors": [{"file": "src/open.rs", "lines": "1-1621", "shows": "first test text"}, {"file": "CHANGELOG.md", "lines": "1-584", "shows": "second test text"}],
+     "note": "Run on 60,000 bytes of each: neighbours are equal 28% of the time in the text and 75% in the column, and 4% and 64%. Random bytes: 0.4% and 0.4%, so 'tends' depends on the text."
+    },
+    {
+     "id": "p3.2",
+     "kind": "link",
+     "words": "We exploit this by encoding chars",
+     "says": "Move-to-front turns the grouping into something that packs well.",
+     "type": "enables",
+     "from": "p3.1",
+     "to": "move-to-front coding pays",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/mtf.rs", "lines": "80-124", "shows": "the list undone: each number picks a place, and the character moves to the front"},
+      {"file": "src/open.rs", "lines": "1-1621", "shows": "test text"}
+     ],
+     "note": "If false: with no grouping there is no gain. In the run, 1.65 bits a character after the BWT, 4.40 with the same coding and no BWT, against 4.36 for the text as it is. 'We' is the compressor; mibz2 only undoes this."
+    },
+    {
+     "id": "p3.3",
+     "kind": "claim",
+     "words": "in order we last saw them, the “Move-To-Front” list",
+     "says": "The list is kept in order of last use, and each character is written as its place in it.",
+     "status": "verified",
+     "anchors": [{"file": "src/mtf.rs", "lines": "115-121", "shows": "the character at the given place is taken out and put at the front"}],
+     "note": "The list is what is in that order. The characters keep their own order in the column."
+    },
+    {
+     "id": "p3.4",
+     "kind": "link",
+     "words": "Consecutive repeats of any character are encoded as zeroes",
+     "says": "A repeat is already at the front of the list, so its number is 0.",
+     "type": "entails",
+     "from": "p3.3",
+     "to": "repeats become zeroes",
+     "status": "verified",
+     "anchors": [{"file": "src/mtf.rs", "lines": "91-108", "shows": "a run of zeroes repeats whatever character is at the front"}],
+     "note": "Checked on five inputs: every repeat gives 0, and nothing else does. The first character of a run is not a zero. If false: runs of different characters would give different numbers, and there would be less to run-length encode."
+    },
+    {
+     "id": "p3.5",
+     "kind": "link",
+     "words": "which we can then run-length encode",
+     "says": "The runs of zeroes can be written as counts.",
+     "type": "enables",
+     "from": "p3.4",
+     "to": "run-length coding",
+     "status": "verified",
+     "anchors": [{"file": "src/mtf.rs", "lines": "92-98", "shows": "the two count symbols read back as a number of repeats"}],
+     "note": "In the run it takes 1.85 bits a character to 1.65. If false: with the zeroes spread out the counts would save nothing."
+    },
+    {
+     "id": "p3.6",
+     "kind": "claim",
+     "words": "says how many more times to repeat the last character",
+     "says": "The stored numbers are of two kinds, places in the list and repeat counts.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "22-46", "shows": "the block's 23 symbols, with the list before each"}]
+    }
+   ]
+  },
+  {
+   "post": 4,
+   "heading": "What comes next?",
+   "place_in_thread": 5,
+   "items": [
+    {
+     "id": "p4.1",
+     "kind": "claim",
+     "words": "We’ve now recovered the last column of the BWT",
+     "says": "At this point the decoder has the last column.",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/mtf.rs", "lines": "1-5", "shows": "the runs and the list undone into the last column"},
+      {"file": "src/runs.rs", "lines": "1-19", "shows": "on blocks with long runs it is kept as runs, and never written out"}
+     ],
+     "note": "For the blocks this thread is about, mibz2 holds the column as a list of runs."
+    },
+    {
+     "id": "p4.2",
+     "kind": "link",
+     "words": "sorting a copy of it will give us the first",
+     "says": "The first column is the last column sorted.",
+     "type": "entails",
+     "from": "both columns hold the block's characters, and the rows are sorted",
+     "to": "sorting the last column gives the first",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "12-13", "shows": "both columns of the block"}],
+     "note": "Checked on five inputs. The post gives no reason. If false: if the two columns held different characters, sorting one could not give the other."
+    },
+    {
+     "id": "p4.3",
+     "kind": "link",
+     "words": "Since each row is a rotation of our block text, its last char immediately precedes its first",
+     "says": "The last character of a row comes just before its first in the text because the row is the text turned round.",
+     "type": "entails",
+     "from": "each row is a rotation",
+     "to": "last comes just before first",
+     "status": "verified",
+     "anchors": [
+      {
+       "file": "research/lean-bwt/LeanBwt/BWT.lean",
+       "lines": "35-47",
+       "shows": "a row is a rotation, and the last column is the character before its start"
+      }
+     ],
+     "note": "If false: in a table sorted some other way, first and last letters would not be neighbours in the text and there would be no walk."
+    },
+    {
+     "id": "p4.4",
+     "kind": "link",
+     "words": "Matching up the two columns lets us",
+     "says": "With the two columns matched, the text can be read out in order.",
+     "type": "enables",
+     "from": "the two columns, matched",
+     "to": "the text in its own order",
+     "status": "conditional",
+     "anchors": [
+      {"file": "src/bwt.rs", "lines": "864-878", "shows": "the walk starts from the stored row"},
+      {"file": "research/lean-bwt/LeanBwt/BWT.lean", "lines": "83-94", "shows": "which equal letter matches which is settled by counting"}
+     ],
+     "note": "Needs two more things: the row to start from, which the post leaves out (it is in the alt text), and the rule for equal letters, which post 5 gives. If false: with no match between columns, nothing says which row comes next."
+    },
+    {
+     "id": "p4.5",
+     "kind": "link",
+     "words": "Row 5 starts with a space, so a space is the next character of the text",
+     "says": "Turning row 14 round by one letter gives row 5, so row 5's first letter is the next one.",
+     "type": "entails",
+     "from": "row 5 is row 14 turned by one letter",
+     "to": "the next character is a space",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "12-14", "shows": "row 14 leads to row 5, which starts with a space"}],
+     "note": "If false: if row 5 were some other rotation, its first letter would come from elsewhere in the text."
+    },
+    {
+     "id": "p4.6",
+     "kind": "claim",
+     "words": "12 are marked in the last, with the question “which one is ours?”",
+     "says": "There are 12 a's in the last column.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "13-13", "shows": "the last column"}]
+    }
+   ]
+  },
+  {
+   "post": 5,
+   "heading": "Finding the right letter",
+   "place_in_thread": 6,
+   "items": [
+    {
+     "id": "p5.1",
+     "kind": "claim",
+     "words": "Moving the final ‘a’ to the front of all rows ending in ‘a’ preserves",
+     "says": "The rows ending in a keep their order once the a is moved to the front.",
+     "status": "verified",
+     "anchors": [{"file": "research/lean-bwt/LeanBwt/BWT.lean", "lines": "59-94", "shows": "LF orders equal letters by row, so the k-th maps to the k-th"}],
+     "note": "Checked against the true rotations of the banana block. The reason is not given: the rows are already sorted by what follows the a, and after the move they all start with the same letter."
+    },
+    {
+     "id": "p5.2",
+     "kind": "link",
+     "words": "Hence the 3rd row ending in ‘a’ maps to the 3rd starting with ‘a’",
+     "says": "Because the order is kept, equal letters match by their place in the count.",
+     "type": "entails",
+     "from": "p5.1",
+     "to": "the k-th a in one column is the k-th in the other",
+     "status": "verified",
+     "anchors": [
+      {
+       "file": "research/lean-bwt/LeanBwt/BWT.lean",
+       "lines": "83-94",
+       "shows": "LF of a row is the count of smaller letters plus the count of equal letters above it"
+      },
+      {"file": "research/explainer-film/fixtures/mini.json", "lines": "14-15", "shows": "both maps of the block"}
+     ],
+     "note": "If false: if the order could change, counting would pick the wrong a, and the file would have to store the match."
+    },
+    {
+     "id": "p5.3",
+     "kind": "claim",
+     "words": "(LF mapping)",
+     "says": "The match from last column to first is called the LF mapping.",
+     "status": "verified",
+     "anchors": [{"file": "research/lean-bwt/LeanBwt/BWT.lean", "lines": "55-59", "shows": "LF, and its inverse Ψ as the forward map"}],
+     "note": "Following LF itself gives the text backwards. The forward walk of post 4 follows it in reverse."
+    },
+    {
+     "id": "p5.4",
+     "kind": "claim",
+     "words": "The 3rd in the first column, at row 14, matches the 3rd in the last column, at row 5",
+     "says": "The rows named are the right ones.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "12-15", "shows": "the columns and both maps"}]
+    },
+    {
+     "id": "p5.5",
+     "kind": "claim",
+     "words": "The same method matches the 5th space, giving the next letter, “b”",
+     "says": "The 5th space leads to a row that starts with b.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "12-14", "shows": "row 5 leads to row 26, which starts with b"}]
+    }
+   ]
+  },
+  {
+   "post": 6,
+   "heading": "Why it’s slow",
+   "place_in_thread": 7,
+   "items": [
+    {
+     "id": "p6.1",
+     "kind": "claim",
+     "words": "each lookup tells you where the next one is",
+     "says": "The next row's number is not known until the current entry has been read.",
+     "status": "verified",
+     "anchors": [{"file": "src/bwt.rs", "lines": "866-878", "shows": "each loop reads the entry named by the one before"}]
+    },
+    {
+     "id": "p6.2",
+     "kind": "link",
+     "words": "so the CPU can’t get a head start on it",
+     "says": "The CPU cannot begin the next lookup early because it does not know where it is.",
+     "type": "causes",
+     "from": "p6.1",
+     "to": "lookups run one after another",
+     "status": "verified",
+     "anchors": [
+      {
+       "file": "docs/journal/2026-10-27-compute-frontier.md",
+       "lines": "266-272",
+       "shows": "one block walked as 1, 2, 4, 8 and 16 separate chains: 28.5 down to 4.4 cycles a byte"
+      }
+     ],
+     "note": "If false: several lookups could wait together. The chain test makes it false on purpose, and the same table is then read 6.5 times faster."
+    },
+    {
+     "id": "p6.3",
+     "kind": "link",
+     "words": "A block can have 900,000 rows, too many to fit in its fastest cache",
+     "says": "The table is too big for the nearest cache because the block has so many rows.",
+     "type": "causes",
+     "from": "900,000 rows",
+     "to": "the table does not fit",
+     "status": "supported",
+     "anchors": [
+      {"file": "src/bwt.rs", "lines": "1-8", "shows": "a chain of dependent loads through 3.6 MB"},
+      {
+       "file": "docs/journal/2026-11-18-astra-d-memory.md",
+       "lines": "11-11",
+       "shows": "the two nearest cache sizes in a model of the test machine: 32 KiB and 256 KiB"
+      }
+     ],
+     "note": "It is 4 bytes a row, 3.6 MB in all, that does not fit; the post gives rows and no size. Small blocks do fit, as '(usually!)' allows. If false: a block of 8,000 rows would fit in 32 KiB."
+    },
+    {
+     "id": "p6.4",
+     "kind": "link",
+     "words": "so it’s often stuck waiting on memory",
+     "says": "Because the table does not fit, lookups wait.",
+     "type": "causes",
+     "from": "p6.3 together with p6.2",
+     "to": "the walk waits on memory",
+     "status": "supported",
+     "anchors": [
+      {
+       "file": "docs/journal/2026-10-27-compute-frontier.md",
+       "lines": "251-262",
+       "shows": "one chain costs 14.6 cycles a load over 256 KiB and 52.1 over 3.6 MB"
+      },
+      {"file": "docs/journal/2026-10-27-compute-frontier.md", "lines": "266-272", "shows": "with the table the same size, more chains hide the wait"}
+     ],
+     "note": "Size alone does not do it: both the size and the one-after-another order are needed. On the test machine the wait is for the shared cache, not main memory. If false: over 256 KiB each lookup costs about a quarter as much."
+    },
+    {
+     "id": "p6.5",
+     "kind": "link",
+     "words": "Lookups land at scattered places along the table, and each one adds a separate wait",
+     "says": "Each lookup waits because the next entry is far from the last.",
+     "type": "causes",
+     "from": "scattered places in a large table",
+     "to": "a wait for each lookup",
+     "status": "supported",
+     "anchors": [
+      {
+       "file": "docs/journal/2026-10-27-compute-frontier.md",
+       "lines": "251-262",
+       "shows": "loads at random places: the cost of one rises with the size of the table"
+      }
+     ],
+     "note": "The third thing the wait needs, after the size and the order. If false: with entries side by side, one read would bring several of them."
+    },
+    {
+     "id": "p6.6",
+     "kind": "claim",
+     "words": "whose table has 899,931 rows and takes up 3.6 MB",
+     "says": "This block's full table is 3.6 MB.",
+     "status": "verified",
+     "anchors": [
+      {"file": "research/explainer-film/fixtures/block.json", "lines": "9-9", "shows": "n is 899,931"},
+      {"file": "src/bwt.rs", "lines": "1-8", "shows": "4 bytes a row"}
+     ]
+    },
+    {
+     "id": "p6.7",
+     "kind": "claim",
+     "words": "each one adds a separate wait of about 60 clock cycles",
+     "says": "A lookup in this table waits about 60 cycles.",
+     "status": "conditional",
+     "anchors": [
+      {"file": "research/explainer-film/fixtures/bench.json", "lines": "154-159", "shows": "11.34 ns, 60 cycles, a load over a 4 MiB table"},
+      {"file": "docs/journal/2026-10-27-compute-frontier.md", "lines": "257-257", "shows": "52.1 cycles over 3.6 MB on another machine"}
+     ],
+     "note": "Measured on random lookups in a table of 4 MiB with the other cores idle on an i9-10900K, not on this block."
+    },
+    {
+     "id": "p6.8",
+     "kind": "claim",
+     "words": "Entry 5 is highlighted: it holds the letter “a” and points to row 26",
+     "says": "Entry 5 is a, then row 26.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "13-14", "shows": "row 5's last letter and next row"}]
+    },
+    {
+     "id": "p6.9",
+     "kind": "claim",
+     "words": "The waits run end to end and never overlap",
+     "says": "Nothing is overlapped in the ordinary walk.",
+     "status": "conditional",
+     "anchors": [
+      {"file": "src/bwt.rs", "lines": "866-878", "shows": "one chain"},
+      {"file": "src/bwt.rs", "lines": "880-889", "shows": "mibz2's own walk of every row runs 32 chains at once"}
+     ],
+     "note": "True of one plain walk. mibz2's ordinary walk has overlapped its waits since the first release."
+    }
+   ]
+  },
+  {
+   "post": 7,
+   "heading": "Rows that travel together",
+   "place_in_thread": 8,
+   "items": [
+    {
+     "id": "p7.1",
+     "kind": "claim",
+     "words": "the LF mapping is just a constant offset",
+     "says": "Rows in one run of equal letters all move by the same distance.",
+     "status": "verified",
+     "anchors": [{"file": "research/lean-bwt/LeanBwt/BWT.lean", "lines": "138-144", "shows": "proved: in a stretch where L is constant, LF is one shift"}],
+     "note": "Also checked on all 11 runs of the banana block."
+    },
+    {
+     "id": "p7.2",
+     "kind": "link",
+     "words": "So rather than chase a pointer for every row, we can treat long runs as single units",
+     "says": "Because the rows of a run move together, one record can stand for all of them.",
+     "type": "enables",
+     "from": "p7.1",
+     "to": "a run is handled as one unit",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/open.rs", "lines": "152-175", "shows": "a thick run becomes one strip, whatever its width"},
+      {"file": "research/explainer-film/fixtures/block.json", "lines": "52-60", "shows": "3,448 strips stand for 810,057 rows"}
+     ],
+     "note": "If false: rows of one run could scatter, and each would need its own pointer. The offset is constant in short runs too, so this does not say why only long runs are used; that is a matter of cost (see the omissions)."
+    },
+    {
+     "id": "p7.3",
+     "kind": "link",
+     "words": "compute shortcuts for all their rows at once",
+     "says": "One piece of work gives a shortcut to every row of a run.",
+     "type": "enables",
+     "from": "p7.2",
+     "to": "shortcuts for all the rows at once",
+     "status": "conditional",
+     "anchors": [
+      {
+       "file": "research/cost-map/results/block-costs.tsv",
+       "lines": "3-3",
+       "shows": "3,448 strips took 11,215 joins: 80 rows a join on average, 21 at the median"
+      },
+      {
+       "file": "research/lean-bwt/LeanBwt/Elimination.lean",
+       "lines": "152-190",
+       "shows": "a join covers the narrower of two pieces, and the wider one is cut"
+      }
+     ],
+     "note": "A join covers only the rows that line up. Strips are cut where they do not: on the block of post 13 there are more than three joins for each strip. If false: each row's shortcut would be found by its own walk, which costs as much as the walk it saves."
+    },
+    {
+     "id": "p7.4",
+     "kind": "claim",
+     "words": "split into three ribbons, of 3, 3 and 6",
+     "says": "The 12 a's are in runs of 3, 3 and 6.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "47-59", "shows": "the block's 11 runs"}]
+    },
+    {
+     "id": "p7.5",
+     "kind": "claim",
+     "words": "Every run of 3 or more becomes a ribbon, leaving six thin lines",
+     "says": "The rule is 3 rows or more.",
+     "status": "conditional",
+     "anchors": [
+      {"file": "research/explainer-film/fixtures/mini.json", "lines": "62-66", "shows": "the picture's limit is 2"},
+      {"file": "src/open.rs", "lines": "2348-2350", "shows": "the program's limit is 16"}
+     ],
+     "note": "Only in the picture. The program needs 17 rows, and would then make no ribbon in this text."
+    }
+   ]
+  },
+  {
+   "post": 8,
+   "heading": "Which rows do we keep?",
+   "place_in_thread": 9,
+   "items": [
+    {
+     "id": "p8.1",
+     "kind": "link",
+     "words": "To cut down on pointer chasing, we want a smaller lookup table",
+     "says": "A smaller table means fewer lookups.",
+     "type": "motivates",
+     "from": "fewer lookups are wanted",
+     "to": "a smaller table",
+     "status": "conditional",
+     "anchors": [
+      {"file": "src/open.rs", "lines": "3315-3341", "shows": "the walk goes from kept row to kept row, each visited at most once"},
+      {"file": "research/lean-bwt/LeanBwt/Cost.lean", "lines": "784-796", "shows": "proved: the number of hops is the number of kept rows"},
+      {"file": "research/cost-map/results/block-costs.tsv", "lines": "3-3", "shows": "89,874 kept rows and a tour of 89,874"}
+     ],
+     "note": "True only because every kept row is visited exactly once, and because each entry also stands for the dropped rows after it. Neither is said. If false: a table can shrink without saving a lookup, as when post 9 halves the size of an entry."
+    },
+    {
+     "id": "p8.2",
+     "kind": "claim",
+     "words": "Only 5% of runs in Wikidata are “thick”",
+     "says": "About one run in twenty has 17 or more rows.",
+     "status": "verified",
+     "anchors": [{"file": "research/cost-map/results/all-corpora-blocks.tsv", "lines": "2-432", "shows": "runs_gt16 over runs_gt16 plus runs_le16"}],
+     "note": "Summed over 431 blocks: 755,019 of 15,148,086, or 4.98%. A 210 MB slice of the dump, not all of it."
+    },
+    {
+     "id": "p8.3",
+     "kind": "claim",
+     "words": "make up 87% of the rows",
+     "says": "Those runs hold 87% of the rows.",
+     "status": "verified",
+     "anchors": [{"file": "research/cost-map/results/all-corpora-blocks.tsv", "lines": "2-432", "shows": "rows_gt16 over n"}],
+     "note": "183,130,183 of 209,706,557, or 87.3%."
+    },
+    {
+     "id": "p8.4",
+     "kind": "claim",
+     "words": "(17+ identical chars)",
+     "says": "The cutoff is 17 rows.",
+     "status": "verified",
+     "anchors": [{"file": "src/open.rs", "lines": "2348-2350", "shows": "LIMIT is 16 rows for a thin run"}]
+    },
+    {
+     "id": "p8.5",
+     "kind": "link",
+     "words": "but make up 87% of the rows. We compute shortcuts through the thick runs",
+     "says": "Few runs hold most rows, and that is the reason to work on those runs.",
+     "type": "motivates",
+     "from": "p8.2 and p8.3",
+     "to": "work on thick runs, keep thin ones",
+     "status": "supported",
+     "anchors": [
+      {
+       "file": "research/cost-map/results/param-sweep-grid.tsv",
+       "lines": "5-61",
+       "shows": "counts for each cutoff: at 2, 9.0 million joins; at 16, 2.7 million"
+      },
+      {
+       "file": "docs/journal/2026-11-27-explore/route-crossover-post-1080.md",
+       "lines": "54-64",
+       "shows": "the more rows stay in thin runs, the worse the method does"
+      }
+     ],
+     "note": "The missing step is that joins go with the number of runs and the saving goes with the rows they cover. If false: where thick runs hold few rows the method loses; with half the rows kept it takes 2.8 times as long as the ordinary walk."
+    },
+    {
+     "id": "p8.6",
+     "kind": "link",
+     "words": "and only keep table entries for rows in “thin” ones",
+     "says": "Because shortcuts go through the thick runs, their rows need no entry.",
+     "type": "enables",
+     "from": "shortcuts through the thick runs",
+     "to": "no entries for their rows",
+     "status": "verified",
+     "anchors": [
+      {
+       "file": "research/lean-bwt/LeanBwt/Elimination.lean",
+       "lines": "933-937",
+       "shows": "the map on the rows that are left still gives the same words and places"
+      },
+      {"file": "src/open.rs", "lines": "10-16", "shows": "thick strips are eliminated, and every kept row gets its word"}
+     ],
+     "note": "If false: dropping those rows with no shortcut through them would lose their letters and break the walk."
+    },
+    {
+     "id": "p8.7",
+     "kind": "claim",
+     "words": "only keep table entries for rows in “thin” ones",
+     "says": "The table has entries only for rows in thin runs.",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/open.rs", "lines": "10-16", "shows": "thin runs are kept, thick strips eliminated"},
+      {"file": "src/open.rs", "lines": "152-175", "shows": "the start row is kept too, even inside a thick run"}
+     ],
+     "note": "Plus one more: the start row is always kept."
+    },
+    {
+     "id": "p8.8",
+     "kind": "claim",
+     "words": "A single new entry for row 14 replaces nine steps",
+     "says": "From row 14 the walk takes nine steps to row 2 and writes 'a banana,'.",
+     "status": "verified",
+     "anchors": [
+      {"file": "research/explainer-film/fixtures/mini.json", "lines": "16-16", "shows": "row 2 is ninth after row 14"},
+      {"file": "research/explainer-film/fixtures/mini.json", "lines": "77-78", "shows": "row 14's entry leads to row 2"}
+     ]
+    },
+    {
+     "id": "p8.9",
+     "kind": "claim",
+     "words": "The six rows outside the ribbons turn gold: 0, 1, 2, 12, 13 and 14",
+     "says": "Those are the kept rows.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "62-65", "shows": "limit 2, six rows kept"}]
+    }
+   ]
+  },
+  {
+   "post": 9,
+   "heading": "The first return",
+   "place_in_thread": 10,
+   "items": [
+    {
+     "id": "p9.1",
+     "kind": "link",
+     "words": "Borrowing from symbolic dynamics, we call",
+     "says": "The name comes from another field.",
+     "type": "motivates",
+     "from": "terms used in symbolic dynamics",
+     "to": "the name 'first-return word'",
+     "status": "supported",
+     "anchors": [
+      {"file": "docs/journal/bibliography.toml", "lines": "422-426", "shows": "a paper on return words of interval exchanges"},
+      {
+       "file": "research/lean-bwt/LeanBwt/FirstReturn.lean",
+       "lines": "110-130",
+       "shows": "first-return map and return word, defined for any permutation and any set of rows"
+      }
+     ],
+     "note": "The usual terms are 'return word' and 'first-return map'; mibz2 joins them. If false: the name would be mibz2's own, and nothing about the method would change."
+    },
+    {
+     "id": "p9.2",
+     "kind": "claim",
+     "words": "the bytes written between successive visits to retained BWT rows a first-return word",
+     "says": "A first-return word is what the walk writes from one kept row to the next kept row it meets.",
+     "status": "verified",
+     "anchors": [
+      {"file": "research/lean-bwt/LeanBwt/FirstReturn.lean", "lines": "116-128", "shows": "the map and the word"},
+      {"file": "research/explainer-film/fixtures/mini.json", "lines": "76-78", "shows": "the words of the banana block"}
+     ],
+     "note": "The next kept row can be any of them, not the row the walk left."
+    },
+    {
+     "id": "p9.3",
+     "kind": "claim",
+     "words": "its dictionary code",
+     "says": "The words are kept in a dictionary and an entry holds a code for one.",
+     "status": "verified",
+     "anchors": [{"file": "src/open.rs", "lines": "3318-3337", "shows": "the code picks a word from the 16-byte slots, or from the long words"}],
+     "note": "The post uses the code without having said that there is a dictionary."
+    },
+    {
+     "id": "p9.4",
+     "kind": "claim",
+     "words": "can pack its dictionary code and the next row’s index into 32 bits",
+     "says": "An entry fits in one 32-bit number.",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/open.rs", "lines": "1445-1456", "shows": "the row takes the low bits; if the codes do not fit above them, a second array is used"},
+      {"file": "src/open.rs", "lines": "3318-3326", "shows": "the walk takes the two halves apart"}
+     ],
+     "note": "'Can' is right: some blocks need the second array."
+    },
+    {
+     "id": "p9.5",
+     "kind": "link",
+     "words": "into 32 bits so more entries fit in cache",
+     "says": "Entries are smaller, so a cache holds more of them.",
+     "type": "causes",
+     "from": "p9.4",
+     "to": "more entries in the same cache",
+     "status": "supported",
+     "anchors": [
+      {
+       "file": "docs/journal/2026-11-27-explore/w4-v3-mlp-layout-probe.md",
+       "lines": "16-16",
+       "shows": "4-byte entries, 456 KiB a block on average; 8 bytes would double the footprint"
+      }
+     ],
+     "note": "If false: at 8 bytes an entry the 89,874 entries of post 13's block would take 702 KiB in place of 351 KiB. No run here times the two layouts side by side."
+    },
+    {
+     "id": "p9.6",
+     "kind": "link",
+     "words": "so more entries fit in cache",
+     "says": "Fitting more in cache is why mibz2 packs them.",
+     "type": "motivates",
+     "from": "more entries in cache",
+     "to": "packing the entry",
+     "status": "conditional",
+     "anchors": [
+      {
+       "file": "docs/journal/2026-11-27-explore/w4-v3-mlp-layout-probe.md",
+       "lines": "16-16",
+       "shows": "given on 27 November as a reason to keep the layout"
+      },
+      {
+       "file": "docs/journal/2026-11-24-algorithm-level/computational-permutation-structure/README.md",
+       "lines": "13-13",
+       "shows": "another reason given: one load brings both halves"
+      }
+     ],
+     "note": "The records give it as a reason to keep the layout, a week after it was in use, along with a second reason that the post leaves out. If false: one load for both halves would still be worth having."
+    },
+    {
+     "id": "p9.7",
+     "kind": "claim",
+     "words": "writing “a banana,” before it reaches another gold row, row 2",
+     "says": "Row 14's word is 'a banana,' and it leads to row 2.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "76-78", "shows": "entries of the block"}]
+    },
+    {
+     "id": "p9.8",
+     "kind": "claim",
+     "words": "from row 2, go to row 13 and write a single space",
+     "says": "Row 2's word is one space and it leads to row 13.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "76-78", "shows": "entries of the block"}]
+    }
+   ]
+  },
+  {
+   "post": 10,
+   "heading": "Joining two ribbons",
+   "place_in_thread": 11,
+   "items": [
+    {
+     "id": "p10.1",
+     "kind": "link",
+     "words": "We join LF strips by adding their offsets",
+     "says": "Adding two strips' offsets is how a join is made.",
+     "type": "mechanism",
+     "from": "two offsets added",
+     "to": "one joined strip",
+     "status": "conditional",
+     "anchors": [
+      {
+       "file": "src/open/endpoint/out_scratch_flat.rs",
+       "lines": "1765-1819",
+       "shows": "the join compares widths, subtracts them, joins the words and relinks two lists; no offset is added"
+      },
+      {"file": "research/lean-bwt/LeanBwt/IET.lean", "lines": "204-210", "shows": "where a piece lands is worked out from the order of the pieces"}
+     ],
+     "note": "True of the map: moving by one distance and then another moves by their sum. It is not what the program does, which keeps the pieces in order and works out where they land at the end. If false: if the two moves did not add up to one distance, the joined rows could not travel as one strip."
+    },
+    {
+     "id": "p10.2",
+     "kind": "link",
+     "words": "concatenating their words",
+     "says": "The joined strip's word is the first word followed by the second.",
+     "type": "mechanism",
+     "from": "two words put end to end",
+     "to": "the joined strip's word",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/open/endpoint/out_scratch_flat.rs", "lines": "93-123", "shows": "put copies one word after the other"},
+      {"file": "research/lean-bwt/LeanBwt/Elimination.lean", "lines": "162-190", "shows": "the joined word is x's then y's"}
+     ],
+     "note": "If false: the shortcut would reach the right row with letters missing."
+    },
+    {
+     "id": "p10.3",
+     "kind": "claim",
+     "words": "This is a discrete variant of Rauzy–Veech induction",
+     "says": "The joining is a known method for interval exchanges, on whole rows.",
+     "status": "supported",
+     "anchors": [
+      {"file": "research/lean-bwt/LeanBwt/Elimination.lean", "lines": "6-17", "shows": "described as a right-end Rauzy–Veech step"},
+      {
+       "file": "research/lean-bwt/LeanBwt/Elimination.lean",
+       "lines": "152-190",
+       "shows": "compare the last piece of each list, take the narrower off the wider"
+      }
+     ],
+     "note": "The step has the shape of Rauzy's. It differs in allowing equal widths and in stopping at the kept rows. The name is the project's; I did not check it against an outside text."
+    },
+    {
+     "id": "p10.4",
+     "kind": "link",
+     "words": "The idea is to repeatedly shrink the LF map, replacing ‘excursions’ outside the smaller map with a single hop back in",
+     "says": "Each step drops rows, and a trip through dropped rows becomes one hop.",
+     "type": "mechanism",
+     "from": "drop rows, one hop for each trip outside",
+     "to": "a smaller map that gives the same text",
+     "status": "verified",
+     "anchors": [
+      {"file": "research/lean-bwt/LeanBwt/Elimination.lean", "lines": "933-937", "shows": "each step keeps the first-return map and its words"},
+      {"file": "src/open/endpoint/out_scratch_flat.rs", "lines": "1765-1819", "shows": "the loop runs until no row is left to drop"}
+     ],
+     "note": "If false: dropping rows without their trips would lose the letters written on the way."
+    },
+    {
+     "id": "p10.5",
+     "kind": "link",
+     "words": "One join gives six shortcuts.",
+     "says": "Joining two strips six rows wide gives a shortcut to six rows.",
+     "type": "entails",
+     "from": "both ribbons are six rows wide",
+     "to": "six shortcuts",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "70-70", "shows": "first step: widths 6 and 6, 6 rows"}],
+     "note": "If false: a join of a six-row strip with a two-row one gives two."
+    },
+    {
+     "id": "p10.6",
+     "kind": "claim",
+     "words": "one of which splits a wide ribbon into 6 paths and 3 paths",
+     "says": "A wide ribbon is cut into parts of 6 and 3.",
+     "status": "contradicted",
+     "anchors": [
+      {"file": "research/explainer-film/fixtures/mini.json", "lines": "70-70", "shows": "third step: 3 rows meet a ribbon of 6"},
+      {
+       "file": "research/explainer-film/src/scenes/joins.rs",
+       "lines": "94-119",
+       "shows": "the labels are the 3 rows that arrive and the ribbon's full 6"
+      }
+     ],
+     "note": "The ribbon has 6 paths and is cut into 3 and 3."
+    },
+    {
+     "id": "p10.7",
+     "kind": "claim",
+     "words": "A counter falls from 33 steps to 21, with all 33 bytes still there",
+     "says": "Three joins remove 12 steps and no bytes.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "70-70", "shows": "rows removed: 6, 3 and 3"}]
+    }
+   ]
+  },
+  {
+   "post": 11,
+   "heading": "What goes in each entry?",
+   "place_in_thread": 12,
+   "items": [
+    {
+     "id": "p11.1",
+     "kind": "link",
+     "words": "As we eliminate rows, the first-return words grow longer",
+     "says": "Dropping rows is what makes the words longer.",
+     "type": "causes",
+     "from": "rows are dropped",
+     "to": "words grow",
+     "status": "conditional",
+     "anchors": [
+      {"file": "research/lean-bwt/LeanBwt/Cost.lean", "lines": "784-796", "shows": "all the words together always spell the n letters"},
+      {
+       "file": "docs/journal/2026-11-27-explore/w4-v3-mlp-layout-probe.md",
+       "lines": "12-12",
+       "shows": "at the end 81.58% of hops on Wikidata write one byte"
+      }
+     ],
+     "note": "True of the average, since fewer rows share the same text: from 1 to 10 letters on the block of post 13. Most words never grow; four in five are still one letter at the end. If false: if words did not grow at all, dropping a row would lose its letter."
+    },
+    {
+     "id": "p11.2",
+     "kind": "claim",
+     "words": "to reveal the 9 steps it replaces",
+     "says": "'a banana,' stands for nine steps of the walk.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "16-16", "shows": "rows 14 to 11, then row 2"}]
+    },
+    {
+     "id": "p11.3",
+     "kind": "link",
+     "words": "We’ve proved in Lean that each shortcut in our model preserves both the output and destination",
+     "says": "A proof shows that the shortcuts are right.",
+     "type": "evidences",
+     "from": "the Lean proof",
+     "to": "shortcuts keep the text and where it leads",
+     "status": "verified",
+     "anchors": [
+      {
+       "file": "research/lean-bwt/LeanBwt/Elimination.lean",
+       "lines": "933-937",
+       "shows": "step_represents: one step keeps the first-return map and the words"
+      },
+      {"file": "research/lean-bwt/LeanBwt/FirstReturn.lean", "lines": "116-128", "shows": "what is kept"}
+     ],
+     "note": "Of the model, as the post says. I read the theorem and found no 'sorry' in the files, but did not rebuild them. That the Rust does the same step is tested, not proved. If false: the shortcuts would rest on the tests and on each block's checksum."
+    },
+    {
+     "id": "p11.4",
+     "kind": "claim",
+     "words": "After 14 joins, 6 steps are left and all 33 bytes are still there",
+     "says": "14 joins take 33 steps to 6.",
+     "status": "verified",
+     "anchors": [
+      {"file": "research/explainer-film/fixtures/mini.json", "lines": "70-70", "shows": "the 14 joins"},
+      {"file": "research/explainer-film/fixtures/mini.json", "lines": "78-78", "shows": "6 hops"}
+     ],
+     "note": "Rebuilt in Python: the six words have 33 letters in all."
+    },
+    {
+     "id": "p11.5",
+     "kind": "claim",
+     "words": "three hold “a banana” with its punctuation, two hold a single space, and one holds the count",
+     "says": "The six final words.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "76-76", "shows": "the words by row"}]
+    }
+   ]
+  },
+  {
+   "post": 12,
+   "heading": "Six hops",
+   "place_in_thread": 13,
+   "items": [
+    {
+     "id": "p12.1",
+     "kind": "claim",
+     "words": "Ultimately, we’re still pointer chasing",
+     "says": "Each hop still depends on the one before.",
+     "status": "verified",
+     "anchors": [{"file": "src/open.rs", "lines": "3318-3326", "shows": "the next row comes out of the entry just read"}]
+    },
+    {
+     "id": "p12.2",
+     "kind": "link",
+     "words": "we can now read “a banana,” in a single hop rather than chasing 9 pointers",
+     "says": "One hop does the work of nine.",
+     "type": "contrasts",
+     "from": "nine lookups, one after another",
+     "to": "one lookup and a copied word",
+     "status": "verified",
+     "anchors": [
+      {"file": "research/explainer-film/fixtures/mini.json", "lines": "76-78", "shows": "row 14's entry"},
+      {"file": "src/open.rs", "lines": "3318-3337", "shows": "a hop copies a whole word"}
+     ],
+     "note": "Finding the word took joins first, which this sentence leaves out. If false: with one-letter entries the same nine letters take nine dependent lookups."
+    },
+    {
+     "id": "p12.3",
+     "kind": "claim",
+     "words": "6 hops recover all 33 bytes of our block",
+     "says": "The six words in tour order are the block.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "78-78", "shows": "the tour"}],
+     "note": "Rebuilt in Python."
+    },
+    {
+     "id": "p12.4",
+     "kind": "link",
+     "words": "leaving us to undo the initial run-length encoding to get our original text back",
+     "says": "The hops give the text as it was before the transform, which still has its runs shortened.",
+     "type": "entails",
+     "from": "the BWT was taken of the run-length coded text",
+     "to": "one more step is needed",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/rle.rs", "lines": "1-3", "shows": "four equal bytes and a count, opened up"},
+      {"file": "research/explainer-film/fixtures/mini.json", "lines": "4-10", "shows": "34 letters, 33 in the block"}
+     ],
+     "note": "If false: a text with no run of four equal bytes comes out of the hops complete."
+    },
+    {
+     "id": "p12.5",
+     "kind": "link",
+     "words": "33 steps, one after another, against 14 joins followed by 6 hops",
+     "says": "The new way is less work than the old.",
+     "type": "contrasts",
+     "from": "33 steps",
+     "to": "14 joins and 6 hops",
+     "status": "conditional",
+     "anchors": [
+      {"file": "research/explainer-film/EVIDENCE.md", "lines": "95-95", "shows": "counts, not times"},
+      {"file": "src/open.rs", "lines": "2348-2350", "shows": "with the program's limit this block would keep every row"},
+      {"file": "src/open.rs", "lines": "2434-2451", "shows": "33 runs for every 100 rows is refused"}
+     ],
+     "note": "These are counts, and a join and a step do not cost the same. mibz2 itself would walk this block the ordinary way. If false: for a short block with few long runs the joins cost more than they save."
+    }
+   ]
+  },
+  {
+   "post": 13,
+   "heading": "A block from Wikidata",
+   "place_in_thread": 14,
+   "items": [
+    {
+     "id": "p13.1",
+     "kind": "claim",
+     "words": "7% of BWT runs cover 90% of rows",
+     "says": "In this block few runs hold most rows.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/block.json", "lines": "52-60", "shows": "3,448 thick runs of 51,184; 810,057 thick rows"}],
+     "note": "6.7% and 90.0%."
+    },
+    {
+     "id": "p13.2",
+     "kind": "link",
+     "words": "cover 90% of rows (~900K steps → ~90K hops)",
+     "says": "Because nine rows in ten are in thick runs, one step in ten is left.",
+     "type": "entails",
+     "from": "90% of rows are in thick runs",
+     "to": "one hop for each row left",
+     "status": "verified",
+     "anchors": [{"file": "research/cost-map/results/block-costs.tsv", "lines": "3-3", "shows": "899,931 rows, 89,874 kept, tour of 89,874"}],
+     "note": "The 90% settles it. The 7% says how little work the joins are, not how many hops are left. If false: with half the rows in thick runs there would be 450,000 hops."
+    },
+    {
+     "id": "p13.3",
+     "kind": "claim",
+     "words": "We mark 96 retained rows as anchors",
+     "says": "96 kept rows are marked.",
+     "status": "verified",
+     "anchors": [{"file": "src/open/out_tail_tour.rs", "lines": "1012-1017", "shows": "evenly spaced from the start row"}]
+    },
+    {
+     "id": "p13.4",
+     "kind": "link",
+     "words": "as anchors and interleave 12 walks",
+     "says": "The anchors are where the walks start and stop.",
+     "type": "enables",
+     "from": "96 marked rows",
+     "to": "12 walks at once",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/open/out_tail_tour.rs", "lines": "1012-1017", "shows": "the first links of the walks are the anchors' links"},
+      {"file": "src/open/out_tail_tour.rs", "lines": "1717-1735", "shows": "a walk that ends takes the next anchor"}
+     ],
+     "note": "12 when a row number takes 17 or 18 bits, as here; 8 otherwise. If false: with one known starting row there could be only one walk forwards."
+    },
+    {
+     "id": "p13.5",
+     "kind": "link",
+     "words": "interleave 12 walks on one thread to overlap memory reads",
+     "says": "Several walks on one thread let their waits overlap.",
+     "type": "enables",
+     "from": "12 walks at once",
+     "to": "overlapped reads",
+     "status": "supported",
+     "anchors": [
+      {
+       "file": "docs/journal/2026-10-27-compute-frontier.md",
+       "lines": "266-272",
+       "shows": "the same block as 1 to 16 chains on one thread: 28.5 to 4.4 cycles a byte"
+      },
+      {"file": "src/open/out_tail_tour.rs", "lines": "1618-1626", "shows": "12 walks to use the CPU's 12 slots for pending reads"}
+     ],
+     "note": "The test is on the ordinary table, not on this one. If false: with one walk the reads wait one after another."
+    },
+    {
+     "id": "p13.6",
+     "kind": "link",
+     "words": "Each walk records which anchor it hits so we can reassemble the text",
+     "says": "Knowing which anchor a walk ends at gives the order of the parts.",
+     "type": "enables",
+     "from": "the anchor at the end of each part",
+     "to": "the parts put in order",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/open/out_tail_tour.rs", "lines": "1717-1724", "shows": "the anchor reached is noted"},
+      {"file": "src/open/out_tail_tour.rs", "lines": "1979-1993", "shows": "the notes are followed to give the order"}
+     ],
+     "note": "If false: the 96 parts would be right, with nothing to say which comes first."
+    },
+    {
+     "id": "p13.7",
+     "kind": "claim",
+     "words": "Here a ribbon needs 17 or more rows, not 3",
+     "says": "The real cutoff is 17.",
+     "status": "verified",
+     "anchors": [{"file": "src/open.rs", "lines": "2348-2350", "shows": "LIMIT is 16"}]
+    },
+    {
+     "id": "p13.8",
+     "kind": "link",
+     "words": "Bars compare the ordinary walk of 899,931 steps with 11,215 joins and 89,874 hops",
+     "says": "About 101,000 pieces of work take the place of 900,000.",
+     "type": "contrasts",
+     "from": "899,931 steps",
+     "to": "11,215 joins and 89,874 hops",
+     "status": "conditional",
+     "anchors": [{"file": "research/cost-map/results/block-costs.tsv", "lines": "3-3", "shows": "all three counts"}],
+     "note": "The counts are right, but the three things cost different amounts, so the bars do not show time saved. Nor would mibz2 walk the 899,931 steps one at a time. If false: were the counts equal to costs, inverting this block would be nearly nine times faster, and nothing measured shows that."
+    },
+    {
+     "id": "p13.9",
+     "kind": "link",
+     "words": "so that while one waits for memory the others carry on",
+     "says": "Switching between walks fills the waits.",
+     "type": "causes",
+     "from": "one thread switches between 12 walks",
+     "to": "waits are used",
+     "status": "supported",
+     "anchors": [{"file": "docs/journal/2026-10-27-compute-frontier.md", "lines": "266-272", "shows": "more chains, fewer cycles a byte"}],
+     "note": "Strictly, the reads wait at the same time. If false: switching would only add work."
+    }
+   ]
+  },
+  {
+   "post": 14,
+   "heading": "Where does the time go?",
+   "place_in_thread": 15,
+   "items": [
+    {
+     "id": "p14.1",
+     "kind": "claim",
+     "words": "10x fewer hops isn’t 10x faster",
+     "says": "The decoder did not get ten times faster.",
+     "status": "supported",
+     "anchors": [
+      {"file": "CHANGELOG.md", "lines": "3989-4010", "shows": "the first induction: 1.16 times faster at best"},
+      {
+       "file": "research/cost-map/results/param-sweep-grid.tsv",
+       "lines": "5-61",
+       "shows": "at a cutoff of 2 there are half as many hops and the model says 41% more time"
+      }
+     ],
+     "note": "No run times the ordinary walk against the present method in the same release on this block."
+    },
+    {
+     "id": "p14.2",
+     "kind": "claim",
+     "words": "29% of CPU cycles can go on their setup + 26% on the walk",
+     "says": "Shares of the decoder's time.",
+     "status": "supported",
+     "anchors": [
+      {
+       "file": "research/cost-map/results/i9-stage-counters.json",
+       "lines": "1146-1300",
+       "shows": "one thread: 10.6 + 15.0 + 3.7 for setup, 12.6 + 13.3 for hops and writing"
+      }
+     ],
+     "note": "0.5.33, one thread, four Wikidata copies, i9-10900K. Not measured again since."
+    },
+    {
+     "id": "p14.3",
+     "kind": "link",
+     "words": "isn’t 10x faster. 29% of CPU cycles can go on their setup",
+     "says": "The setup is why fewer hops do not give the same gain in speed.",
+     "type": "evidences",
+     "from": "p14.2",
+     "to": "p14.1",
+     "status": "conditional",
+     "anchors": [
+      {"file": "research/cost-map/results/i9-stage-counters.json", "lines": "1146-1360", "shows": "all the stages"},
+      {"file": "docs/journal/2026-10-27-compute-frontier.md", "lines": "266-272", "shows": "the ordinary walk's waits were already overlapped"}
+     ],
+     "note": "It is one reason of three. The other two are missing: 45% of the time is in stages that hops do not touch, and the ordinary walk was already overlapping its waits, so each step saved cost less than a full wait. The shares are of the new decoder, with no 'before' to compare. If false: with setup free the decoder would be at most 1.4 times faster, still far from ten."
+    },
+    {
+     "id": "p14.4",
+     "kind": "claim",
+     "words": "In 6 Wikidata blocks, random IDs made up 5% of the text but 62% of 1-row runs",
+     "says": "Random IDs are over-represented among one-row runs.",
+     "status": "supported",
+     "anchors": [{"file": "docs/journal/2026-11-20-working-backwards.md", "lines": "78-85", "shows": "4.8% and 61.9% as means of six blocks"}],
+     "note": "Text sorted into kinds by patterns. Ranges: 3 to 8.5% and 54 to 67%."
+    },
+    {
+     "id": "p14.5",
+     "kind": "link",
+     "words": "but 62% of 1-row runs",
+     "says": "Random IDs cause most of the hops that are left.",
+     "type": "causes",
+     "from": "random IDs",
+     "to": "the hops that remain",
+     "status": "conditional",
+     "anchors": [
+      {"file": "docs/journal/2026-11-20-working-backwards.md", "lines": "78-85", "shows": "IDs are 23 to 38% of all rows in thin runs"},
+      {"file": "docs/journal/2026-11-20-working-backwards.md", "lines": "98-104", "shows": "why: unique text has no neighbour in the sorted table"}
+     ],
+     "note": "The post only sets the numbers side by side. The walk visits every thin run, not just one-row runs, and there the IDs' share is 29% on average. If false: if the IDs repeated, their rows would sit in groups, as the repeated hashes' rows do."
+    },
+    {
+     "id": "p14.6",
+     "kind": "link",
+     "words": "With short runs, as in prose, we interleave 32 walks over the full table instead",
+     "says": "Where runs are short the joins do not pay, so mibz2 walks every row.",
+     "type": "motivates",
+     "from": "short runs",
+     "to": "the ordinary walk, 32 at a time",
+     "status": "conditional",
+     "anchors": [
+      {"file": "src/open.rs", "lines": "2351-2369", "shows": "the rule: runs for each 100 rows, then kept rows"},
+      {"file": "src/bwt.rs", "lines": "880-889", "shows": "32 lanes, 512 parts"},
+      {
+       "file": "docs/journal/2026-11-27-explore/route-crossover-post-1080.md",
+       "lines": "54-64",
+       "shows": "with 35% or more rows kept, the joined way takes 1.8 to 2.8 times as long"
+      },
+      {
+       "file": "docs/journal/2026-11-27-explore/route-crossover-post-1080.md",
+       "lines": "82-106",
+       "shows": "prose blocks 3 and 4: 5.6 run records for each 100 rows, 20 to 21% of rows kept"
+      }
+     ],
+     "note": "The choice is made for a whole block, by counts, not by kind of text. In the project's own prose corpus (Linux documentation and package lists) 2 of 11 blocks have 5.6 run records for each 100 rows, and today's rule still joins those. If false: joining such blocks anyway has been timed, and is slower."
+    },
+    {
+     "id": "p14.7",
+     "kind": "claim",
+     "words": "we interleave 32 walks over the full table",
+     "says": "The ordinary walk runs 32 chains.",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/bwt.rs", "lines": "880-889", "shows": "FLAGGED_LANES is 32"},
+      {"file": "src/bwt.rs", "lines": "233-247", "shows": "the fallback kernel"}
+     ]
+    },
+    {
+     "id": "p14.8",
+     "kind": "link",
+     "words": "how much faster mibz2 became with the shorter walk on a whole Wikidata file",
+     "says": "The shorter walk made mibz2 7 to 11% faster.",
+     "type": "causes",
+     "from": "the shorter walk",
+     "to": "7 to 11% faster",
+     "status": "conditional",
+     "anchors": [
+      {"file": "CHANGELOG.md", "lines": "3287-3312", "shows": "0.5.7 against 0.5.6, whose workers already used an earlier induction, LazyCells"},
+      {"file": "research/explainer-film/fixtures/bench.json", "lines": "184-200", "shows": "the five ratios"},
+      {"file": "CHANGELOG.md", "lines": "32-39", "shows": "0.5.37: the gain at 2 and 3 threads"}
+     ],
+     "note": "Not a comparison with the 899,931-step walk: the release before had already left it on these blocks. Only at 8 threads and up; at 2 and 3 threads the same method later took 39 and 48% off the time (0.5.37). If false: with no change in the walk the two releases would have tied."
+    },
+    {
+     "id": "p14.9",
+     "kind": "claim",
+     "words": "11% on 8 threads, 7% on 10, 8% on 12, 7% on 16 and 9% on 20",
+     "says": "The gains by thread count.",
+     "status": "supported",
+     "anchors": [{"file": "research/explainer-film/fixtures/bench.json", "lines": "184-200", "shows": "1.108, 1.073, 1.081, 1.074, 1.091"}]
+    },
+    {
+     "id": "p14.10",
+     "kind": "claim",
+     "words": "21% unpacking, 29% preparing and joining, 26% hopping and writing, 20% expanding and checking",
+     "says": "One thread's time, by stage.",
+     "status": "supported",
+     "anchors": [{"file": "research/cost-map/results/i9-stage-counters.json", "lines": "1146-1360", "shows": "11.2 + 9.7, 29.2, 26.0, 20.5"}],
+     "note": "The same measurement as p14.2."
+    },
+    {
+     "id": "p14.11",
+     "kind": "link",
+     "words": "which blocks get joined, based on how many runs they have per 100 rows",
+     "says": "The number of runs decides.",
+     "type": "constrains",
+     "from": "runs for each 100 rows",
+     "to": "joined or not",
+     "status": "conditional",
+     "anchors": [
+      {
+       "file": "src/open.rs",
+       "lines": "2351-2369",
+       "shows": "from 10 to 21, a block must also keep at most 27% of its rows and have at most 16,384 long runs"
+      }
+     ],
+     "note": "It decides alone only below 10 and from 21 up. If false: two blocks with 14 runs for each 100 rows can go different ways."
+    },
+    {
+     "id": "p14.12",
+     "kind": "claim",
+     "words": "This block, at 6.3, is in the range",
+     "says": "6.3 run records for each 100 rows.",
+     "status": "verified",
+     "anchors": [{"file": "research/explainer-film/fixtures/block.json", "lines": "52-60", "shows": "56,386 records"}],
+     "note": "Counted as the program does, a new record every 127 rows. In whole runs it is 5.7."
+    }
+   ]
+  },
+  {
+   "post": 15,
+   "heading": "Three ways to call it",
+   "place_in_thread": 16,
+   "items": [
+    {
+     "id": "p15.1",
+     "kind": "claim",
+     "words": "starts with a 48-bit marker (0x314159265359, from π)",
+     "says": "Every block opens with these 48 bits.",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/block.rs", "lines": "12-14", "shows": "BLOCK_MAGIC"},
+      {"file": "src/block.rs", "lines": "563-572", "shows": "read and checked first"}
+     ]
+    },
+    {
+     "id": "p15.2",
+     "kind": "claim",
+     "words": "but has no length field",
+     "says": "The header does not say how long the block is.",
+     "status": "verified",
+     "anchors": [{"file": "src/block.rs", "lines": "558-660", "shows": "every field of the header"}]
+    },
+    {
+     "id": "p15.3",
+     "kind": "link",
+     "words": "one thread reads Huffman codes to find each block’s end",
+     "says": "With no length given, the end is found only by reading the codes.",
+     "type": "constrains",
+     "from": "p15.2",
+     "to": "the codes must be read to find the end",
+     "status": "verified",
+     "anchors": [{"file": "src/block.rs", "lines": "1-5", "shows": "a block's end is known only once its symbols are decoded"}],
+     "note": "If false: with a length, a reader could skip to the next block and leave the codes to the workers."
+    },
+    {
+     "id": "p15.4",
+     "kind": "link",
+     "words": "When streaming, one thread reads Huffman codes",
+     "says": "Streaming is why a single thread does this.",
+     "type": "constrains",
+     "from": "the input comes as a stream",
+     "to": "one thread reads all the codes",
+     "status": "conditional",
+     "anchors": [
+      {"file": "src/parallel.rs", "lines": "1-9", "shows": "one scanner thread, by design"},
+      {
+       "file": "docs/journal/2026-11-10-parallel-scan.md",
+       "lines": "257-259",
+       "shows": "lbzip2 searches for markers in 1 MiB pieces and settles the rest in order"
+      }
+     ],
+     "note": "It is mibz2's design. A streaming decoder could hold some input and search that for markers, as lbzip2 does. If false: if the whole input is at hand, the codes are read on every core."
+    },
+    {
+     "id": "p15.5",
+     "kind": "link",
+     "words": "to find each block’s end (~5.7 GB/s on Wikidata)",
+     "says": "That one thread sets the top speed.",
+     "type": "causes",
+     "from": "one thread reads all the codes",
+     "to": "about 5.7 GB/s at most",
+     "status": "conditional",
+     "anchors": [
+      {"file": "research/cost-map/results/i9-stage-counters.json", "lines": "699-712", "shows": "0.5.33 at 10 threads: 150.0 ms in all"},
+      {"file": "research/cost-map/results/i9-stage-counters.json", "lines": "912-920", "shows": "the scanner is busy for 145.5 ms of it"},
+      {
+       "file": "docs/journal/2026-11-24-algorithm-level.md",
+       "lines": "1276-1283",
+       "shows": "with the scanner's work supplied, 19% less time at 10 workers and little change at 1 and 6"
+      }
+     ],
+     "note": "Holds from about 8 threads on this machine; with fewer, the workers are the limit. The post shows the number without saying that it is a ceiling. If false: more threads would go on helping, and they do not from 8 up."
+    },
+    {
+     "id": "p15.6",
+     "kind": "claim",
+     "words": "(~5.7 GB/s on Wikidata)",
+     "says": "The streaming reader's speed.",
+     "status": "conditional",
+     "anchors": [
+      {
+       "file": "bench/release-in-memory/2026-12-24-intel-r-core-tm-i9-10900k-cpu-3-70ghz-0.5.36/cells.json",
+       "lines": "374-404",
+       "shows": "5.69 GB/s, 10 threads, four copies"
+      },
+      {"file": "bench/release-in-memory/2026-12-25-intel-r-core-tm-i9-10900k-cpu-3-70ghz-0.5.38/cells.json", "lines": "374-404", "shows": "6.05 GB/s"},
+      {"file": "CHANGELOG.md", "lines": "23-31", "shows": "0.5.38: the reader no longer copies its input first"}
+     ],
+     "note": "Right for 0.5.36 and 0.5.37 on an i9-10900K. 0.5.38, released on 25 December, gives 6.05; the thread's text was first committed two hours later."
+    },
+    {
+     "id": "p15.7",
+     "kind": "link",
+     "words": "In memory, all 10 cores can search for π at once",
+     "says": "With the whole file at hand, each core can search its own part.",
+     "type": "enables",
+     "from": "the file is in memory",
+     "to": "the search is shared",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/pooled/par_fused.rs", "lines": "83-128", "shows": "the file cut into one stripe a core"},
+      {"file": "src/read.rs", "lines": "182-188", "shows": "with the whole input at hand it need not be read in order"}
+     ],
+     "note": "On ten free cores; with fewer than eight, or a CPU limit, this call is the streaming reader. If false: later parts of a stream have not arrived yet, so nobody can search them."
+    },
+    {
+     "id": "p15.8",
+     "kind": "link",
+     "words": "all 10 cores can search for π at once (~7.8 GB/s)",
+     "says": "Searching together is what makes it faster.",
+     "type": "causes",
+     "from": "a shared search",
+     "to": "about 7.8 GB/s",
+     "status": "conditional",
+     "anchors": [
+      {
+       "file": "research/cost-map/results/i9-stage-counters.json",
+       "lines": "31-50",
+       "shows": "the search takes 24 ms of CPU time in all, the codes 143 ms"
+      },
+      {"file": "src/pooled/par_fused.rs", "lines": "5-12", "shows": "search shared, then codes and decoding shared"}
+     ],
+     "note": "Measured on decode_parallel, which searches the same way. The search only finds where blocks start. The gain comes from what that allows: every core reads its own block's codes, so no single reader is left. The post does not say so (the alt text does). If false: with the search shared and one thread still reading the codes, the ceiling would stay."
+    },
+    {
+     "id": "p15.9",
+     "kind": "claim",
+     "words": "(~7.8 GB/s)",
+     "says": "The in-memory reader's speed.",
+     "status": "supported",
+     "anchors": [
+      {
+       "file": "bench/release-in-memory/2026-12-24-intel-r-core-tm-i9-10900k-cpu-3-70ghz-0.5.36/cells.json",
+       "lines": "374-404",
+       "shows": "7.75 lent, 7.26 when copied out"
+      },
+      {"file": "bench/release-in-memory/2026-12-29-intel-r-core-tm-i9-10900k-cpu-3-70ghz-0.5.40/cells.json", "lines": "374-404", "shows": "7.93 lent"}
+     ],
+     "note": "i9-10900K, 10 threads, four copies, blocks lent and not copied. One copy gives 7.0."
+    },
+    {
+     "id": "p15.10",
+     "kind": "link",
+     "words": "the whole file is in memory, so ten threads can each find and decode blocks at the same time",
+     "says": "The reason the second call is faster.",
+     "type": "enables",
+     "from": "the whole file in memory",
+     "to": "ten threads find and decode",
+     "status": "verified",
+     "anchors": [{"file": "src/pooled/par_fused.rs", "lines": "5-12", "shows": "all three kinds of work shared"}],
+     "note": "If false: with a stream, blocks are handed out in order by one thread."
+    },
+    {
+     "id": "p15.11",
+     "kind": "claim",
+     "words": "levelling off just below 6 GB/s from 8 threads",
+     "says": "The streaming curve is flat from 8 threads.",
+     "status": "supported",
+     "anchors": [{"file": "research/explainer-film/fixtures/bench.json", "lines": "66-75", "shows": "5.63, 5.69, 5.63, 5.57, 5.66 at 8 to 20 threads"}],
+     "note": "0.5.36."
+    }
+   ]
+  },
+  {
+   "post": 16,
+   "heading": "Choosing a call",
+   "place_in_thread": 17,
+   "items": [
+    {
+     "id": "p16.1",
+     "kind": "claim",
+     "words": "Wikidata’s 105 GB .bz2 dump",
+     "says": "The compressed dump is 105 GB.",
+     "status": "verified",
+     "anchors": [{"file": "docs/journal/2026-10-27-bz2-decoder.md", "lines": "32-34", "shows": "103,488,697,311 bytes on 21 October 2026"}],
+     "note": "The server gave 104,825,163,967 bytes for latest-all.json.bz2 on 30 December 2026."
+    },
+    {
+     "id": "p16.2",
+     "kind": "claim",
+     "words": "expands to 1.8 TB of JSON",
+     "says": "The dump is 1.8 TB when decompressed.",
+     "status": "supported",
+     "anchors": [{"file": "docs/journal/2026-11-05-isa-probe/bench-42048643495.md", "lines": "88-90", "shows": "1.83 TB, from a sample's ratio of 17.69"}],
+     "note": "Scaled from a sample; nobody here has decoded the whole dump. At 105 GB the same ratio gives 1.85 TB."
+    },
+    {
+     "id": "p16.3",
+     "kind": "claim",
+     "words": "one entity per line",
+     "says": "Each line of the dump is one entity.",
+     "status": "verified",
+     "anchors": [{"file": "docs/journal/2026-10-27-bz2-decoder.md", "lines": "32-34", "shows": "the dump file used"}],
+     "note": "Decoded the first 3 MB of the current dump: after a first line '[', 140 lines, each one JSON object."
+    },
+    {
+     "id": "p16.4",
+     "kind": "link",
+     "words": "streamable with BzReader::parallel",
+     "says": "The dump is far bigger than memory, and this call reads it a piece at a time.",
+     "type": "enables",
+     "from": "the reader holds only a few blocks at once",
+     "to": "the dump can be read as a stream",
+     "status": "verified",
+     "anchors": [{"file": "src/parallel.rs", "lines": "12-24", "shows": "a bounded number of blocks in flight, buffers reused"}],
+     "note": "If false: a call that returns the whole output would need 1.8 TB of memory."
+    },
+    {
+     "id": "p16.5",
+     "kind": "link",
+     "words": "If the .bz2 fits in RAM, use BzReader::parallel_in_memory",
+     "says": "Having the file in memory is the reason to choose this call.",
+     "type": "motivates",
+     "from": "the file fits in RAM",
+     "to": "choose parallel_in_memory",
+     "status": "conditional",
+     "anchors": [
+      {"file": "src/parallel.rs", "lines": "3991-4043", "shows": "where the faster method is allowed"},
+      {"file": "src/read.rs", "lines": "180-201", "shows": "anywhere else it is the streaming reader; a memory map will do"}
+     ],
+     "note": "The gain is there with 8 or more free cores and as many threads, or 2 or 3 threads there, or one pinned thread a core. Elsewhere the call does what BzReader::parallel does. It also takes a memory map, so the file need not fit. If false: from a pipe there is nothing to search ahead in."
+    },
+    {
+     "id": "p16.6",
+     "kind": "link",
+     "words": "If you need the whole output in RAM too, use decode_parallel",
+     "says": "Wanting the whole output at once is the reason to choose this call.",
+     "type": "motivates",
+     "from": "the whole output is wanted in memory",
+     "to": "choose decode_parallel",
+     "status": "supported",
+     "anchors": [{"file": "src/lib.rs", "lines": "1406-1414", "shows": "returns all the output in one Vec"}],
+     "note": "If false: a reader gives the first blocks at once and holds far less memory."
+    },
+    {
+     "id": "p16.7",
+     "kind": "claim",
+     "words": "Two of the functions reuse a few small buffers",
+     "says": "Both readers recycle their output buffers.",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/parallel.rs", "lines": "17-24", "shows": "buffers reused from block to block"},
+      {"file": "src/pooled/par_fused.rs", "lines": "13-17", "shows": "a shared pool of recycled buffers"}
+     ]
+    },
+    {
+     "id": "p16.8",
+     "kind": "claim",
+     "words": "at about 6 GB/s with nothing available until the end",
+     "says": "decode_parallel's speed.",
+     "status": "conditional",
+     "anchors": [
+      {"file": "research/explainer-film/fixtures/bench.json", "lines": "121-127", "shows": "0.5.36: 6.11 GB/s on four copies"},
+      {"file": "CHANGELOG.md", "lines": "9-15", "shows": "0.5.40: 7.33 GB/s"}
+     ],
+     "note": "Right for 0.5.36. It was 6.67 in 0.5.38, the release current when the thread went out."
+    },
+    {
+     "id": "p16.9",
+     "kind": "claim",
+     "words": "In Python, mibz2.open is the first and mibz2.decompress is the third",
+     "says": "How the Python calls map.",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/python.rs", "lines": "498-503", "shows": "open uses BzReader::parallel"},
+      {"file": "src/python.rs", "lines": "1776-1791", "shows": "decompress uses decode_parallel"}
+     ],
+     "note": "With threads=1 both use the one-thread versions."
+    }
+   ]
+  },
+  {
+   "post": 17,
+   "heading": "Fewer steps",
+   "place_in_thread": 18,
+   "items": [
+    {
+     "id": "p17.1",
+     "kind": "claim",
+     "words": "multi-chain inversion of bzip2",
+     "says": "What the name stands for.",
+     "status": "verified",
+     "anchors": [{"file": "README.md", "lines": "22-23", "shows": "the same words"}]
+    },
+    {
+     "id": "p17.2",
+     "kind": "link",
+     "words": "began as a way to overlap waits on memory",
+     "says": "Overlapping waits was the reason mibz2 was made.",
+     "type": "motivates",
+     "from": "one chain of lookups spends its time waiting",
+     "to": "mibz2",
+     "status": "verified",
+     "anchors": [
+      {"file": "CHANGELOG.md", "lines": "5253-5253", "shows": "0.1.0: 12 interleaved chains in each block"},
+      {"file": "docs/journal/2026-10-27-compute-frontier.md", "lines": "251-272", "shows": "the tests that led to it"}
+     ],
+     "note": "If false: had the walk not been waiting, more chains would not have helped."
+    },
+    {
+     "id": "p17.3",
+     "kind": "link",
+     "words": "then induction let us avoid many of them",
+     "says": "Joining is what removed many waits.",
+     "type": "causes",
+     "from": "induction",
+     "to": "fewer lookups, so fewer waits",
+     "status": "supported",
+     "anchors": [
+      {"file": "CHANGELOG.md", "lines": "3989-4010", "shows": "0.3.0, the first induction"},
+      {"file": "research/cost-map/results/block-costs.tsv", "lines": "3-3", "shows": "899,931 rows, 89,874 hops"}
+     ],
+     "note": "Counted in lookups, on Wikidata. On text nothing is avoided. If false: without it there is still one lookup for each row, overlapped."
+    },
+    {
+     "id": "p17.4",
+     "kind": "link",
+     "words": "We skip the steps we can & overlap waits for any we can’t",
+     "says": "The two methods together make up the walk.",
+     "type": "mechanism",
+     "from": "skipped steps and overlapped waits",
+     "to": "the present decoder",
+     "status": "verified",
+     "anchors": [
+      {"file": "src/open.rs", "lines": "10-16", "shows": "most rows eliminated"},
+      {"file": "src/open/out_tail_tour.rs", "lines": "1012-1066", "shows": "the rest walked 8 or 12 at a time"}
+     ],
+     "note": "On blocks that are not joined every step is overlapped and none is skipped. If false: skipping alone leaves 90,000 waits end to end in the block of post 13."
+    },
+    {
+     "id": "p17.5",
+     "kind": "claim",
+     "words": "cargo add mibz2",
+     "says": "The crate and the Python package are both called mibz2.",
+     "status": "verified",
+     "anchors": [{"file": "Cargo.toml", "lines": "36-36", "shows": "crate name"}, {"file": "pyproject.toml", "lines": "30-30", "shows": "package name"}]
+    },
+    {
+     "id": "p17.6",
+     "kind": "claim",
+     "words": "with 33 small steps above it and 6 long hops below",
+     "says": "All six hops are long.",
+     "status": "contradicted",
+     "anchors": [{"file": "research/explainer-film/fixtures/mini.json", "lines": "76-78", "shows": "the words by row"}],
+     "note": "The counts are right. Three of the six hops write one character, no more than a step does."
+    }
+   ]
+  }
+ ],
+ "omissions": [
+  {
+   "post": 0,
+   "what": "mibz2 was several times faster than lbzip2 before it had any induction, from block threads, overlapped walks and SIMD.",
+   "anchors": [
+    {
+     "file": "CHANGELOG.md",
+     "lines": "3989-4010",
+     "shows": "from 6 threads 0.3.0 ran the code of 0.2.9, and was at least 3.8 times faster than lbzip2"
+    },
+    {"file": "CHANGELOG.md", "lines": "5253-5253", "shows": "what 0.1.0 already had"}
+   ],
+   "why_it_matters": "The thread gives induction as the reason for the speed; a reader would credit it with all of it."
+  },
+  {
+   "post": 4,
+   "what": "The file stores which row is the original text, and the walk starts there.",
+   "anchors": [
+    {"file": "src/block.rs", "lines": "577-577", "shows": "24 bits in the block header"},
+    {"file": "src/bwt.rs", "lines": "864-873", "shows": "the walk starts from it"}
+   ],
+   "why_it_matters": "Without it the two matched columns give the text turned round by an unknown amount. Only the alt texts mention the number 14."
+  },
+  {
+   "post": 7,
+   "what": "The runs come straight out of the zero counts of post 3, so the decoder gets them without writing the last column.",
+   "anchors": [
+    {"file": "src/runs.rs", "lines": "1-19", "shows": "runs made from the symbols, no column written"},
+    {"file": "src/runs.rs", "lines": "316-324", "shows": "a literal always starts a run"}
+   ],
+   "why_it_matters": "It ties post 3 to post 7, and shows that finding the runs costs little."
+  },
+  {
+   "post": 8,
+   "what": "Every kept row is visited exactly once, so the number of table entries is the number of hops.",
+   "anchors": [
+    {"file": "research/lean-bwt/LeanBwt/Cost.lean", "lines": "784-796", "shows": "proved for a block with one cycle"},
+    {"file": "research/cost-map/results/block-costs.tsv", "lines": "3-3", "shows": "89,874 kept rows, 89,874 hops"}
+   ],
+   "why_it_matters": "It is the missing step between 'smaller table' and 'less pointer chasing', and it is what turns 90% of rows into 10% of hops in post 13."
+  },
+  {
+   "post": 8,
+   "what": "The cost of joining goes with the number of runs, and the saving goes with the rows they cover.",
+   "anchors": [
+    {
+     "file": "research/cost-map/results/param-sweep-grid.tsv",
+     "lines": "5-61",
+     "shows": "a cutoff of 2 halves the hops and more than triples the joins; the model's time goes up 41%"
+    },
+    {"file": "research/cost-map/results/block-costs.tsv", "lines": "3-3", "shows": "11,215 joins take in all 899,931 rows"}
+   ],
+   "why_it_matters": "It is why '5% of runs, 87% of rows' is a reason at all, and why thin runs are left alone."
+  },
+  {
+   "post": 9,
+   "what": "About 81% of hops on Wikidata write one byte.",
+   "anchors": [
+    {"file": "docs/journal/2026-11-27-explore/w4-v3-mlp-layout-probe.md", "lines": "12-12", "shows": "81.58% of 26.57 million hops"},
+    {"file": "research/explainer-film/fixtures/block.json", "lines": "52-60", "shows": "89,874 thin rows left in the block of post 13"}
+   ],
+   "why_it_matters": "'First-return word' and 'a banana,' suggest long words. The gain is a few very long ones; the average hides it."
+  },
+  {
+   "post": 9,
+   "what": "One memory read brings both the next row and the word's code.",
+   "anchors": [
+    {
+     "file": "docs/journal/2026-11-24-algorithm-level/computational-permutation-structure/README.md",
+     "lines": "13-13",
+     "shows": "one load for both halves"
+    },
+    {"file": "src/open.rs", "lines": "3318-3326", "shows": "the two halves come out of one value"}
+   ],
+   "why_it_matters": "It is the other recorded reason for packing, and it holds even when the table fits in cache."
+  },
+  {
+   "post": 9,
+   "what": "The words are kept apart, in a dictionary, because neighbouring rows share them.",
+   "anchors": [
+    {"file": "research/cost-map/results/block-costs.tsv", "lines": "3-3", "shows": "89,874 kept rows in 3,204 groups, each with one word"},
+    {"file": "src/open.rs", "lines": "3318-3337", "shows": "the code looks the word up"}
+   ],
+   "why_it_matters": "The post says 'its dictionary code' and no post has said there is a dictionary, or why a code is shorter than the word."
+  },
+  {
+   "post": 13,
+   "what": "A walk can start at any kept row, because the rows normally form one cycle, but nobody knows where in the text it is.",
+   "anchors": [
+    {"file": "src/open/out_tail_tour.rs", "lines": "1012-1017", "shows": "anchors spaced evenly by row, not by place in the text"},
+    {"file": "src/open/out_tail_tour.rs", "lines": "1979-1993", "shows": "the order is found at the end"}
+   ],
+   "why_it_matters": "It is why anchors are needed, why each walk has to note where it ends, and why there are 96 parts for 12 walks."
+  },
+  {
+   "post": 14,
+   "what": "The ordinary walk was already overlapping its waits, so a step saved is not a full wait saved.",
+   "anchors": [
+    {"file": "docs/journal/2026-10-27-compute-frontier.md", "lines": "266-272", "shows": "28.5 cycles a byte with one chain, 4.4 with 16"},
+    {"file": "src/bwt.rs", "lines": "880-889", "shows": "32 chains in the walk being replaced"}
+   ],
+   "why_it_matters": "It is a main reason why ten times fewer hops is not ten times faster, and posts 6 to 13 compare with a walk that waits every time."
+  },
+  {
+   "post": 14,
+   "what": "About 45% of the time is in stages that the hops do not touch: Huffman codes, move-to-front, run-length and checksums.",
+   "anchors": [{"file": "research/cost-map/results/i9-stage-counters.json", "lines": "1146-1360", "shows": "shares of one thread's cycles"}],
+   "why_it_matters": "Even with setup and hops free, the decoder would be 2.2 times faster, not ten."
+  },
+  {
+   "post": 14,
+   "what": "The 7 to 11% is measured against a release that already used an earlier form of induction.",
+   "anchors": [
+    {"file": "CHANGELOG.md", "lines": "3287-3312", "shows": "0.5.7 against 0.5.6"},
+    {"file": "CHANGELOG.md", "lines": "3989-4010", "shows": "the step from the ordinary walk came in 0.3.0"}
+   ],
+   "why_it_matters": "Next to '899,931 steps against 89,874 hops' a reader takes it as the gain from that change."
+  },
+  {
+   "post": 14,
+   "what": "Random IDs give one-row runs because rows are sorted by the text that follows, and text that occurs once has no neighbour.",
+   "anchors": [
+    {
+     "file": "docs/journal/2026-11-20-working-backwards.md",
+     "lines": "98-108",
+     "shows": "unique IDs in one-row runs, repeated hashes in small groups"
+    }
+   ],
+   "why_it_matters": "Without it '5% of the text but 62% of 1-row runs' is a fact with no cause."
+  },
+  {
+   "post": 15,
+   "what": "What the search makes possible is that every core reads the Huffman codes of its own block.",
+   "anchors": [
+    {"file": "src/pooled/par_fused.rs", "lines": "5-12", "shows": "codes read on all threads"},
+    {
+     "file": "research/cost-map/results/i9-stage-counters.json",
+     "lines": "31-50",
+     "shows": "24 ms of searching, 143 ms of reading codes, over ten cores"
+    }
+   ],
+   "why_it_matters": "It is the step between 'search for π at once' and the higher speed; the search itself is a small part of the work."
+  },
+  {
+   "post": 15,
+   "what": "The marker's 48 bits can turn up by chance inside a block, and at any bit, so what is found has to be checked.",
+   "anchors": [
+    {"file": "src/pooled/par_fused.rs", "lines": "21-25", "shows": "each block checked against the chain, with a fallback on a false marker"},
+    {"file": "docs/journal/2026-10-27-bz2-decoder.md", "lines": "150-151", "shows": "the streaming reader does not search, so it cannot be fooled"}
+   ],
+   "why_it_matters": "Otherwise a reader may ask why the streaming reader does not just search too."
+  },
+  {
+   "post": 15,
+   "what": "Huffman codes are the last packing step, after the run-length coding of post 3, and no earlier post says so.",
+   "anchors": [
+    {"file": "src/mtf.rs", "lines": "1-5", "shows": "move-to-front and runs are undone from the block's symbols"},
+    {"file": "src/block.rs", "lines": "1-5", "shows": "the symbols come from Huffman codes"}
+   ],
+   "why_it_matters": "Post 15's argument rests on them, and post 14's 21% 'unpacking' is half of them."
+  }
+ ]
+}
