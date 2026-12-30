@@ -1,0 +1,116 @@
+{
+  "audience_id": "thread-reader",
+  "derived": true,
+  "derived_quantities": {
+    "cross_scene_diff": {},
+    "explanations": {
+      "gained": [
+        "c_hop"
+      ],
+      "lost": [],
+      "retro_delta": 0
+    },
+    "linkage_diff": {
+      "counterfeit": 0,
+      "implied_false": 0,
+      "overstated": 0,
+      "presented": 0,
+      "warranted": 0
+    },
+    "objective_diff": {
+      "newly_satisfied": [
+        "obj_preserve_hop_reason"
+      ],
+      "preserved_capability_broken": [],
+      "regressed": [],
+      "still_unsatisfied": [
+        "obj_exclude_false_rival"
+      ]
+    },
+    "questions": {
+      "gained": [
+        "q_hop"
+      ],
+      "lost": [],
+      "newly_misled": [],
+      "resolved_misled": [],
+      "still_implicit": [
+        "q_hop",
+        "q_pack",
+        "q_wait"
+      ],
+      "still_open": [
+        "q_dict",
+        "q_layout",
+        "q_name",
+        "q_real"
+      ],
+      "transitions": {
+        "q_hop": {
+          "from": "open",
+          "to": "licensed"
+        }
+      }
+    },
+    "rivals": {
+      "newly_excluded": [],
+      "reopened": [],
+      "still_live": [
+        "v_enable",
+        "v_load"
+      ]
+    },
+    "summary_a": {
+      "explained": 3,
+      "gain": 8,
+      "gain_per_100_words": 20.51,
+      "licensed": 5,
+      "licensed_strict": 2,
+      "misled": 0,
+      "misled_strict": 0,
+      "prior": 0,
+      "questions": 10,
+      "retro": 1,
+      "rivals_excluded": 0,
+      "rivals_live": [
+        "v_load",
+        "v_enable"
+      ]
+    },
+    "summary_b": {
+      "explained": 4,
+      "gain": 10,
+      "gain_per_100_words": 25.64,
+      "licensed": 6,
+      "licensed_strict": 3,
+      "misled": 0,
+      "misled_strict": 0,
+      "prior": 0,
+      "questions": 10,
+      "retro": 1,
+      "rivals_excluded": 0,
+      "rivals_live": [
+        "v_load",
+        "v_enable"
+      ]
+    },
+    "witness_diff": {}
+  },
+  "epistemic_limits": "Derived quantities are computed deterministically from the supplied domain model (U), correspondence (M), discourse graph (D), audience prior and objectives. They do not establish human comprehension, verify the truth of ungrounded claims, or define a universal density score.",
+  "from_rendering": "v062",
+  "from_schedule": "order",
+  "kind": "rendering_comparison",
+  "project_digest": "463fc731d5caca5726955594be2d9adc9d45e8f46385c5a0ae43af3440d8f6fd",
+  "project_id": "mibz2-post9",
+  "schema_version": "dens.analysis.v1",
+  "semantics": {
+    "id": "closure.v1",
+    "options": {
+      "annotator": null,
+      "threshold": "conditional"
+    },
+    "version": "1.0"
+  },
+  "to_rendering": "posted-with-film",
+  "to_schedule": "order"
+}

@@ -395,6 +395,9 @@ def cmd_project_compare(a):
             print(f"  {label:16}: {', '.join(q[key])}")
     if dq.get("linkage_diff"):
         print("  linkage delta   :", ", ".join(f"{k}={v:+d}" for k, v in dq["linkage_diff"].items()))
+    cs = dq.get("cross_scene_diff") or {}
+    if cs:
+        print(f"  cross-scene     : forward={cs.get('forward_delta', 0):+d}, inverted={cs.get('inverted_delta', 0):+d}")
     od = dq.get("objective_diff") or {}
     if od.get("preserved_capability_broken"):
         print("  CAPABILITY LOST :", ", ".join(od["preserved_capability_broken"]))

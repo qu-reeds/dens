@@ -282,25 +282,44 @@ def _domain_u(project: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-def _discourse_to_legacy(graph: dict[str, Any] | None, *, scene_id: str | None = None) -> dict[str, Any] | None:
+def _discourse_to_legacy(
+    graph: dict[str, Any] | None,
+    *,
+    scene_id: str | None = None,
+    edu_ordinal_by_id: dict[str, int] | None = None,
+) -> dict[str, Any] | None:
     if not graph:
         return None
+
+    def _remap(unit_list: list[str] | None, fallback: list[int]) -> list[int]:
+        if edu_ordinal_by_id is not None and unit_list:
+            ords = [edu_ordinal_by_id[uid] for uid in unit_list if uid in edu_ordinal_by_id]
+            if ords:
+                return [min(ords), max(ords)]
+        return list(fallback)
+
     rels = []
     for r in graph.get("relations", []):
         if scene_id is not None and r.get("scene_id") != scene_id:
             continue
         item: dict[str, Any] = {"id": r["id"], "rel": r["rel"]}
         if "parts" in r and r["parts"] is not None:
-            item["parts"] = [list(p) for p in r["parts"]]
+            p_units = r.get("parts_units") or [None] * len(r["parts"])
+            item["parts"] = [_remap(u_list, p) for u_list, p in zip(p_units, r["parts"])]
         else:
-            item["nucleus"] = list(r["nucleus"])
-            item["satellite"] = list(r["satellite"])
+            item["nucleus"] = _remap(r.get("nucleus_units"), r["nucleus"])
+            item["satellite"] = _remap(r.get("satellite_units"), r["satellite"])
         rels.append(item)
     secs = []
     for e in graph.get("secondary", []):
         if scene_id is not None and e.get("scene_id") != scene_id:
             continue
-        secs.append({"id": e["id"], "rel": e["rel"], "source": list(e["source"]), "target": list(e["target"])})
+        secs.append({
+            "id": e["id"],
+            "rel": e["rel"],
+            "source": _remap(e.get("source_units"), e["source"]),
+            "target": _remap(e.get("target_units"), e["target"]),
+        })
     valid_edge_ids = {r["id"] for r in rels} | {e["id"] for e in secs}
     sigs = []
     for s in graph.get("signals", []):
@@ -391,7 +410,7 @@ def to_case(
 
     units_by_id = {u["id"]: u for u in rendering.get("units", [])}
     disc_cfg = rendering.get("disclosure") or {}
-    if schedule:
+    if schedule and schedule != "order":
         custom = disc_cfg.get("custom_schedules") or {}
         if schedule not in custom:
             raise CaseError(f"rendering {rendering['id']!r}: unknown schedule {schedule!r}")
@@ -435,9 +454,13 @@ def to_case(
         "claims": list(audience.get("claims", [])),
         "relations": list(audience.get("relations", [])),
     }
-    # Only pass full rendering-scope D to Case when scope is rendering (per-scene D is validated per scene)
-    if graph and graph.get("scope", "rendering") == "rendering":
-        c.D = _discourse_to_legacy(graph)
+    edu_ord_by_id = {
+        u["id"]: idx
+        for idx, u in enumerate([x for x in ordered_units if x.get("kind", "edu") == "edu"], 1)
+    }
+    if graph:
+        use_map = edu_ord_by_id if (graph.get("scope", "rendering") == "per_scene" or schedule is not None) else None
+        c.D = _discourse_to_legacy(graph, edu_ordinal_by_id=use_map)
     else:
         c.D = None
     c.U = _domain_u(project) if has_u else None

@@ -9,6 +9,7 @@ annotation is 100% deterministic.
 from __future__ import annotations
 
 import copy
+import hashlib
 import re
 import resource
 import time

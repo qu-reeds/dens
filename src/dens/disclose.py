@@ -98,7 +98,7 @@ def _evaluate(case, s, threshold):
         s.answers[q["id"]] = "conflicted" if ok and led else "licensed" if ok else "misled" if led else "open"
     lim = I.RANK[threshold]
     seen = set(s.first)
-    for r in s.rels:
+    for r in sorted(s.rels):
         r = R[r]
         if (r["type"] in I.EXPLANATORY and r["conclusion"] in seen and I.RANK[r["status"]] <= lim
                 and all(p in s.warranted for p in r["premises"])):
@@ -171,7 +171,7 @@ def audit(case):
         if m["act"] in I.DISCLOSING and ("edge" in m or any(x in R for x in m.get("u", []))):
             by.setdefault(m.get("edge") or "+".join(m["at"]), []).append(m)
     rows = []
-    for at in sorted({*(e for e in E if E[e]["rel"] in I.INFERENTIAL), *by}, key=lambda k: (k not in E, E.get(k, {}).get("rel") not in I.INFERENTIAL)):
+    for at in sorted({*(e for e in E if E[e]["rel"] in I.INFERENTIAL), *by}, key=lambda k: (k not in E, E.get(k, {}).get("rel") not in I.INFERENTIAL, k)):
         ms, rel = by.get(at, []), E.get(at, {}).get("rel")
         inferential = rel in I.INFERENTIAL
         us = sorted({x for m in ms for x in m.get("u", [])})

@@ -1,0 +1,971 @@
+{
+  "derived": true,
+  "epistemic_limits": "Derived quantities are computed deterministically from the supplied domain model (U), correspondence (M), discourse graph (D), audience prior and objectives. They do not establish human comprehension, verify the truth of ungrounded claims, or define a universal density score.",
+  "kind": "sequence_comparison",
+  "matrix": [
+    {
+      "counterfeit": 0,
+      "edus": 5,
+      "explained": 0,
+      "licensed": 2,
+      "licensed_strict": 1,
+      "misled": 0,
+      "objectives_passed": 1,
+      "objectives_total": 4,
+      "overstated": 0,
+      "rendering": "v050"
+    },
+    {
+      "counterfeit": 0,
+      "edus": 5,
+      "explained": 1,
+      "licensed": 4,
+      "licensed_strict": 2,
+      "misled": 0,
+      "objectives_passed": 2,
+      "objectives_total": 4,
+      "overstated": 0,
+      "rendering": "v051b"
+    },
+    {
+      "counterfeit": 1,
+      "edus": 5,
+      "explained": 0,
+      "licensed": 2,
+      "licensed_strict": 1,
+      "misled": 2,
+      "objectives_passed": 0,
+      "objectives_total": 4,
+      "overstated": 0,
+      "rendering": "v053"
+    },
+    {
+      "counterfeit": 0,
+      "edus": 5,
+      "explained": 1,
+      "licensed": 3,
+      "licensed_strict": 1,
+      "misled": 0,
+      "objectives_passed": 2,
+      "objectives_total": 4,
+      "overstated": 0,
+      "rendering": "v054"
+    },
+    {
+      "counterfeit": 0,
+      "edus": 7,
+      "explained": 1,
+      "licensed": 3,
+      "licensed_strict": 3,
+      "misled": 0,
+      "objectives_passed": 1,
+      "objectives_total": 4,
+      "overstated": 0,
+      "rendering": "v056"
+    },
+    {
+      "counterfeit": 0,
+      "edus": 6,
+      "explained": 1,
+      "licensed": 3,
+      "licensed_strict": 2,
+      "misled": 0,
+      "objectives_passed": 1,
+      "objectives_total": 4,
+      "overstated": 0,
+      "rendering": "v058"
+    },
+    {
+      "counterfeit": 0,
+      "edus": 7,
+      "explained": 4,
+      "licensed": 5,
+      "licensed_strict": 2,
+      "misled": 0,
+      "objectives_passed": 2,
+      "objectives_total": 4,
+      "overstated": 0,
+      "rendering": "v060"
+    },
+    {
+      "counterfeit": 0,
+      "edus": 6,
+      "explained": 3,
+      "licensed": 5,
+      "licensed_strict": 2,
+      "misled": 0,
+      "objectives_passed": 2,
+      "objectives_total": 4,
+      "overstated": 0,
+      "rendering": "v062"
+    },
+    {
+      "counterfeit": 0,
+      "edus": 6,
+      "explained": 4,
+      "licensed": 6,
+      "licensed_strict": 3,
+      "misled": 0,
+      "objectives_passed": 3,
+      "objectives_total": 4,
+      "overstated": 0,
+      "rendering": "posted-with-film"
+    }
+  ],
+  "project_digest": "463fc731d5caca5726955594be2d9adc9d45e8f46385c5a0ae43af3440d8f6fd",
+  "project_id": "mibz2-post9",
+  "renderings": [
+    "v050",
+    "v051b",
+    "v053",
+    "v054",
+    "v056",
+    "v058",
+    "v060",
+    "v062",
+    "posted-with-film"
+  ],
+  "schema_version": "dens.analysis.v1",
+  "semantics": {
+    "id": "closure.v1",
+    "options": {
+      "annotator": null,
+      "threshold": "conditional"
+    },
+    "version": "1.0"
+  },
+  "steps": [
+    {
+      "cross_scene_diff": {},
+      "explanations": {
+        "gained": [
+          "c_code"
+        ],
+        "lost": [],
+        "retro_delta": 1
+      },
+      "from": "v050",
+      "linkage_diff": {
+        "counterfeit": 0,
+        "implied_false": 0,
+        "overstated": 0,
+        "presented": 1,
+        "warranted": 1
+      },
+      "objective_diff": {
+        "newly_satisfied": [
+          "obj_preserve_hop_reason"
+        ],
+        "preserved_capability_broken": [],
+        "regressed": [],
+        "still_unsatisfied": [
+          "obj_exclude_false_rival",
+          "obj_explain_packing_cache"
+        ]
+      },
+      "questions": {
+        "gained": [
+          "q_dict",
+          "q_hop"
+        ],
+        "lost": [],
+        "newly_misled": [],
+        "resolved_misled": [],
+        "still_implicit": [
+          "q_hop",
+          "q_return"
+        ],
+        "still_open": [
+          "q_layout",
+          "q_name",
+          "q_origin",
+          "q_pack",
+          "q_real",
+          "q_wait"
+        ],
+        "transitions": {
+          "q_dict": {
+            "from": "open",
+            "to": "licensed"
+          },
+          "q_hop": {
+            "from": "open",
+            "to": "licensed"
+          }
+        }
+      },
+      "rivals": {
+        "newly_excluded": [],
+        "reopened": [],
+        "still_live": [
+          "v_enable",
+          "v_load"
+        ]
+      },
+      "summary_a": {
+        "explained": 0,
+        "gain": 2,
+        "gain_per_100_words": 4.44,
+        "licensed": 2,
+        "licensed_strict": 1,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 0,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "summary_b": {
+        "explained": 1,
+        "gain": 5,
+        "gain_per_100_words": 10.0,
+        "licensed": 4,
+        "licensed_strict": 2,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 1,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "to": "v051b",
+      "witness_diff": {}
+    },
+    {
+      "cross_scene_diff": {},
+      "explanations": {
+        "gained": [],
+        "lost": [
+          "c_code"
+        ],
+        "retro_delta": -1
+      },
+      "from": "v051b",
+      "linkage_diff": {
+        "counterfeit": 1,
+        "implied_false": 1,
+        "overstated": 0,
+        "presented": 0,
+        "warranted": -1
+      },
+      "objective_diff": {
+        "newly_satisfied": [],
+        "preserved_capability_broken": [
+          "obj_preserve_hop_reason"
+        ],
+        "regressed": [
+          "obj_no_false_packing_link",
+          "obj_preserve_hop_reason"
+        ],
+        "still_unsatisfied": [
+          "obj_exclude_false_rival",
+          "obj_explain_packing_cache"
+        ]
+      },
+      "questions": {
+        "gained": [],
+        "lost": [
+          "q_dict",
+          "q_hop"
+        ],
+        "newly_misled": [
+          "q_hop",
+          "q_layout"
+        ],
+        "resolved_misled": [],
+        "still_implicit": [
+          "q_return"
+        ],
+        "still_open": [
+          "q_dict",
+          "q_name",
+          "q_origin",
+          "q_pack",
+          "q_real",
+          "q_wait"
+        ],
+        "transitions": {
+          "q_dict": {
+            "from": "licensed",
+            "to": "open"
+          },
+          "q_hop": {
+            "from": "licensed",
+            "to": "misled"
+          },
+          "q_layout": {
+            "from": "open",
+            "to": "misled"
+          }
+        }
+      },
+      "rivals": {
+        "newly_excluded": [],
+        "reopened": [],
+        "still_live": [
+          "v_enable",
+          "v_load"
+        ]
+      },
+      "summary_a": {
+        "explained": 1,
+        "gain": 5,
+        "gain_per_100_words": 10.0,
+        "licensed": 4,
+        "licensed_strict": 2,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 1,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "summary_b": {
+        "explained": 0,
+        "gain": 2,
+        "gain_per_100_words": 4.55,
+        "licensed": 2,
+        "licensed_strict": 1,
+        "misled": 2,
+        "misled_strict": 1,
+        "prior": 0,
+        "questions": 10,
+        "retro": 0,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "to": "v053",
+      "witness_diff": {}
+    },
+    {
+      "cross_scene_diff": {},
+      "explanations": {
+        "gained": [
+          "c_hop"
+        ],
+        "lost": [],
+        "retro_delta": 1
+      },
+      "from": "v053",
+      "linkage_diff": {
+        "counterfeit": -1,
+        "implied_false": -1,
+        "overstated": 0,
+        "presented": -1
+      },
+      "objective_diff": {
+        "newly_satisfied": [
+          "obj_no_false_packing_link",
+          "obj_preserve_hop_reason"
+        ],
+        "preserved_capability_broken": [],
+        "regressed": [],
+        "still_unsatisfied": [
+          "obj_exclude_false_rival",
+          "obj_explain_packing_cache"
+        ]
+      },
+      "questions": {
+        "gained": [
+          "q_hop"
+        ],
+        "lost": [],
+        "newly_misled": [],
+        "resolved_misled": [
+          "q_hop",
+          "q_layout"
+        ],
+        "still_implicit": [
+          "q_hop",
+          "q_return"
+        ],
+        "still_open": [
+          "q_dict",
+          "q_layout",
+          "q_name",
+          "q_origin",
+          "q_pack",
+          "q_real",
+          "q_wait"
+        ],
+        "transitions": {
+          "q_hop": {
+            "from": "misled",
+            "to": "licensed"
+          },
+          "q_layout": {
+            "from": "misled",
+            "to": "open"
+          }
+        }
+      },
+      "rivals": {
+        "newly_excluded": [],
+        "reopened": [],
+        "still_live": [
+          "v_enable",
+          "v_load"
+        ]
+      },
+      "summary_a": {
+        "explained": 0,
+        "gain": 2,
+        "gain_per_100_words": 4.55,
+        "licensed": 2,
+        "licensed_strict": 1,
+        "misled": 2,
+        "misled_strict": 1,
+        "prior": 0,
+        "questions": 10,
+        "retro": 0,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "summary_b": {
+        "explained": 1,
+        "gain": 4,
+        "gain_per_100_words": 9.09,
+        "licensed": 3,
+        "licensed_strict": 1,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 1,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "to": "v054",
+      "witness_diff": {}
+    },
+    {
+      "cross_scene_diff": {},
+      "explanations": {
+        "gained": [
+          "c_name"
+        ],
+        "lost": [
+          "c_hop"
+        ],
+        "retro_delta": -1
+      },
+      "from": "v054",
+      "linkage_diff": {
+        "counterfeit": 0,
+        "implied_false": 0,
+        "overstated": 0,
+        "presented": 1,
+        "warranted": 1
+      },
+      "objective_diff": {
+        "newly_satisfied": [],
+        "preserved_capability_broken": [
+          "obj_preserve_hop_reason"
+        ],
+        "regressed": [
+          "obj_preserve_hop_reason"
+        ],
+        "still_unsatisfied": [
+          "obj_exclude_false_rival",
+          "obj_explain_packing_cache"
+        ]
+      },
+      "questions": {
+        "gained": [
+          "q_name"
+        ],
+        "lost": [
+          "q_hop"
+        ],
+        "newly_misled": [],
+        "resolved_misled": [],
+        "still_implicit": [],
+        "still_open": [
+          "q_dict",
+          "q_hop",
+          "q_layout",
+          "q_origin",
+          "q_pack",
+          "q_real",
+          "q_wait"
+        ],
+        "transitions": {
+          "q_hop": {
+            "from": "licensed",
+            "to": "open"
+          },
+          "q_name": {
+            "from": "open",
+            "to": "licensed"
+          }
+        }
+      },
+      "rivals": {
+        "newly_excluded": [],
+        "reopened": [],
+        "still_live": [
+          "v_enable",
+          "v_load"
+        ]
+      },
+      "summary_a": {
+        "explained": 1,
+        "gain": 4,
+        "gain_per_100_words": 9.09,
+        "licensed": 3,
+        "licensed_strict": 1,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 1,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "summary_b": {
+        "explained": 1,
+        "gain": 4,
+        "gain_per_100_words": 9.3,
+        "licensed": 3,
+        "licensed_strict": 3,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 0,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "to": "v056",
+      "witness_diff": {}
+    },
+    {
+      "cross_scene_diff": {},
+      "explanations": {
+        "gained": [],
+        "lost": [],
+        "retro_delta": 0
+      },
+      "from": "v056",
+      "linkage_diff": {
+        "counterfeit": 0,
+        "implied_false": 0,
+        "overstated": 0,
+        "presented": -1,
+        "warranted": -1
+      },
+      "objective_diff": {
+        "newly_satisfied": [],
+        "preserved_capability_broken": [
+          "obj_preserve_hop_reason"
+        ],
+        "regressed": [],
+        "still_unsatisfied": [
+          "obj_exclude_false_rival",
+          "obj_explain_packing_cache",
+          "obj_preserve_hop_reason"
+        ]
+      },
+      "questions": {
+        "gained": [],
+        "lost": [],
+        "newly_misled": [],
+        "resolved_misled": [],
+        "still_implicit": [
+          "q_name"
+        ],
+        "still_open": [
+          "q_dict",
+          "q_hop",
+          "q_layout",
+          "q_origin",
+          "q_pack",
+          "q_real",
+          "q_wait"
+        ],
+        "transitions": {}
+      },
+      "rivals": {
+        "newly_excluded": [],
+        "reopened": [],
+        "still_live": [
+          "v_enable",
+          "v_load"
+        ]
+      },
+      "summary_a": {
+        "explained": 1,
+        "gain": 4,
+        "gain_per_100_words": 9.3,
+        "licensed": 3,
+        "licensed_strict": 3,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 0,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "summary_b": {
+        "explained": 1,
+        "gain": 4,
+        "gain_per_100_words": 9.76,
+        "licensed": 3,
+        "licensed_strict": 2,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 0,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "to": "v058",
+      "witness_diff": {}
+    },
+    {
+      "cross_scene_diff": {},
+      "explanations": {
+        "gained": [
+          "c_fit",
+          "c_pack",
+          "c_wait"
+        ],
+        "lost": [],
+        "retro_delta": 1
+      },
+      "from": "v058",
+      "linkage_diff": {
+        "counterfeit": 0,
+        "implied_false": 0,
+        "overstated": 0,
+        "presented": 1,
+        "warranted": 1
+      },
+      "objective_diff": {
+        "newly_satisfied": [
+          "obj_explain_packing_cache"
+        ],
+        "preserved_capability_broken": [
+          "obj_preserve_hop_reason"
+        ],
+        "regressed": [],
+        "still_unsatisfied": [
+          "obj_exclude_false_rival",
+          "obj_preserve_hop_reason"
+        ]
+      },
+      "questions": {
+        "gained": [
+          "q_pack",
+          "q_wait"
+        ],
+        "lost": [],
+        "newly_misled": [],
+        "resolved_misled": [],
+        "still_implicit": [
+          "q_name",
+          "q_pack",
+          "q_wait"
+        ],
+        "still_open": [
+          "q_dict",
+          "q_hop",
+          "q_layout",
+          "q_origin",
+          "q_real"
+        ],
+        "transitions": {
+          "q_pack": {
+            "from": "open",
+            "to": "licensed"
+          },
+          "q_wait": {
+            "from": "open",
+            "to": "licensed"
+          }
+        }
+      },
+      "rivals": {
+        "newly_excluded": [],
+        "reopened": [],
+        "still_live": [
+          "v_enable",
+          "v_load"
+        ]
+      },
+      "summary_a": {
+        "explained": 1,
+        "gain": 4,
+        "gain_per_100_words": 9.76,
+        "licensed": 3,
+        "licensed_strict": 2,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 0,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "summary_b": {
+        "explained": 4,
+        "gain": 9,
+        "gain_per_100_words": 21.43,
+        "licensed": 5,
+        "licensed_strict": 2,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 1,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "to": "v060",
+      "witness_diff": {}
+    },
+    {
+      "cross_scene_diff": {},
+      "explanations": {
+        "gained": [],
+        "lost": [
+          "c_name"
+        ],
+        "retro_delta": 0
+      },
+      "from": "v060",
+      "linkage_diff": {
+        "counterfeit": 0,
+        "implied_false": 0,
+        "overstated": 0,
+        "presented": 0,
+        "warranted": 0
+      },
+      "objective_diff": {
+        "newly_satisfied": [],
+        "preserved_capability_broken": [
+          "obj_preserve_hop_reason"
+        ],
+        "regressed": [],
+        "still_unsatisfied": [
+          "obj_exclude_false_rival",
+          "obj_preserve_hop_reason"
+        ]
+      },
+      "questions": {
+        "gained": [
+          "q_origin"
+        ],
+        "lost": [
+          "q_name"
+        ],
+        "newly_misled": [],
+        "resolved_misled": [],
+        "still_implicit": [
+          "q_pack",
+          "q_return",
+          "q_wait"
+        ],
+        "still_open": [
+          "q_dict",
+          "q_hop",
+          "q_layout",
+          "q_name",
+          "q_real"
+        ],
+        "transitions": {
+          "q_name": {
+            "from": "licensed",
+            "to": "open"
+          },
+          "q_origin": {
+            "from": "open",
+            "to": "licensed"
+          }
+        }
+      },
+      "rivals": {
+        "newly_excluded": [],
+        "reopened": [],
+        "still_live": [
+          "v_enable",
+          "v_load"
+        ]
+      },
+      "summary_a": {
+        "explained": 4,
+        "gain": 9,
+        "gain_per_100_words": 21.43,
+        "licensed": 5,
+        "licensed_strict": 2,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 1,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "summary_b": {
+        "explained": 3,
+        "gain": 8,
+        "gain_per_100_words": 20.51,
+        "licensed": 5,
+        "licensed_strict": 2,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 1,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "to": "v062",
+      "witness_diff": {}
+    },
+    {
+      "cross_scene_diff": {},
+      "explanations": {
+        "gained": [
+          "c_hop"
+        ],
+        "lost": [],
+        "retro_delta": 0
+      },
+      "from": "v062",
+      "linkage_diff": {
+        "counterfeit": 0,
+        "implied_false": 0,
+        "overstated": 0,
+        "presented": 0,
+        "warranted": 0
+      },
+      "objective_diff": {
+        "newly_satisfied": [
+          "obj_preserve_hop_reason"
+        ],
+        "preserved_capability_broken": [],
+        "regressed": [],
+        "still_unsatisfied": [
+          "obj_exclude_false_rival"
+        ]
+      },
+      "questions": {
+        "gained": [
+          "q_hop"
+        ],
+        "lost": [],
+        "newly_misled": [],
+        "resolved_misled": [],
+        "still_implicit": [
+          "q_hop",
+          "q_pack",
+          "q_wait"
+        ],
+        "still_open": [
+          "q_dict",
+          "q_layout",
+          "q_name",
+          "q_real"
+        ],
+        "transitions": {
+          "q_hop": {
+            "from": "open",
+            "to": "licensed"
+          }
+        }
+      },
+      "rivals": {
+        "newly_excluded": [],
+        "reopened": [],
+        "still_live": [
+          "v_enable",
+          "v_load"
+        ]
+      },
+      "summary_a": {
+        "explained": 3,
+        "gain": 8,
+        "gain_per_100_words": 20.51,
+        "licensed": 5,
+        "licensed_strict": 2,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 1,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "summary_b": {
+        "explained": 4,
+        "gain": 10,
+        "gain_per_100_words": 25.64,
+        "licensed": 6,
+        "licensed_strict": 3,
+        "misled": 0,
+        "misled_strict": 0,
+        "prior": 0,
+        "questions": 10,
+        "retro": 1,
+        "rivals_excluded": 0,
+        "rivals_live": [
+          "v_load",
+          "v_enable"
+        ]
+      },
+      "to": "posted-with-film",
+      "witness_diff": {}
+    }
+  ]
+}

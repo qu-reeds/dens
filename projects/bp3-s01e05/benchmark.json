@@ -1,0 +1,18 @@
+{
+  "cross_links": 11,
+  "deterministic_analysis_ms": 622.84,
+  "leakcheck_6gram_hits": 0,
+  "machine_candidate_dms_detected_in_private_corpus": 112,
+  "machine_inferential_dms_detected_in_private_corpus": 14,
+  "peak_rss_kb": 35796,
+  "pipeline_elapsed_ms": 386.21,
+  "pipeline_stages_persisted_in_private_corpus": 14,
+  "private_units_hydrated_and_sha256_verified": 385,
+  "project_digest": "f9103049b68bf36f281cffd37a3960a1974c4f0b6dffee07ddb525800e054aca",
+  "project_id": "bp3-s01e05",
+  "public_project_bytes": 637726,
+  "public_text_fields_present": 0,
+  "scenes": 22,
+  "total_build_ms": 1458.58,
+  "total_units": 429
+}

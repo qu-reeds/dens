@@ -392,7 +392,7 @@ def evaluate_objectives(
             "mode": mode,
             "priority": obj.get("priority", "required"),
             "satisfied": not reasons,
-            "reasons": reasons,
+            "reasons": sorted(reasons),
         })
     return out
 
@@ -427,7 +427,7 @@ class ClosureSemantics:
         case = to_case(project, rend["id"], annotator=annotator, audience_id=aud["id"], schedule=schedule)
 
         disc_cfg = rend.get("disclosure") or {}
-        if schedule:
+        if schedule and schedule != "order":
             order_ids = list((disc_cfg.get("custom_schedules") or {})[schedule])
         else:
             order_ids = list(disc_cfg.get("order") or [u["id"] for u in rend.get("units", [])])
@@ -444,25 +444,84 @@ class ClosureSemantics:
         if case.U and case.M:
             T_char = disclose.timeline(case, threshold, acts=I.DISCLOSING)
             T_strict = disclose.timeline(case, threshold, acts=I.STRICT)
-            prof = measures.profile(case, threshold)
+            s0, s_end = T_char[0], T_char[-1]
             audit_rows = disclose.audit(case)
-            rv_rows = measures.reveals(case, threshold)
-            lev = measures.leverage(case, threshold)
+
+            # Compute reveals directly from T_char (same formula as measures.reveals)
+            rv_rows = []
+            for a_st, b_st in zip(T_char, T_char[1:]):
+                ex = {c: r for c, r in b_st.explained.items() if c not in a_st.explained}
+                retro = {c: b_st.pos - case.position(b_st.first[c]) for c in ex if b_st.first[c] != b_st.unit}
+                ans = [q for q, v in b_st.answers.items() if v == "licensed" and a_st.answers[q] != "licensed"]
+                lost = [q for q, v in b_st.answers.items() if v in ("misled", "conflicted") and a_st.answers[q] not in ("misled", "conflicted")]
+                gone = [v for v in a_st.live if v not in b_st.live]
+                if ex or ans or lost or gone or b_st.new:
+                    rv_rows.append({
+                        "unit": b_st.unit, "pos": b_st.pos, "disclosed": sorted(b_st.new),
+                        "answers": ans, "misled": lost, "explained": sorted(ex), "retro": retro,
+                        "excluded": gone, "per_element": round((len(ans) + len(ex)) / max(len(b_st.new), 1), 2),
+                    })
+
+            # Compute leverage via exact final-state evaluation (identical to measures.leverage, O(U) instead of O(U*N))
+            full_gain = measures.gain(s0, s_end)
+            C_idx, _ = ground.index(case.U)
+            aud_claims = set(case.audience.get("claims", []))
+            aud_rels = set(case.audience.get("relations", []))
+            text_claims = {x for m in case.M["map"] if m["act"] in I.DISCLOSING for x in m.get("u", []) if x in C_idx}
+            text_rels = {x for m in case.M["map"] if m["act"] in I.DISCLOSING for x in m.get("u", []) if x not in C_idx}
+            lev: dict[str, list[str]] = {}
+            for x in sorted({el for st in T_char[1:] for el in st.new}):
+                g_drop = aud_claims | (text_claims - {x})
+                r_drop = aud_rels | (text_rels - {x})
+                f_drop = {c: u for c, u in s_end.first.items() if c != x}
+                end_drop = disclose._evaluate(case, disclose.State(s_end.unit, s_end.pos, g_drop, r_drop, f_drop), threshold)
+                lost = full_gain - measures.gain(s0, end_drop)
+                lost.discard(f"why:{x}")
+                lev[x] = sorted(lost)
+
             br = measures.bridges(case, threshold)
+            rows_presented = [r for r in audit_rows if r["presented"]]
+            v_counts = {k: sum(r["verdict"] == k for r in rows_presented) for k in [*I.VERDICTS, "unmapped"]}
+            claims_presented = sum(v_counts[k] for k in measures.LINKS)
+            linkage = {
+                "presented": claims_presented,
+                "in_discourse": sum(r["inferential"] for r in rows_presented if r["verdict"] in measures.LINKS),
+                **{k: n for k, n in v_counts.items() if n},
+                "counterfeit": v_counts["mistyped"] + v_counts["unsupported"] + v_counts["contradicted"],
+                "overstated": sum(r["overstated"] for r in rows_presented),
+                "implied_false": sum(not r["presented"] and r["verdict"] in measures.LINKS[3:] for r in audit_rows),
+            }
+            q_end = s_end.answers
+            strict_end = T_strict[-1]
+            manifest = {
+                "questions": len(q_end),
+                "prior": sum(x == "licensed" for x in s0.answers.values()),
+                "licensed": sum(x == "licensed" for x in q_end.values()),
+                "licensed_strict": sum(x == "licensed" for x in strict_end.answers.values()),
+                "misled": sum(x in ("misled", "conflicted") for x in q_end.values()),
+                "misled_strict": sum(x in ("misled", "conflicted") for x in strict_end.answers.values()),
+                "explained": len(s_end.explained),
+                "retro": sum(len(r["retro"]) for r in rv_rows),
+                "rivals_excluded": len(s0.live) - len(s_end.live),
+                "rivals_live": list(s_end.live),
+                "gain": len(full_gain),
+                "gain_per_100_words": round(100 * len(full_gain) / max(case.words(), 1), 2),
+            }
+            peak = max(rv_rows, key=lambda r: (len(r["answers"]) + len(r["explained"]) + len(r["excluded"]), -r["pos"]), default=None)
             derived.update({
-                "linkage": prof["linkage"],
-                "manifest": prof["manifest"],
-                "answers_charitable": T_char[-1].answers,
-                "answers_strict": T_strict[-1].answers,
-                "explained_charitable": dict(T_char[-1].explained),
-                "explained_strict": dict(T_strict[-1].explained),
-                "rivals_live_charitable": list(T_char[-1].live),
-                "rivals_live_strict": list(T_strict[-1].live),
+                "linkage": linkage,
+                "manifest": manifest,
+                "answers_charitable": s_end.answers,
+                "answers_strict": strict_end.answers,
+                "explained_charitable": dict(s_end.explained),
+                "explained_strict": dict(strict_end.explained),
+                "rivals_live_charitable": list(s_end.live),
+                "rivals_live_strict": list(strict_end.live),
                 "leverage": lev,
                 "bridges": br,
                 "audit": audit_rows,
                 "reveals": rv_rows,
-                "peak": prof["peak"],
+                "peak": peak,
             })
             if include_timeline:
                 derived["timeline"] = [
