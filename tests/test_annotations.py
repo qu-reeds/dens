@@ -43,6 +43,20 @@ def test_text_in_a_protected_case_stops_the_build(skate, file, edit):
         build.fragments(skate.parent)
 
 
+@pytest.mark.parametrize("rights", ["Protected: private", "private corpus only", "ask first"])
+def test_any_statement_of_rights_protects_a_case(skate, rights):
+    change(skate / "case.json", lambda c: (c.update(rights=rights, source={}), c["units"][4].update(text="invented words")))
+    with pytest.raises(build.Protected):
+        build.fragments(skate.parent)
+
+
+@pytest.mark.parametrize("quoted", ["“…pale", "'...pale'", "`pale`", "«pale»", "„pale“", "‹pale›", '" pale "', "' pale '"])
+def test_every_kind_of_quotation_mark_is_recognised(quoted):
+    assert build.note({"protected": True}, f"it says {quoted} here").startswith("<em")
+    plain = "the rock's holes, the reviewers' view"
+    assert build.note({"protected": True}, plain) == plain
+
+
 def test_units_without_text_need_a_reason(skate):
     change(skate / "case.json", lambda c: (c.pop("rights"), c.update(source={"repo": "elsewhere"})))
     with pytest.raises(build.Protected):
@@ -76,4 +90,5 @@ def test_a_cycle_in_the_grounded_graph_is_laid_out():
     rel = lambda i, a, b: {"id": i, "premises": [a], "conclusion": b}
     at, routes, _ = build.layout({"relations": [rel("R1", "c1", "c2"), rel("R2", "c2", "c1")]})
     assert set(at) >= {"R1", "R2", "c1", "c2"} and len(set(at.values())) == len(at)
-    assert {(r[0], r[-1]) for _, r in routes} == {("c1", "R1"), ("R1", "c2"), ("c2", "R2"), ("R2", "c1")}
+    assert {edge for edge, _ in routes} == {("c1", "R1"), ("R1", "c2"), ("c2", "R2"), ("R2", "c1")}
+    assert [edge for edge, route in routes if route is None] == [("R2", "c1")]

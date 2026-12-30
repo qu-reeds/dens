@@ -3,17 +3,23 @@
 
     uv run --no-project -p 3.13 python docs/scripts/check_annotations.py [--site DIR]
 
-Reads each tree back from the nesting of the built HTML, without the generator's help, and compares
-it with D.json: every span, relation label, nucleus, satellite and part, every signal and every
-alternative. Every relation and claim of a grounded graph must be listed with its status, every
-map entry must have its row, and each public unit must show its own words. A protected case must
-show no unit's words and link nowhere for them.
+Reads the built HTML back without the generator's help and compares it with the records:
+
+- D.json: every span, label, nucleus, satellite and part, every secondary edge, signal, highlighted
+  word and alternative, and every span that was not kept;
+- U.json: every claim, relation, rival and source of evidence, and every edge of the drawing;
+- M.json: every row, with its verdict, hedge and note, and the differences between annotators.
+
+In a protected case each unit must show exactly its length and time, and a note or gloss with a
+quotation mark must show the marker instead. Narration repeated without quotation marks is beyond
+this check: run `dens leakcheck` for that.
 
 Exits with 1 and lists every problem found.
 """
 
 import argparse
 import json
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -94,6 +100,39 @@ def expected(r, edus):
     return r["rel"], [(x, units(s)) for s, x in sorted([(r["nucleus"], "nucleus"), (r["satellite"], "satellite")])]
 
 
+WITHHELD = "withheld here"
+QUOTE = re.compile(r"""(^|[^\w])'|["‘“”„«»‹›`]""")
+
+
+def squash(text):
+    return " ".join(text.replace("`", "").split())
+
+
+def same(problems, where, shown, want):
+    if shown != want:
+        problems.append(f"{where}: shown as {shown}, not {want}")
+
+
+def said(text, protected):
+    """What the page should show for an annotator's words."""
+    return WITHHELD if protected and QUOTE.search(text) else squash(text)
+
+
+def has(problems, where, element, wanted):
+    """The element's text contains each wanted string, and a marker only if one is wanted."""
+    text = squash(element.text()) if element else ""
+    for w in wanted:
+        if squash(w) not in text:
+            problems.append(f"{where}: does not show '{w}'")
+    if (WITHHELD in text) != (WITHHELD in wanted):
+        problems.append(f"{where}: a withheld marker is missing or unexpected")
+
+
+def label(alt):
+    name, _, order = alt.partition(" ")
+    return name + {"NS": " (nucleus first)", "SN": " (satellite first)", "": ""}[order]
+
+
 def check_tree(doc, name, folder, meta, problems):
     D = json.loads((folder / "D.json").read_text())
     box = doc.by_id[f"{name}-tree"]
@@ -106,62 +145,116 @@ def check_tree(doc, name, folder, meta, problems):
     for rid in sorted(want.keys() | built.keys()):
         if want.get(rid) != built.get(rid):
             problems.append(f"{name}: {rid} shown as {built.get(rid)}, not {want.get(rid)}")
-    secondary = {e["id"] for e in D.get("secondary", [])}
-    for sid in secondary:
-        if f"{name}-{sid}" not in doc.by_id:
-            problems.append(f"{name}: secondary edge {sid} is missing")
+    protected = bool(meta.get("rights"))
+
+    def words(span):
+        a, b = edus[span[0] - 1], edus[span[1] - 1]
+        return a if a == b else f"{a}–{b}"
+
+    for e in D.get("secondary", []):
+        li = doc.by_id.get(f"{name}-{e['id']}")
+        shown = li and next(li.all(lambda x: x.tag == "b")).text(), li and [
+            a.text() for a in li.children if isinstance(a, Element) and a.tag == "a"]
+        same(problems, f"{name} {e['id']}", shown, (e["rel"], [words(e["source"]), words(e["target"])]))
     for edge in [*D["relations"], *D.get("secondary", [])]:
         details = doc.by_id.get(f"{name}-{edge['id']}")
         if details is None:
             continue
         why = next((c for c in details.children if isinstance(c, Element) and "erst-why" in c.classes), None)
-        lines = [li.text() for li in why.all(lambda e: e.tag == "li")] if why else []
-        for start, n in (("Signal: ", sum(s["on"] == edge["id"] for s in D.get("signals", []))),
-                         ("Alternative: ", sum(x.get("on") == edge["id"] for x in D.get("notes", []))),
-                         ("Also accepted: ", len(edge.get("alt", [])))):
-            if sum(x.startswith(start) for x in lines) != n:
-                problems.append(f"{name}: {edge['id']} should list {n} of '{start}'")
+        shown = [squash(li.text()) for li in why.all(lambda e: e.tag == "li")] if why else []
+        want = []
+        for g in D.get("signals", []):
+            if g["on"] == edge["id"]:
+                kind = g["type"] if g["type"] == g["subtype"] else f"{g['type']}, {g['subtype'].replace('_', ' ')}"
+                want.append(squash(f"Signal: {kind}" + (f" at {g['edu']}" if g.get("edu") else "")
+                                   + (f": {g['text']}" if g.get("text") else "")))
+        want += [f"Alternative: {label(n['alt'])} — {said(n['why'], protected)}"
+                 for n in D.get("notes", []) if n.get("on") == edge["id"]]
+        want += [f"Also accepted: {label(a)}" for a in edge.get("alt", [])]
+        same(problems, f"{name} {edge['id']} evidence", [x.split(" here:")[0] + " here" if WITHHELD in x else x for x in shown], want)
+    unkept = [n for n in D.get("notes", []) if "span" in n]
+    if unkept:
+        found = [squash(li.text()) for d in box.children if isinstance(d, Element) and d.tag == "details"
+                 and "not kept" in d.child("summary").text() for li in d.all(lambda e: e.tag == "li")]
+        same(problems, f"{name} spans not kept", found,
+             [f"{label(n['alt'])} over {words(n['span'])} — {said(n['why'], protected)}" for n in unkept])
     for u in meta["units"]:
         li = doc.by_id.get(f"{name}-{u['id']}")
         if li is None:
             problems.append(f"{name}: unit {u['id']} is missing")
-        elif "text" in u and u["text"] not in li.text():
-            problems.append(f"{name}: {u['id']} does not show its own words")
-        elif "text" not in u and ("text private" not in li.text() or list(li.all(lambda e: e.tag in ("samp", "mark")))):
-            problems.append(f"{name}: {u['id']} is protected and shows more than its length and time")
+        elif "text" not in u:
+            start, end = (f"{int(t) // 60}:{int(t) % 60:02d}" for t in (u["t"], u["t1"]))
+            same(problems, f"{name} {u['id']}", squash(li.text()).removeprefix(role(li)).strip(),
+                 f"{u['id']} {u['n']} word{'' if u['n'] == 1 else 's'}, {start}–{end} · text private")
+        elif u.get("kind", "edu") == "edu":
+            shown = next(li.all(lambda e: e.tag == "samp"))
+            same(problems, f"{name} {u['id']}", shown.text(), u["text"])
+            lit = "".join("\1" * len(c) if isinstance(c, str) else "\2" * len(c.text()) for c in shown.children)
+            want = ["\1"] * len(u["text"])
+            for g in D.get("signals", []):
+                if g.get("edu") == u["id"] and g.get("text"):
+                    at = u["text"].index(g["text"])
+                    want[at:at + len(g["text"])] = "\2" * len(g["text"])
+            if lit != "".join(want):
+                problems.append(f"{name} {u['id']}: the wrong words are highlighted")
+        else:
+            same(problems, f"{name} {u['id']}", li.child("pre").text().strip(), u["text"].strip())
 
 
-def check_graph(doc, name, folder, problems):
+def check_graph(doc, name, folder, protected, problems):
     U = json.loads((folder / "U.json").read_text())
     for x in [*U["claims"], *U["relations"]]:
-        li = doc.by_id.get(f"{name}-{x['id']}")
-        status = li and next((e.text() for e in li.all(lambda e: "status" in e.classes)), None)
-        if status != x["status"]:
-            problems.append(f"{name}: {x['id']} shown as {status}, not {x['status']}")
-        elif "premises" in x:
+        where, li = f"{name} {x['id']}", doc.by_id.get(f"{name}-{x['id']}")
+        if li is None:
+            problems.append(f"{where}: missing")
+            continue
+        same(problems, where, next(li.all(lambda e: "status" in e.classes)).text(), x["status"])
+        has(problems, where, li, [said(x["gloss"], protected), x.get("kind", x.get("type")),
+                                  *([said(x["conditions"], protected)] if x.get("conditions") else []),
+                                  *([said(x["note"], protected)] if x.get("note") else []),
+                                  *(["Evidence: " + ", ".join(x["evidence"])] if x.get("evidence") else [])])
+        if "premises" in x:
             link = next(li.all(lambda e: "grounded-link" in e.classes))
-            said = [e.text() for e in link.all(lambda e: e.tag in ("code", "b"))]
-            if said != [*x["premises"], x["type"], x["conclusion"]]:
-                problems.append(f"{name}: {x['id']} shown as {said}")
+            same(problems, where, [e.text() for e in link.all(lambda e: e.tag in ("code", "b"))],
+                 [*x["premises"], x["type"], x["conclusion"]])
     for v in U.get("rivals", []):
-        if f"{name}-{v['id']}" not in doc.by_id:
-            problems.append(f"{name}: rival {v['id']} is missing")
+        out = "; or ".join(" with ".join(g) for g in v.get("excluded_by", []))
+        has(problems, f"{name} {v['id']}", doc.by_id.get(f"{name}-{v['id']}"),
+            [said(v["gloss"], protected), f"Excluded by {out}." if out else "Still live."])
+    for e in U.get("evidence", []):
+        has(problems, f"{name} {e['id']}", doc.by_id.get(f"{name}-{e['id']}"),
+            [e[k] for k in ("kind", "source", "anchor", "supports", "limits") if e.get(k)])
+    drawn = [tuple(p.attrs["data-edge"].split()) for p in doc.by_id[f"{name}-graph"].all(lambda e: "data-edge" in e.attrs)]
+    want = [(a, r["id"]) for r in U["relations"] for a in r["premises"]] + [(r["id"], r["conclusion"]) for r in U["relations"]]
+    same(problems, f"{name} drawing", sorted(drawn), sorted(want))
+    boxes = {t.text() for t in doc.by_id[f"{name}-graph"].all(lambda e: e.tag == "text")}
+    same(problems, f"{name} drawing's boxes", boxes, {x for edge in want for x in edge})
 
 
 def check_map(doc, name, folder, meta, problems):
-    M = json.loads((folder / "M.json").read_text())["map"]
-    label = f"What {meta['title']} conveys"
-    found = list(doc.root.all(lambda e: e.attrs.get("aria-label") == label))
+    M = json.loads((folder / "M.json").read_text())
+    protected = bool(meta.get("rights"))
+    title = f"What {meta['title']} conveys"
+    found = list(doc.root.all(lambda e: e.attrs.get("aria-label") == title))
     if len(found) != 1:
-        problems.append(f"{name}: {len(found)} maps labelled '{label}'")
+        problems.append(f"{name}: {len(found)} maps labelled '{title}'")
         return
     rows = [[c for c in tr.children if isinstance(c, Element) and c.tag == "td"]
             for tr in found[0].all(lambda e: e.tag == "tr")][1:]
-    shown = [(cells[0].text(), cells[1].text().split(",")[0], [c.text() for c in cells[2].all(lambda e: e.tag == "code")])
-             for cells in rows]
-    want = [(m.get("edge") or ", ".join(m.get("at", [])) or "nowhere", m["act"], m["u"]) for m in M]
-    if shown != want:
-        problems.append(f"{name}: the map's rows differ from M.json")
+    same(problems, f"{name} map length", len(rows), len(M["map"]))
+    for m, cells in zip(M["map"], rows):
+        hedge = {None: "", True: ", hedged", False: ", without a hedge"}[m.get("hedged")]
+        items = [c.text() for c in cells[2].all(lambda e: e.tag == "code")]
+        shown = [cells[0].text(), cells[1].text(), items or cells[2].text(), squash(cells[3].text()).split(" here:")[0]]
+        note = said(m["note"], protected).removesuffix(" here") if m.get("note") else ""
+        same(problems, f"{name} {m.get('id')}", shown,
+             [m.get("edge") or ", ".join(m.get("at", [])) or "nowhere", m["act"] + hedge, m["u"] or m.get("verdict", ""), note])
+    listed = [squash(li.text()) for li in found[0].parent.all(lambda e: e.tag == "li")]
+    want = []
+    for x, d in (M.get("reviewer_differs") or {}).items():
+        pair = [d["first"], d["reviewer"]] if isinstance(d, dict) else d
+        want.append("{}: first annotator {}, reviewer {}".format(x, *("no entry" if a == "-" else a for a in pair)))
+    same(problems, f"{name} differences", listed, want + [said(x, protected) for x in M.get("changed", [])])
 
 
 def main():
@@ -186,7 +279,7 @@ def main():
             home = folder if (folder / "U.json").exists() else folder.parent
             if home not in graphs:
                 graphs.add(home)
-                check_graph(pages[0], "-".join(home.relative_to(ROOT / "cases").parts), home, problems)
+                check_graph(pages[0], "-".join(home.relative_to(ROOT / "cases").parts), home, bool(meta.get("rights")), problems)
     print(f"{trees} trees and {len(graphs)} grounded graphs read back and compared", file=sys.stderr)
     for problem in problems:
         print(problem)

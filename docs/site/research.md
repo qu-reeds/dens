@@ -32,4 +32,6 @@ Read the [preregistration](https://github.com/qu-reeds/dens/blob/master/docs/PRE
 | [Parser evaluation](https://github.com/qu-reeds/dens/blob/master/docs/PARSERS.md) | Why automatic drafts still need review. The best tested parser scored .52 on full labelled structure given correct segmentation. |
 | [Replication instructions](https://github.com/qu-reeds/dens/blob/master/docs/EXTENDING.md#rerun-the-experiments) | External dependencies, source checkouts and witnesses |
 
+Essays written for a general reader are on the [blog](blog/index.md). They argue from this record and link back to it.
+
 Explore the [experiments](https://github.com/qu-reeds/dens/tree/master/experiments) by question. The [parser](https://github.com/qu-reeds/dens/tree/master/experiments/parser_eval) and [connective](https://github.com/qu-reeds/dens/tree/master/experiments/signals_eval) evaluations use GUM. The [series analysis](https://github.com/qu-reeds/dens/tree/master/experiments/series) needs protected sources. The [robustness checks](https://github.com/qu-reeds/dens/tree/master/experiments/pilot), [blinded readers](https://github.com/qu-reeds/dens/tree/master/experiments/readers) and [construction drafts](https://github.com/qu-reeds/dens/tree/master/experiments/construct) address different limits of the pilot.

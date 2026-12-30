@@ -31,11 +31,28 @@ For a new page, add one H1 and a double-quoted front-matter description. List th
 
 ## Annotation pages
 
-The pages under `docs/site/cases/` hold headings and prose. Their trees, maps and grounded graphs come from the JSON in `cases/`. [build_annotations.py](scripts/build_annotations.py) draws them into `docs/generated/`, which Git ignores, and the pages include them as snippets. Run `just docs-annotations` after editing a case while the live preview is open. Never edit the generated files. [check_annotations.py](scripts/check_annotations.py) reads the built pages back and compares them with the records.
+The pages under `docs/site/cases/` hold headings and prose. Their trees, maps and grounded graphs come from the JSON in `cases/`. [build_annotations.py](scripts/build_annotations.py) draws them into `docs/generated/`, which Git ignores, and the pages include them as snippets. Run `just docs-annotations` after editing a case while the live preview is open. Never edit the generated files. [check_annotations.py](scripts/check_annotations.py) reads the built pages back and compares the trees, signals, alternatives, maps and grounded graphs with the records.
 
 To add a case, add a heading and its snippets to one of those pages. The names are the case path joined by hyphens, then `.tree.html`, `.map.html` or `.graph.html`. The check fails while a case with a `D.json` has no page.
 
-The builder reads only `cases/`, even when `DENS_CORPUS` is set. A case is protected if its `rights` begin with “protected” or its source is the private corpus. Such a case shows IDs, times, lengths and structure. The build stops if it carries text, and any note containing a quotation is withheld from the page. This doesn’t replace `dens leakcheck`, which needs the private sources and should be run over the built `site/` too.
+The builder reads only `cases/`, even when `DENS_CORPUS` is set. A case is protected if it has a `rights` value of any kind or its source is the private corpus. Such a case shows IDs, times, lengths and structure, and the build stops if it carries text. Annotators’ notes and glosses that contain a quotation mark are withheld from the page. Evidence entries are shown, because their quotations come from the cited papers. None of this can recognise narration repeated without quotation marks. `dens leakcheck` is the guard for that. It needs the private sources and should be run over the built `site/` too.
+
+## Blog posts and journal entries
+
+The [blog](site/blog/index.md) holds finished essays for a general reader. The [journal](../journal/README.md) holds dated research records, including conjectures, negative results and competing interpretations. A journal entry never becomes a post by being copied. An essay makes its own argument and links to the records it rests on. Later evidence goes in a new journal entry, and the essay is corrected to match.
+
+To add a post:
+
+1. Copy [blog-template.md](blog-template.md) to `docs/site/blog/YYYY-MM-DD-slug.md`, using the publication date, and replace every `[[placeholder]]`. The dek is one or two sentences on a single line and is repeated as the description. Titles and deks are plain text without Markdown. Use curly quotation marks in them, because a straight `"` ends the front-matter value.
+2. Add its card at the top of the list in `docs/site/blog/index.md`, on one line in the form below. Remove the `post-none` line when adding the first post.
+3. List it under `Blog` in both `project.nav` (newest first) and `project.plugins.llmstxt.sections` of [zensical.toml](../zensical.toml).
+4. Run `just docs-check`, which checks the dates, titles, deks, order and record links against each other. Commit, then run `just docs-look`, which looks only at committed changes.
+
+```html
+<a class="post-card" href="YYYY-MM-DD-slug.md"><time class="post-card-date" datetime="YYYY-MM-DD">D Month YYYY</time><span class="post-card-title">Title</span><span class="post-card-dek">Dek</span></a>
+```
+
+A draft on a pull request gets a public preview, so treat opening one as publishing. Keep text that quotes protected sources out of the branch altogether.
 
 ## Inspect the rendered result
 
@@ -62,4 +79,4 @@ Relevant pull requests build under `/dens/pr-preview/pr-N/`. Asset URLs carry th
 
 ## Provenance
 
-Adapted from [lmmx/upigz at c743835](https://github.com/lmmx/upigz/tree/c743835), particularly its Zensical configuration, header and mobile layout, theme palettes, Open Graph override, just recipes, site checks, browser inspection and branch deployment. See the [MIT notice](UPIGZ-LICENSE). The dens mark, comparison and guides are specific to this instrument. DM Sans, IBM Plex Mono and Newsreader ship locally with their [font licences](site/assets/fonts/).
+Adapted from [lmmx/upigz at c743835](https://github.com/lmmx/upigz/tree/c743835), particularly its Zensical configuration, header and mobile layout, theme palettes, Open Graph override, just recipes, site checks, browser inspection, blog header and index cards, and branch deployment. The rule that each post repeats its title and dek on its card comes from [lmmx/mibz2](https://github.com/lmmx/mibz2)'s site check. See the [MIT notice](UPIGZ-LICENSE). The dens mark, comparison and guides are specific to this instrument. DM Sans, IBM Plex Mono and Newsreader ship locally with their [font licences](site/assets/fonts/).

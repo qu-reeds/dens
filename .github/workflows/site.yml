@@ -79,6 +79,7 @@ jobs:
           uv run --no-project -p 3.13 python docs/scripts/check_site.py
           uv run --no-project -p 3.13 python docs/scripts/check_render.py
           uv run --no-project -p 3.13 python docs/scripts/check_annotations.py
+          uv run --no-project -p 3.13 --with pytest==9.0.2 python -m pytest -q tests/test_annotations.py
           uv run --no-project -p 3.13 python docs/scripts/check_example.py
       - uses: actions/upload-artifact@v4
         with:

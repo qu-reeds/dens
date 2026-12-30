@@ -2,7 +2,11 @@
 copyright = "dens is licensed under MIT"
 docs_dir = "docs/site"
 edit_uri = "edit/master/docs/site/"
-extra_css = ["assets/stylesheets/extra.css?v=dev", "assets/stylesheets/annotations.css?v=dev"]
+extra_css = [
+  "assets/stylesheets/extra.css?v=dev",
+  "assets/stylesheets/blog.css?v=dev",
+  "assets/stylesheets/annotations.css?v=dev",
+]
 extra_javascript = ["assets/javascripts/accessibility.js?v=dev", "assets/javascripts/annotations.js?v=dev"]
 nav = [
   { "Home" = "index.md" },
@@ -17,6 +21,10 @@ nav = [
   ] },
   { "Model" = "model.md" },
   { "Research" = "research.md" },
+  # Newest first, after the index: { "Short title" = "blog/YYYY-MM-DD-slug.md" }
+  { "Blog" = [
+    "blog/index.md",
+  ] },
 ]
 repo_name = "qu-reeds/dens"
 repo_url = "https://github.com/qu-reeds/dens"
@@ -114,4 +122,7 @@ markdown_description = "dens compares eRST discourse graphs with evidence-backed
   { "cases/blue-planet-iii.md" = "Inspect the public eRST structure of three documentary sequences, with the narration withheld." },
   { "model.md" = "How discourse, evidence, the map and audience determine what follows at each unit." },
   { "research.md" = "The research brief, dated journal, pilot findings, methods, experiments and annotation runbook." },
+]
+"Blog" = [
+  { "blog/index.md" = "Finished essays on inferential density, each linked to the dated research record behind it." },
 ]

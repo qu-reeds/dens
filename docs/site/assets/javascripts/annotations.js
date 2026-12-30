@@ -9,6 +9,9 @@ function reveal() {
     if (el.tagName === "DETAILS") el.open = true
   }
   target.scrollIntoView({ block: "center" })
+  const stop = target.querySelector(":scope > summary") ?? target
+  if (stop === target) target.tabIndex = -1
+  stop.focus({ preventScroll: true })
 }
 
 document$.subscribe(() => {

@@ -23,7 +23,7 @@ Each page draws the pilot’s own JSON records.
 | [mibz2 post 14](cases/mibz2-time.md) | three drafts | shared |
 | [Blue Planet III](cases/blue-planet-iii.md) | three sequences, words withheld | clownfish and skate |
 
-**The discourse tree** records how the text presents its parts, whether or not what it says is so. Each branch names an eRST relation and the units it spans. In a nucleus and satellite pair, the satellite supports the nucleus. The parts of a multinuclear relation have equal weight. Open the line under a relation to see the signals that mark it and the readings an annotator considered instead. Highlighted words are signals.
+**The discourse tree** records how the text presents its parts, whether or not what it says is so. Each branch names an eRST relation and the units it spans. In a nucleus and satellite pair, the satellite supports the nucleus. The parts of a multinuclear relation have equal weight. Open the line under a relation to see the signals that mark it and the alternatives: readings an annotator weighed, or the label the other annotator gave before adjudication. Highlighted words are signals.
 
 **The grounded graph** records what is so, from sources outside the text. Its relations run from premises to a conclusion and each carries a status, from verified to contradicted. The table after it says where the text makes each item available.
 
