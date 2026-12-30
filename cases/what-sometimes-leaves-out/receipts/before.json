@@ -1,0 +1,28 @@
+{
+ "ok": false,
+ "errors": [
+  "line 38: 'Given' presents a dependency, but the line carries no relation of a fitting type (nearby: T_site)",
+  "line 80: R_same is used before c_free, which never becomes available",
+  "q_collision is open at the end of the text",
+  "q_transfer is open at the end of the text",
+  "planned element R_rule is not in the text",
+  "planned element c_free is not in the text"
+ ],
+ "warnings": [],
+ "answers": {"q_site": "licensed", "q_current": "licensed", "q_origin": "licensed", "q_collision": "open", "q_limit": "licensed", "q_transfer": "open"},
+ "when": {"q_site": "e34", "q_current": "e45", "q_origin": "e86", "q_collision": null, "q_limit": "e65", "q_transfer": null},
+ "explained": {
+  "c_omit": "R_drop",
+  "c_limit": "R_limit",
+  "c_never": "R_never",
+  "c_origin": "R_origin",
+  "c_over": "R_over",
+  "c_tie": "R_tie",
+  "s_half": "T_fig",
+  "s_fast": "T_half",
+  "s_oxy": "T_oxy",
+  "s_used": "T_site"
+ },
+ "units": 90,
+ "words": 828
+}

@@ -1,0 +1,4131 @@
+{
+ "annotator": "E1 + editor (local amendments)",
+ "relations": [
+  {
+   "id": "r1",
+   "rel": "joint-list",
+   "parts": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "rel": "adversative-concession",
+   "nucleus": [
+    4,
+    4
+   ],
+   "satellite": [
+    3,
+    3
+   ]
+  },
+  {
+   "id": "r3",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    1,
+    2
+   ],
+   "satellite": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "r4",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    1,
+    4
+   ],
+   "satellite": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "r6",
+   "rel": "evaluation-comment",
+   "nucleus": [
+    1,
+    6
+   ],
+   "satellite": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": "r7",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     1,
+     7
+    ],
+    [
+     8,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "rel": "elaboration-attribute",
+   "nucleus": [
+    10,
+    10
+   ],
+   "satellite": [
+    11,
+    11
+   ]
+  },
+  {
+   "id": "r9",
+   "rel": "explanation-evidence",
+   "nucleus": [
+    12,
+    12
+   ],
+   "satellite": [
+    13,
+    13
+   ]
+  },
+  {
+   "id": "r10",
+   "rel": "adversative-concession",
+   "nucleus": [
+    12,
+    13
+   ],
+   "satellite": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "r11",
+   "rel": "context-background",
+   "nucleus": [
+    10,
+    13
+   ],
+   "satellite": [
+    9,
+    9
+   ]
+  },
+  {
+   "id": "r12",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     15,
+     15
+    ],
+    [
+     16,
+     16
+    ],
+    [
+     17,
+     17
+    ]
+   ]
+  },
+  {
+   "id": "r13",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     14,
+     14
+    ],
+    [
+     15,
+     17
+    ]
+   ]
+  },
+  {
+   "id": "r14",
+   "rel": "topic-solutionhood",
+   "nucleus": [
+    14,
+    17
+   ],
+   "satellite": [
+    9,
+    13
+   ]
+  },
+  {
+   "id": "r15",
+   "rel": "contingency-condition",
+   "nucleus": [
+    19,
+    19
+   ],
+   "satellite": [
+    18,
+    18
+   ]
+  },
+  {
+   "id": "r16",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     21,
+     21
+    ],
+    [
+     22,
+     22
+    ]
+   ]
+  },
+  {
+   "id": "r17",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    20,
+    20
+   ],
+   "satellite": [
+    21,
+    22
+   ]
+  },
+  {
+   "id": "r18",
+   "rel": "restatement-partial",
+   "nucleus": [
+    23,
+    23
+   ],
+   "satellite": [
+    24,
+    24
+   ]
+  },
+  {
+   "id": "r19",
+   "rel": "mode-means",
+   "nucleus": [
+    23,
+    24
+   ],
+   "satellite": [
+    20,
+    22
+   ]
+  },
+  {
+   "id": "r20",
+   "rel": "topic-question",
+   "nucleus": [
+    20,
+    24
+   ],
+   "satellite": [
+    18,
+    19
+   ]
+  },
+  {
+   "id": "r21",
+   "rel": "context-background",
+   "nucleus": [
+    18,
+    24
+   ],
+   "satellite": [
+    9,
+    17
+   ]
+  },
+  {
+   "id": "r22",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    26,
+    26
+   ],
+   "satellite": [
+    27,
+    27
+   ]
+  },
+  {
+   "id": "r23",
+   "rel": "explanation-justify",
+   "nucleus": [
+    25,
+    25
+   ],
+   "satellite": [
+    26,
+    27
+   ]
+  },
+  {
+   "id": "r24",
+   "rel": "evaluation-comment",
+   "nucleus": [
+    9,
+    24
+   ],
+   "satellite": [
+    25,
+    27
+   ]
+  },
+  {
+   "id": "r25",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    28,
+    28
+   ],
+   "satellite": [
+    29,
+    29
+   ]
+  },
+  {
+   "id": "r26",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     30,
+     30
+    ],
+    [
+     31,
+     31
+    ]
+   ]
+  },
+  {
+   "id": "r27",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    28,
+    29
+   ],
+   "satellite": [
+    30,
+    31
+   ]
+  },
+  {
+   "id": "r28",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    28,
+    31
+   ],
+   "satellite": [
+    32,
+    32
+   ]
+  },
+  {
+   "id": "r29",
+   "rel": "context-background",
+   "nucleus": [
+    33,
+    33
+   ],
+   "satellite": [
+    28,
+    32
+   ]
+  },
+  {
+   "id": "r30",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     9,
+     27
+    ],
+    [
+     28,
+     33
+    ]
+   ]
+  },
+  {
+   "id": "r31",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    1,
+    8
+   ],
+   "satellite": [
+    9,
+    33
+   ]
+  },
+  {
+   "id": "r32",
+   "rel": "explanation-justify",
+   "nucleus": [
+    34,
+    34
+   ],
+   "satellite": [
+    35,
+    35
+   ]
+  },
+  {
+   "id": "r33",
+   "rel": "explanation-justify",
+   "nucleus": [
+    38,
+    38
+   ],
+   "satellite": [
+    39,
+    39
+   ]
+  },
+  {
+   "id": "r34",
+   "rel": "context-background",
+   "nucleus": [
+    37,
+    37
+   ],
+   "satellite": [
+    38,
+    39
+   ]
+  },
+  {
+   "id": "r35",
+   "rel": "joint-list",
+   "parts": [
+    [
+     41,
+     41
+    ],
+    [
+     42,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "r36",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     41,
+     42
+    ],
+    [
+     43,
+     43
+    ]
+   ]
+  },
+  {
+   "id": "r37",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    40,
+    40
+   ],
+   "satellite": [
+    41,
+    43
+   ]
+  },
+  {
+   "id": "r38",
+   "rel": "topic-solutionhood",
+   "nucleus": [
+    40,
+    43
+   ],
+   "satellite": [
+    37,
+    39
+   ]
+  },
+  {
+   "id": "r39",
+   "rel": "contingency-condition",
+   "nucleus": [
+    44,
+    44
+   ],
+   "satellite": [
+    45,
+    45
+   ]
+  },
+  {
+   "id": "r40",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    46,
+    46
+   ],
+   "satellite": [
+    47,
+    47
+   ]
+  },
+  {
+   "id": "r41",
+   "rel": "elaboration-attribute",
+   "nucleus": [
+    46,
+    47
+   ],
+   "satellite": [
+    48,
+    48
+   ]
+  },
+  {
+   "id": "r42",
+   "rel": "explanation-evidence",
+   "nucleus": [
+    49,
+    49
+   ],
+   "satellite": [
+    46,
+    48
+   ]
+  },
+  {
+   "id": "r43",
+   "rel": "causal-result",
+   "nucleus": [
+    46,
+    49
+   ],
+   "satellite": [
+    50,
+    50
+   ]
+  },
+  {
+   "id": "r44",
+   "rel": "adversative-concession",
+   "nucleus": [
+    46,
+    50
+   ],
+   "satellite": [
+    44,
+    45
+   ]
+  },
+  {
+   "id": "r45",
+   "rel": "joint-list",
+   "parts": [
+    [
+     51,
+     51
+    ],
+    [
+     52,
+     52
+    ],
+    [
+     53,
+     53
+    ]
+   ]
+  },
+  {
+   "id": "r46",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    44,
+    50
+   ],
+   "satellite": [
+    51,
+    53
+   ]
+  },
+  {
+   "id": "r47",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     37,
+     43
+    ],
+    [
+     44,
+     53
+    ]
+   ]
+  },
+  {
+   "id": "r48",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     54,
+     54
+    ],
+    [
+     55,
+     55
+    ]
+   ]
+  },
+  {
+   "id": "r49",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     56,
+     56
+    ],
+    [
+     57,
+     57
+    ],
+    [
+     58,
+     58
+    ]
+   ]
+  },
+  {
+   "id": "r50",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    54,
+    55
+   ],
+   "satellite": [
+    56,
+    58
+   ]
+  },
+  {
+   "id": "r51",
+   "rel": "topic-solutionhood",
+   "nucleus": [
+    54,
+    58
+   ],
+   "satellite": [
+    37,
+    53
+   ]
+  },
+  {
+   "id": "r52",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     62,
+     62
+    ],
+    [
+     63,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "r53",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    61,
+    61
+   ],
+   "satellite": [
+    62,
+    63
+   ]
+  },
+  {
+   "id": "r54",
+   "rel": "joint-list",
+   "parts": [
+    [
+     60,
+     60
+    ],
+    [
+     61,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "r55",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    59,
+    59
+   ],
+   "satellite": [
+    60,
+    63
+   ]
+  },
+  {
+   "id": "r56",
+   "rel": "evaluation-comment",
+   "nucleus": [
+    37,
+    58
+   ],
+   "satellite": [
+    59,
+    63
+   ]
+  },
+  {
+   "id": "r57",
+   "rel": "context-background",
+   "nucleus": [
+    65,
+    65
+   ],
+   "satellite": [
+    64,
+    64
+   ]
+  },
+  {
+   "id": "r58",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     66,
+     66
+    ],
+    [
+     67,
+     67
+    ]
+   ]
+  },
+  {
+   "id": "r59",
+   "rel": "causal-result",
+   "nucleus": [
+    68,
+    68
+   ],
+   "satellite": [
+    69,
+    69
+   ]
+  },
+  {
+   "id": "r60",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    66,
+    67
+   ],
+   "satellite": [
+    68,
+    69
+   ]
+  },
+  {
+   "id": "r61",
+   "rel": "explanation-justify",
+   "nucleus": [
+    64,
+    65
+   ],
+   "satellite": [
+    66,
+    69
+   ]
+  },
+  {
+   "id": "r62",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     70,
+     70
+    ],
+    [
+     71,
+     71
+    ]
+   ]
+  },
+  {
+   "id": "r63",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    70,
+    71
+   ],
+   "satellite": [
+    72,
+    72
+   ]
+  },
+  {
+   "id": "r64",
+   "rel": "context-background",
+   "nucleus": [
+    70,
+    72
+   ],
+   "satellite": [
+    73,
+    73
+   ]
+  },
+  {
+   "id": "r65",
+   "rel": "explanation-evidence",
+   "nucleus": [
+    64,
+    69
+   ],
+   "satellite": [
+    70,
+    73
+   ]
+  },
+  {
+   "id": "r66",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    74,
+    74
+   ],
+   "satellite": [
+    75,
+    75
+   ]
+  },
+  {
+   "id": "r67",
+   "rel": "restatement-partial",
+   "nucleus": [
+    74,
+    75
+   ],
+   "satellite": [
+    76,
+    76
+   ]
+  },
+  {
+   "id": "r68",
+   "rel": "joint-list",
+   "parts": [
+    [
+     77,
+     77
+    ],
+    [
+     78,
+     78
+    ]
+   ]
+  },
+  {
+   "id": "r69",
+   "rel": "adversative-concession",
+   "nucleus": [
+    74,
+    76
+   ],
+   "satellite": [
+    77,
+    78
+   ]
+  },
+  {
+   "id": "r70",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     79,
+     79
+    ],
+    [
+     80,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "r71",
+   "rel": "explanation-justify",
+   "nucleus": [
+    79,
+    80
+   ],
+   "satellite": [
+    74,
+    78
+   ]
+  },
+  {
+   "id": "r72",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     64,
+     73
+    ],
+    [
+     74,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "r73",
+   "rel": "adversative-concession",
+   "nucleus": [
+    64,
+    80
+   ],
+   "satellite": [
+    37,
+    63
+   ]
+  },
+  {
+   "id": "r74",
+   "rel": "organization-heading",
+   "nucleus": [
+    37,
+    80
+   ],
+   "satellite": [
+    36,
+    36
+   ]
+  },
+  {
+   "id": "r75",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    34,
+    35
+   ],
+   "satellite": [
+    36,
+    80
+   ]
+  },
+  {
+   "id": "r76",
+   "rel": "topic-question",
+   "nucleus": [
+    84,
+    84
+   ],
+   "satellite": [
+    83,
+    83
+   ]
+  },
+  {
+   "id": "r77",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    82,
+    82
+   ],
+   "satellite": [
+    83,
+    84
+   ]
+  },
+  {
+   "id": "r78",
+   "rel": "context-circumstance",
+   "nucleus": [
+    86,
+    86
+   ],
+   "satellite": [
+    85,
+    85
+   ]
+  },
+  {
+   "id": "r79",
+   "rel": "causal-result",
+   "nucleus": [
+    85,
+    86
+   ],
+   "satellite": [
+    87,
+    87
+   ]
+  },
+  {
+   "id": "r80",
+   "rel": "causal-result",
+   "nucleus": [
+    85,
+    87
+   ],
+   "satellite": [
+    88,
+    88
+   ]
+  },
+  {
+   "id": "r81",
+   "rel": "explanation-motivation",
+   "nucleus": [
+    89,
+    89
+   ],
+   "satellite": [
+    85,
+    88
+   ]
+  },
+  {
+   "id": "r82",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    85,
+    89
+   ],
+   "satellite": [
+    90,
+    90
+   ]
+  },
+  {
+   "id": "r83",
+   "rel": "joint-list",
+   "parts": [
+    [
+     91,
+     91
+    ],
+    [
+     92,
+     92
+    ]
+   ]
+  },
+  {
+   "id": "r84",
+   "rel": "joint-list",
+   "parts": [
+    [
+     94,
+     94
+    ],
+    [
+     95,
+     95
+    ]
+   ]
+  },
+  {
+   "id": "r85",
+   "rel": "evaluation-comment",
+   "nucleus": [
+    93,
+    93
+   ],
+   "satellite": [
+    94,
+    95
+   ]
+  },
+  {
+   "id": "r86",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    91,
+    92
+   ],
+   "satellite": [
+    93,
+    95
+   ]
+  },
+  {
+   "id": "r87",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     97,
+     97
+    ],
+    [
+     98,
+     98
+    ],
+    [
+     99,
+     99
+    ],
+    [
+     100,
+     100
+    ]
+   ]
+  },
+  {
+   "id": "r88",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    96,
+    96
+   ],
+   "satellite": [
+    97,
+    100
+   ]
+  },
+  {
+   "id": "r89",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    96,
+    100
+   ],
+   "satellite": [
+    101,
+    101
+   ]
+  },
+  {
+   "id": "r90",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     91,
+     95
+    ],
+    [
+     96,
+     101
+    ]
+   ]
+  },
+  {
+   "id": "r91",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     91,
+     101
+    ],
+    [
+     102,
+     102
+    ]
+   ]
+  },
+  {
+   "id": "r92",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    85,
+    90
+   ],
+   "satellite": [
+    91,
+    102
+   ]
+  },
+  {
+   "id": "r93",
+   "rel": "context-background",
+   "nucleus": [
+    85,
+    102
+   ],
+   "satellite": [
+    82,
+    84
+   ]
+  },
+  {
+   "id": "r94",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    103,
+    103
+   ],
+   "satellite": [
+    104,
+    104
+   ]
+  },
+  {
+   "id": "r95",
+   "rel": "causal-result",
+   "nucleus": [
+    103,
+    104
+   ],
+   "satellite": [
+    105,
+    105
+   ]
+  },
+  {
+   "id": "r96",
+   "rel": "purpose-goal",
+   "nucleus": [
+    82,
+    102
+   ],
+   "satellite": [
+    103,
+    105
+   ]
+  },
+  {
+   "id": "r97",
+   "rel": "organization-heading",
+   "nucleus": [
+    82,
+    105
+   ],
+   "satellite": [
+    81,
+    81
+   ]
+  },
+  {
+   "id": "r98",
+   "rel": "context-background",
+   "nucleus": [
+    81,
+    105
+   ],
+   "satellite": [
+    34,
+    80
+   ]
+  },
+  {
+   "id": "r99",
+   "rel": "causal-cause",
+   "nucleus": [
+    109,
+    109
+   ],
+   "satellite": [
+    110,
+    110
+   ]
+  },
+  {
+   "id": "r100",
+   "rel": "attribution-positive",
+   "nucleus": [
+    109,
+    110
+   ],
+   "satellite": [
+    108,
+    108
+   ]
+  },
+  {
+   "id": "r101",
+   "rel": "joint-list",
+   "parts": [
+    [
+     111,
+     111
+    ],
+    [
+     112,
+     112
+    ]
+   ]
+  },
+  {
+   "id": "r102",
+   "rel": "contingency-condition",
+   "nucleus": [
+    111,
+    112
+   ],
+   "satellite": [
+    108,
+    110
+   ]
+  },
+  {
+   "id": "r103",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     114,
+     114
+    ],
+    [
+     115,
+     115
+    ]
+   ]
+  },
+  {
+   "id": "r104",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    113,
+    113
+   ],
+   "satellite": [
+    114,
+    115
+   ]
+  },
+  {
+   "id": "r105",
+   "rel": "explanation-justify",
+   "nucleus": [
+    113,
+    115
+   ],
+   "satellite": [
+    108,
+    112
+   ]
+  },
+  {
+   "id": "r106",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    116,
+    116
+   ],
+   "satellite": [
+    117,
+    117
+   ]
+  },
+  {
+   "id": "r107",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     118,
+     118
+    ],
+    [
+     119,
+     119
+    ]
+   ]
+  },
+  {
+   "id": "r108",
+   "rel": "joint-list",
+   "parts": [
+    [
+     120,
+     120
+    ],
+    [
+     121,
+     121
+    ]
+   ]
+  },
+  {
+   "id": "r109",
+   "rel": "joint-disjunction",
+   "parts": [
+    [
+     123,
+     123
+    ],
+    [
+     124,
+     124
+    ]
+   ]
+  },
+  {
+   "id": "r110",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     120,
+     121
+    ],
+    [
+     122,
+     122
+    ],
+    [
+     123,
+     124
+    ]
+   ]
+  },
+  {
+   "id": "r111",
+   "rel": "mode-means",
+   "nucleus": [
+    118,
+    119
+   ],
+   "satellite": [
+    120,
+    124
+   ]
+  },
+  {
+   "id": "r112",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     125,
+     125
+    ],
+    [
+     126,
+     126
+    ]
+   ]
+  },
+  {
+   "id": "r113",
+   "rel": "causal-cause",
+   "nucleus": [
+    127,
+    127
+   ],
+   "satellite": [
+    128,
+    128
+   ]
+  },
+  {
+   "id": "r114",
+   "rel": "context-background",
+   "nucleus": [
+    127,
+    128
+   ],
+   "satellite": [
+    125,
+    126
+   ]
+  },
+  {
+   "id": "r115",
+   "rel": "explanation-evidence",
+   "nucleus": [
+    118,
+    124
+   ],
+   "satellite": [
+    125,
+    128
+   ]
+  },
+  {
+   "id": "r116",
+   "rel": "joint-list",
+   "parts": [
+    [
+     129,
+     129
+    ],
+    [
+     130,
+     130
+    ]
+   ]
+  },
+  {
+   "id": "r117",
+   "rel": "causal-result",
+   "nucleus": [
+    129,
+    130
+   ],
+   "satellite": [
+    131,
+    131
+   ]
+  },
+  {
+   "id": "r118",
+   "rel": "evaluation-comment",
+   "nucleus": [
+    118,
+    128
+   ],
+   "satellite": [
+    129,
+    131
+   ]
+  },
+  {
+   "id": "r119",
+   "rel": "joint-list",
+   "parts": [
+    [
+     116,
+     117
+    ],
+    [
+     118,
+     131
+    ]
+   ]
+  },
+  {
+   "id": "r120",
+   "rel": "topic-solutionhood",
+   "nucleus": [
+    116,
+    131
+   ],
+   "satellite": [
+    108,
+    115
+   ]
+  },
+  {
+   "id": "r121",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    107,
+    107
+   ],
+   "satellite": [
+    108,
+    131
+   ]
+  },
+  {
+   "id": "r122",
+   "rel": "organization-heading",
+   "nucleus": [
+    107,
+    131
+   ],
+   "satellite": [
+    106,
+    106
+   ]
+  },
+  {
+   "id": "r123",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     34,
+     105
+    ],
+    [
+     106,
+     131
+    ]
+   ]
+  },
+  {
+   "id": "r124",
+   "rel": "contingency-condition",
+   "nucleus": [
+    133,
+    133
+   ],
+   "satellite": [
+    134,
+    134
+   ]
+  },
+  {
+   "id": "r125",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     135,
+     135
+    ],
+    [
+     136,
+     136
+    ]
+   ]
+  },
+  {
+   "id": "r126",
+   "rel": "joint-list",
+   "parts": [
+    [
+     137,
+     137
+    ],
+    [
+     138,
+     138
+    ]
+   ]
+  },
+  {
+   "id": "r127",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    137,
+    138
+   ],
+   "satellite": [
+    139,
+    139
+   ]
+  },
+  {
+   "id": "r128",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    140,
+    140
+   ],
+   "satellite": [
+    141,
+    141
+   ]
+  },
+  {
+   "id": "r129",
+   "rel": "joint-list",
+   "parts": [
+    [
+     142,
+     142
+    ],
+    [
+     143,
+     143
+    ]
+   ]
+  },
+  {
+   "id": "r130",
+   "rel": "causal-result",
+   "nucleus": [
+    140,
+    141
+   ],
+   "satellite": [
+    142,
+    143
+   ]
+  },
+  {
+   "id": "r131",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    137,
+    139
+   ],
+   "satellite": [
+    140,
+    143
+   ]
+  },
+  {
+   "id": "r132",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    135,
+    136
+   ],
+   "satellite": [
+    137,
+    143
+   ]
+  },
+  {
+   "id": "r133",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    145,
+    145
+   ],
+   "satellite": [
+    146,
+    146
+   ]
+  },
+  {
+   "id": "r134",
+   "rel": "explanation-justify",
+   "nucleus": [
+    145,
+    146
+   ],
+   "satellite": [
+    144,
+    144
+   ]
+  },
+  {
+   "id": "r135",
+   "rel": "explanation-evidence",
+   "nucleus": [
+    144,
+    146
+   ],
+   "satellite": [
+    135,
+    143
+   ]
+  },
+  {
+   "id": "r136",
+   "rel": "causal-result",
+   "nucleus": [
+    147,
+    147
+   ],
+   "satellite": [
+    148,
+    148
+   ]
+  },
+  {
+   "id": "r137",
+   "rel": "joint-list",
+   "parts": [
+    [
+     149,
+     149
+    ],
+    [
+     150,
+     150
+    ]
+   ]
+  },
+  {
+   "id": "r138",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     147,
+     148
+    ],
+    [
+     149,
+     150
+    ]
+   ]
+  },
+  {
+   "id": "r139",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    135,
+    146
+   ],
+   "satellite": [
+    147,
+    150
+   ]
+  },
+  {
+   "id": "r140",
+   "rel": "causal-result",
+   "nucleus": [
+    151,
+    151
+   ],
+   "satellite": [
+    152,
+    152
+   ]
+  },
+  {
+   "id": "r141",
+   "rel": "causal-result",
+   "nucleus": [
+    154,
+    154
+   ],
+   "satellite": [
+    155,
+    155
+   ]
+  },
+  {
+   "id": "r142",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    153,
+    153
+   ],
+   "satellite": [
+    154,
+    155
+   ]
+  },
+  {
+   "id": "r143",
+   "rel": "adversative-antithesis",
+   "nucleus": [
+    153,
+    155
+   ],
+   "satellite": [
+    151,
+    152
+   ]
+  },
+  {
+   "id": "r144",
+   "rel": "topic-solutionhood",
+   "nucleus": [
+    151,
+    155
+   ],
+   "satellite": [
+    135,
+    150
+   ]
+  },
+  {
+   "id": "r145",
+   "rel": "organization-preparation",
+   "nucleus": [
+    135,
+    155
+   ],
+   "satellite": [
+    133,
+    134
+   ]
+  },
+  {
+   "id": "r146",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     157,
+     157
+    ],
+    [
+     158,
+     158
+    ]
+   ]
+  },
+  {
+   "id": "r147",
+   "rel": "joint-list",
+   "parts": [
+    [
+     159,
+     159
+    ],
+    [
+     160,
+     160
+    ]
+   ]
+  },
+  {
+   "id": "r148",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    157,
+    158
+   ],
+   "satellite": [
+    159,
+    160
+   ]
+  },
+  {
+   "id": "r149",
+   "rel": "context-background",
+   "nucleus": [
+    161,
+    161
+   ],
+   "satellite": [
+    157,
+    160
+   ]
+  },
+  {
+   "id": "r150",
+   "rel": "joint-list",
+   "parts": [
+    [
+     162,
+     162
+    ],
+    [
+     163,
+     163
+    ]
+   ]
+  },
+  {
+   "id": "r151",
+   "rel": "causal-result",
+   "nucleus": [
+    162,
+    163
+   ],
+   "satellite": [
+    164,
+    164
+   ]
+  },
+  {
+   "id": "r152",
+   "rel": "topic-question",
+   "nucleus": [
+    162,
+    164
+   ],
+   "satellite": [
+    157,
+    161
+   ]
+  },
+  {
+   "id": "r153",
+   "rel": "evaluation-comment",
+   "nucleus": [
+    157,
+    164
+   ],
+   "satellite": [
+    165,
+    165
+   ]
+  },
+  {
+   "id": "r154",
+   "rel": "organization-preparation",
+   "nucleus": [
+    157,
+    165
+   ],
+   "satellite": [
+    156,
+    156
+   ]
+  },
+  {
+   "id": "r155",
+   "rel": "joint-disjunction",
+   "parts": [
+    [
+     133,
+     155
+    ],
+    [
+     156,
+     165
+    ]
+   ]
+  },
+  {
+   "id": "r156",
+   "rel": "context-circumstance",
+   "nucleus": [
+    168,
+    168
+   ],
+   "satellite": [
+    169,
+    169
+   ]
+  },
+  {
+   "id": "r157",
+   "rel": "causal-result",
+   "nucleus": [
+    168,
+    169
+   ],
+   "satellite": [
+    170,
+    170
+   ]
+  },
+  {
+   "id": "r158",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    167,
+    167
+   ],
+   "satellite": [
+    168,
+    170
+   ]
+  },
+  {
+   "id": "r159",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    171,
+    171
+   ],
+   "satellite": [
+    172,
+    172
+   ]
+  },
+  {
+   "id": "r160",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     171,
+     172
+    ],
+    [
+     173,
+     173
+    ]
+   ]
+  },
+  {
+   "id": "r161",
+   "rel": "joint-list",
+   "parts": [
+    [
+     175,
+     175
+    ],
+    [
+     176,
+     176
+    ]
+   ]
+  },
+  {
+   "id": "r162",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     177,
+     177
+    ],
+    [
+     178,
+     178
+    ],
+    [
+     179,
+     179
+    ]
+   ]
+  },
+  {
+   "id": "r163",
+   "rel": "context-background",
+   "nucleus": [
+    177,
+    179
+   ],
+   "satellite": [
+    175,
+    176
+   ]
+  },
+  {
+   "id": "r164",
+   "rel": "explanation-evidence",
+   "nucleus": [
+    174,
+    174
+   ],
+   "satellite": [
+    175,
+    179
+   ]
+  },
+  {
+   "id": "r165",
+   "rel": "joint-sequence",
+   "parts": [
+    [
+     180,
+     180
+    ],
+    [
+     181,
+     181
+    ]
+   ]
+  },
+  {
+   "id": "r166",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    182,
+    182
+   ],
+   "satellite": [
+    183,
+    183
+   ]
+  },
+  {
+   "id": "r167",
+   "rel": "contingency-condition",
+   "nucleus": [
+    184,
+    184
+   ],
+   "satellite": [
+    182,
+    183
+   ]
+  },
+  {
+   "id": "r168",
+   "rel": "context-background",
+   "nucleus": [
+    182,
+    184
+   ],
+   "satellite": [
+    180,
+    181
+   ]
+  },
+  {
+   "id": "r169",
+   "rel": "explanation-justify",
+   "nucleus": [
+    186,
+    186
+   ],
+   "satellite": [
+    187,
+    187
+   ]
+  },
+  {
+   "id": "r170",
+   "rel": "contingency-condition",
+   "nucleus": [
+    189,
+    189
+   ],
+   "satellite": [
+    188,
+    188
+   ]
+  },
+  {
+   "id": "r171",
+   "rel": "contingency-condition",
+   "nucleus": [
+    191,
+    191
+   ],
+   "satellite": [
+    190,
+    190
+   ]
+  },
+  {
+   "id": "r172",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     188,
+     189
+    ],
+    [
+     190,
+     191
+    ]
+   ]
+  },
+  {
+   "id": "r173",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    186,
+    187
+   ],
+   "satellite": [
+    188,
+    191
+   ]
+  },
+  {
+   "id": "r174",
+   "rel": "organization-preparation",
+   "nucleus": [
+    186,
+    191
+   ],
+   "satellite": [
+    185,
+    185
+   ]
+  },
+  {
+   "id": "r175",
+   "rel": "topic-question",
+   "nucleus": [
+    185,
+    191
+   ],
+   "satellite": [
+    180,
+    184
+   ]
+  },
+  {
+   "id": "r176",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     174,
+     179
+    ],
+    [
+     180,
+     191
+    ]
+   ]
+  },
+  {
+   "id": "r177",
+   "rel": "context-background",
+   "nucleus": [
+    174,
+    191
+   ],
+   "satellite": [
+    171,
+    173
+   ]
+  },
+  {
+   "id": "r178",
+   "rel": "context-background",
+   "nucleus": [
+    171,
+    191
+   ],
+   "satellite": [
+    167,
+    170
+   ]
+  },
+  {
+   "id": "r179",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    166,
+    166
+   ],
+   "satellite": [
+    167,
+    191
+   ]
+  },
+  {
+   "id": "r180",
+   "rel": "adversative-contrast",
+   "parts": [
+    [
+     193,
+     193
+    ],
+    [
+     194,
+     194
+    ]
+   ]
+  },
+  {
+   "id": "r181",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    192,
+    192
+   ],
+   "satellite": [
+    193,
+    194
+   ]
+  },
+  {
+   "id": "r182",
+   "rel": "evaluation-comment",
+   "nucleus": [
+    166,
+    191
+   ],
+   "satellite": [
+    192,
+    194
+   ]
+  },
+  {
+   "id": "r183",
+   "rel": "elaboration-additional",
+   "nucleus": [
+    133,
+    165
+   ],
+   "satellite": [
+    166,
+    194
+   ]
+  },
+  {
+   "id": "r184",
+   "rel": "organization-heading",
+   "nucleus": [
+    133,
+    194
+   ],
+   "satellite": [
+    132,
+    132
+   ]
+  },
+  {
+   "id": "r185",
+   "rel": "context-background",
+   "nucleus": [
+    132,
+    194
+   ],
+   "satellite": [
+    34,
+    131
+   ]
+  },
+  {
+   "id": "r186",
+   "rel": "topic-solutionhood",
+   "nucleus": [
+    34,
+    194
+   ],
+   "satellite": [
+    1,
+    33
+   ]
+  }
+ ],
+ "secondary": [
+  {
+   "id": "s1",
+   "rel": "causal-result",
+   "source": [
+    21,
+    22
+   ],
+   "target": [
+    33,
+    33
+   ]
+  },
+  {
+   "id": "s2",
+   "rel": "context-circumstance",
+   "source": [
+    162,
+    164
+   ],
+   "target": [
+    165,
+    165
+   ]
+  }
+ ],
+ "signals": [
+  {
+   "id": "g1",
+   "on": "r1",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e2",
+   "text": "and"
+  },
+  {
+   "id": "g2",
+   "on": "r2",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e4",
+   "text": "and still"
+  },
+  {
+   "id": "g3",
+   "on": "r3",
+   "type": "semantic",
+   "subtype": "lexical_chain",
+   "edu": "e4",
+   "text": "oddly empty"
+  },
+  {
+   "id": "g4",
+   "on": "r4",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e6",
+   "text": "and"
+  },
+  {
+   "id": "g5",
+   "on": "r4",
+   "type": "syntactic",
+   "subtype": "parallel_syntactic_construction",
+   "edu": "e6",
+   "text": "had gone to the trouble of"
+  },
+  {
+   "id": "g6",
+   "on": "r5",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e5",
+   "text": "In one place"
+  },
+  {
+   "id": "g7",
+   "on": "r6",
+   "type": "reference",
+   "subtype": "demonstrative_reference",
+   "edu": "e7",
+   "text": "this sort"
+  },
+  {
+   "id": "g8",
+   "on": "r7",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e8",
+   "text": "Once"
+  },
+  {
+   "id": "g9",
+   "on": "r8",
+   "type": "syntactic",
+   "subtype": "relative_clause",
+   "edu": "e11",
+   "text": "which might seem to save us the bother"
+  },
+  {
+   "id": "g10",
+   "on": "r9",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e13",
+   "text": "file"
+  },
+  {
+   "id": "g11",
+   "on": "r10",
+   "type": "lexical",
+   "subtype": "indicative_word",
+   "edu": "e12",
+   "text": "Unfortunately"
+  },
+  {
+   "id": "g12",
+   "on": "r11",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e10",
+   "text": "month"
+  },
+  {
+   "id": "g13",
+   "on": "r12",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e17",
+   "text": "and"
+  },
+  {
+   "id": "g14",
+   "on": "r12",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e17",
+   "text": "eventually"
+  },
+  {
+   "id": "g15",
+   "on": "r13",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e15",
+   "text": "month"
+  },
+  {
+   "id": "g16",
+   "on": "r14",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e14",
+   "text": "pickup month"
+  },
+  {
+   "id": "g17",
+   "on": "r15",
+   "type": "morphological",
+   "subtype": "mood",
+   "edu": "e18",
+   "text": "Suppose"
+  },
+  {
+   "id": "g18",
+   "on": "r16",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e22",
+   "text": "and"
+  },
+  {
+   "id": "g19",
+   "on": "r17",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e21",
+   "text": "The tutorial calls"
+  },
+  {
+   "id": "g20",
+   "on": "r18",
+   "type": "lexical",
+   "subtype": "alternate_expression",
+   "edu": "e24",
+   "text": "Two files can write one path"
+  },
+  {
+   "id": "g21",
+   "on": "r19",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e23",
+   "text": "The answer"
+  },
+  {
+   "id": "g22",
+   "on": "r20",
+   "type": "graphical",
+   "subtype": "question_mark",
+   "edu": "e19",
+   "text": "?"
+  },
+  {
+   "id": "g23",
+   "on": "r20",
+   "type": "reference",
+   "subtype": "demonstrative_reference",
+   "edu": "e20",
+   "text": "this question"
+  },
+  {
+   "id": "g24",
+   "on": "r21",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e18",
+   "text": "contribution"
+  },
+  {
+   "id": "g25",
+   "on": "r22",
+   "type": "graphical",
+   "subtype": "question_mark",
+   "edu": "e27",
+   "text": "?"
+  },
+  {
+   "id": "g26",
+   "on": "r22",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e26",
+   "text": "a further question"
+  },
+  {
+   "id": "g27",
+   "on": "r23",
+   "type": "reference",
+   "subtype": "personal_reference",
+   "edu": "e26",
+   "text": "It"
+  },
+  {
+   "id": "g28",
+   "on": "r24",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e25",
+   "text": "I quite like"
+  },
+  {
+   "id": "g29",
+   "on": "r25",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e29",
+   "text": "and"
+  },
+  {
+   "id": "g30",
+   "on": "r25",
+   "type": "reference",
+   "subtype": "personal_reference",
+   "edu": "e29",
+   "text": "in it"
+  },
+  {
+   "id": "g31",
+   "on": "r26",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e31",
+   "text": "and"
+  },
+  {
+   "id": "g32",
+   "on": "r26",
+   "type": "semantic",
+   "subtype": "antonymy",
+   "edu": "e31",
+   "text": "agree"
+  },
+  {
+   "id": "g33",
+   "on": "r27",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e31",
+   "text": "paths"
+  },
+  {
+   "id": "g34",
+   "on": "r28",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e32",
+   "text": "is called a witness"
+  },
+  {
+   "id": "g35",
+   "on": "r29",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e33",
+   "text": "witness"
+  },
+  {
+   "id": "g36",
+   "on": "r30",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e28",
+   "text": "too"
+  },
+  {
+   "id": "g37",
+   "on": "r31",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e21",
+   "text": "tutorial"
+  },
+  {
+   "id": "g38",
+   "on": "r32",
+   "type": "semantic",
+   "subtype": "lexical_chain",
+   "edu": "e35",
+   "text": "an extraordinarily long time"
+  },
+  {
+   "id": "g39",
+   "on": "r33",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e39",
+   "text": "Otherwise"
+  },
+  {
+   "id": "g40",
+   "on": "r34",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e38",
+   "text": "It helps to know"
+  },
+  {
+   "id": "g41",
+   "on": "r35",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e42",
+   "text": "and"
+  },
+  {
+   "id": "g42",
+   "on": "r36",
+   "type": "reference",
+   "subtype": "personal_reference",
+   "edu": "e43",
+   "text": "it"
+  },
+  {
+   "id": "g43",
+   "on": "r37",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e40",
+   "text": "what business she has up there"
+  },
+  {
+   "id": "g44",
+   "on": "r38",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e40",
+   "text": "About a minute into the puzzle"
+  },
+  {
+   "id": "g45",
+   "on": "r39",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e45",
+   "text": "had"
+  },
+  {
+   "id": "g46",
+   "on": "r40",
+   "type": "reference",
+   "subtype": "demonstrative_reference",
+   "edu": "e47",
+   "text": "That"
+  },
+  {
+   "id": "g47",
+   "on": "r41",
+   "type": "semantic",
+   "subtype": "meronymy",
+   "edu": "e48",
+   "text": "Most"
+  },
+  {
+   "id": "g48",
+   "on": "r42",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e49",
+   "text": "is evidence that"
+  },
+  {
+   "id": "g49",
+   "on": "r43",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e50",
+   "text": "It makes"
+  },
+  {
+   "id": "g50",
+   "on": "r44",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e46",
+   "text": "Then"
+  },
+  {
+   "id": "g51",
+   "on": "r45",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e52",
+   "text": "cases"
+  },
+  {
+   "id": "g52",
+   "on": "r45",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e53",
+   "text": "estimate"
+  },
+  {
+   "id": "g53",
+   "on": "r46",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e51",
+   "text": "Egg cases"
+  },
+  {
+   "id": "g54",
+   "on": "r47",
+   "type": "reference",
+   "subtype": "demonstrative_reference",
+   "edu": "e44",
+   "text": "That"
+  },
+  {
+   "id": "g55",
+   "on": "r48",
+   "type": "syntactic",
+   "subtype": "parallel_syntactic_construction",
+   "edu": "e55",
+   "text": "At 36 minutes and 35 seconds"
+  },
+  {
+   "id": "g56",
+   "on": "r49",
+   "type": "semantic",
+   "subtype": "lexical_chain",
+   "edu": "e57",
+   "text": "its vents"
+  },
+  {
+   "id": "g57",
+   "on": "r49",
+   "type": "reference",
+   "subtype": "demonstrative_reference",
+   "edu": "e58",
+   "text": "that warmer water"
+  },
+  {
+   "id": "g58",
+   "on": "r50",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e56",
+   "text": "In the intervening minute"
+  },
+  {
+   "id": "g59",
+   "on": "r51",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e55",
+   "text": "the connection between warmth and the rate at which an embryo develops"
+  },
+  {
+   "id": "g60",
+   "on": "r52",
+   "type": "syntactic",
+   "subtype": "parallel_syntactic_construction",
+   "edu": "e62",
+   "text": "On the way into the explanation"
+  },
+  {
+   "id": "g61",
+   "on": "r52",
+   "type": "syntactic",
+   "subtype": "parallel_syntactic_construction",
+   "edu": "e63",
+   "text": "On the way out"
+  },
+  {
+   "id": "g62",
+   "on": "r53",
+   "type": "reference",
+   "subtype": "personal_reference",
+   "edu": "e62",
+   "text": "they"
+  },
+  {
+   "id": "g63",
+   "on": "r54",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e61",
+   "text": "And"
+  },
+  {
+   "id": "g64",
+   "on": "r54",
+   "type": "syntactic",
+   "subtype": "parallel_syntactic_construction",
+   "edu": "e61",
+   "text": "there’s"
+  },
+  {
+   "id": "g65",
+   "on": "r55",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e59",
+   "text": "think about twice"
+  },
+  {
+   "id": "g66",
+   "on": "r56",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e59",
+   "text": "What I like about this sequence"
+  },
+  {
+   "id": "g67",
+   "on": "r57",
+   "type": "semantic",
+   "subtype": "lexical_chain",
+   "edu": "e65",
+   "text": "the comparison"
+  },
+  {
+   "id": "g68",
+   "on": "r58",
+   "type": "semantic",
+   "subtype": "negation",
+   "edu": "e67",
+   "text": "can’t"
+  },
+  {
+   "id": "g69",
+   "on": "r59",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e69",
+   "text": "so"
+  },
+  {
+   "id": "g70",
+   "on": "r60",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e68",
+   "text": "programme"
+  },
+  {
+   "id": "g71",
+   "on": "r61",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e65",
+   "text": "a difficulty"
+  },
+  {
+   "id": "g72",
+   "on": "r62",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e71",
+   "text": "ten years"
+  },
+  {
+   "id": "g73",
+   "on": "r63",
+   "type": "reference",
+   "subtype": "propositional_reference",
+   "edu": "e72",
+   "text": "that"
+  },
+  {
+   "id": "g74",
+   "on": "r64",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e73",
+   "text": "Both durations"
+  },
+  {
+   "id": "g75",
+   "on": "r65",
+   "type": "semantic",
+   "subtype": "synonymy",
+   "edu": "e70",
+   "text": "film"
+  },
+  {
+   "id": "g76",
+   "on": "r66",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e74",
+   "text": "a possibility in the paper"
+  },
+  {
+   "id": "g77",
+   "on": "r67",
+   "type": "reference",
+   "subtype": "demonstrative_reference",
+   "edu": "e76",
+   "text": "That"
+  },
+  {
+   "id": "g78",
+   "on": "r68",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e78",
+   "text": "and"
+  },
+  {
+   "id": "g79",
+   "on": "r69",
+   "type": "semantic",
+   "subtype": "negation",
+   "edu": "e77",
+   "text": "no measurement"
+  },
+  {
+   "id": "g80",
+   "on": "r70",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e80",
+   "text": "after she’s gone"
+  },
+  {
+   "id": "g81",
+   "on": "r71",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e79",
+   "text": "current"
+  },
+  {
+   "id": "g82",
+   "on": "r72",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e74",
+   "text": "film"
+  },
+  {
+   "id": "g83",
+   "on": "r73",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e65",
+   "text": "comes with a difficulty"
+  },
+  {
+   "id": "g84",
+   "on": "r74",
+   "type": "graphical",
+   "subtype": "layout",
+   "edu": "e36",
+   "text": "The current on the way up"
+  },
+  {
+   "id": "g85",
+   "on": "r75",
+   "type": "semantic",
+   "subtype": "lexical_chain",
+   "edu": "e40",
+   "text": "About a minute into the puzzle"
+  },
+  {
+   "id": "g86",
+   "on": "r76",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e83",
+   "text": "what had become of the author’s voice"
+  },
+  {
+   "id": "g87",
+   "on": "r76",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e84",
+   "text": "voice"
+  },
+  {
+   "id": "g88",
+   "on": "r78",
+   "type": "morphological",
+   "subtype": "tense",
+   "edu": "e85",
+   "text": "I’d recently made"
+  },
+  {
+   "id": "g89",
+   "on": "r79",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e87",
+   "text": "That meant"
+  },
+  {
+   "id": "g90",
+   "on": "r80",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e88",
+   "text": "By the time"
+  },
+  {
+   "id": "g91",
+   "on": "r81",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e89",
+   "text": "a way of doing that"
+  },
+  {
+   "id": "g92",
+   "on": "r82",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e90",
+   "text": "I thought of it as"
+  },
+  {
+   "id": "g93",
+   "on": "r83",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e92",
+   "text": "and"
+  },
+  {
+   "id": "g94",
+   "on": "r84",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e95",
+   "text": "also"
+  },
+  {
+   "id": "g95",
+   "on": "r85",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e94",
+   "text": "a neat contrast"
+  },
+  {
+   "id": "g96",
+   "on": "r86",
+   "type": "semantic",
+   "subtype": "lexical_chain",
+   "edu": "e93",
+   "text": "move the proposed benefit"
+  },
+  {
+   "id": "g97",
+   "on": "r87",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e100",
+   "text": "and"
+  },
+  {
+   "id": "g98",
+   "on": "r88",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e97",
+   "text": "I can run it twice"
+  },
+  {
+   "id": "g99",
+   "on": "r89",
+   "type": "lexical",
+   "subtype": "indicative_word",
+   "edu": "e101",
+   "text": "Sometimes"
+  },
+  {
+   "id": "g100",
+   "on": "r89",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e101",
+   "text": "column"
+  },
+  {
+   "id": "g101",
+   "on": "r90",
+   "type": "reference",
+   "subtype": "comparative_reference",
+   "edu": "e96",
+   "text": "considerably more"
+  },
+  {
+   "id": "g102",
+   "on": "r90",
+   "type": "syntactic",
+   "subtype": "parallel_syntactic_construction",
+   "edu": "e96",
+   "text": "For a program"
+  },
+  {
+   "id": "g103",
+   "on": "r91",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e102",
+   "text": "Lowering"
+  },
+  {
+   "id": "g104",
+   "on": "r92",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e91",
+   "text": "For the skate"
+  },
+  {
+   "id": "g105",
+   "on": "r93",
+   "type": "semantic",
+   "subtype": "lexical_chain",
+   "edu": "e89",
+   "text": "stuck on a paragraph"
+  },
+  {
+   "id": "g106",
+   "on": "r94",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e104",
+   "text": "My hunch is"
+  },
+  {
+   "id": "g107",
+   "on": "r95",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e105",
+   "text": "On that account"
+  },
+  {
+   "id": "g108",
+   "on": "r96",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e103",
+   "text": "the quality I’m after"
+  },
+  {
+   "id": "g109",
+   "on": "r97",
+   "type": "graphical",
+   "subtype": "layout",
+   "edu": "e81",
+   "text": "Getting out of prose"
+  },
+  {
+   "id": "g110",
+   "on": "r98",
+   "type": "reference",
+   "subtype": "demonstrative_reference",
+   "edu": "e82",
+   "text": "That last edit"
+  },
+  {
+   "id": "g111",
+   "on": "r99",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e110",
+   "text": "because"
+  },
+  {
+   "id": "g112",
+   "on": "r100",
+   "type": "syntactic",
+   "subtype": "reported_speech",
+   "edu": "e108",
+   "text": "to say"
+  },
+  {
+   "id": "g113",
+   "on": "r101",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e112",
+   "text": "and"
+  },
+  {
+   "id": "g114",
+   "on": "r102",
+   "type": "morphological",
+   "subtype": "mood",
+   "edu": "e108",
+   "text": "Suppose"
+  },
+  {
+   "id": "g115",
+   "on": "r103",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e114",
+   "text": "the first"
+  },
+  {
+   "id": "g116",
+   "on": "r103",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e115",
+   "text": "For the second"
+  },
+  {
+   "id": "g117",
+   "on": "r104",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e114",
+   "text": "evidence"
+  },
+  {
+   "id": "g118",
+   "on": "r105",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e113",
+   "text": "To catch an edit like that"
+  },
+  {
+   "id": "g119",
+   "on": "r106",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e117",
+   "text": "It lets us"
+  },
+  {
+   "id": "g120",
+   "on": "r107",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e119",
+   "text": "and"
+  },
+  {
+   "id": "g121",
+   "on": "r108",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e121",
+   "text": "and"
+  },
+  {
+   "id": "g122",
+   "on": "r109",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e124",
+   "text": "or"
+  },
+  {
+   "id": "g123",
+   "on": "r110",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e123",
+   "text": "then"
+  },
+  {
+   "id": "g124",
+   "on": "r111",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e120",
+   "text": "question"
+  },
+  {
+   "id": "g125",
+   "on": "r112",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e126",
+   "text": "and"
+  },
+  {
+   "id": "g126",
+   "on": "r112",
+   "type": "semantic",
+   "subtype": "antonymy",
+   "edu": "e126",
+   "text": "left out"
+  },
+  {
+   "id": "g127",
+   "on": "r113",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e128",
+   "text": "because"
+  },
+  {
+   "id": "g128",
+   "on": "r114",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e127",
+   "text": "rule"
+  },
+  {
+   "id": "g129",
+   "on": "r115",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e125",
+   "text": "In drafting this essay"
+  },
+  {
+   "id": "g130",
+   "on": "r116",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e130",
+   "text": "and"
+  },
+  {
+   "id": "g131",
+   "on": "r117",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e131",
+   "text": "So"
+  },
+  {
+   "id": "g132",
+   "on": "r118",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e129",
+   "text": "depends on the accuracy"
+  },
+  {
+   "id": "g133",
+   "on": "r119",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e118",
+   "text": "We can already"
+  },
+  {
+   "id": "g134",
+   "on": "r120",
+   "type": "reference",
+   "subtype": "demonstrative_reference",
+   "edu": "e116",
+   "text": "the first of these"
+  },
+  {
+   "id": "g135",
+   "on": "r121",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e107",
+   "text": "how much of this work"
+  },
+  {
+   "id": "g136",
+   "on": "r122",
+   "type": "graphical",
+   "subtype": "layout",
+   "edu": "e106",
+   "text": "What I wanted to check"
+  },
+  {
+   "id": "g137",
+   "on": "r123",
+   "type": "reference",
+   "subtype": "demonstrative_reference",
+   "edu": "e107",
+   "text": "this work"
+  },
+  {
+   "id": "g138",
+   "on": "r124",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e134",
+   "text": "if"
+  },
+  {
+   "id": "g139",
+   "on": "r125",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e136",
+   "text": "leaves the pickup months free"
+  },
+  {
+   "id": "g140",
+   "on": "r126",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e138",
+   "text": "and"
+  },
+  {
+   "id": "g141",
+   "on": "r127",
+   "type": "reference",
+   "subtype": "demonstrative_reference",
+   "edu": "e139",
+   "text": "Those"
+  },
+  {
+   "id": "g142",
+   "on": "r128",
+   "type": "semantic",
+   "subtype": "lexical_chain",
+   "edu": "e141",
+   "text": "31 January"
+  },
+  {
+   "id": "g143",
+   "on": "r129",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e143",
+   "text": "and"
+  },
+  {
+   "id": "g144",
+   "on": "r129",
+   "type": "syntactic",
+   "subtype": "parallel_syntactic_construction",
+   "edu": "e143",
+   "text": "both"
+  },
+  {
+   "id": "g145",
+   "on": "r130",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e142",
+   "text": "January"
+  },
+  {
+   "id": "g146",
+   "on": "r131",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e140",
+   "text": "actual dates"
+  },
+  {
+   "id": "g147",
+   "on": "r132",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e137",
+   "text": "In one result"
+  },
+  {
+   "id": "g148",
+   "on": "r133",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e145",
+   "text": "the precise sense of sometimes"
+  },
+  {
+   "id": "g149",
+   "on": "r134",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e144",
+   "text": "all that can vary"
+  },
+  {
+   "id": "g150",
+   "on": "r135",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e146",
+   "text": "pickup months"
+  },
+  {
+   "id": "g151",
+   "on": "r136",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e148",
+   "text": "so"
+  },
+  {
+   "id": "g152",
+   "on": "r137",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e150",
+   "text": "and"
+  },
+  {
+   "id": "g153",
+   "on": "r138",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e149",
+   "text": "instead"
+  },
+  {
+   "id": "g154",
+   "on": "r139",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e147",
+   "text": "In this example"
+  },
+  {
+   "id": "g155",
+   "on": "r140",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e152",
+   "text": "would obligingly write"
+  },
+  {
+   "id": "g156",
+   "on": "r141",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e155",
+   "text": "so"
+  },
+  {
+   "id": "g157",
+   "on": "r142",
+   "type": "lexical",
+   "subtype": "indicative_word",
+   "edu": "e154",
+   "text": "Here"
+  },
+  {
+   "id": "g158",
+   "on": "r143",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e151",
+   "text": "It’s tempting"
+  },
+  {
+   "id": "g159",
+   "on": "r144",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e153",
+   "text": "To keep the parts apart"
+  },
+  {
+   "id": "g160",
+   "on": "r145",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e133",
+   "text": "Here’s how"
+  },
+  {
+   "id": "g161",
+   "on": "r146",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e158",
+   "text": "and"
+  },
+  {
+   "id": "g162",
+   "on": "r146",
+   "type": "semantic",
+   "subtype": "antonymy",
+   "edu": "e158",
+   "text": "remains"
+  },
+  {
+   "id": "g163",
+   "on": "r147",
+   "type": "semantic",
+   "subtype": "lexical_chain",
+   "edu": "e160",
+   "text": "The surviving contribution"
+  },
+  {
+   "id": "g164",
+   "on": "r148",
+   "type": "semantic",
+   "subtype": "lexical_chain",
+   "edu": "e159",
+   "text": "a single file"
+  },
+  {
+   "id": "g165",
+   "on": "r149",
+   "type": "reference",
+   "subtype": "personal_reference",
+   "edu": "e161",
+   "text": "it"
+  },
+  {
+   "id": "g166",
+   "on": "r150",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e163",
+   "text": "and"
+  },
+  {
+   "id": "g167",
+   "on": "r151",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e164",
+   "text": "So"
+  },
+  {
+   "id": "g168",
+   "on": "r152",
+   "type": "graphical",
+   "subtype": "question_mark",
+   "edu": "e161",
+   "text": "?"
+  },
+  {
+   "id": "g169",
+   "on": "r153",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e165",
+   "text": "supplies the answer"
+  },
+  {
+   "id": "g170",
+   "on": "r154",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e156",
+   "text": "begin with the wreckage"
+  },
+  {
+   "id": "g171",
+   "on": "r155",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e156",
+   "text": "also"
+  },
+  {
+   "id": "g172",
+   "on": "r156",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e169",
+   "text": "as soon as"
+  },
+  {
+   "id": "g173",
+   "on": "r157",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e170",
+   "text": "Then"
+  },
+  {
+   "id": "g174",
+   "on": "r158",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e167",
+   "text": "a second way of losing trips"
+  },
+  {
+   "id": "g175",
+   "on": "r159",
+   "type": "reference",
+   "subtype": "personal_reference",
+   "edu": "e172",
+   "text": "It"
+  },
+  {
+   "id": "g176",
+   "on": "r159",
+   "type": "reference",
+   "subtype": "demonstrative_reference",
+   "edu": "e172",
+   "text": "these particular faults"
+  },
+  {
+   "id": "g177",
+   "on": "r160",
+   "type": "lexical",
+   "subtype": "indicative_word",
+   "edu": "e173",
+   "text": "eventually"
+  },
+  {
+   "id": "g178",
+   "on": "r160",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e173",
+   "text": "an unfamiliar program"
+  },
+  {
+   "id": "g179",
+   "on": "r161",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e176",
+   "text": "and"
+  },
+  {
+   "id": "g180",
+   "on": "r162",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e179",
+   "text": "and"
+  },
+  {
+   "id": "g181",
+   "on": "r162",
+   "type": "syntactic",
+   "subtype": "parallel_syntactic_construction",
+   "edu": "e178",
+   "text": "gives two"
+  },
+  {
+   "id": "g182",
+   "on": "r164",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e174",
+   "text": "For an immediate distinction"
+  },
+  {
+   "id": "g183",
+   "on": "r165",
+   "type": "lexical",
+   "subtype": "indicative_word",
+   "edu": "e181",
+   "text": "first"
+  },
+  {
+   "id": "g184",
+   "on": "r166",
+   "type": "reference",
+   "subtype": "personal_reference",
+   "edu": "e183",
+   "text": "It"
+  },
+  {
+   "id": "g185",
+   "on": "r167",
+   "type": "morphological",
+   "subtype": "mood",
+   "edu": "e182",
+   "text": "Suppose"
+  },
+  {
+   "id": "g186",
+   "on": "r168",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e182",
+   "text": "two trips"
+  },
+  {
+   "id": "g187",
+   "on": "r169",
+   "type": "semantic",
+   "subtype": "negation",
+   "edu": "e187",
+   "text": "can’t tell me"
+  },
+  {
+   "id": "g188",
+   "on": "r170",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e188",
+   "text": "If"
+  },
+  {
+   "id": "g189",
+   "on": "r171",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e190",
+   "text": "If"
+  },
+  {
+   "id": "g190",
+   "on": "r172",
+   "type": "syntactic",
+   "subtype": "parallel_syntactic_construction",
+   "edu": "e190",
+   "text": "If it came from February’s"
+  },
+  {
+   "id": "g191",
+   "on": "r173",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e188",
+   "text": "file"
+  },
+  {
+   "id": "g192",
+   "on": "r174",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e185",
+   "text": "Here’s what happens"
+  },
+  {
+   "id": "g193",
+   "on": "r175",
+   "type": "graphical",
+   "subtype": "question_mark",
+   "edu": "e184",
+   "text": "?"
+  },
+  {
+   "id": "g194",
+   "on": "r175",
+   "type": "reference",
+   "subtype": "demonstrative_reference",
+   "edu": "e186",
+   "text": "that question"
+  },
+  {
+   "id": "g195",
+   "on": "r176",
+   "type": "syntactic",
+   "subtype": "parallel_syntactic_construction",
+   "edu": "e180",
+   "text": "For a puzzle"
+  },
+  {
+   "id": "g196",
+   "on": "r177",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e171",
+   "text": "The workbench experiment"
+  },
+  {
+   "id": "g197",
+   "on": "r178",
+   "type": "reference",
+   "subtype": "demonstrative_reference",
+   "edu": "e172",
+   "text": "these particular faults"
+  },
+  {
+   "id": "g198",
+   "on": "r179",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e166",
+   "text": "a puzzle of diagnosing the fault"
+  },
+  {
+   "id": "g199",
+   "on": "r180",
+   "type": "lexical",
+   "subtype": "indicative_word",
+   "edu": "e193",
+   "text": "first"
+  },
+  {
+   "id": "g200",
+   "on": "r180",
+   "type": "dm",
+   "subtype": "dm",
+   "edu": "e194",
+   "text": "Now"
+  },
+  {
+   "id": "g201",
+   "on": "r181",
+   "type": "lexical",
+   "subtype": "alternate_expression",
+   "edu": "e193",
+   "text": "file of origin"
+  },
+  {
+   "id": "g202",
+   "on": "r182",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e192",
+   "text": "the very distinction"
+  },
+  {
+   "id": "g203",
+   "on": "r183",
+   "type": "lexical",
+   "subtype": "indicative_phrase",
+   "edu": "e166",
+   "text": "a further use"
+  },
+  {
+   "id": "g204",
+   "on": "r184",
+   "type": "graphical",
+   "subtype": "layout",
+   "edu": "e132",
+   "text": "Two ways to tell it"
+  },
+  {
+   "id": "g205",
+   "on": "r185",
+   "type": "semantic",
+   "subtype": "lexical_chain",
+   "edu": "e134",
+   "text": "the reason apparent straight away"
+  },
+  {
+   "id": "g206",
+   "on": "r186",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e133",
+   "text": "witness"
+  },
+  {
+   "id": "g207",
+   "on": "r186",
+   "type": "semantic",
+   "subtype": "repetition",
+   "edu": "e133",
+   "text": "tutorial"
+  },
+  {
+   "id": "g208",
+   "on": "s1",
+   "type": "orphan",
+   "subtype": "orphan",
+   "edu": "e33",
+   "text": "So"
+  },
+  {
+   "id": "g209",
+   "on": "s2",
+   "type": "orphan",
+   "subtype": "orphan",
+   "edu": "e165",
+   "text": "With"
+  }
+ ],
+ "notes": [
+  {
+   "on": "r5",
+   "alt": "causal-cause",
+   "why": "This is also a plausible explanation of the difficulty, but is introduced as one instance."
+  },
+  {
+   "on": "r18",
+   "alt": "elaboration-additional",
+   "why": "The second sentence unpacks the affirmative side of sometimes."
+  },
+  {
+   "on": "r30",
+   "alt": "elaboration-additional",
+   "why": "The examples field also expands on the same result, but the account turns to the omitted part."
+  },
+  {
+   "on": "r46",
+   "alt": "explanation-evidence",
+   "why": "The age estimate supports the history of use, but the uncertainty also qualifies the count."
+  },
+  {
+   "on": "r70",
+   "alt": "joint-sequence",
+   "why": "The two times also give the order of the proposed edit."
+  },
+  {
+   "on": "r73",
+   "alt": "evaluation-comment",
+   "why": "The reservation about finality could also be a further comment on the film."
+  },
+  {
+   "on": "r80",
+   "alt": "joint-sequence",
+   "why": "The order is also chronological but the work supplies something to express."
+  },
+  {
+   "on": "r90",
+   "alt": "joint-list",
+   "why": "The two domains supply parallel illustrations, with a stated difference in scope."
+  },
+  {
+   "on": "r96",
+   "alt": "evaluation-comment",
+   "why": "The hunch about pleasure is also a reflection on the process."
+  },
+  {
+   "on": "r130",
+   "alt": "elaboration-additional",
+   "why": "The common date leads to the shared directory. The filename is fixed separately."
+  },
+  {
+   "on": "r183",
+   "alt": "joint-sequence",
+   "why": "Diagnosing a fault is also a next step after repairing the path."
+  },
+  {
+   "on": "r185",
+   "alt": "explanation-justify",
+   "why": "The intervening discussion also gives grounds for presenting two versions."
+  }
+ ]
+}

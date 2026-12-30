@@ -1,0 +1,567 @@
+{
+ "annotator": "E2 + editor (local amendments)",
+ "map": [
+  {
+   "id": "m1",
+   "at": ["e5", "e6"],
+   "act": "states",
+   "u": ["c_omit"],
+   "note": "The discarded example is introduced before the field or example is specified."
+  },
+  {
+   "id": "m2",
+   "at": ["e10"],
+   "act": "implies",
+   "u": ["p_two"],
+   "note": "A file for each month suggests one per month. Exclusivity is explicit later."
+  },
+  {"id": "m3", "at": ["e13"], "act": "states", "u": ["p_stray"]},
+  {
+   "id": "m4",
+   "edge": "r9",
+   "act": "states",
+   "u": [],
+   "note": "The January trip counters identification of the two month fields. U records the trip but has no separate link testing this distinction.",
+   "verdict": "indeterminate"
+  },
+  {
+   "id": "m5",
+   "edge": "r14",
+   "act": "states",
+   "u": [],
+   "note": "Grouping by pickup month answers the counting problem. U does not assess this procedure as a solution.",
+   "verdict": "indeterminate"
+  },
+  {
+   "id": "m6",
+   "at": ["e14", "e15", "e16", "e18"],
+   "act": "implies",
+   "u": ["p_fixed"],
+   "note": "The stated directory and constant basename give no place to distinguish sources. Exclusivity is made explicit later."
+  },
+  {"id": "m7", "at": ["e18", "e19"], "act": "asks", "u": ["c_same"]},
+  {
+   "id": "m8",
+   "edge": "r15",
+   "act": "states",
+   "u": [],
+   "note": "Sets a naming convention for a question without answering it.",
+   "verdict": "organisational"
+  },
+  {"id": "m9", "at": ["e20"], "act": "states", "u": ["p_descr"]},
+  {
+   "id": "m10",
+   "at": ["e21", "e22"],
+   "act": "states",
+   "u": ["p_field"],
+   "note": "The tutorial takes one field. Display of the result follows in the next sentence."
+  },
+  {"id": "m11", "at": ["e18", "e19", "e23", "e24"], "act": "states", "u": ["c_same"]},
+  {
+   "id": "m12",
+   "edge": "r19",
+   "act": "states",
+   "u": [],
+   "note": "The query and projection yield the verdict. U has no relation for how that operation obtains the answer.",
+   "verdict": "indeterminate"
+  },
+  {"id": "m13", "at": ["e24", "e26", "e27"], "act": "asks", "u": ["c_when"]},
+  {
+   "id": "m14",
+   "edge": "r23",
+   "act": "states",
+   "u": [],
+   "note": "Explains the writer’s liking for a provocative answer.",
+   "verdict": "organisational"
+  },
+  {"id": "m15", "at": ["e28", "e29", "e30", "e31"], "act": "states", "u": ["p_example"]},
+  {"id": "m16", "at": ["e22", "e33"], "act": "states", "u": ["p_field"], "note": "The restriction to just the verdict is explicit here."},
+  {"id": "m17", "at": ["e28", "e29", "e30", "e31", "e32", "e33"], "act": "states", "u": ["c_omit"]},
+  {"id": "m18", "edge": "s1", "act": "states", "u": ["R_drop"]},
+  {"id": "m19", "edge": "r32", "act": "states", "u": [], "note": "Motivates the writer’s inquiry into timing.", "verdict": "organisational"},
+  {"id": "m20", "at": ["e37"], "act": "states", "u": ["s_climb"]},
+  {
+   "id": "m21",
+   "at": ["e37"],
+   "act": "states",
+   "u": ["s_current"],
+   "note": "Describes the current on the climb. Its extent over the summit is unspecified."
+  },
+  {
+   "id": "m22",
+   "at": ["e38"],
+   "act": "states",
+   "u": ["s_usual"],
+   "note": "Gives the usual depth relative to the summit without a species-wide distribution."
+  },
+  {
+   "id": "m23",
+   "edge": "r33",
+   "act": "states",
+   "u": [],
+   "note": "Explains why the reader needs background to appreciate the puzzle.",
+   "verdict": "organisational"
+  },
+  {"id": "m24", "at": ["e41"], "act": "states", "u": ["s_case"]},
+  {"id": "m25", "at": ["e41", "e43"], "act": "states", "u": ["s_lay"]},
+  {
+   "id": "m26",
+   "edge": "r38",
+   "act": "states",
+   "u": [],
+   "note": "The search for a laying place explains this ascent. U has no relation evaluating this individual purpose.",
+   "verdict": "indeterminate"
+  },
+  {
+   "id": "m27",
+   "edge": "r39",
+   "act": "states",
+   "u": [],
+   "note": "Limits when the first explanation would satisfy the narrator.",
+   "verdict": "organisational"
+  },
+  {"id": "m28", "at": ["e46", "e47"], "act": "states", "u": ["s_many"], "note": "Rounded estimate. The scale of uncertainty is added in e53."},
+  {"id": "m29", "at": ["e48"], "act": "states", "u": ["s_old"], "note": "Majority only here."},
+  {"id": "m30", "at": ["e49"], "act": "states", "u": ["s_used"]},
+  {"id": "m31", "edge": "r42", "act": "states", "u": ["T_used"]},
+  {
+   "id": "m32",
+   "edge": "r43",
+   "act": "states",
+   "u": [],
+   "note": "The accumulation changes which question the writer finds interesting.",
+   "verdict": "organisational"
+  },
+  {"id": "m33", "at": ["e46", "e47", "e52"], "act": "states", "u": ["s_old"]},
+  {
+   "id": "m34",
+   "at": ["e46", "e47", "e53"],
+   "act": "states",
+   "u": ["s_many"],
+   "note": "The uncertainty is compared with the total without quoting exact bounds."
+  },
+  {"id": "m35", "at": ["e54", "e55"], "act": "states", "u": ["p_late"]},
+  {"id": "m36", "at": ["e57"], "act": "states", "u": ["s_vent"]},
+  {"id": "m37", "at": ["e57", "e58"], "act": "states", "u": ["s_fast"]},
+  {
+   "id": "m38",
+   "at": ["e55", "e57", "e58"],
+   "act": "states",
+   "u": ["T_half"],
+   "note": "The connection to development is introduced by name and the directional effect is phrased as “could develop”.",
+   "hedged": true
+  },
+  {
+   "id": "m39",
+   "edge": "r51",
+   "act": "states",
+   "u": ["T_site"],
+   "note": "The attraction of the site itself is now expressly a possibility.",
+   "hedged": true
+  },
+  {"id": "m40", "at": ["e61", "e62"], "act": "states", "u": ["s_used", "T_used"], "note": "Restates the evidential role of the number of cases."},
+  {
+   "id": "m41",
+   "at": ["e58", "e62", "e63"],
+   "act": "states",
+   "u": ["T_site"],
+   "note": "“Might help explain” makes this a possible contribution to repeated use.",
+   "hedged": true
+  },
+  {
+   "id": "m42",
+   "edge": "r59",
+   "act": "states",
+   "u": [],
+   "note": "The shared contributor limits independence. This appears in the evidence notes, with no U relation assessing the inference about agreement.",
+   "verdict": "indeterminate"
+  },
+  {
+   "id": "m43",
+   "edge": "r61",
+   "act": "states",
+   "u": [],
+   "note": "Explains the writer’s reservation about a literary comparison.",
+   "verdict": "organisational"
+  },
+  {"id": "m44", "at": ["e71"], "act": "states", "u": ["s_ten"], "note": "The contrasting location in e70 is attributed to the film."},
+  {"id": "m45", "at": ["e71", "e72"], "act": "states", "u": ["s_half"], "note": "Near the vents, without specifying a maximum temperature."},
+  {
+   "id": "m46",
+   "at": ["e71", "e72", "e73"],
+   "act": "states",
+   "u": ["T_fig"],
+   "note": "The extra degree “could bring that down”. Both durations are attributed to a cross-species equation, unnamed here.",
+   "hedged": true
+  },
+  {
+   "id": "m47",
+   "edge": "r65",
+   "act": "states",
+   "u": [],
+   "note": "The discrepancy and modelling qualify the programme’s finality. U does not evaluate this specific inference about the programme.",
+   "verdict": "indeterminate"
+  },
+  {"id": "m48", "at": ["e75"], "act": "states", "u": ["s_oxy"], "note": "A proposed effect, with no measurement for this egg."},
+  {
+   "id": "m49",
+   "at": ["e37", "e75"],
+   "act": "states",
+   "u": ["T_oxy"],
+   "note": "“Might” applies to the transport of oxygen and waste. The scope of the proposal is clarified in e76–77.",
+   "hedged": true
+  },
+  {
+   "id": "m50",
+   "at": ["e75", "e76", "e77", "e78"],
+   "act": "states",
+   "u": ["s_open"],
+   "note": "Flow and terrain remain in play. Other possible factors are not enumerated."
+  },
+  {
+   "id": "m51",
+   "edge": "r71",
+   "act": "states",
+   "u": [],
+   "note": "Gives a reason for the writer’s proposed placement of a return to the current.",
+   "verdict": "organisational"
+  },
+  {
+   "id": "m52",
+   "edge": "r79",
+   "act": "states",
+   "u": [],
+   "note": "The drawing task required checking the implementation. U does not investigate the decompression film.",
+   "verdict": "indeterminate"
+  },
+  {
+   "id": "m53",
+   "edge": "r80",
+   "act": "states",
+   "u": [],
+   "note": "The investigation supplied material to express. U does not assess this effect on the writer.",
+   "verdict": "indeterminate"
+  },
+  {"id": "m54", "edge": "r81", "act": "states", "u": [], "note": "Explains why the writer wanted a reusable process.", "verdict": "organisational"},
+  {
+   "id": "m55",
+   "edge": "r95",
+   "act": "states",
+   "u": [],
+   "note": "The hunch suggests a possible benefit to introducing unexplained detail. U does not investigate this effect on readers.",
+   "verdict": "indeterminate"
+  },
+  {
+   "id": "m56",
+   "edge": "r96",
+   "act": "states",
+   "u": [],
+   "note": "Names the quality the writer seeks in arranging material.",
+   "verdict": "organisational"
+  },
+  {
+   "id": "m57",
+   "edge": "r99",
+   "act": "states",
+   "u": ["T_site"],
+   "note": "The specimen sentence itself asserts causation. It is introduced with “Suppose” and explicitly marked as conjecture in e111. The essay endorses only the possibility.",
+   "hedged": true
+  },
+  {
+   "id": "m58",
+   "edge": "r102",
+   "act": "states",
+   "u": [],
+   "note": "Spells out the editorial consequences of the proposed compression, explicitly withdrawing the specimen’s certainty.",
+   "verdict": "organisational"
+  },
+  {
+   "id": "m59",
+   "edge": "r105",
+   "act": "states",
+   "u": [],
+   "note": "The example motivates keeping discourse and evidence separate. U does not evaluate the necessity of this design.",
+   "verdict": "indeterminate"
+  },
+  {"id": "m60", "at": ["e120", "e121", "e122", "e123"], "act": "states", "u": ["p_map"]},
+  {
+   "id": "m61",
+   "edge": "r111",
+   "act": "states",
+   "u": [],
+   "note": "The procedure explains how to check a draft. U records the dependence on annotation but has no relation evaluating the procedure as a means of planning and checking.",
+   "verdict": "indeterminate"
+  },
+  {
+   "id": "m62",
+   "edge": "r113",
+   "act": "states",
+   "u": [],
+   "note": "The particular transfer question caused a missing rule to be flagged. U does not evaluate this draft history.",
+   "verdict": "indeterminate"
+  },
+  {
+   "id": "m63",
+   "edge": "r115",
+   "act": "states",
+   "u": [],
+   "note": "The anecdote is evidence for the usefulness of the check. U does not assess this inference from one edit.",
+   "verdict": "indeterminate"
+  },
+  {"id": "m64", "at": ["e122", "e129"], "act": "states", "u": ["p_map"]},
+  {
+   "id": "m65",
+   "at": ["e119", "e120", "e121", "e122", "e123", "e124", "e129", "e130", "e131"],
+   "act": "states",
+   "u": ["c_limit"],
+   "note": "Coverage is expressed as locating required parts and detecting losses. Transfer to readers still needs testing."
+  },
+  {
+   "id": "m66",
+   "act": "states",
+   "u": ["R_limit"],
+   "note": "The limits follow explicitly from the dependence on marks and selected questions.",
+   "edge": "r117"
+  },
+  {
+   "id": "m67",
+   "edge": "r120",
+   "act": "states",
+   "u": [],
+   "note": "The proposed tools address the distinction between textual reasons and evidential support. U does not assess their adequacy for this wider task.",
+   "verdict": "indeterminate"
+  },
+  {
+   "id": "m68",
+   "edge": "r124",
+   "act": "states",
+   "u": [],
+   "note": "Conditions the choice of presentation on the writer’s aim.",
+   "verdict": "organisational"
+  },
+  {
+   "id": "m69",
+   "at": ["e135", "e136"],
+   "act": "states",
+   "u": ["c_free", "p_mix"],
+   "note": "States allowed agreement between distinct sources. Concrete published months follow."
+  },
+  {"id": "m70", "at": ["e137", "e138", "e139", "e140", "e141"], "act": "states", "u": ["p_mix"]},
+  {"id": "m71", "at": ["e141"], "act": "states", "u": ["p_stray"]},
+  {"id": "m72", "at": ["e141", "e142", "e143"], "act": "states", "u": ["c_same"]},
+  {
+   "id": "m73",
+   "edge": "r130",
+   "act": "states",
+   "u": ["R_same"],
+   "note": "Concrete instance of a common pickup month giving the same directory and fixed name."
+  },
+  {"id": "m74", "at": ["e144"], "act": "states", "u": ["p_fixed"]},
+  {"id": "m75", "at": ["e146"], "act": "states", "u": ["c_when"]},
+  {"id": "m76", "edge": "r134", "act": "states", "u": ["R_when"]},
+  {
+   "id": "m77",
+   "edge": "r135",
+   "act": "states",
+   "u": ["R_same"],
+   "note": "The example supplies the possibility of agreement under the stated path rule. It illustrates the agreeing case only."
+  },
+  {"id": "m78", "at": ["e147"], "act": "states", "u": ["p_replace"]},
+  {
+   "id": "m79",
+   "at": ["e147", "e148"],
+   "act": "states",
+   "u": ["c_over", "p_last"],
+   "note": "Loss of the first part is explicit. The eventual join is left implicit here."
+  },
+  {"id": "m80", "edge": "r136", "act": "states", "u": ["R_over"]},
+  {
+   "id": "m81",
+   "at": ["e141", "e142", "e147", "e148", "e151", "e152"],
+   "act": "implies",
+   "u": ["c_pickup"],
+   "note": "Both writers would use the same new basename in January’s directory, leaving replacement possible."
+  },
+  {
+   "id": "m82",
+   "edge": "r140",
+   "act": "states",
+   "u": ["R_pickup"],
+   "note": "The failed naming proposal is shown by the identical names it would produce for the shared month."
+  },
+  {"id": "m83", "at": ["e153"], "act": "states", "u": ["c_rule"]},
+  {"id": "m84", "at": ["e154"], "act": "states", "u": ["p_two"]},
+  {"id": "m85", "at": ["e154", "e155"], "act": "states", "u": ["p_pub"]},
+  {
+   "id": "m86",
+   "at": ["e153", "e154", "e155"],
+   "act": "implies",
+   "u": ["c_never"],
+   "note": "With one source per publication month, applying the illustrated pattern always gives different source names."
+  },
+  {
+   "id": "m87",
+   "edge": "r141",
+   "act": "states",
+   "u": ["R_never"],
+   "note": "The “so” links uniqueness to the safety of the two publication-based names. The general guarantee is implicit."
+  },
+  {
+   "id": "m88",
+   "edge": "r144",
+   "act": "states",
+   "u": ["R_rule"],
+   "note": "The remedy contrasts the shared pickup month with the guaranteed difference between source months, stating the requirement in e153."
+  },
+  {
+   "id": "m89",
+   "at": ["e157", "e158", "e159", "e160"],
+   "act": "states",
+   "u": ["p_last"],
+   "note": "February supplies the sole surviving contribution in the wreckage account."
+  },
+  {"id": "m90", "at": ["e163"], "act": "states", "u": ["p_stray"]},
+  {
+   "id": "m91",
+   "edge": "r151",
+   "act": "states",
+   "u": ["R_same"],
+   "note": "Fixed path rule and the January pickup in the later file jointly entail agreement for this pair."
+  },
+  {"id": "m92", "at": ["e168", "e169", "e170"], "act": "states", "u": ["p_early"]},
+  {
+   "id": "m93",
+   "edge": "r157",
+   "act": "states",
+   "u": [],
+   "note": "Joining after the first split misses the later contribution. U captures the result in p_early, with no distinct relation for this timing mechanism.",
+   "verdict": "indeterminate"
+  },
+  {"id": "m94", "at": ["e174", "e175", "e176", "e177", "e178", "e179"], "act": "states", "u": ["p_counts"]},
+  {
+   "id": "m95",
+   "edge": "r164",
+   "act": "states",
+   "u": [],
+   "note": "The three counts distinguish the outcomes in February. U has the counts but no relation testing the diagnostic inference for the uncut example.",
+   "verdict": "indeterminate"
+  },
+  {
+   "id": "m96",
+   "at": ["e141", "e180", "e181"],
+   "act": "states",
+   "u": ["p_pair"],
+   "note": "The earlier identification of one 31 January trip from each file supplies the source labels."
+  },
+  {
+   "id": "m97",
+   "edge": "r167",
+   "act": "states",
+   "u": [],
+   "note": "Sets the observed count and date as the terms of a diagnostic question.",
+   "verdict": "organisational"
+  },
+  {
+   "id": "m98",
+   "at": ["e180", "e181", "e182", "e183", "e184"],
+   "act": "asks",
+   "u": ["c_origin"],
+   "note": "Asks for a diagnosis without yet specifying the missing distinguishing observation."
+  },
+  {"id": "m99", "at": ["x1"], "act": "exhibits", "u": ["p_early", "p_last", "c_tie"]},
+  {
+   "id": "m100",
+   "at": ["e180", "e181", "x1"],
+   "act": "exhibits",
+   "u": ["R_tie", "R_origin"],
+   "note": "The matched outcomes show one survivor on the same date in both cases and opposite surviving sources."
+  },
+  {"id": "m101", "at": ["x1"], "act": "exhibits", "u": ["c_origin"], "note": "Each surviving source is explicitly paired with its fault."},
+  {"id": "m102", "at": ["e186"], "act": "states", "u": ["c_origin"]},
+  {
+   "id": "m103",
+   "edge": "r169",
+   "act": "states",
+   "u": ["R_origin"],
+   "note": "The date fails and the source record is needed, with the two alternatives given in the exhibit."
+  },
+  {"id": "m104", "edge": "r170", "act": "states", "u": ["R_origin"], "note": "January identifies the early join."},
+  {"id": "m105", "edge": "r171", "act": "states", "u": ["R_origin"], "note": "February identifies replacement."},
+  {
+   "id": "m106",
+   "edge": "r186",
+   "act": "states",
+   "u": [],
+   "note": "The later essay answers the opening writing problem by demonstrating choices about delay.",
+   "verdict": "organisational"
+  },
+  {
+   "id": "m107",
+   "act": "omits",
+   "u": ["c_declared", "R_declared"],
+   "note": "The text mentions path descriptions but never raises deviations of executing code from those descriptions."
+  },
+  {"id": "m108", "at": ["e162"], "act": "states", "u": ["p_fixed"]},
+  {"id": "m109", "at": ["e164"], "act": "states", "u": ["c_same"]}
+ ],
+ "graph": {
+  "file": "D.json",
+  "sha256": "2e83b415a91876bfd67bbb42f7dc1acc6577b7cf20ffc7e205e3dfa1a4bb4582",
+  "edges": {
+   "r102": {"rel": "contingency-condition", "nucleus": [111, 112], "satellite": [108, 110]},
+   "r105": {"rel": "explanation-justify", "nucleus": [113, 115], "satellite": [108, 112]},
+   "r111": {"rel": "mode-means", "nucleus": [118, 119], "satellite": [120, 124]},
+   "r113": {"rel": "causal-cause", "nucleus": [127, 127], "satellite": [128, 128]},
+   "r115": {"rel": "explanation-evidence", "nucleus": [118, 124], "satellite": [125, 128]},
+   "r117": {"rel": "causal-result", "nucleus": [129, 130], "satellite": [131, 131]},
+   "r120": {"rel": "topic-solutionhood", "nucleus": [116, 131], "satellite": [108, 115]},
+   "r124": {"rel": "contingency-condition", "nucleus": [133, 133], "satellite": [134, 134]},
+   "r130": {"rel": "causal-result", "nucleus": [140, 141], "satellite": [142, 143]},
+   "r134": {"rel": "explanation-justify", "nucleus": [145, 146], "satellite": [144, 144]},
+   "r135": {"rel": "explanation-evidence", "nucleus": [144, 146], "satellite": [135, 143]},
+   "r136": {"rel": "causal-result", "nucleus": [147, 147], "satellite": [148, 148]},
+   "r14": {"rel": "topic-solutionhood", "nucleus": [14, 17], "satellite": [9, 13]},
+   "r140": {"rel": "causal-result", "nucleus": [151, 151], "satellite": [152, 152]},
+   "r141": {"rel": "causal-result", "nucleus": [154, 154], "satellite": [155, 155]},
+   "r144": {"rel": "topic-solutionhood", "nucleus": [151, 155], "satellite": [135, 150]},
+   "r15": {"rel": "contingency-condition", "nucleus": [19, 19], "satellite": [18, 18]},
+   "r151": {"rel": "causal-result", "nucleus": [162, 163], "satellite": [164, 164]},
+   "r157": {"rel": "causal-result", "nucleus": [168, 169], "satellite": [170, 170]},
+   "r164": {"rel": "explanation-evidence", "nucleus": [174, 174], "satellite": [175, 179]},
+   "r167": {"rel": "contingency-condition", "nucleus": [184, 184], "satellite": [182, 183]},
+   "r169": {"rel": "explanation-justify", "nucleus": [186, 186], "satellite": [187, 187]},
+   "r170": {"rel": "contingency-condition", "nucleus": [189, 189], "satellite": [188, 188]},
+   "r171": {"rel": "contingency-condition", "nucleus": [191, 191], "satellite": [190, 190]},
+   "r186": {"rel": "topic-solutionhood", "nucleus": [34, 194], "satellite": [1, 33]},
+   "r19": {"rel": "mode-means", "nucleus": [23, 24], "satellite": [20, 22]},
+   "r23": {"rel": "explanation-justify", "nucleus": [25, 25], "satellite": [26, 27]},
+   "r32": {"rel": "explanation-justify", "nucleus": [34, 34], "satellite": [35, 35]},
+   "r33": {"rel": "explanation-justify", "nucleus": [38, 38], "satellite": [39, 39]},
+   "r38": {"rel": "topic-solutionhood", "nucleus": [40, 43], "satellite": [37, 39]},
+   "r39": {"rel": "contingency-condition", "nucleus": [44, 44], "satellite": [45, 45]},
+   "r42": {"rel": "explanation-evidence", "nucleus": [49, 49], "satellite": [46, 48]},
+   "r43": {"rel": "causal-result", "nucleus": [46, 49], "satellite": [50, 50]},
+   "r51": {"rel": "topic-solutionhood", "nucleus": [54, 58], "satellite": [37, 53]},
+   "r59": {"rel": "causal-result", "nucleus": [68, 68], "satellite": [69, 69]},
+   "r61": {"rel": "explanation-justify", "nucleus": [64, 65], "satellite": [66, 69]},
+   "r65": {"rel": "explanation-evidence", "nucleus": [64, 69], "satellite": [70, 73]},
+   "r71": {"rel": "explanation-justify", "nucleus": [79, 80], "satellite": [74, 78]},
+   "r79": {"rel": "causal-result", "nucleus": [85, 86], "satellite": [87, 87]},
+   "r80": {"rel": "causal-result", "nucleus": [85, 87], "satellite": [88, 88]},
+   "r81": {"rel": "explanation-motivation", "nucleus": [89, 89], "satellite": [85, 88]},
+   "r9": {"rel": "explanation-evidence", "nucleus": [12, 12], "satellite": [13, 13]},
+   "r95": {"rel": "causal-result", "nucleus": [103, 104], "satellite": [105, 105]},
+   "r96": {"rel": "purpose-goal", "nucleus": [82, 102], "satellite": [103, 105]},
+   "r99": {"rel": "causal-cause", "nucleus": [109, 109], "satellite": [110, 110]},
+   "s1": {"rel": "causal-result", "source": [21, 22], "target": [33, 33]}
+  },
+  "rebound": [
+   {
+    "digest": "file",
+    "from": "9e7300e342cd889ca4225151fadecad9b42b27eb28ee416878afafeb597907ce",
+    "to": "2e83b415a91876bfd67bbb42f7dc1acc6577b7cf20ffc7e205e3dfa1a4bb4582",
+    "changed": ["r117", "r151", "s1"]
+   }
+  ]
+ }
+}

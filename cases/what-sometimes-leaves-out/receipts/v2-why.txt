@@ -1,0 +1,20 @@
+
+q_site licensed: How could the later mechanism bear on repeated use of the summit?
+  T_site disclosed: laying where eggs develop faster is why this site is used
+
+q_current licensed: What does reconsidering the obstacle add?
+  T_oxy disclosed: the strong currents she swims against also bring oxygen to the eggs and carry waste away
+
+q_origin licensed: What can distinguish the faults after count and date fail?
+  R_origin disclosed: The early join keeps January’s row and replacement keeps February’s.
+  R_tie disclosed: Each surviving row has the same date.
+
+q_collision licensed: Why can two different files write one path, and what did the display discard?
+  R_same disclosed: the path depends on the pickup month alone, and two files can have a pickup month in common, so both can be given one path
+  R_drop disclosed: Selecting the verdict omits the example.
+
+q_limit licensed: What can the check establish about a rewrite?
+  R_limit disclosed: A check on supplied tags cannot establish learning.
+
+q_transfer licensed: In a single year, two warehouse exports feed one delivery month. What property must a safe part name have?
+  R_rule disclosed: published months must differ and pickup months need not, so only the first can keep names apart

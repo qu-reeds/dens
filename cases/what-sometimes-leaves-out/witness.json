@@ -1,0 +1,50 @@
+{
+  "checks": {
+    "reproduce_fixture": true,
+    "same_path": true,
+    "same_pickup": true,
+    "different_sources": true,
+    "date_ties": true,
+    "origin_separates": true
+  },
+  "verdict": "sometimes",
+  "path": "trips/trips/year=0000/month=01/part-0.csv",
+  "left": {
+    "file_month": "a",
+    "file_year": "a",
+    "lake": "trips",
+    "year": 0,
+    "month": 1
+  },
+  "right": {
+    "file_month": "b",
+    "file_year": "a",
+    "lake": "trips",
+    "year": 0,
+    "month": 1
+  },
+  "model": {
+    "both": [
+      [
+        "2024-01",
+        "2024-01-31"
+      ],
+      [
+        "2024-02",
+        "2024-01-31"
+      ]
+    ],
+    "early": [
+      [
+        "2024-01",
+        "2024-01-31"
+      ]
+    ],
+    "replacement": [
+      [
+        "2024-02",
+        "2024-01-31"
+      ]
+    ]
+  }
+}

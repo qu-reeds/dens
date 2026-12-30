@@ -1,0 +1,77 @@
+{
+ "questions": [
+  {
+   "id": "q_site",
+   "kind": "why",
+   "text": "How could the later mechanism bear on repeated use of the summit?",
+   "goal": [
+    "T_site"
+   ],
+   "wrong": [
+    "T_only",
+    "w_only"
+   ],
+   "answer": "Local warmth could shorten development, one possible advantage among several."
+  },
+  {
+   "id": "q_current",
+   "kind": "why",
+   "text": "What does reconsidering the obstacle add?",
+   "goal": [
+    "T_oxy"
+   ],
+   "wrong": [],
+   "answer": "Flow might supply oxygen to the eggs."
+  },
+  {
+   "id": "q_origin",
+   "kind": "why",
+   "text": "What can distinguish the faults after count and date fail?",
+   "goal": [
+    "R_origin",
+    "R_tie"
+   ],
+   "wrong": [
+    "w_tie"
+   ],
+   "answer": "Source labels identify which contribution survived."
+  },
+  {
+   "id": "q_collision",
+   "kind": "why",
+   "text": "Why can two different files write one path, and what did the display discard?",
+   "goal": [
+    "R_same",
+    "R_drop"
+   ],
+   "wrong": [
+    "w_pickup"
+   ],
+   "answer": "The fixed path varies only with pickup month, allowed to coincide. The omitted example exhibits this."
+  },
+  {
+   "id": "q_limit",
+   "kind": "limit",
+   "text": "What can the check establish about a rewrite?",
+   "goal": [
+    "R_limit"
+   ],
+   "wrong": [
+    "w_learning"
+   ],
+   "answer": "Coverage relative to the mapping, no measured learning."
+  },
+  {
+   "id": "q_transfer",
+   "kind": "transfer",
+   "text": "In a single year, two warehouse exports feed one delivery month. What property must a safe part name have?",
+   "goal": [
+    "R_rule"
+   ],
+   "wrong": [
+    "w_pickup"
+   ],
+   "answer": "Include a distinction guaranteed between sources sharing a destination."
+  }
+ ]
+}

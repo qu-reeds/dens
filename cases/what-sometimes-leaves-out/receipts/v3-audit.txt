@@ -1,0 +1,50 @@
+r102     contingency-condition    organisational-                        Spells out the editorial consequences of the proposed compression, explicitly withdrawing the specimen’s certainty.
+r105     explanation-justify      indeterminate -                        The example motivates keeping discourse and evidence separate. U does not evaluate the necessity of this design.
+r111     mode-means               indeterminate -                        The procedure explains how to check a draft. U records the dependence on annotation but has no relation evaluating the procedure as a means of planning and checking.
+r113     causal-cause             indeterminate -                        The particular transfer question caused a missing rule to be flagged. U does not evaluate this draft history.
+r115     explanation-evidence     indeterminate -                        The anecdote is evidence for the usefulness of the check. U does not assess this inference from one edit.
+r117     causal-result            warranted     R_limit                  The limits follow explicitly from the dependence on marks and selected questions.
+r120     topic-solutionhood       indeterminate -                        The proposed tools address the distinction between textual reasons and evidential support. U does not assess their adequacy for this wider task.
+r124     contingency-condition    organisational-                        Conditions the choice of presentation on the writer’s aim.
+r130     causal-result            warranted     R_same                   Concrete instance of a common pickup month giving the same directory and fixed name.
+r134     explanation-justify      warranted     R_when
+r135     explanation-evidence     warranted     R_same                   The example supplies the possibility of agreement under the stated path rule. It illustrates the agreeing case only.
+r136     causal-result            warranted     R_over
+r14      topic-solutionhood       indeterminate -                        Grouping by pickup month answers the counting problem. U does not assess this procedure as a solution.
+r140     causal-result            warranted     R_pickup                 The failed naming proposal is shown by the identical names it would produce for the shared month.
+r141     causal-result            warranted     R_never                  The “so” links uniqueness to the safety of the two publication-based names. The general guarantee is implicit.
+r144     topic-solutionhood       warranted     R_rule                   The remedy contrasts the shared pickup month with the guaranteed difference between source months, stating the requirement in e153.
+r15      contingency-condition    organisational-                        Sets a naming convention for a question without answering it.
+r151     causal-result            warranted     R_same                   Fixed path rule and the January pickup in the later file jointly entail agreement for this pair.
+r157     causal-result            indeterminate -                        Joining after the first split misses the later contribution. U captures the result in p_early, with no distinct relation for this timing mechanism.
+r164     explanation-evidence     indeterminate -                        The three counts distinguish the outcomes in February. U has the counts but no relation testing the diagnostic inference for the uncut example.
+r167     contingency-condition    organisational-                        Sets the observed count and date as the terms of a diagnostic question.
+r169     explanation-justify      warranted     R_origin                 The date fails and the source record is needed, with the two alternatives given in the exhibit.
+r170     contingency-condition    warranted     R_origin                 January identifies the early join.
+r171     contingency-condition    warranted     R_origin                 February identifies replacement.
+r186     topic-solutionhood       organisational-                        The later essay answers the opening writing problem by demonstrating choices about delay.
+r19      mode-means               indeterminate -                        The query and projection yield the verdict. U has no relation for how that operation obtains the answer.
+r23      explanation-justify      organisational-                        Explains the writer’s liking for a provocative answer.
+r32      explanation-justify      organisational-                        Motivates the writer’s inquiry into timing.
+r33      explanation-justify      organisational-                        Explains why the reader needs background to appreciate the puzzle.
+r38      topic-solutionhood       indeterminate -                        The search for a laying place explains this ascent. U has no relation evaluating this individual purpose.
+r39      contingency-condition    organisational-                        Limits when the first explanation would satisfy the narrator.
+r42      explanation-evidence     warranted     T_used
+r43      causal-result            organisational-                        The accumulation changes which question the writer finds interesting.
+r51      topic-solutionhood       conditional   T_site                   The attraction of the site itself is now expressly a possibility.
+r59      causal-result            indeterminate -                        The shared contributor limits independence. This appears in the evidence notes, with no U relation assessing the inference about agreement.
+r61      explanation-justify      organisational-                        Explains the writer’s reservation about a literary comparison.
+r65      explanation-evidence     indeterminate -                        The discrepancy and modelling qualify the programme’s finality. U does not evaluate this specific inference about the programme.
+r71      explanation-justify      organisational-                        Gives a reason for the writer’s proposed placement of a return to the current.
+r79      causal-result            indeterminate -                        The drawing task required checking the implementation. U does not investigate the decompression film.
+r80      causal-result            indeterminate -                        The investigation supplied material to express. U does not assess this effect on the writer.
+r81      explanation-motivation   organisational-                        Explains why the writer wanted a reusable process.
+r9       explanation-evidence     indeterminate -                        The January trip counters identification of the two month fields. U records the trip but has no separate link testing this distinction.
+r95      causal-result            indeterminate -                        The hunch suggests a possible benefit to introducing unexplained detail. U does not investigate this effect on readers.
+r96      purpose-goal             organisational-                        Names the quality the writer seeks in arranging material.
+r99      causal-cause             conditional   T_site                   The specimen sentence itself asserts causation. It is introduced with “Suppose” and explicitly marked as conjecture in e111. The essay endorses only the possibility.
+s1       causal-result            warranted     R_drop
+e180+e181+x1 (no relation in D)       warranted     R_origin,R_tie           The matched outcomes show one survivor on the same date in both cases and opposite surviving sources.
+e37+e75  (no relation in D)       conditional   T_oxy                    “Might” applies to the transport of oxygen and waste. The scope of the proposal is clarified in e76–77.
+e55+e57+e58 (no relation in D)       conditional   T_half                   The connection to development is introduced by name and the directional effect is phrased as “could develop”.
+e71+e72+e73 (no relation in D)       conditional   T_fig                    The extra degree “could bring that down”. Both durations are attributed to a cross-species equation, unnamed here.
