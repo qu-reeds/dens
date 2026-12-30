@@ -1,119 +1,57 @@
 ---
 description: "Compare the connections in a passage with the evidence behind them."
-hide: [navigation, toc]
+hide: [navigation, toc, footer]
 ---
+<div class="editorial-home" markdown>
+
 <div class="home-hero" markdown>
-<div class="home-copy" markdown>
+<div class="home-intro" markdown>
 
-Research instrument for discourse
-{ .eyebrow }
+# dens { #does-that-really-follow }
 
-# Does that really *follow?*
+Trace what a passage lets readers infer and check it against the evidence.
 
-**dens** compares what a text connects with what the evidence supports. Trace inferences, spot missing reasons and plan clearer explanations.
-
-[Analyse a text →](getting-started/index.md){ .start }
-[Explore cases](cases.md){ .cases }
-{ .home-actions }
+[Get started](getting-started/index.md){ .home-action } [Skate case](cases/blue-planet-iii.md#skate-episode-5)
+{ .home-entry }
 
 </div>
-<div class="plate">
-<fieldset>
-<legend>Compare drafts of mibz2 post 9</legend>
-<div class="plate-head"><span>mibz2 · Post 9</span>
-<label><input type="radio" name="draft" value="53" checked><span>v053</span></label>
-<label><input type="radio" name="draft" value="62"><span>v062</span></label>
+<section class="home-example" aria-labelledby="test-the-connection" markdown>
+<div markdown>
+
+## Test the connection
+
+<blockquote class="example-quote">
+  <p>The counter reached 8, <span class="example-consequence"><span class="proof-word example-signal">so</span> <span class="example-lamp">the lamp lit<span class="example-glint">.</span></span></span></p>
+</blockquote>
+
 </div>
-<div class="reading early">
-<div class="passage">“Pack two values into 32 bits, <em>so</em> each hop writes a whole word.”</div>
-<div class="trace" aria-hidden="true">
-<span>Packing</span> <span>Whole word</span>
-<svg viewBox="0 0 400 112" preserveAspectRatio="none">
-<path d="M55 55 C55 -8 345 -8 345 55" class="surface"/>
-<path d="M55 55 C55 111 192 107 192 107 M208 107 C208 107 345 111 345 55" class="broken"/>
-</svg>
-<b>causal-result</b><i>×</i>
-</div>
-<div class="outcome"><strong>Contradicted</strong> Even unpacked, a hop writes the whole word. Packing saves space.</div>
-</div>
-<div class="reading late">
-<div class="passage">“Pack two values into 32 bits, <em>so</em> more entries fit in cache.”</div>
-<div class="trace" aria-hidden="true">
-<span>Packing</span> <span>Cache fit</span>
-<svg viewBox="0 0 400 112" preserveAspectRatio="none">
-<path d="M55 55 C55 -8 345 -8 345 55" class="surface"/>
-<path d="M55 55 C55 124 345 124 345 55" class="whole"/>
-</svg>
-<b>causal-result</b><i>✓</i>
-</div>
-<div class="outcome"><strong>Warranted</strong> Smaller entries let the same cache hold more of them.</div>
-</div>
+<fieldset class="example-rules">
+  <legend>Lamp rule</legend>
+  <div class="example-choices">
+    <label><input type="radio" name="lamp-rule" value="threshold" aria-describedby="result-threshold" checked> On at 8 or above</label>
+    <label><input type="radio" name="lamp-rule" value="always" aria-describedby="result-always"> Always on</label>
+  </div>
+  <div class="example-result" aria-live="polite">
+    <p id="result-threshold"><strong>Warranted.</strong> Reaching 8 turns the lamp on.</p>
+    <p id="result-always"><strong>Contradicted.</strong> The lamp is on at any count.</p>
+  </div>
 </fieldset>
-<small>Adapted from the pilot · Switch drafts to compare</small>
-</div>
-</div>
-
-## From text to analysis
-
-<div class="steps" markdown>
-<div markdown>
-
-### Cut the text
-
-**You** mark one clause per line. `dens units` checks the source and numbers the units.
-
-[Segment a passage →](getting-started/index.md#1-cut-the-passage)
-
-</div>
-<div markdown>
-
-### Annotate discourse
-
-`dens packet discourse` writes the eRST prompt. **An LLM or person** returns JSON. `dens check-d` checks it.
-
-[Inspect the packet →](getting-started/index.md#2-get-the-discourse-graph)
-
-</div>
-<div markdown>
-
-### Ground and map
-
-**You** check sources and set questions. **Annotators** map the text to evidence. `dens validate` checks the files.
-
-[Build the account →](getting-started/index.md#3-ground-the-account)
-
-</div>
-<div markdown>
-
-### Trace the result
-
-**dens** computes link verdicts, a timeline and answers with `audit`, `timeline`, `why`, `profile` and `stress`.
-
-[Run the analysis →](getting-started/index.md#5-run-the-analysis)
-
-</div>
+</section>
 </div>
 
-<div class="try" markdown>
-<div markdown>
+## How it works { #from-text-to-analysis }
 
-## Try a case
+<ol class="home-workflow" role="list">
+  <li><a href="getting-started/index.md#1-cut-the-passage"><span class="home-step-number" aria-hidden="true">01</span><span class="home-step-label">Segment the text</span></a></li>
+  <li><a href="getting-started/index.md#2-get-the-discourse-graph"><span class="home-step-number" aria-hidden="true">02</span><span class="home-step-label">Annotate discourse</span></a></li>
+  <li><a href="getting-started/index.md#3-ground-the-account"><span class="home-step-number" aria-hidden="true">03</span><span class="home-step-label">Ground and map</span></a></li>
+  <li><a href="getting-started/index.md#5-run-the-analysis"><span class="home-step-number" aria-hidden="true">04</span><span class="home-step-label">Check the inferences</span></a></li>
+</ol>
 
-After [installation](getting-started/index.md#install-from-the-checkout), reproduce the two verdicts above. Look for `contradicted` and `warranted` on the first lines.
+<nav class="home-reading" id="beyond-the-first-passage" aria-label="Further reading">
+  <a href="cases/proof-sheet.md" id="try-a-case">Proof sheet</a>
+  <a href="blog/index.md">Blog</a>
+  <a href="research.md#journal-and-proposals">Research journal</a>
+</nav>
 
 </div>
-<div markdown>
-
-```bash
-dens audit cases/mibz2-post9/v053
-dens audit cases/mibz2-post9/v062
-```
-
-</div>
-</div>
-
-## Beyond the first passage
-
-- [Construct a passage](construct.md) — plan from evidence, verify a tagged draft and get an independent reading.
-- [Understand the model](model.md) — see how two graphs and a map determine what a reader could infer.
-- [Read the research](research.md) — follow the journal, methods and pilot findings. So far, all experimental readers were language models.

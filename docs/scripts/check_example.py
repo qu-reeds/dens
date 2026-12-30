@@ -45,9 +45,9 @@ if __name__ == "__main__":
     for source in ("README.md", "docs/site/getting-started/index.md"):
         replay(ROOT / source, skip_install=True)
         print(f"{source} example passed")
-    for page in ("index", "construct", "cases", "model"):
+    for page in ("cases/proof-sheet", "construct", "cases", "model"):
         output = replay(ROOT / f"docs/site/{page}.md")
-        if page in ("index", "cases"):
+        if page in ("cases/proof-sheet", "cases"):
             assert "r3 causal-result contradicted X_enable" in output
             assert "r4 causal-result warranted R_fit" in output
         if page == "construct":

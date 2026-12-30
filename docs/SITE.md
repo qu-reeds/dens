@@ -30,6 +30,10 @@ Replace `build --clean --strict` with `serve` for live reload. The site uses its
 
 For a new page, add one H1 and a double-quoted front-matter description. List the page in both `project.nav` and `project.plugins.llmstxt.sections` in [zensical.toml](../zensical.toml), using the same description. Link local Markdown files by relative path. The build generates `llms.txt`, `llms-full.txt` and per-page Markdown copies.
 
+## Type and wordmark
+
+The site uses EB Garamond for display text, Newsreader for prose, DM Sans for controls and IBM Plex Mono for code and identifiers. The skate-egg orange swatch and the contrast-adjusted orange for small text and marks live in [extra.css](site/assets/stylesheets/extra.css). The header and drawer use the same [logo partial](overrides/partials/logo.html). To install the final ligature, put its SVG under `docs/site/assets/` and set `project.theme.logo` in [zensical.toml](../zensical.toml). The [homepage](site/index.md) sets the lamp example in a dark field. The orange light marks the connection that changes with the rule. The white glint stays with the lamp.
+
 ## Annotation pages
 
 The pages under `docs/site/cases/` hold headings and prose. Their trees, maps and grounded graphs come from the JSON in `cases/`. [build_annotations.py](scripts/build_annotations.py) draws them into `docs/generated/`, which Git ignores, and the pages include them as snippets. Run `just docs-annotations` after editing a case while the live preview is open. Never edit the generated files. [check_annotations.py](scripts/check_annotations.py) reads the built pages back and compares the trees, signals, alternatives, maps and grounded graphs with the records.
@@ -70,7 +74,7 @@ This checks committed changes relative to the base, including all pages for shar
 uv run --no-project -p 3.13 --with playwright==1.56.0 python docs/scripts/look_pages.py --all
 ```
 
-Read `site-shots/report.md` and inspect the desktop and phone screenshots in both themes. Also try Tab, Enter and Escape in the mobile menu, use the arrow keys to compare drafts, search for “lamp”, copy a code block and reload after switching themes. Check the shortest layout at 320 px and confirm tables can scroll by keyboard.
+Read `site-shots/report.md` and inspect the desktop and phone screenshots in both themes. Also try Tab, Enter and Escape in the mobile menu, use the arrow keys to compare drafts on the [proof sheet](site/cases/proof-sheet.md), search for “lamp”, copy a code block and reload after switching themes. Check the shortest layout at 320 px and confirm tables can scroll by keyboard.
 
 ## GitHub Pages
 
@@ -82,4 +86,4 @@ Relevant pull requests build under `/dens/pr-preview/pr-N/`. Asset URLs carry th
 
 ## Provenance
 
-Adapted from [lmmx/upigz at c743835](https://github.com/lmmx/upigz/tree/c743835), particularly its Zensical configuration, header and mobile layout, theme palettes, Open Graph override, just recipes, site checks, browser inspection, blog header and index cards, and branch deployment. The rule that each post repeats its title and dek on its card comes from [lmmx/mibz2 at b3edc8b8](https://github.com/lmmx/mibz2/tree/b3edc8b8)'s site check. So do the writing skills, the prose and link checks, the figure classes and stepper, and the glosses, under the same author's MIT licence. The fleurons are EB Garamond's. See the [MIT notice](UPIGZ-LICENSE). The dens mark, comparison and guides are specific to this instrument. DM Sans, IBM Plex Mono and Newsreader ship locally with their [font licences](site/assets/fonts/).
+Adapted from [lmmx/upigz at c743835](https://github.com/lmmx/upigz/tree/c743835), particularly its Zensical configuration, header and mobile layout, theme palettes, Open Graph override, just recipes, site checks, browser inspection, blog header and index cards, and branch deployment. The rule that each post repeats its title and dek on its card comes from [lmmx/mibz2 at b3edc8b8](https://github.com/lmmx/mibz2/tree/b3edc8b8)'s site check. So do the writing skills, the prose and link checks, the figure classes and stepper, and the glosses, under the same author's MIT licence. The fleurons are EB Garamond's. See the [MIT notice](UPIGZ-LICENSE). The proof sheet compares sentences from the mibz2 pilot. DM Sans, EB Garamond, IBM Plex Mono and Newsreader ship locally with their [font licences](site/assets/fonts/).
