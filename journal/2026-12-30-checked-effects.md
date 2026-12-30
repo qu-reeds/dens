@@ -56,3 +56,42 @@ A rule's scope belongs to a fixed run. Change assumptions by replaying.
   the stronger ordinary complete unital quantale of all relations. Test the image of
   the actual checker separately. No polymorphism, iteration operator or inference
   of human choices follows from these laws.
+
+## 2. Executable judgment
+
+[Kernel](../formal/Dens/Kernel.lean) and [Access](../formal/Dens/Access.lean),
+Lean 4.19.0, standard distribution. For fixed U and assumptions, a context
+is (A,O,W), accepted claim IDs, offered rule IDs, and used records. Lists retain
+reverse first-insertion order, with membership as the observable set. A trace
+outside the state records every event including repetitions.
+
+| action | precondition | update |
+|---|---|---|
+| give p | permitted claim certificate | insert p into A |
+| offer i | declared rule name, even if contradicted | insert i into O |
+| use r | exact U record, permitted rule and endpoints, offered ID, all premises in A, conclusion already in A unless entails | insert conclusion into A and r into W |
+
+A certificate needs nonempty cited evidence in the source registry and all its
+scope keys enabled. Modelled and conditional records require a nonempty scope.
+Hypotheses, unsupported and contradicted records fail admission. A registry is a
+trust boundary. In particular, a scoped claim identifier must mean the qualified
+statement. Scope keys are assumptions of the analysis, never credited as disclosures.
+No combining runs with incompatible keys. Conditional inference in open discourse,
+withdrawal and corrections are outside this fragment.
+
+`checked` equates one successful executable step with the inductive typing judgment.
+`invariant` proves preservation of justified membership and inclusion of all three
+components on successful runs. `sound` separately assumes true initial facts,
+true givens and validity of each admitted entailment under the chosen interpretation.
+Then all final accepted facts hold. This does **not** assume that every declared
+claim is true, or prove any empirical link from true endpoints. It does assume
+the meaning of each ID is stable.
+
+For any declared predicate Q on records, Exp_Q(s) = {r ∈ W(s) | Q(r)}.
+`why p` and `consequence p` select explanatory kinds entering or leaving p.
+`howTrue` proves strict inclusion for a fresh matching successful use whose
+conclusion was known, with **equal A**, hence the same accepted truths in a fixed
+model. `noGain` covers every give, offer and nonmatching use at that step.
+`repeatUse` proves exact idempotence after success. These results concern sets
+of records. They imply neither that every new ID is a new insight nor that an
+unrelated fact can never help a later step. Compare named question answers too.
