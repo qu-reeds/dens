@@ -1,0 +1,230 @@
+/* The blog (blog/*.md): a post's header, the index's cards and a post's closing links to
+   the research record. Adapted from lmmx/upigz's blog.css; colours are extra.css's. */
+.md-typeset .post-hero {
+  margin: 0 0 2rem;
+  padding: 1.5rem 1.6rem 1.3rem;
+  border-bottom: 4px solid var(--md-primary-fg-color);
+  border-radius: .7rem;
+  background: var(--paper);
+}
+.md-typeset .post-kicker { margin: 0 0 .7rem; font-size: .72rem; font-weight: 600; }
+.md-typeset .post-hero h1 { margin: 0; text-wrap: balance; }
+.md-typeset .post-hero h1 .headerlink { display: none; }
+.md-typeset .post-dek {
+  max-width: 34rem;
+  margin: .9rem 0 0;
+  color: var(--md-default-fg-color--light);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.md-typeset .post-meta { margin: 1.1rem 0 0; }
+.md-typeset .post-meta, .post-card-date {
+  color: var(--md-default-fg-color--light);
+  font-size: .68rem;
+}
+
+/* The index: one card per essay, newest first. */
+.md-typeset .post-list { display: grid; gap: 1rem; margin: 1.6rem 0; }
+.md-typeset .post-card {
+  display: grid;
+  gap: .35rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+.md-typeset .post-card:hover .post-card-title { text-decoration: underline; text-decoration-thickness: 1px; }
+.md-typeset .post-card:hover, .md-typeset .post-card:focus-visible {
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-default-fg-color);
+}
+.post-card-title {
+  color: var(--ink);
+  font: 520 1.25rem/1.2 Newsreader, Georgia, serif;
+  letter-spacing: -.02em;
+}
+.post-card-dek { color: var(--md-default-fg-color--light); font-size: .78rem; line-height: 1.5; }
+.md-typeset .post-none {
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border: 1px dashed var(--line);
+  border-radius: .7rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .post-record {
+  margin-top: 2.5rem;
+  padding-top: .2rem;
+  border-top: 1px solid var(--line);
+  font-size: .76rem;
+}
+.md-typeset .post-record h2 { margin-top: 1rem; font-size: 1.15rem; }
+@media (max-width: 44em) {
+  .md-typeset .post-hero { padding: 1.1rem 1rem; }
+}
+
+/* Figures: a frame holding a title, an inline SVG and a caption. From lmmx/mibz2's blog.css, with
+   its class names, in this site's colours. A colour is a role with a light and a dark value, so a
+   figure never names a hex value. Conventions: .claude/skills/write-blog-post/SKILL.md. */
+.bf-fig {
+  --bf-ink: var(--md-default-fg-color);
+  --bf-muted: var(--md-default-fg-color--light);
+  --bf-frame: var(--line);
+  --bf-surface: var(--paper);
+  --bf-track: #e3e8e0;
+  --bf-green: #1c8577;
+  --bf-green-ink: #10645b;
+  --bf-green-tint: #d9ece6;
+  --bf-blue: #305eac;
+  --bf-blue-tint: #dfe8f7;
+  --bf-amber: #8f5a00;
+  --bf-amber-tint: #f8ead0;
+  --bf-oxide: #a63e24;
+  --bf-oxide-tint: #f8e4dc;
+}
+[data-md-color-scheme="slate"] .bf-fig {
+  --bf-track: #2c4649;
+  --bf-green: #3fae9a;
+  --bf-green-ink: #83ddc5;
+  --bf-green-tint: #1b4540;
+  --bf-blue: #91b7ff;
+  --bf-blue-tint: #22375a;
+  --bf-amber: #f2b544;
+  --bf-amber-tint: #40351f;
+  --bf-oxide: #ffa487;
+  --bf-oxide-tint: #472c25;
+}
+.md-typeset .bf-fig {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  margin: 1.4rem 0;
+  padding: .8rem .9rem .7rem;
+  border: 1px solid var(--bf-frame);
+  border-radius: .6rem;
+  text-align: left;
+}
+.md-typeset .bf-fig .bf-title { margin: 0 0 .7rem; font-size: .72rem; font-weight: 600; }
+.md-typeset .bf-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--md-text-font), sans-serif;
+}
+.md-typeset .bf-fig figcaption {
+  max-width: none;
+  margin: .7rem 0 0;
+  color: var(--bf-muted);
+  font-size: .64rem;
+  font-style: normal;
+}
+/* text */
+.bf-fig .bf-t { fill: var(--bf-ink); font-size: 13px; }
+.bf-fig .bf-t-strong { fill: var(--bf-ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bf-fig .bf-ts { fill: var(--bf-ink); font-size: 14px; font-weight: 600; }
+.bf-fig .bf-tm { fill: var(--bf-muted); font-size: 11.5px; }
+.bf-fig .bf-t-green { fill: var(--bf-green-ink); font-size: 13px; font-weight: 600; }
+.bf-fig .bf-t-oxide { fill: var(--bf-oxide); font-size: 13px; font-weight: 600; }
+/* shapes: -hi is the element the figure is about; -open is one the reader can't yet reach */
+.bf-fig :is(.bf-card, .bf-cell) { fill: var(--bf-surface); stroke: var(--bf-frame); stroke-width: 1; }
+.bf-fig .bf-card-hi { fill: var(--bf-green-tint); stroke: var(--bf-green); stroke-width: 2; }
+.bf-fig .bf-card-open { fill: var(--bf-oxide-tint); stroke: var(--bf-oxide); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.bf-fig .bf-track { fill: var(--bf-track); }
+.bf-fig .bf-bar { fill: var(--bf-blue); }
+.bf-fig .bf-bar-est { fill: var(--bf-blue-tint); stroke: var(--bf-blue); stroke-width: 1.5; stroke-dasharray: 5 4; }
+/* lines */
+.bf-fig :is(.bf-rule, .bf-axis) { fill: none; stroke: var(--bf-frame); stroke-width: 1; }
+.bf-fig .bf-arrow { fill: none; stroke: var(--bf-muted); stroke-width: 1.5; stroke-linecap: round; }
+.bf-fig .bf-arrow-hi { fill: none; stroke: var(--bf-green); stroke-width: 2; stroke-linecap: round; }
+.bf-fig .bf-arrow-open { fill: none; stroke: var(--bf-oxide); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.bf-fig .bf-head { fill: var(--bf-muted); }
+.bf-fig .bf-head-hi { fill: var(--bf-green); }
+
+/* An annotated formal statement: each definition beside what it means in the running example. */
+.md-typeset .bf-formal .bf-fstep {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 13rem);
+  gap: .6rem 1rem;
+  align-items: start;
+  padding: .75rem 0;
+  border-top: 1px solid var(--bf-frame);
+}
+.md-typeset .bf-formal .bf-fbody { font-size: .74rem; line-height: 1.6; }
+.md-typeset .bf-formal .bf-fbody p { margin: 0 0 .4rem; }
+.md-typeset .bf-formal .bf-fbody .arithmatex { overflow: auto hidden; }
+.md-typeset .bf-formal .bf-fnote {
+  --c: var(--bf-blue);
+  padding: .45rem .65rem;
+  border-left: 3px solid var(--c);
+  border-radius: .3rem;
+  background: var(--c-tint, var(--bf-blue-tint));
+  font-size: .68rem;
+  line-height: 1.5;
+}
+.md-typeset .bf-formal .bf-fnote p { margin: 0; }
+.md-typeset .bf-formal .bf-c-green { --c: var(--bf-green-ink); --c-tint: var(--bf-green-tint); }
+.md-typeset .bf-formal .bf-c-amber { --c: var(--bf-amber); --c-tint: var(--bf-amber-tint); }
+.md-typeset .bf-formal .bf-c-oxide { --c: var(--bf-oxide); --c-tint: var(--bf-oxide-tint); }
+
+/* A process shown one step at a time (blog.js). Without JavaScript the static summary shows. */
+.bf-stepper [hidden] { display: none !important; }
+.md-typeset .bf-stepper .bf-step-text { min-height: 4.6em; margin: .6rem 0 0; font-size: .72rem; line-height: 1.55; }
+.md-typeset .bf-stepper .bf-step-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .6rem; }
+.bf-stepper .bf-step-controls input { flex: 1 1 8rem; min-width: 6rem; accent-color: var(--bf-green); }
+.bf-stepper .bf-btn {
+  padding: .45rem 1rem;
+  border: 1px solid var(--bf-frame);
+  border-radius: 999px;
+  color: var(--bf-ink);
+  font-size: .68rem;
+  cursor: pointer;
+}
+.bf-stepper .bf-btn:hover { background: var(--bf-track); }
+.bf-stepper .bf-btn:disabled { opacity: .5; cursor: default; background: none; }
+.bf-stepper .bf-step-main { border-color: var(--bf-ink); background: var(--bf-ink); color: var(--md-default-bg-color); }
+.bf-stepper .bf-step-main:hover { background: var(--bf-green-ink); }
+
+/* Asides in a second voice: a gloss beside the line it serves, and a link to an outside work a
+   reader may not know. From lmmx/mibz2's illuminated.css. The three fleurons come from EB Garamond
+   (OFL, ../fonts/eb-garamond-OFL.txt) and download only on a page that uses them. */
+@font-face {
+  font-family: Fleurons;
+  font-display: swap;
+  src: url("../fonts/eb-garamond-fleurons.woff2") format("woff2");
+  unicode-range: U+2619, U+2766-2767;
+}
+.md-typeset .il-gloss {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: .55em;
+  margin: .4em 0 1.1em 1.4em;
+}
+.md-typeset .il-gloss::before {
+  content: "❧";
+  grid-row: 1 / span 20;
+  color: var(--md-primary-fg-color);
+  font: 1.15em/1.3 Fleurons, serif;
+}
+.md-typeset .il-gloss > * { grid-column: 2; }
+.md-typeset .il-gloss p {
+  margin: 0 0 .4em;
+  color: var(--md-default-fg-color--light);
+  font: italic 1.08em/1.45 Newsreader, Georgia, serif;
+}
+.md-typeset .il-gloss p:last-child { margin-bottom: 0; }
+.md-typeset .il-gloss strong { color: var(--ink); font-style: normal; font-weight: 650; }
+.md-typeset a.il-ref { font: 600 1.05em/1.1 Newsreader, Georgia, serif; white-space: nowrap; }
+.md-typeset a.il-ref::before, .md-typeset a.il-ref::after {
+  display: inline-block;
+  color: var(--md-primary-fg-color);
+  font: 1em/1 Fleurons, serif;
+}
+.md-typeset a.il-ref::before { content: "❧"; margin-right: .18em; }
+.md-typeset a.il-ref::after { content: "☙"; margin-left: .18em; }
+
+@media (max-width: 44em) {
+  .md-typeset .bf-formal .bf-fstep { grid-template-columns: minmax(0, 1fr); }
+  .md-typeset .il-gloss { margin-left: .4em; }
+}

@@ -1,0 +1,3023 @@
+# dens
+
+> Compare the connections in a passage with the evidence behind them.
+
+dens compares eRST discourse graphs with evidence-backed claims and relations for a declared audience.
+
+# Documentation
+
+Research instrument for discourse
+
+# Does that really *follow?*
+
+**dens** compares what a text connects with what the evidence supports. Trace inferences, spot missing reasons and plan clearer explanations.
+
+[Analyse a text →](<https://qu-reeds.github.io/dens/pr-preview/pr-11/getting-started/index.md>) [Explore cases](<https://qu-reeds.github.io/dens/pr-preview/pr-11/cases/index.md>)
+
+Compare drafts of mibz2 post 9
+
+mibz2 · Post 9 v053 v062
+
+“Pack two values into 32 bits, *so* each hop writes a whole word.”
+
+Packing Whole word **causal-result***×*
+
+**Contradicted** Even unpacked, a hop writes the whole word. Packing saves space.
+
+“Pack two values into 32 bits, *so* more entries fit in cache.”
+
+Packing Cache fit **causal-result***✓*
+
+**Warranted** Smaller entries let the same cache hold more of them.
+
+Adapted from the pilot · Switch drafts to compare
+
+## From text to analysis
+
+### Cut the text
+
+**You** mark one clause per line. `dens units` checks the source and numbers the units.
+
+[Segment a passage →](<https://qu-reeds.github.io/dens/pr-preview/pr-11/getting-started/#1-cut-the-passage>)
+
+### Annotate discourse
+
+`dens packet discourse` writes the eRST prompt. **An LLM or person** returns JSON. `dens check-d` checks it.
+
+[Inspect the packet →](<https://qu-reeds.github.io/dens/pr-preview/pr-11/getting-started/#2-get-the-discourse-graph>)
+
+### Ground and map
+
+**You** check sources and set questions. **Annotators** map the text to evidence. `dens validate` checks the files.
+
+[Build the account →](<https://qu-reeds.github.io/dens/pr-preview/pr-11/getting-started/#3-ground-the-account>)
+
+### Trace the result
+
+**dens** computes link verdicts, a timeline and answers with `audit`, `timeline`, `why`, `profile` and `stress`.
+
+[Run the analysis →](<https://qu-reeds.github.io/dens/pr-preview/pr-11/getting-started/#5-run-the-analysis>)
+
+## Try a case
+
+After [installation](<https://qu-reeds.github.io/dens/pr-preview/pr-11/getting-started/#install-from-the-checkout>), reproduce the two verdicts above. Look for `contradicted` and `warranted` on the first lines.
+
+```bash
+dens audit cases/mibz2-post9/v053
+dens audit cases/mibz2-post9/v062
+```
+
+## Beyond the first passage
+
+- [Construct a passage](<https://qu-reeds.github.io/dens/pr-preview/pr-11/construct/index.md>) — plan from evidence, verify a tagged draft and get an independent reading.
+- [Understand the model](<https://qu-reeds.github.io/dens/pr-preview/pr-11/model/index.md>) — see how two graphs and a map determine what a reader could infer.
+- [Read the research](<https://qu-reeds.github.io/dens/pr-preview/pr-11/research/index.md>) — follow the journal, methods and pilot findings. So far, all experimental readers were language models.
+
+# Analyse a new text
+
+> The counter reached 8, so the lamp lit.
+
+Does the word “so” give a reason we can check? We’ll record what this sentence says, run the little program it describes and compare the two. The [example files](<https://github.com/qu-reeds/dens/tree/1dd1ecac65165e4e422fe72981a0424309122cc2/examples/lamp>) let you replay every annotation offline. For your own text, use a fresh directory and replace each example decision.
+
+## Install from the checkout
+
+Use a POSIX shell and Python 3.11 or newer. The editable install keeps the [runbook](<https://github.com/qu-reeds/dens/tree/1dd1ecac65165e4e422fe72981a0424309122cc2/runbook>) beside the code that reads it. The command line has no runtime dependencies.
+
+```bash
+git clone https://github.com/qu-reeds/dens.git
+cd dens
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+```
+
+Already have a checkout? Run the last three commands from its root. To try a complete case first, run `dens audit cases/mibz2-post9/v053`.
+
+## 1\. Cut the passage
+
+**You choose the boundaries.** Save the original. Put each elementary discourse unit (EDU) on its own line, keeping punctuation. Usually that’s one clause, including a relative clause with its own verb. Keep a phrase like “at noon” with its clause. Put code or output inside triple backticks to count it as an exhibit.
+
+```bash
+mkdir -p work/lamp
+printf '%s\n' 'The counter reached 8, so the lamp lit.' > work/source.txt
+printf '%s\n' 'The counter reached 8,' 'so the lamp lit.' > work/lamp/edus.txt
+```
+
+**dens checks and numbers the units.** It checks that each occurs in the source ignoring whitespace. Review order and coverage yourself. The command writes `work/lamp/case.json` with IDs, lengths, hashes and text.
+
+```bash
+dens units --source work/source.txt --edus work/lamp/edus.txt --case work/lamp
+dens packet discourse work/lamp > work/discourse.md
+```
+
+## 2\. Get the discourse graph
+
+**dens assembles a prompt.** Open `work/discourse.md`. It contains the [eRST instructions](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/runbook/discourse.md>), relation inventory, output format and numbered passage. No model has been called.
+
+```text
+[1] e1: The counter reached 8,
+[2] e2: so the lamp lit.
+```
+
+**A person or LLM reads the text.** Give only this packet to a fresh session authorised to see it. Save the returned JSON object without Markdown fences as `work/D.a.json`. The annotator records a causal result even if the circuit later disproves it. In this reading, the first clause is the nucleus, the second the satellite and “so” signals their relation.
+
+> [!NOTE]
+>
+> **See the complete D.json response**
+>
+> ```json
+> {
+>   "annotator": "worked example",
+>   "relations": [
+>     {"id": "r1", "rel": "causal-result", "nucleus": [1, 1], "satellite": [2, 2]}
+>   ],
+>   "secondary": [],
+>   "signals": [
+>     {"id": "g1", "on": "r1", "type": "dm", "subtype": "dm", "edu": "e2", "text": "so"}
+>   ],
+>   "notes": []
+> }
+> ```
+
+**Replay only** — use this line instead of obtaining a response.
+
+```bash
+cp examples/lamp/D.json work/D.a.json
+```
+
+**dens checks the response.** Expect `ok`. A malformed tree or misplaced signal needs correction by the annotator. Rerun the check before proceeding.
+
+```bash
+dens check-d work/lamp work/D.a.json &&
+  cp work/D.a.json work/lamp/D.json
+```
+
+That copy adopts one reading for this tutorial. In a study, obtain a second independent response, check it too, then run `dens agree work/D.a.json work/D.b.json --list`. Keep both first submissions. Resolve differences using the [adjudication rules](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/runbook/README.md#adjudication>) and write the final `D.json` with reasons.
+
+## 3\. Ground the account
+
+**You check independent sources.** Work without D. Read [circuit.py](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/examples/lamp/circuit.py>) and run it.
+
+```bash
+python examples/lamp/circuit.py
+```
+
+```python
+"""A toy indicator, completely specified here. No hardware is involved."""
+count = 8
+lit = count >= 8
+print(count, lit)
+```
+
+The output `8 True` establishes the two observations. To check the connection, look at the assignment `lit = count >= 8`. That rule explains why the lamp is on in this simulation. The output alone could equally come from a lamp that is always on.
+
+Write three files following the [grounding guide](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/runbook/ground.md>). These copies supply the worked decisions.
+
+| File | Decision in this example |
+| --- | --- |
+| [audience.json](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/examples/lamp/audience.json>) | The observer has no prior claims or rules about this circuit. |
+| [U.json](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/examples/lamp/U.json>) | Claims `count` and `lamp` are joined by a verified mechanism `switch`. Cite the code, location and scope. |
+| [Q.json](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/examples/lamp/Q.json>) | Freeze “Why did the lamp light?” before mapping. The goal is the relation `switch`, so naming the outcome alone won’t answer it. |
+
+> [!NOTE]
+>
+> **Inspect the audience, evidence and question files**
+>
+> **audience.json**
+>
+> ```json
+> {
+>   "id": "observer",
+>   "description": "Understands counters and lamps, knows nothing about this circuit.",
+>   "claims": [],
+>   "relations": []
+> }
+> ```
+>
+> **U.json**
+>
+> ```json
+> {
+>   "claims": [
+>     {"id": "count", "gloss": "The counter reads 8.", "kind": "fact", "status": "verified", "evidence": ["run"]},
+>     {"id": "lamp", "gloss": "The lamp is on.", "kind": "fact", "status": "verified", "evidence": ["run"]}
+>   ],
+>   "relations": [
+>     {"id": "switch", "gloss": "The count of 8 turns the lamp on.", "type": "mechanism",
+>      "premises": ["count"], "conclusion": "lamp", "status": "verified", "evidence": ["run"]}
+>   ],
+>   "rivals": [],
+>   "evidence": [
+>     {"id": "run", "kind": "code", "source": "examples/lamp/circuit.py", "anchor": "lines 2–4",
+>      "supports": "The only assignment to lit tests count >= 8. The run prints 8 True.",
+>      "limits": "Only this simulated indicator."}
+>   ]
+> }
+> ```
+>
+> **Q.json**
+>
+> ```json
+> {
+>   "questions": [
+>     {"id": "why", "text": "Why did the lamp light?", "kind": "why", "goal": ["switch"],
+>      "answer": "The count of 8 turned it on.", "wrong": []}
+>   ]
+> }
+> ```
+
+```bash
+cp examples/lamp/audience.json examples/lamp/U.json examples/lamp/Q.json work/lamp/
+dens validate work/lamp
+dens packet map work/lamp > work/map.md
+```
+
+Validation checks the layers present. An `ok` here still leaves the map to do. For a study include rival explanations, wrong answers and transfer questions. Keep the same audience, U and Q across comparable drafts.
+
+## 4\. Map wording to evidence
+
+**An annotator reads the map packet.** Save their JSON as `M.a.json` in the case. In the [worked map](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/examples/lamp/M.json>), `e1` states `count`, `e2` states `lamp`, and the edge `r1` states `switch`. This treats “so” as explicitly crediting the count. The sentence never tells us exactly where the threshold is.
+
+```json
+{
+  "annotator": "worked example",
+  "map": [
+    {"id": "m1", "at": ["e1"], "act": "states", "u": ["count"]},
+    {"id": "m2", "at": ["e2"], "act": "states", "u": ["lamp"]},
+    {"id": "m3", "edge": "r1", "act": "states", "u": ["switch"]}
+  ]
+}
+```
+
+**For the replay**, adopt the sample map and check the complete case. Look for `2 EDUs  DUMQ text`.
+
+```bash
+cp examples/lamp/M.json work/lamp/M.json
+dens validate work/lamp
+```
+
+**For a study**, before finalising M, inspect unmapped dependencies once. Record evidence-based additions in U’s `gap_pass`, then generate `dens packet review work/lamp > work/review.md`. A fresh reviewer sees the evidence and discourse without the first map. Save `M.b.json`, compare with `dens agree-m work/lamp/M.a.json work/lamp/M.b.json`, record review changes, adjudicate into `M.json` and validate again.
+
+## 5\. Run the analysis
+
+**dens computes the verdict and the timeline.** It trusts the supplied evidence and annotations. Validation cannot establish their truth.
+
+```bash
+dens audit work/lamp
+dens timeline work/lamp
+dens why work/lamp why
+dens profile work/lamp
+dens stress work/lamp
+```
+
+- **audit** reports `r1 causal-result warranted switch`. The mechanism fits the presented link.
+- **timeline** starts with no licensed question. At `e2` it reports `explains lamp` and `now licensed: why`.
+- **why** traces the answer to the disclosed switch relation. The last argument is the question ID.
+- **profile** shows 1/1 licensed, also 1 under the strict reading. Add `--json` for the full record.
+- **stress** removes `switch` in its drop test. Both the answer and the explanation disappear.
+
+Next, [compare two real drafts](<https://qu-reeds.github.io/dens/pr-preview/pr-11/cases/index.md>) or [write from a graph](<https://qu-reeds.github.io/dens/pr-preview/pr-11/construct/index.md>). The [model](<https://qu-reeds.github.io/dens/pr-preview/pr-11/model/index.md>) explains what counts as disclosed.
+
+# Write from a graph
+
+Start with a grounded account, an audience and frozen questions. The planner works from these before any prose exists. Try the full loop with the Wend tutorial.
+
+## Choose what to disclose
+
+```bash
+dens plan cases/wend-catch
+dens plan cases/wend-catch --questions q_same q_never
+dens plan cases/wend-catch --policy reveal --explain c_same
+```
+
+The default direct plan places prerequisites first. A reveal can show an outcome before supplying its reason. Read the proposed moves as obligations for a writer. A **leave** move reserves a question for the reader to answer independently. A connective suggestion gives you a wording option.
+
+## Write and verify
+
+Tag every line with the IDs it carries. Use `{}` for a line that carries nothing. For example, `{c_same R_same} so both can be given one path,` commits the writer to expressing both a claim and its reason. Inspect the [first draft](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/experiments/construct/wend-catch.dens.md>) and [revision](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/experiments/construct/wend-catch.v2.dens.md>).
+
+```bash
+mkdir -p work
+draft=experiments/construct/wend-catch.v2.dens.md
+dens verify cases/wend-catch "$draft" --planned
+dens plain "$draft" > work/revision.txt
+```
+
+`--planned` recomputes the default plan. Pass the same `--questions` if you selected a subset. Check a custom reveal order separately. Verification catches missing planned relations, premature dependencies, unsupported connective use and open goals. Read the warnings even when `"ok": true`. The revision answers three questions the plan left for transfer.
+
+## Commission a fresh reading
+
+**The checker trusts your tags.** Hand only the stripped prose to someone who has never seen them. Segment it again, build a new discourse packet and repeat the [analysis workflow](<https://qu-reeds.github.io/dens/pr-preview/pr-11/getting-started/index.md>) against the frozen U, audience and Q. Keep each version’s D and M separate. Compare the independent map with your intended disclosures, revise and repeat.
+
+```bash
+dens profile cases/wend-catch cases/wend-catch/built cases/wend-catch/built2
+```
+
+| Version | Words | Licensed | Strict |
+| --- | ---: | ---: | ---: |
+| Original | 310 | 8/10 | 3/10 |
+| First construction | 416 | 10/10 | 8/10 |
+| Revision | 485 | 10/10 | 10/10 |
+
+Seven of the first draft’s 41 tags were only implied on independent reading. The revision makes more reasons explicit and is longer. These are the questions used to plan it, so this demonstrates coverage of the plan. Whether people learn more remains open. See the [pilot record](<https://qu-reeds.github.io/dens/pr-preview/pr-11/research/index.md>).
+
+# Read the cases
+
+The [public case folders](<https://github.com/qu-reeds/dens/tree/1dd1ecac65165e4e422fe72981a0424309122cc2/cases>) let you start with the analysis. Run these commands from an [installed checkout](<https://qu-reeds.github.io/dens/pr-preview/pr-11/getting-started/#install-from-the-checkout>).
+
+```bash
+dens validate cases
+dens profile cases
+```
+
+Validation lists 18 folders. Fifteen have both graphs and a map. Two constructed passages have maps without discourse graphs, and one documentary case has only discourse. Profiles require U and M, so the last one drops out. Use `dens profile cases --json` to inspect every measure.
+
+## Inspect the annotations
+
+Each page draws the pilot’s own JSON records.
+
+| Text | Discourse trees | Grounded graph |
+| --- | --- | --- |
+| [Wend tutorial](<https://qu-reeds.github.io/dens/pr-preview/pr-11/cases/wend-catch/index.md>) | one, 47 units | yes |
+| [mibz2 post 9](<https://qu-reeds.github.io/dens/pr-preview/pr-11/cases/mibz2-post9/index.md>) | nine versions | shared |
+| [mibz2 post 14](<https://qu-reeds.github.io/dens/pr-preview/pr-11/cases/mibz2-time/index.md>) | three drafts | shared |
+| [Blue Planet III](<https://qu-reeds.github.io/dens/pr-preview/pr-11/cases/blue-planet-iii/index.md>) | three sequences, words withheld | clownfish and skate |
+
+**The discourse tree** records how the text presents its parts, whether or not what it says is so. Each branch names an eRST relation and the units it spans. In a nucleus and satellite pair, the satellite supports the nucleus. The parts of a multinuclear relation have equal weight. Open the line under a relation to see the signals that mark it and the alternatives: readings an annotator weighed, or the label the other annotator gave before adjudication. Highlighted words are signals.
+
+**The grounded graph** records what is so, from sources outside the text. Its relations run from premises to a conclusion and each carries a status, from verified to contradicted. The table after it says where the text makes each item available.
+
+The annotators were sessions of one language model, working separately. Where two of them annotated a text, the tree shown is adjudicated and the page links to both first submissions. [Agreement and its limits](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/docs/METHODOLOGY.md>) are in the methods.
+
+## mibz2 · One word, two verdicts
+
+```bash
+dens audit cases/mibz2-post9/v053
+dens audit cases/mibz2-post9/v062
+```
+
+Read the first row of each audit. Both drafts pack a dictionary code and a row index into 32 bits. What follows “so” changes.
+
+| Draft | Claimed effect | Audit |
+| --- | --- | --- |
+| [v053](<https://github.com/qu-reeds/dens/tree/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v053>) | Each hop writes a whole word | r3 · contradicted · X\_enable |
+| [v062](<https://github.com/qu-reeds/dens/tree/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v062>) | More entries fit in cache | r4 · warranted · R\_fit |
+
+Both halves of the first claim are true. The [witness](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/witness.py>) produces the same bytes unpacked. A hop writes a whole word because each entry represents a whole journey between retained rows. Packing saves space.
+
+[Post 9](<https://github.com/qu-reeds/dens/tree/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9>) has eight text versions plus a version with film. Three of seven revisions lost a connection. [Post 14](<https://github.com/qu-reeds/dens/tree/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time>) compares three drafts about why ten times fewer hops needn’t mean ten times the speed. The published draft introduces two misleading readings. A separate [ledger](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-thread/ledger.json>) traces 69 claims and 59 links across all 18 published posts.
+
+## Wend · A missing reason
+
+```bash
+dens timeline cases/wend-catch
+dens timeline cases/wend-catch --strict
+dens why cases/wend-catch q_pickup
+```
+
+The [taxi tutorial](<https://github.com/qu-reeds/dens/tree/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch>) gives the tool’s verdict about overwriting. To recover why two files can collide, join two facts. The name depends only on pickup month and two files can share that month. Later the tutorial gives the reason for delaying a join explicitly. Across the section, crediting implications licenses eight of ten answers. Requiring statements or exhibits leaves three. Compare [two constructed versions](<https://qu-reeds.github.io/dens/pr-preview/pr-11/construct/index.md>).
+
+## Blue Planet III · Delayed explanations
+
+```bash
+dens timeline cases/bp3-e05-skate
+dens why cases/bp3-e01-clownfish
+dens sequences series/blue-planet-iii/s01e05.a.json --summary
+```
+
+The skate sequence eventually supplies one mechanism for several observations. Three rivals remain live. The clownfish sequence leaves a missing premise between coral and anemone bleaching. The eelpout sequence has no independent grounding, so only D is available. The [series inventory](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/series/README.md>) uses a lighter protocol across 104 sequences in six episodes.
+
+### Keep the words private
+
+The public records retain IDs, timing, lengths, hashes and structure. Documentary narration and text-bearing annotations stay in the private corpus. The commands above work without it. A discourse packet needs the words and cannot be regenerated from a redacted case alone.
+
+For authorised work, annotate inside the private checkout. Keep prompts, responses and exports there too. Follow the [publication procedure](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/docs/EXTENDING.md#subtitles-and-protected-text>). Use `dens publish` into a fresh directory, inspect the redaction and run `dens leakcheck` against the protected sources before sharing. Never point the site build at the corpus.
+
+# Wend · A missing reason
+
+The [taxi tutorial section](<https://qu-reeds.github.io/dens/pr-preview/pr-11/cases/#wend-a-missing-reason>) has 47 units and four code or table exhibits. It gives the tool’s verdict about overwriting and leaves the reader to recover why two files can collide.
+
+[How to read these annotations](<https://qu-reeds.github.io/dens/pr-preview/pr-11/cases/#inspect-the-annotations>)
+
+## Discourse tree
+
+- **joint-sequence r45 · e1–e47**
+
+  **2 signals, 2 alternatives for r45**
+
+  - Signal: dm at e18: Now
+  - Signal: syntactic, parallel syntactic construction at e17: Catch the early join
+  - Alternative: **joint-list** — the parallel headings also read as a plain list of two checks
+  - Alternative: **joint-list** — annotator b; kept a's label by adjudication rule 4
+
+  - **part 1 of 2 organization-heading r15 · e1–e16**
+
+    **1 signal for r15**
+
+    - Signal: graphical, layout at e1: \#\#
+
+    - satellite e1 <mark>##</mark> Catch the overwriting
+    - **nucleus topic-question r14 · e2–e16**
+
+      **2 signals for r14**
+
+      - Signal: graphical, question mark at e2: ?
+      - Signal: lexical, indicative word at e3: answers
+
+      - satellite e2 Can splitting two \*different\* input files write the same path<mark>?</mark>
+      - **nucleus context-background r13 · e3–e16**
+
+        **no signal, 2 alternatives for r13**
+
+        - Alternative: **elaboration-additional** — e3 could be the nucleus, with the reading of the output saying more about it
+        - Alternative: **elaboration-additional** (nucleus first) — annotator b; kept a's label by adjudication rule 4
+
+        - **satellite elaboration-additional r8 · e3–e11**
+
+          **1 signal for r8**
+
+          - Signal: semantic, repetition at e4: describes
+
+          - nucleus e3 \[\`relate\_runs\`\]\[wend.relate\_runs\] <mark>answers</mark> that from the descriptions:
+          - **satellite elaboration-additional r7 · e4–e11**
+
+            No signal recorded
+
+            - nucleus e4 \`two\_files\` <mark>describes</mark> the question.
+            - **satellite joint-list r6 · e5–e11**
+
+              **1 signal, 1 alternative for r6**
+
+              - Signal: semantic, negation at e8: neither
+              - Alternative: **elaboration-additional** — 'neither' looks back at both arguments, so e8-e11 could be further detail on e5-e7
+
+              - **part 1 of 2 joint-list r2 · e5–e7**
+
+                **2 signals for r2**
+
+                - Signal: dm at e7: and
+                - Signal: syntactic, parallel syntactic construction at e7: \`Differ\` that they have
+
+                - **part 1 of 2 attribution-positive r1 · e5–e6**
+
+                  **2 signals for r1**
+
+                  - Signal: semantic, attribution source at e5: \`Same\`
+                  - Signal: syntactic, reported speech at e5: says
+
+                  - satellite e5 <mark>`Same`</mark> <mark>says</mark>
+                  - nucleus e6 that both runs use one dataset,
+                - part 2 of 2 e7 <mark>and</mark> <mark>`Differ` that they have</mark> a different published year or month, or both.
+              - **part 2 of 2 evaluation-comment r5 · e8–e11**
+
+                **2 signals for r5**
+
+                - Signal: syntactic, relative clause at e10: which
+                - Signal: lexical, indicative word at e10: right
+
+                - **nucleus causal-cause r3 · e8–e9**
+
+                  **1 signal, 1 alternative for r3**
+
+                  - Signal: dm at e9: so
+                  - Alternative: **causal-result** — 'so' marks a result; nucleus put on e9 because that is what 'which is right' takes up
+
+                  - satellite e8 \`year\` and \`month\` are in <mark>neither</mark>,
+                  - nucleus e9 <mark>so</mark> they may be the same or not,
+                - **satellite explanation-evidence r4 · e10–e11**
+
+                  **1 signal, 1 alternative for r4**
+
+                  - Signal: graphical, colon at e10: :
+                  - Alternative: **explanation-justify** — could be the grounds for calling it right rather than evidence that it is
+
+                  - nucleus e10 <mark>which</mark> is <mark>right:</mark>
+                  - satellite e11 two input files can hold trips from the same pickup month.
+        - **nucleus elaboration-additional r12 · e12–e16**
+
+          **1 signal, 1 alternative for r12**
+
+          - Signal: reference, demonstrative reference at e15: This
+          - Alternative: **adversative-contrast** — annotator b; kept a's label by adjudication rule 4
+
+          - **nucleus adversative-contrast r10 · e12–e14**
+
+            **3 signals for r10**
+
+            - Signal: semantic, antonymy at e14: never
+            - Signal: semantic, negation at e14: can't
+            - Signal: syntactic, parallel syntactic construction at e14: with the published month in the name
+
+            - **part 1 of 2 causal-result r9 · e12–e13**
+
+              **1 signal for r9**
+
+              - Signal: dm at e13: so
+
+              - nucleus e12 \*\*\`'sometimes'\`\*\*: with the fixed name, two input files can write one path,
+              - satellite e13 <mark>so</mark> one can overwrite the other.
+            - part 2 of 2 e14 \*\*\`'<mark>never</mark>'\`\*\*: <mark>with the published month in the name</mark>, they <mark>can't</mark>.
+          - **satellite joint-list r11 · e15–e16**
+
+            **1 signal, 1 alternative for r11**
+
+            - Signal: reference, personal reference at e16: It
+            - Alternative: **adversative-concession** — the assumption in e16 could be a limit granted against the coverage in e15
+
+            - part 1 of 2 e15 <mark>This</mark> covers every possible month, not only these three.
+            - part 2 of 2 e16 <mark>It</mark> assumes ordinary values, of Python's builtin types.
+  - **part 2 of 2 organization-heading r44 · e17–e47**
+
+    **1 signal for r44**
+
+    - Signal: graphical, layout at e17: \#\#
+
+    - satellite e17 <mark>##</mark> <mark>Catch the early join</mark>
+    - **nucleus joint-sequence r43 · e18–e47**
+
+      **1 signal, 1 alternative for r43**
+
+      - Signal: dm at e38: Now
+      - Alternative: **context-background** — the January question could be groundwork for the comparison in e38-e47
+
+      - **part 1 of 3 elaboration-additional r29 · e18–e32**
+
+        **1 signal for r29**
+
+        - Signal: semantic, repetition at e23: this job
+
+        - **nucleus elaboration-additional r19 · e18–e22**
+
+          **no signal, 1 alternative for r19**
+
+          - Alternative: **mode-means** — Step.bind and EffectGraph could be how the job gets listed
+
+          - **nucleus elaboration-additional r16 · e18–e19**
+
+            **1 signal for r16**
+
+            - Signal: graphical, colon at e18: :
+
+            - nucleus e18 <mark>Now</mark> list the whole job<mark>:</mark>
+            - satellite e19 three files to split, three months to join and three files to delete.
+          - **satellite joint-list r18 · e20–e22**
+
+            **1 signal for r18**
+
+            - Signal: dm at e22: and
+
+            - **part 1 of 2 elaboration-attribute r17 · e20–e21**
+
+              **1 signal for r17**
+
+              - Signal: syntactic, relative clause at e21: that
+
+              - nucleus e20 \[\`Step.bind\`\]\[wend.conditions.Step.bind\] fills in the blanks
+              - satellite e21 <mark>that</mark> are known in advance,
+            - part 2 of 2 e22 <mark>and</mark> an \[\`EffectGraph\`\]\[wend.effects.EffectGraph\] compares every step's paths with every other's:
+        - **satellite elaboration-additional r28 · e23–e32**
+
+          **1 signal, 1 alternative for r28**
+
+          - Signal: numerical, same count at e23: two
+          - Alternative: **context-background** — e23 could be a lead-in to the two explanations
+
+          - nucleus e23 The <mark>two</mark> extra arguments tell wend about <mark>this job</mark>.
+          - **satellite joint-list r27 · e24–e32**
+
+            **1 signal for r27**
+
+            - Signal: syntactic, parallel syntactic construction at e29: \`existing=\[root\]\` says
+
+            - **part 1 of 2 joint-list r23 · e24–e28**
+
+              **1 signal, 1 alternative for r23**
+
+              - Signal: dm at e25: and
+              - Alternative: **context-background** — e24 could be what the reader needs in order to follow what shared=False says
+
+              - part 1 of 2 e24 \`partition\` still has \`year\` and \`month\` blank,
+              - **part 2 of 2 elaboration-additional r22 · e25–e28**
+
+                **1 signal, 1 alternative for r22**
+
+                - Signal: graphical, colon at e26: :
+                - Alternative: **causal-result** — the two writes could be what follows from each run filling in its own values
+
+                - **nucleus attribution-positive r20 · e25–e26**
+
+                  **2 signals for r20**
+
+                  - Signal: semantic, attribution source at e25: \`shared=False\`
+                  - Signal: syntactic, reported speech at e25: says
+
+                  - satellite e25 <mark>and</mark> <mark>`shared=False`</mark> <mark>says</mark>
+                  - nucleus e26 that each run fills them in for itself<mark>:</mark>
+                - **satellite adversative-contrast r21 · e27–e28**
+
+                  **1 signal, 1 alternative for r21**
+
+                  - Signal: dm at e28: while
+                  - Alternative: **context-circumstance** — 'while' could be temporal: the two runs writing at the same time
+
+                  - part 1 of 2 e27 February's file can write to January
+                  - part 2 of 2 e28 <mark>while</mark> March's writes to February.
+            - **part 2 of 2 causal-result r26 · e29–e32**
+
+              **1 signal for r26**
+
+              - Signal: dm at e31: so
+
+              - **nucleus attribution-positive r24 · e29–e30**
+
+                **2 signals for r24**
+
+                - Signal: semantic, attribution source at e29: \`existing=\[root\]\`
+                - Signal: syntactic, reported speech at e29: says
+
+                - satellite e29 <mark>`existing=[root]` says</mark>
+                - nucleus e30 that the dataset's directory is there already,
+              - **satellite purpose-goal r25 · e31–e32**
+
+                **1 signal, 1 alternative for r25**
+
+                - Signal: syntactic, infinitival clause at e32: to make it
+                - Alternative: **elaboration-attribute** — 'to make it' completes 'wait for another' and is not clearly a purpose
+
+                - nucleus e31 <mark>so</mark> no step has to wait for another
+                - satellite e32 <mark>to make it</mark>.
+      - **part 2 of 3 topic-question r33 · e33–e37**
+
+        **1 signal for r33**
+
+        - Signal: graphical, question mark at e33: ?
+
+        - satellite e33 What does joining January have to wait for<mark>?</mark>
+        - **nucleus explanation-evidence r32 · e34–e37**
+
+          **no signal, 1 alternative for r32**
+
+          - Alternative: **causal-cause** — could be the cause of the waiting rather than grounds for believing the answer
+
+          - nucleus e34 All three files, not only January's.
+          - **satellite causal-cause r31 · e35–e37**
+
+            **1 signal for r31**
+
+            - Signal: dm at e37: and so
+
+            - **satellite joint-list r30 · e35–e36**
+
+              No signal recorded
+
+              - part 1 of 2 e35 \`compact\` reads January's \*directory\*,
+              - part 2 of 2 e36 each \`partition\` may write a file inside any month's directory,
+            - nucleus e37 <mark>and so</mark> any of the three may add to January.
+      - **part 3 of 3 topic-question r42 · e38–e47**
+
+        **1 signal, 2 alternatives for r42**
+
+        - Signal: lexical, indicative word at e42: ask
+        - Alternative: **causal-result** — e44-e47 could be the outcome of doing what e38-e43 ask
+        - Alternative: **elaboration-additional** (nucleus first) — annotator b; kept a's label by adjudication rule 4
+
+        - **satellite elaboration-additional r38 · e38–e43**
+
+          **no signal, 1 alternative for r38**
+
+          - Alternative: **mode-means** — e39-e43 could be how to hold the plan against the graph
+
+          - nucleus e38 <mark>Now</mark> hold your own plan against that.
+          - **satellite explanation-motivation r37 · e39–e43**
+
+            **2 signals, 1 alternative for r37**
+
+            - Signal: dm at e41: so
+            - Signal: morphological, mood at e41: write down
+            - Alternative: **causal-cause** — 'so' with an imperative: reason for the action, or something to make the reader want to do it
+
+            - **satellite contingency-condition r34 · e39–e40**
+
+              **1 signal for r34**
+
+              - Signal: dm at e40: unless
+
+              - nucleus e39 wend doesn't see the month-by-month loop
+              - satellite e40 <mark>unless</mark> you show it,
+            - **nucleus joint-sequence r36 · e41–e43**
+
+              **1 signal for r36**
+
+              - Signal: dm at e42: and
+
+              - part 1 of 2 e41 <mark>so</mark> <mark>write down</mark> its order
+              - **part 2 of 2 attribution-positive r35 · e42–e43**
+
+                **2 signals for r35**
+
+                - Signal: lexical, indicative word at e42: ask
+                - Signal: syntactic, reported speech at e43: which of the needed steps come too late
+
+                - satellite e42 <mark>and</mark> <mark>ask</mark>
+                - nucleus e43 <mark>which of the needed steps come too late</mark>:
+        - **nucleus evaluation-comment r41 · e44–e47**
+
+          **2 signals for r41**
+
+          - Signal: reference, propositional reference at e46: That
+          - Signal: lexical, indicative word at e46: mistake
+
+          - **nucleus context-circumstance r39 · e44–e45**
+
+            **1 signal for r39**
+
+            - Signal: dm at e45: after
+
+            - nucleus e44 February's and March's files would be split
+            - satellite e45 <mark>after</mark> January is joined.
+          - **satellite joint-list r40 · e46–e47**
+
+            **1 signal, 1 alternative for r40**
+
+            - Signal: dm at e47: and
+            - Alternative: **joint-other** — the two clauses are of different kinds: a verdict and a state of affairs
+
+            - part 1 of 2 e46 <mark>That</mark> is the first <mark>mistake</mark>,
+            - part 2 of 2 e47 <mark>and</mark> nothing has run yet.
+
+**2 spans built by one annotator and not kept**
+
+- **context-background** (satellite first) over e4–e16 — a node only annotator b built
+- **elaboration-additional** (nucleus first) over e14–e16 — a node only annotator b built
+
+**4 exhibits beside the text, outside the tree**
+
+- x1
+
+  ```
+  >>> from wend import Differ, Same, relate_runs
+  >>> two_files = Same("lake"), Differ("file_year", "file_month")
+  >>> relate_runs(fixed_name.paths["out"], fixed_name.paths["out"], *two_files).same
+  'sometimes'
+  >>> relate_runs(partition.paths["out"], partition.paths["out"], *two_files).same
+  'never'
+  ```
+- x2
+
+  ```
+  from wend.effects import EffectGraph
+
+
+  def plan(root, partition=partition):
+      runs = {}
+      for y, m in RAW:
+          source = {"lake": root, "file_year": y, "file_month": m}
+          runs[f"compact {y}-{m:02d}"] = compact.bind(lake=root, year=y, month=m)
+          runs[f"purge {y}-{m:02d}"] = purge.bind(source)
+          runs[f"partition {y}-{m:02d}"] = partition.bind(source)
+      return EffectGraph(runs, shared=False, existing=[root])
+
+
+  graph = plan("planned")
+  ```
+- x3
+
+  ```
+  >>> needs = graph.dependencies()
+  >>> sorted(needs["compact 2024-01"])
+  ['partition 2024-01', 'partition 2024-02', 'partition 2024-03']
+  ```
+- x4
+
+  ```
+  >>> loop = [
+  ...     f"{kind} {y}-{m:02d}" for y, m in RAW for kind in ("partition", "compact", "purge")
+  ... ]
+  >>> joined = loop.index("compact 2024-01")
+  >>> [step for step in loop[joined:] if step in needs["compact 2024-01"]]
+  ['partition 2024-02', 'partition 2024-03']
+  ```
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/D.b.json>)
+
+## Grounded graph
+
+Boxes are claims and rounded labels are relations. Lines run from premises to conclusions. A dashed outline is weaker than conditional. 4 claims in no relation are only in the list.
+
+**17 relations**
+
+- `R_same` verified the path depends on the pickup month alone, and two files can have a pickup month in common, so both can be given one path. [`p_fixed`](<#wend-catch-p_fixed>), [`p_mix`](<#wend-catch-p_mix>), [`c_free`](<#wend-catch-c_free>) **entails** [`c_same`](<#wend-catch-c_same>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_when` verified nothing else in the path varies. [`p_fixed`](<#wend-catch-p_fixed>) **entails** [`c_when`](<#wend-catch-c_when>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_over` verified the second write to a shared path replaces the first. [`c_same`](<#wend-catch-c_same>), [`p_replace`](<#wend-catch-p_replace>) **causes** [`c_over`](<#wend-catch-c_over>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_never` verified the published month is part of the path and differs between the two files, so the paths differ. [`p_pub`](<#wend-catch-p_pub>), [`p_two`](<#wend-catch-p_two>) **entails** [`c_never`](<#wend-catch-c_never>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_all` supported the comparison is of descriptions with the months left blank, so it is about every month. [`p_descr`](<#wend-catch-p_descr>), [`c_never`](<#wend-catch-c_never>) **entails** [`c_all`](<#wend-catch-c_all>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_rule` supported published months must differ and pickup months need not, so only the first can keep names apart. [`p_two`](<#wend-catch-p_two>), [`p_mix`](<#wend-catch-p_mix>) **entails** [`c_rule`](<#wend-catch-c_rule>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_pickup` verified two files can have the same pickup month, so they could still get one name. [`c_rule`](<#wend-catch-c_rule>), [`p_mix`](<#wend-catch-p_mix>) **entails** [`c_pickup`](<#wend-catch-c_pickup>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_may` verified each split may write into any month's directory, so any of the three may add to January. [`p_blank`](<#wend-catch-p_blank>) **entails** [`c_may`](<#wend-catch-c_may>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_needs` verified the join reads the directory, and any of the three may add to it, so it must wait for all three. [`p_dir`](<#wend-catch-p_dir>), [`c_may`](<#wend-catch-c_may>) **constrains** [`c_needs`](<#wend-catch-c_needs>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_early` verified steps January's join needs come after it. [`c_needs`](<#wend-catch-c_needs>), [`c_late`](<#wend-catch-c_late>) **entails** [`c_early`](<#wend-catch-c_early>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_miss` verified a January trip in a later file arrives after the output was written. [`c_early`](<#wend-catch-c_early>), [`p_stray`](<#wend-catch-p_stray>) **causes** [`c_miss`](<#wend-catch-c_miss>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_march` verified wend goes by what a split may write, not by what March's file holds. [`p_blank`](<#wend-catch-p_blank>), [`p_descr`](<#wend-catch-p_descr>) **entails** [`c_march`](<#wend-catch-c_march>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_declared` verified it compares descriptions, so it can't see what the code does. [`p_descr`](<#wend-catch-p_descr>) **entails** [`c_declared`](<#wend-catch-c_declared>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_free` verified the pickup month isn't mentioned, so it may be the same or not. [`p_unsaid`](<#wend-catch-p_unsaid>) **entails** [`c_free`](<#wend-catch-c_free>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_right` verified files really can have a pickup month in common. [`p_mix`](<#wend-catch-p_mix>) **entails** [`c_right`](<#wend-catch-c_right>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_root` verified the directory is there, so nothing has to make it first. [`c_root`](<#wend-catch-c_root>) **entails** [`c_nowait`](<#wend-catch-c_nowait>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `R_tell` verified wend can't check an order it hasn't been given. [`c_order`](<#wend-catch-c_order>) **constrains** [`c_tell`](<#wend-catch-c_tell>) Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+
+**34 claims**
+
+- `p_two` verified fact two different input files were always published for different months. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `p_mix` verified fact files published for different months can hold trips from the same pickup month. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `p_replace` verified fact writing a file to a path that has one replaces it. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `p_fixed` verified fact with the fixed name, the path a part is written to contains the pickup month and nothing about the input file. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `p_pub` verified fact in the good version, the path also contains the month the input file was published for. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `p_blank` verified fact splitting a file is described with its pickup month left blank, since the months in a file aren't known until it is opened. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `p_dir` verified fact joining a month reads whatever is in that month's directory. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `p_loop` verified fact the month-by-month loop splits a file, joins that month, then goes on to the next file. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `p_descr` verified fact wend compares descriptions of paths, before any data is read. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_free` verified fact the two files may have a pickup month in common, or not. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_same` verified derived with the fixed name, two input files can be given one path to write. Evidence: [`ev_wit`](<#wend-catch-ev_wit>), [`ev_z3`](<#wend-catch-ev_z3>)
+- `c_when` verified derived they collide exactly when they hold trips from the same pickup month. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_over` verified fact one file's part can overwrite the other's. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_never` verified derived with the published month in the name, no two input files are ever given one path. Evidence: [`ev_wit`](<#wend-catch-ev_wit>), [`ev_z3`](<#wend-catch-ev_z3>)
+- `c_all` supported fact that holds for every possible month, and not only the three in the example. Condition: the blanks take ordinary values of Python's builtin types. Evidence: [`ev_wit`](<#wend-catch-ev_wit>), [`ev_z3`](<#wend-catch-ev_z3>)
+- `c_rule` supported derived a part's name prevents overwriting only if it contains something that must differ between two input files. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_pickup` verified derived naming each part by its pickup month would not stop the overwriting. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_may` verified derived any of the three files may add a part to January's directory. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_needs` verified fact joining January has to wait until all three files are split. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_late` verified fact in the loop, February's and March's files are split after January is joined. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_early` verified derived the loop joins January too early. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_miss` verified fact January's output would be missing a trip. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_march` verified derived March's file is on the list because it might hold January trips, whether or not it does. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_declared` verified fact wend knows only what each step says it writes; code that writes elsewhere is not noticed. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `w_sees` contradicted fact wend would notice code that writes somewhere other than the path its step gives. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `w_pickup` contradicted fact naming each part by its pickup month would stop the overwriting. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `w_march` contradicted fact March's file holds a trip picked up in January. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `p_unsaid` verified fact a blank that the question doesn't mention may take any value in either run. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_right` verified fact the question is right to leave the pickup month open. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_root` verified fact the dataset's own directory already exists. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_nowait` verified fact no step has to wait for another to make that directory. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_order` verified fact the order you mean to run things in is not part of any description. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `c_tell` verified fact to have an order checked you have to write it down. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+- `p_stray` verified fact February's file holds a trip picked up in January. Evidence: [`ev_wit`](<#wend-catch-ev_wit>)
+
+**2 rival explanations**
+
+- `v_data` wend found these answers by looking at the nine trips. Excluded by [`p_descr`](<#wend-catch-p_descr>); or [`c_all`](<#wend-catch-c_all>).
+- `v_order` the overwriting comes from doing things in the wrong order. Excluded by [`c_when`](<#wend-catch-c_when>).
+
+**2 sources of evidence**
+
+- `ev_wit` run: cases/wend-catch/witness.py (witness.json). Supports: runs the tutorial's code on wend 0.6.1, and the changed cases it doesn't cover. Limits: the nine-trip example.
+- `ev_z3` code: lmmx/wend@b009db4 (v0.6.1) (relate\_runs). Supports: the solver's answer covers every value of the declared types. Limits: taken from the documentation and the results; the solver was not audited.
+
+Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/audience.json>). The first also keeps the annotators’ gap and review notes
+
+## What the text conveys
+
+| Where | Act | Claims and relations | Note |
+| --- | --- | --- | --- |
+| [e7](<#wend-catch-e7>) | states | [`p_two`](<#wend-catch-p_two>) |  |
+| [e11](<#wend-catch-e11>) | states | [`p_mix`](<#wend-catch-p_mix>) |  |
+| [r3](<#wend-catch-r3>) | states | [`R_free`](<#wend-catch-R_free>) |  |
+| [e9](<#wend-catch-e9>) | states | [`c_free`](<#wend-catch-c_free>) |  |
+| [r4](<#wend-catch-r4>) | states | [`R_right`](<#wend-catch-R_right>), [`c_right`](<#wend-catch-c_right>) |  |
+| [x1](<#wend-catch-x1>) | exhibits | [`c_same`](<#wend-catch-c_same>), [`c_never`](<#wend-catch-c_never>) | the outputs, before they are explained |
+| [e12](<#wend-catch-e12>) | states | [`c_same`](<#wend-catch-c_same>) |  |
+| [e8](<#wend-catch-e8>), [e11](<#wend-catch-e11>), [e12](<#wend-catch-e12>) | implies | [`R_same`](<#wend-catch-R_same>) | that the pickup month is the only thing in the path that varies is left to the reader, who saw the path 100 lines earlier |
+| [r9](<#wend-catch-r9>) | states | [`R_over`](<#wend-catch-R_over>) |  |
+| [e13](<#wend-catch-e13>) | states | [`c_over`](<#wend-catch-c_over>) |  |
+| [e14](<#wend-catch-e14>) | states | [`c_never`](<#wend-catch-c_never>) |  |
+| [e7](<#wend-catch-e7>), [e14](<#wend-catch-e14>) | implies | [`R_never`](<#wend-catch-R_never>) | 'with the published month in the name' gives the ingredient; that it always differs has to be fetched from the definition of Differ |
+| [e15](<#wend-catch-e15>) | states | [`c_all`](<#wend-catch-c_all>) |  |
+| [e3](<#wend-catch-e3>), [e15](<#wend-catch-e15>) | implies | [`R_all`](<#wend-catch-R_all>) | 'from the descriptions' is ten lines away from 'every possible month' |
+| nowhere | omits | [`c_when`](<#wend-catch-c_when>), [`R_when`](<#wend-catch-R_when>), [`c_rule`](<#wend-catch-c_rule>), [`R_rule`](<#wend-catch-R_rule>), [`c_pickup`](<#wend-catch-c_pickup>), [`R_pickup`](<#wend-catch-R_pickup>) | nothing prompts the reader to ask what a name must contain to be safe |
+| [r26](<#wend-catch-r26>) | states | [`R_root`](<#wend-catch-R_root>), [`c_root`](<#wend-catch-c_root>), [`c_nowait`](<#wend-catch-c_nowait>) |  |
+| [r25](<#wend-catch-r25>) | states | organisational | the purpose of a wait that doesn't happen |
+| [x3](<#wend-catch-x3>) | exhibits | [`c_needs`](<#wend-catch-c_needs>) |  |
+| [e34](<#wend-catch-e34>) | states | [`c_needs`](<#wend-catch-c_needs>) |  |
+| [e35](<#wend-catch-e35>) | states | [`p_dir`](<#wend-catch-p_dir>) |  |
+| [e36](<#wend-catch-e36>) | states | [`p_blank`](<#wend-catch-p_blank>) |  |
+| [r31](<#wend-catch-r31>) | states | [`R_may`](<#wend-catch-R_may>), [`c_may`](<#wend-catch-c_may>) |  |
+| [r32](<#wend-catch-r32>) | states | [`R_needs`](<#wend-catch-R_needs>) |  |
+| [e34](<#wend-catch-e34>), [e36](<#wend-catch-e36>) | implies | [`R_march`](<#wend-catch-R_march>), [`c_march`](<#wend-catch-c_march>) | 'may write' carries it; the text does not say that March's file holds no January trips |
+| [r34](<#wend-catch-r34>) | states | [`R_tell`](<#wend-catch-R_tell>), [`c_order`](<#wend-catch-c_order>) |  |
+| [r37](<#wend-catch-r37>) | states | [`R_tell`](<#wend-catch-R_tell>), [`c_tell`](<#wend-catch-c_tell>) |  |
+| [x4](<#wend-catch-x4>) | exhibits | [`c_late`](<#wend-catch-c_late>) |  |
+| [e44](<#wend-catch-e44>), [e45](<#wend-catch-e45>) | states | [`c_late`](<#wend-catch-c_late>) |  |
+| [e46](<#wend-catch-e46>) | states | [`c_early`](<#wend-catch-c_early>) |  |
+| [e43](<#wend-catch-e43>), [e45](<#wend-catch-e45>), [e46](<#wend-catch-e46>) | states | [`R_early`](<#wend-catch-R_early>) |  |
+| [e46](<#wend-catch-e46>) | implies | [`c_miss`](<#wend-catch-c_miss>), [`R_miss`](<#wend-catch-R_miss>) | 'the first mistake' points back to a section that says what is lost |
+| nowhere | omits | [`c_declared`](<#wend-catch-c_declared>), [`R_declared`](<#wend-catch-R_declared>) | wend 'doesn't see' the loop's order is said; that it doesn't see the writing code is not |
+
+**17 differences between the first map and the reviewer’s**
+
+- [`R_all`](<#wend-catch-R_all>): first annotator implies, reviewer omits
+- [`R_free`](<#wend-catch-R_free>): first annotator states, reviewer no entry
+- [`R_miss`](<#wend-catch-R_miss>): first annotator implies, reviewer no entry
+- [`R_right`](<#wend-catch-R_right>): first annotator states, reviewer no entry
+- [`R_root`](<#wend-catch-R_root>): first annotator states, reviewer no entry
+- [`R_rule`](<#wend-catch-R_rule>): first annotator omits, reviewer implies
+- [`R_tell`](<#wend-catch-R_tell>): first annotator states, reviewer no entry
+- [`c_nowait`](<#wend-catch-c_nowait>): first annotator states, reviewer no entry
+- [`c_order`](<#wend-catch-c_order>): first annotator states, reviewer no entry
+- [`c_pickup`](<#wend-catch-c_pickup>): first annotator omits, reviewer implies
+- [`c_right`](<#wend-catch-c_right>): first annotator states, reviewer no entry
+- [`c_root`](<#wend-catch-c_root>): first annotator states, reviewer no entry
+- [`c_rule`](<#wend-catch-c_rule>): first annotator omits, reviewer implies
+- [`c_tell`](<#wend-catch-c_tell>): first annotator states, reviewer no entry
+- [`c_when`](<#wend-catch-c_when>): first annotator omits, reviewer implies
+- [`p_descr`](<#wend-catch-p_descr>): first annotator no entry, reviewer states
+- [`p_pub`](<#wend-catch-p_pub>): first annotator no entry, reviewer states
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/wend-catch/M.b.json>)
+
+# mibz2 · Post 9 in nine versions
+
+Compare what follows “so” in [v053](<#v053>) and [v062](<#v062-published-wording>). The relation in the tree is the same, causal-result. The [grounded graph](<#grounded-graph>) contradicts the first link and supports the second. The version published with its film has one annotator, and the other eight have two.
+
+[How to read these annotations](<https://qu-reeds.github.io/dens/pr-preview/pr-11/cases/#inspect-the-annotations>)
+
+## v050
+
+- **context-background r4 · e1–e5**
+
+  **1 signal, 1 alternative for r4**
+
+  - Signal: semantic, repetition at e5: the corresponding word
+  - Alternative: **elaboration-additional** — the definition could be the main point, with the packing sentence saying more about it
+
+  - **satellite same-unit r3 · e1–e4**
+
+    **1 signal for r3**
+
+    - Signal: syntactic, interrupted matrix clause at e4: is called
+
+    - **part 1 of 2 elaboration-attribute r2 · e1–e3**
+
+      **1 signal for r2**
+
+      - Signal: syntactic, relative clause at e2: we’d normally write
+
+      - nucleus e1 The sequence of bytes
+      - **satellite context-circumstance r1 · e2–e3**
+
+        **1 signal for r1**
+
+        - Signal: dm at e3: when
+
+        - nucleus e2 <mark>we’d normally write</mark>
+        - satellite e3 <mark>when</mark> walking from one retained row to the next
+    - part 2 of 2 e4 <mark>is called</mark> a “first-return word”
+  - nucleus e5 mibz2 can pack both the index of the next retained row and a dictionary code for <mark>the corresponding word</mark> into a single 32-bit integer
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v050/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v050/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v050/D.b.json>)
+
+## v051b, pasted alternative
+
+- **context-background r4 · e1–e5**
+
+  **1 signal, 1 alternative for r4**
+
+  - Signal: semantic, repetition at e3: its word
+  - Alternative: **elaboration-additional** — the definition could be the main point, with the storage saying more about it
+
+  - **satellite elaboration-attribute r1 · e1–e2**
+
+    **1 signal for r1**
+
+    - Signal: syntactic, relative clause at e2: we write on the way from one kept row to the next
+
+    - nucleus e1 A “first-return word” is the text
+    - satellite e2 <mark>we write on the way from one kept row to the next</mark>
+  - **nucleus joint-list r3 · e3–e5**
+
+    **1 signal, 2 alternatives for r3**
+
+    - Signal: semantic, repetition at e4: The words
+    - Alternative: **elaboration-additional** — e4-e5 could say more about the code and the word mentioned in e3
+    - Alternative: **elaboration-additional** (nucleus first) — annotator b; kept a's label by adjudication rule 4
+
+    - part 1 of 2 e3 In the smaller table, each kept row stores where to go next and a code for <mark>its word</mark>.
+    - **part 2 of 2 causal-cause r2 · e4–e5**
+
+      **1 signal, 1 alternative for r2**
+
+      - Signal: dm at e5: since
+      - Alternative: **explanation-justify** — 'since' could give grounds for the design choice rather than its cause
+
+      - nucleus e4 <mark>The words</mark> go in a dictionary,
+      - satellite e5 <mark>since</mark> lots of rows share the same one
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v051b/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v051b/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v051b/D.b.json>)
+
+## v053
+
+- **context-background r4 · e1–e5**
+
+  **1 signal, 1 alternative for r4**
+
+  - Signal: semantic, repetition at e4: the word
+  - Alternative: **elaboration-additional** — the definition could be the main point, with the packing sentence saying more about it
+
+  - **satellite elaboration-attribute r2 · e1–e3**
+
+    **1 signal for r2**
+
+    - Signal: syntactic, relative clause at e2: we’d write
+
+    - nucleus e1 A “first-return word” is the sequence of bytes
+    - **satellite context-circumstance r1 · e2–e3**
+
+      **1 signal, 1 alternative for r1**
+
+      - Signal: syntactic, present participial clause at e3: walking from one retained row to the next
+      - Alternative: **mode-manner** — the walking could be the way the bytes get written
+
+      - nucleus e2 <mark>we’d write</mark>
+      - satellite e3 <mark>walking from one retained row to the next</mark>
+  - **nucleus causal-result r3 · e4–e5**
+
+    **1 signal, 1 alternative for r3**
+
+    - Signal: dm at e5: so
+    - Alternative: **causal-cause** — the outcome in e5 could be the point the writer could not drop
+
+    - nucleus e4 mibz2 can pack the next retained row’s index and a dictionary code for <mark>the word</mark> into one 32-bit integer,
+    - satellite e5 <mark>so</mark> each hop writes a whole word
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v053/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v053/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v053/D.b.json>)
+
+## v054
+
+- **context-background r4 · e1–e5**
+
+  **1 signal, 1 alternative for r4**
+
+  - Signal: semantic, repetition at e4: word
+  - Alternative: **elaboration-additional** — the definition could be the main point, with e4-e5 saying more about it
+
+  - **satellite elaboration-attribute r2 · e1–e3**
+
+    **1 signal for r2**
+
+    - Signal: syntactic, relative clause at e2: we’d write
+
+    - nucleus e1 A “first-return word” is the sequence of bytes
+    - **satellite context-circumstance r1 · e2–e3**
+
+      **1 signal, 1 alternative for r1**
+
+      - Signal: syntactic, present participial clause at e3: walking from one retained row to the next
+      - Alternative: **mode-manner** — the walking could be the way the bytes get written
+
+      - nucleus e2 <mark>we’d write</mark>
+      - satellite e3 <mark>walking from one retained row to the next</mark>
+  - **nucleus elaboration-additional r3 · e4–e5**
+
+    **1 signal, 1 alternative for r3**
+
+    - Signal: semantic, repetition at e5: the word
+    - Alternative: **mode-means** — the packing could be how each hop gives a whole word, but nothing in the text marks it
+
+    - nucleus e4 Each hop now gives us a whole <mark>word</mark>.
+    - satellite e5 mibz2 can pack the next retained row’s index and a dictionary code for <mark>the word</mark> into 32 bits
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v054/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v054/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v054/D.b.json>)
+
+## v056
+
+- **context-background r6 · e1–e7**
+
+  **2 signals, 1 alternative for r6**
+
+  - Signal: semantic, lexical chain at e6: along the way
+  - Signal: semantic, repetition at e7: first-return
+  - Alternative: **elaboration-additional** — the walk could be the main point, with the name of its bytes saying more about it
+
+  - **satellite elaboration-additional r3 · e1–e4**
+
+    **1 signal, 1 alternative for r3**
+
+    - Signal: reference, demonstrative reference at e4: This
+    - Alternative: **joint-list** — e4 could be the first of two namings, listed with e5-e7, and not detail on the walk
+
+    - **nucleus context-circumstance r2 · e1–e3**
+
+      **1 signal for r2**
+
+      - Signal: syntactic, present participial clause at e1: Starting at a retained row
+
+      - satellite e1 <mark>Starting at a retained row</mark>,
+      - **nucleus context-circumstance r1 · e2–e3**
+
+        **1 signal for r1**
+
+        - Signal: dm at e3: until
+
+        - nucleus e2 we follow the usual BWT walk
+        - satellite e3 <mark>until</mark> we first encounter another retained row
+    - satellite e4 <mark>This</mark> is our “first return” to the set of retained rows
+  - **nucleus same-unit r5 · e5–e7**
+
+    **1 signal for r5**
+
+    - Signal: syntactic, interrupted matrix clause at e7: is called
+
+    - **part 1 of 2 elaboration-attribute r4 · e5–e6**
+
+      **1 signal for r4**
+
+      - Signal: syntactic, relative clause at e6: we’ve written along the way
+
+      - nucleus e5 The sequence of bytes
+      - satellite e6 <mark>we’ve written along the way</mark>
+    - part 2 of 2 e7 <mark>is called</mark> a “<mark>first-return</mark> word”
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v056/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v056/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v056/D.b.json>)
+
+## v058
+
+- **context-background r5 · e1–e6**
+
+  **1 signal, 1 alternative for r5**
+
+  - Signal: semantic, repetition at e6: the word
+  - Alternative: **elaboration-additional** — the definition could be the main point, with the packing sentence saying more about it
+
+  - **satellite context-circumstance r4 · e1–e5**
+
+    **1 signal for r4**
+
+    - Signal: syntactic, present participial clause at e1: Starting at a retained row
+
+    - satellite e1 <mark>Starting at a retained row</mark>,
+    - **nucleus same-unit r3 · e2–e5**
+
+      **1 signal for r3**
+
+      - Signal: syntactic, interrupted matrix clause at e5: form
+
+      - **part 1 of 2 elaboration-attribute r2 · e2–e4**
+
+        **1 signal for r2**
+
+        - Signal: syntactic, relative clause at e3: we write
+
+        - nucleus e2 the bytes
+        - **satellite context-circumstance r1 · e3–e4**
+
+          **1 signal for r1**
+
+          - Signal: dm at e4: until
+
+          - nucleus e3 <mark>we write</mark>
+          - satellite e4 <mark>until</mark> we first reach a retained row again
+      - part 2 of 2 e5 <mark>form</mark> a “first-return word”
+  - nucleus e6 mibz2 can pack the next retained row’s index and a dictionary code for <mark>the word</mark> into a single 32-bit integer
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v058/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v058/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v058/D.b.json>)
+
+## v060
+
+- **context-background r6 · e1–e7**
+
+  **1 signal, 1 alternative for r6**
+
+  - Signal: semantic, repetition at e6: the word
+  - Alternative: **elaboration-additional** — the definition could be the main point, with the packing sentence saying more about it
+
+  - **satellite context-circumstance r4 · e1–e5**
+
+    **1 signal for r4**
+
+    - Signal: syntactic, present participial clause at e1: Starting at a retained row
+
+    - satellite e1 <mark>Starting at a retained row</mark>,
+    - **nucleus same-unit r3 · e2–e5**
+
+      **1 signal for r3**
+
+      - Signal: syntactic, interrupted matrix clause at e5: form
+
+      - **part 1 of 2 elaboration-attribute r2 · e2–e4**
+
+        **1 signal for r2**
+
+        - Signal: syntactic, relative clause at e3: we write
+
+        - nucleus e2 the bytes
+        - **satellite context-circumstance r1 · e3–e4**
+
+          **1 signal for r1**
+
+          - Signal: dm at e4: until
+
+          - nucleus e3 <mark>we write</mark>
+          - satellite e4 <mark>until</mark> we first reach one again
+      - part 2 of 2 e5 <mark>form</mark> a “first-return word”
+  - **nucleus causal-result r5 · e6–e7**
+
+    **1 signal for r5**
+
+    - Signal: dm at e7: so
+
+    - nucleus e6 mibz2 can pack the next row’s index and a dictionary code for <mark>the word</mark> into 32 bits
+    - satellite e7 <mark>so</mark> more entries fit in cache
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v060/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v060/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v060/D.b.json>)
+
+## v062, published wording
+
+- **context-background r5 · e1–e6**
+
+  **1 signal, 1 alternative for r5**
+
+  - Signal: reference, personal reference at e5: its
+  - Alternative: **elaboration-additional** — the definition could be the main point, with the packing sentence saying more about it
+
+  - **satellite mode-manner r3 · e1–e4**
+
+    **1 signal, 1 alternative for r3**
+
+    - Signal: syntactic, present participial clause at e1: Borrowing from symbolic dynamics
+    - Alternative: **explanation-justify** — the borrowing could be the warrant for using the term
+
+    - satellite e1 <mark>Borrowing from symbolic dynamics</mark>,
+    - **nucleus same-unit r2 · e2–e4**
+
+      **1 signal for r2**
+
+      - Signal: syntactic, interrupted matrix clause at e4: a first-return word
+
+      - **part 1 of 2 elaboration-attribute r1 · e2–e3**
+
+        **1 signal for r1**
+
+        - Signal: syntactic, past participial clause at e3: written between successive visits to retained BWT rows
+
+        - nucleus e2 we call the bytes
+        - satellite e3 <mark>written between successive visits to retained BWT rows</mark>
+      - part 2 of 2 e4 <mark>a first-return word</mark>
+  - **nucleus causal-result r4 · e5–e6**
+
+    **1 signal for r4**
+
+    - Signal: dm at e6: so
+
+    - nucleus e5 mibz2 can pack <mark>its</mark> dictionary code and the next row’s index into 32 bits
+    - satellite e6 <mark>so</mark> more entries fit in cache
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v062/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v062/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v062/D.b.json>)
+
+## As published, with film
+
+- **context-background r5 · e1–e6**
+
+  **1 signal, 1 alternative for r5**
+
+  - Signal: reference, personal reference at e5: its
+  - Alternative: **elaboration-additional** — the definition could be the main point, with the packing sentence saying more about it
+
+  - **satellite mode-manner r3 · e1–e4**
+
+    **1 signal, 1 alternative for r3**
+
+    - Signal: syntactic, present participial clause at e1: Borrowing from symbolic dynamics
+    - Alternative: **explanation-justify** — the borrowing could be the warrant for using the term
+
+    - satellite e1 <mark>Borrowing from symbolic dynamics</mark>,
+    - **nucleus same-unit r2 · e2–e4**
+
+      **1 signal for r2**
+
+      - Signal: syntactic, interrupted matrix clause at e4: a first-return word
+
+      - **part 1 of 2 elaboration-attribute r1 · e2–e3**
+
+        **1 signal for r1**
+
+        - Signal: syntactic, past participial clause at e3: written between successive visits to retained BWT rows
+
+        - nucleus e2 we call the bytes
+        - satellite e3 <mark>written between successive visits to retained BWT rows</mark>
+      - part 2 of 2 e4 <mark>a first-return word</mark>
+  - **nucleus causal-result r4 · e5–e6**
+
+    **1 signal for r4**
+
+    - Signal: dm at e6: so
+
+    - nucleus e5 mibz2 can pack <mark>its</mark> dictionary code and the next row’s index into 32 bits
+    - satellite e6 <mark>so</mark> more entries fit in cache
+
+**1 exhibit beside the text, outside the tree**
+
+- x1
+
+  ```
+  Starting from gold row 14, a dot follows the lines through the ribbons, writing “a banana,” before it reaches another gold row, row 2. A caption reads “A first-return word: the text from one gold row to the next.” This becomes a table entry: row 14, go to row 2, write “a banana,”. A second entry is much shorter: from row 2, go to row 13 and write a single space.
+  ```
+
+Records: [one annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/posted-with-film/D.json>)
+
+## Grounded graph
+
+One graph serves all nine versions.
+
+Boxes are claims and rounded labels are relations. Lines run from premises to conclusions. A dashed outline is weaker than conditional. A heavier line over the top leads back to an earlier claim. 7 claims in no relation are only in the list.
+
+**11 relations**
+
+- `R_name` supported it is called a first return because the walk is back among the kept rows for the first time. [`c_any`](<#mibz2-post9-c_any>), [`c_first`](<#mibz2-post9-c_first>) **motivates** [`c_name`](<#mibz2-post9-c_name>) Evidence: [`ev_lean`](<#mibz2-post9-ev_lean>)
+- `R_hop` verified a hop writes a whole word because the entry stands for every step up to the next kept row. [`c_word`](<#mibz2-post9-c_word>), [`c_entry`](<#mibz2-post9-c_entry>) **entails** [`c_hop`](<#mibz2-post9-c_hop>) Evidence: [`ev_wit`](<#mibz2-post9-ev_wit>)
+- `R_layout` verified neither what the word is nor what the entry says depends on how the two are laid out in memory. [`c_word`](<#mibz2-post9-c_word>), [`c_entry`](<#mibz2-post9-c_entry>) **entails** [`c_layout`](<#mibz2-post9-c_layout>) Evidence: [`ev_wit`](<#mibz2-post9-ev_wit>)
+- `R_dict` supported the words go in a dictionary because many rows share them. [`c_share`](<#mibz2-post9-c_share>) **motivates** [`c_code`](<#mibz2-post9-c_code>) Evidence: [`ev_bands`](<#mibz2-post9-ev_bands>)
+- `R_small` verified packing halves the size of an entry. [`c_pack`](<#mibz2-post9-c_pack>) **entails** [`c_small`](<#mibz2-post9-c_small>) Evidence: [`ev_wit`](<#mibz2-post9-ev_wit>)
+- `R_fit` supported packed entries are smaller, so more of them fit in cache. [`c_pack`](<#mibz2-post9-c_pack>) **causes** [`c_fit`](<#mibz2-post9-c_fit>) Evidence: [`ev_probe`](<#mibz2-post9-ev_probe>)
+- `R_why` conditional mibz2 packs entries so that more of them fit in cache. [`c_fit`](<#mibz2-post9-c_fit>) **motivates** [`c_pack`](<#mibz2-post9-c_pack>) Condition: the footprint is recorded as a reason to keep the layout (27 November), and not in the commit that introduced it (19 November). Evidence: [`ev_probe`](<#mibz2-post9-ev_probe>)
+- `R_why2` conditional mibz2 packs entries so that one read brings both halves. [`c_load`](<#mibz2-post9-c_load>) **motivates** [`c_pack`](<#mibz2-post9-c_pack>) Condition: recorded in later comparisons of layouts, and not in the commit that introduced it. Evidence: [`ev_load`](<#mibz2-post9-ev_load>)
+- `R_wait` modelled with more entries in cache, a hop waits on memory less often. [`c_fit`](<#mibz2-post9-c_fit>), [`p_cache`](<#mibz2-post9-p_cache>) **causes** [`c_wait`](<#mibz2-post9-c_wait>) Evidence: [`ev_probe`](<#mibz2-post9-ev_probe>)
+- `X_enable` contradicted packing the entry into one integer is what makes a hop write a whole word. [`c_pack`](<#mibz2-post9-c_pack>) **enables** [`c_hop`](<#mibz2-post9-c_hop>) Evidence: [`ev_wit`](<#mibz2-post9-ev_wit>), [`ev_open`](<#mibz2-post9-ev_open>)
+- `X_need` contradicted take the packing away and hops stop writing whole words. [`c_pack`](<#mibz2-post9-c_pack>) **counterfactual** [`w_need`](<#mibz2-post9-w_need>) Evidence: [`ev_wit`](<#mibz2-post9-ev_wit>), [`ev_open`](<#mibz2-post9-ev_open>)
+
+**23 claims**
+
+- `p_walk` verified fact undoing the BWT means following a pointer per row, and each lookup names the next row. Evidence: [`ev_wit`](<#mibz2-post9-ev_wit>)
+- `p_table` supported fact a table with an entry for each of up to 900,000 rows is too big for the fastest cache, so the walk waits on memory. Evidence: [`ev_post6`](<#mibz2-post9-ev_post6>)
+- `p_kept` verified fact the smaller table has entries only for rows in thin runs (the kept, or retained, rows). Evidence: [`ev_open`](<#mibz2-post9-ev_open>)
+- `p_cache` supported fact data that fits in a nearer cache is fetched with less waiting. Evidence: [`ev_post6`](<#mibz2-post9-ev_post6>)
+- `c_word` verified fact a first-return word is the bytes the ordinary walk writes between one kept row and the next kept row it meets. Evidence: [`ev_lean`](<#mibz2-post9-ev_lean>), [`ev_wit`](<#mibz2-post9-ev_wit>)
+- `c_any` verified fact the walk stops at any kept row, not only at the row it left from. Evidence: [`ev_lean`](<#mibz2-post9-ev_lean>), [`ev_wit`](<#mibz2-post9-ev_wit>)
+- `c_first` verified fact it stops the first time that happens. Evidence: [`ev_lean`](<#mibz2-post9-ev_lean>)
+- `c_name` supported derived that is why it is called a first return: it is the walk's first time back among the kept rows. Evidence: [`ev_lean`](<#mibz2-post9-ev_lean>)
+- `c_term` supported fact the term comes from symbolic dynamics, and is not mibz2's own. Evidence: [`ev_lean`](<#mibz2-post9-ev_lean>), [`ev_lit`](<#mibz2-post9-ev_lit>)
+- `c_entry` verified fact each kept row's entry says which kept row comes next and which word to write on the way. Evidence: [`ev_open`](<#mibz2-post9-ev_open>), [`ev_wit`](<#mibz2-post9-ev_wit>)
+- `c_code` verified fact an entry holds a short code for the word, and the words themselves are kept in a dictionary. Evidence: [`ev_open`](<#mibz2-post9-ev_open>)
+- `c_share` supported fact many rows have the same word. Evidence: [`ev_bands`](<#mibz2-post9-ev_bands>), [`ev_wit`](<#mibz2-post9-ev_wit>)
+- `c_pack` verified fact the next row's index and the word's code can be packed in one 32-bit integer. Evidence: [`ev_open`](<#mibz2-post9-ev_open>)
+- `c_small` verified derived a packed entry takes 4 bytes, where two separate 32-bit numbers would take 8. Evidence: [`ev_wit`](<#mibz2-post9-ev_wit>), [`ev_probe`](<#mibz2-post9-ev_probe>)
+- `c_fit` supported fact more entries fit in cache. Evidence: [`ev_probe`](<#mibz2-post9-ev_probe>)
+- `c_wait` modelled derived a hop is less likely to wait on memory. Evidence: [`ev_probe`](<#mibz2-post9-ev_probe>)
+- `c_load` verified fact one memory read brings both the next row and the word's code. Evidence: [`ev_load`](<#mibz2-post9-ev_load>)
+- `c_hop` verified fact one hop writes a whole word. Evidence: [`ev_wit`](<#mibz2-post9-ev_wit>), [`ev_open`](<#mibz2-post9-ev_open>)
+- `c_layout` verified derived a hop would write a whole word even if the row and the code were in two separate arrays. Evidence: [`ev_wit`](<#mibz2-post9-ev_wit>), [`ev_open`](<#mibz2-post9-ev_open>)
+- `c_short` supported fact on real Wikidata blocks about four hops in five write a single byte. Evidence: [`ev_lit81`](<#mibz2-post9-ev_lit81>)
+- `w_need` contradicted fact without packing, a hop would not write a whole word. Evidence: [`ev_wit`](<#mibz2-post9-ev_wit>), [`ev_open`](<#mibz2-post9-ev_open>)
+- `w_start` contradicted fact the walk returns to the row it started from. Evidence: [`ev_wit`](<#mibz2-post9-ev_wit>)
+- `w_own` contradicted fact the term was made up for mibz2. Evidence: [`ev_lean`](<#mibz2-post9-ev_lean>)
+
+**2 rival explanations**
+
+- `v_load` the point of packing is that one read brings both halves, more than that the table is smaller. Still live.
+- `v_enable` packing is what lets a hop write a word. Excluded by [`c_layout`](<#mibz2-post9-c_layout>).
+
+**9 sources of evidence**
+
+- `ev_wit` run: cases/mibz2-post9/witness.py (witness.json). Supports: rebuilds the film's banana block: 6 kept rows, 6 hops with the table packed or in two arrays, the same 33 bytes. Limits: a 33-row block.
+- `ev_open` code: lmmx/mibz2@29ce1ebc82:src/open.rs (emit(): `let code = if extra.is_empty() { edge >> bits } else { extra[j as usize] }`). Supports: the entry's two parts, the separate dictionary, and a second layout in which the code is in its own array and each hop still copies a whole word.
+- `ev_lean` proof: lmmx/mibz2@29ce1ebc82:research/lean-bwt/LeanBwt/FirstReturn.lean (firstReturnTime). Supports: first-return maps and words for any permutation of a finite set and any subset, with no reference to the BWT.
+- `ev_lit` paper: https://www-igm.univ-mlv.fr/\~perrin/Recherche/Publications/Articles/ita170002.pdf (cited in message 062). Supports: return words in symbolic dynamics. Limits: cited from the transcript; not reread here.
+- `ev_bands` document: lmmx/mibz2@29ce1ebc82:docs/site/stages/wiring.md ('a run of consecutive rows that ... share one return word'; 3,553 bands a block). Supports: about 24,000 kept rows and 3,553 bands a block, so words are shared several times over.
+- `ev_probe` document: lmmx/mibz2@29ce1ebc82:docs/journal/2026-11-27-explore/w4-v3-mlp-layout-probe.md (line 16). Supports: 4-byte entries; 'Widening `edges` to `u64` would double L3 footprint'. Limits: written after the layout was in use.
+- `ev_load` document: lmmx/mibz2@29ce1ebc82:docs/journal/2026-11-24-algorithm-level/computational-permutation-structure/README.md (line 13). Supports: 'Its 4-byte edge combines next and code in one load'; the same point in permutation-patterns/results.md line 208.
+- `ev_lit81` document: lmmx/mibz2@29ce1ebc82:docs/journal/2026-11-27-explore/w4-v3-mlp-layout-probe.md ('81.58% 1B literals'). Supports: 26.57 million hops over 233 blocks. Limits: the blocks this decoder is used for.
+- `ev_post6` document: lmmx/mibz2@29ce1ebc82:research/explainer-film/SOCIAL.md (posts 4, 6 and 8). Supports: what a reader who followed the thread has been told.
+
+Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/audience.json>). The first also keeps the annotators’ gap and review notes
+
+## What each version conveys
+
+### Map of v050
+
+| Where | Act | Claims and relations | Note |
+| --- | --- | --- | --- |
+| [e1](<#mibz2-post9-v050-e1>), [e4](<#mibz2-post9-v050-e4>) | states | [`c_word`](<#mibz2-post9-c_word>) |  |
+| [e3](<#mibz2-post9-v050-e3>) | implies | [`c_any`](<#mibz2-post9-c_any>), [`c_first`](<#mibz2-post9-c_first>) |  |
+| [e5](<#mibz2-post9-v050-e5>) | states | [`c_code`](<#mibz2-post9-c_code>), [`c_pack`](<#mibz2-post9-c_pack>) |  |
+| [e5](<#mibz2-post9-v050-e5>) | implies | [`c_entry`](<#mibz2-post9-c_entry>) |  |
+| nowhere | omits | [`c_name`](<#mibz2-post9-c_name>), [`R_name`](<#mibz2-post9-R_name>), [`c_term`](<#mibz2-post9-c_term>), [`R_hop`](<#mibz2-post9-R_hop>), [`c_hop`](<#mibz2-post9-c_hop>), [`c_fit`](<#mibz2-post9-c_fit>), [`R_why`](<#mibz2-post9-R_why>), [`c_share`](<#mibz2-post9-c_share>) |  |
+
+**3 differences between the first map and the reviewer’s**
+
+- [`R_hop`](<#mibz2-post9-R_hop>): first annotator omits, reviewer implies
+- [`c_code`](<#mibz2-post9-c_code>): first annotator states, reviewer implies
+- [`c_hop`](<#mibz2-post9-c_hop>): first annotator omits, reviewer implies
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v050/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v050/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v050/M.b.json>)
+
+### Map of v051b
+
+| Where | Act | Claims and relations | Note |
+| --- | --- | --- | --- |
+| [e2](<#mibz2-post9-v051b-e2>) | states | [`c_word`](<#mibz2-post9-c_word>) |  |
+| [e2](<#mibz2-post9-v051b-e2>) | implies | [`c_any`](<#mibz2-post9-c_any>), [`c_first`](<#mibz2-post9-c_first>) |  |
+| [e3](<#mibz2-post9-v051b-e3>) | states | [`c_entry`](<#mibz2-post9-c_entry>) |  |
+| [e4](<#mibz2-post9-v051b-e4>) | states | [`c_code`](<#mibz2-post9-c_code>) |  |
+| [e5](<#mibz2-post9-v051b-e5>) | states | [`c_share`](<#mibz2-post9-c_share>) |  |
+| [r2](<#mibz2-post9-v051b-r2>) | states | [`R_dict`](<#mibz2-post9-R_dict>) |  |
+| [e2](<#mibz2-post9-v051b-e2>), [e3](<#mibz2-post9-v051b-e3>) | implies | [`R_hop`](<#mibz2-post9-R_hop>) | one entry, one 'where to go next', one word |
+| nowhere | omits | [`c_name`](<#mibz2-post9-c_name>), [`R_name`](<#mibz2-post9-R_name>), [`c_term`](<#mibz2-post9-c_term>), [`c_pack`](<#mibz2-post9-c_pack>), [`c_fit`](<#mibz2-post9-c_fit>), [`R_why`](<#mibz2-post9-R_why>) |  |
+
+**1 difference between the first map and the reviewer’s**
+
+- [`c_hop`](<#mibz2-post9-c_hop>): first annotator no entry, reviewer implies
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v051b/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v051b/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v051b/M.b.json>)
+
+### Map of v053
+
+| Where | Act | Claims and relations | Note |
+| --- | --- | --- | --- |
+| [e1](<#mibz2-post9-v053-e1>), [e3](<#mibz2-post9-v053-e3>) | states | [`c_word`](<#mibz2-post9-c_word>) |  |
+| [e3](<#mibz2-post9-v053-e3>) | implies | [`c_any`](<#mibz2-post9-c_any>), [`c_first`](<#mibz2-post9-c_first>) |  |
+| [e4](<#mibz2-post9-v053-e4>) | states | [`c_code`](<#mibz2-post9-c_code>), [`c_pack`](<#mibz2-post9-c_pack>) |  |
+| [e4](<#mibz2-post9-v053-e4>) | implies | [`c_entry`](<#mibz2-post9-c_entry>) |  |
+| [e5](<#mibz2-post9-v053-e5>) | states | [`c_hop`](<#mibz2-post9-c_hop>) |  |
+| [r3](<#mibz2-post9-v053-r3>) | states | [`X_enable`](<#mibz2-post9-X_enable>) contradicted | 'so' makes the packing the reason |
+| [e5](<#mibz2-post9-v053-e5>) | implies | [`X_need`](<#mibz2-post9-X_need>) contradicted | if packing is the reason, no packing means no whole words |
+| nowhere | omits | [`c_name`](<#mibz2-post9-c_name>), [`R_name`](<#mibz2-post9-R_name>), [`c_term`](<#mibz2-post9-c_term>), [`R_hop`](<#mibz2-post9-R_hop>), [`c_fit`](<#mibz2-post9-c_fit>), [`R_why`](<#mibz2-post9-R_why>), [`c_share`](<#mibz2-post9-c_share>) | the reason that is true, that an entry stands for the whole journey, is displaced by one that is not |
+
+**2 differences between the first map and the reviewer’s**
+
+- [`R_hop`](<#mibz2-post9-R_hop>): first annotator omits, reviewer implies
+- [`c_code`](<#mibz2-post9-c_code>): first annotator states, reviewer implies
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v053/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v053/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v053/M.b.json>)
+
+### Map of v054
+
+| Where | Act | Claims and relations | Note |
+| --- | --- | --- | --- |
+| [e1](<#mibz2-post9-v054-e1>), [e3](<#mibz2-post9-v054-e3>) | states | [`c_word`](<#mibz2-post9-c_word>) |  |
+| [e3](<#mibz2-post9-v054-e3>) | implies | [`c_any`](<#mibz2-post9-c_any>), [`c_first`](<#mibz2-post9-c_first>) |  |
+| [e4](<#mibz2-post9-v054-e4>) | states | [`c_hop`](<#mibz2-post9-c_hop>) |  |
+| [e1](<#mibz2-post9-v054-e1>), [e3](<#mibz2-post9-v054-e3>), [e4](<#mibz2-post9-v054-e4>) | implies | [`R_hop`](<#mibz2-post9-R_hop>) | 'now' ties the hop to the definition |
+| [e5](<#mibz2-post9-v054-e5>) | states | [`c_code`](<#mibz2-post9-c_code>), [`c_pack`](<#mibz2-post9-c_pack>) |  |
+| [e5](<#mibz2-post9-v054-e5>) | implies | [`c_entry`](<#mibz2-post9-c_entry>) |  |
+| nowhere | omits | [`c_name`](<#mibz2-post9-c_name>), [`R_name`](<#mibz2-post9-R_name>), [`c_term`](<#mibz2-post9-c_term>), [`c_fit`](<#mibz2-post9-c_fit>), [`R_why`](<#mibz2-post9-R_why>), [`c_share`](<#mibz2-post9-c_share>) |  |
+
+**1 difference between the first map and the reviewer’s**
+
+- [`c_code`](<#mibz2-post9-c_code>): first annotator states, reviewer implies
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v054/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v054/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v054/M.b.json>)
+
+### Map of v056
+
+| Where | Act | Claims and relations | Note |
+| --- | --- | --- | --- |
+| [e3](<#mibz2-post9-v056-e3>) | states | [`c_any`](<#mibz2-post9-c_any>), [`c_first`](<#mibz2-post9-c_first>) |  |
+| [e4](<#mibz2-post9-v056-e4>) | states | [`c_name`](<#mibz2-post9-c_name>) |  |
+| [e3](<#mibz2-post9-v056-e3>), [e4](<#mibz2-post9-v056-e4>) | states | [`R_name`](<#mibz2-post9-R_name>) |  |
+| [e5](<#mibz2-post9-v056-e5>), [e6](<#mibz2-post9-v056-e6>) | states | [`c_word`](<#mibz2-post9-c_word>) |  |
+| nowhere | omits | [`c_entry`](<#mibz2-post9-c_entry>), [`c_code`](<#mibz2-post9-c_code>), [`c_pack`](<#mibz2-post9-c_pack>), [`c_hop`](<#mibz2-post9-c_hop>), [`R_hop`](<#mibz2-post9-R_hop>), [`c_term`](<#mibz2-post9-c_term>), [`c_fit`](<#mibz2-post9-c_fit>), [`R_why`](<#mibz2-post9-R_why>), [`c_share`](<#mibz2-post9-c_share>) | the table entry has gone |
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v056/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v056/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v056/M.b.json>)
+
+### Map of v058
+
+| Where | Act | Claims and relations | Note |
+| --- | --- | --- | --- |
+| [e2](<#mibz2-post9-v058-e2>), [e4](<#mibz2-post9-v058-e4>) | states | [`c_word`](<#mibz2-post9-c_word>) |  |
+| [e4](<#mibz2-post9-v058-e4>) | states | [`c_any`](<#mibz2-post9-c_any>), [`c_first`](<#mibz2-post9-c_first>) |  |
+| [e4](<#mibz2-post9-v058-e4>), [e5](<#mibz2-post9-v058-e5>) | implies | [`R_name`](<#mibz2-post9-R_name>), [`c_name`](<#mibz2-post9-c_name>) | 'first reach ... again' next to 'first-return' |
+| [e6](<#mibz2-post9-v058-e6>) | states | [`c_code`](<#mibz2-post9-c_code>), [`c_pack`](<#mibz2-post9-c_pack>) |  |
+| [e6](<#mibz2-post9-v058-e6>) | implies | [`c_entry`](<#mibz2-post9-c_entry>) |  |
+| nowhere | omits | [`c_term`](<#mibz2-post9-c_term>), [`R_hop`](<#mibz2-post9-R_hop>), [`c_hop`](<#mibz2-post9-c_hop>), [`c_fit`](<#mibz2-post9-c_fit>), [`R_why`](<#mibz2-post9-R_why>), [`c_share`](<#mibz2-post9-c_share>) |  |
+
+**3 differences between the first map and the reviewer’s**
+
+- [`R_hop`](<#mibz2-post9-R_hop>): first annotator omits, reviewer implies
+- [`c_code`](<#mibz2-post9-c_code>): first annotator states, reviewer implies
+- [`c_hop`](<#mibz2-post9-c_hop>): first annotator omits, reviewer implies
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v058/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v058/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v058/M.b.json>)
+
+### Map of v060
+
+| Where | Act | Claims and relations | Note |
+| --- | --- | --- | --- |
+| [e2](<#mibz2-post9-v060-e2>), [e4](<#mibz2-post9-v060-e4>) | states | [`c_word`](<#mibz2-post9-c_word>) |  |
+| [e4](<#mibz2-post9-v060-e4>) | states | [`c_any`](<#mibz2-post9-c_any>), [`c_first`](<#mibz2-post9-c_first>) |  |
+| [e4](<#mibz2-post9-v060-e4>), [e5](<#mibz2-post9-v060-e5>) | implies | [`R_name`](<#mibz2-post9-R_name>), [`c_name`](<#mibz2-post9-c_name>) |  |
+| [e6](<#mibz2-post9-v060-e6>) | states | [`c_code`](<#mibz2-post9-c_code>), [`c_pack`](<#mibz2-post9-c_pack>) |  |
+| [e6](<#mibz2-post9-v060-e6>) | implies | [`c_entry`](<#mibz2-post9-c_entry>) |  |
+| [r5](<#mibz2-post9-v060-r5>) | states | [`R_fit`](<#mibz2-post9-R_fit>) |  |
+| [e7](<#mibz2-post9-v060-e7>) | states | [`c_fit`](<#mibz2-post9-c_fit>) |  |
+| [e6](<#mibz2-post9-v060-e6>), [e7](<#mibz2-post9-v060-e7>) | implies | [`R_why`](<#mibz2-post9-R_why>) | read as 'so that' |
+| [e7](<#mibz2-post9-v060-e7>) | implies | [`R_wait`](<#mibz2-post9-R_wait>), [`c_wait`](<#mibz2-post9-c_wait>) | the thread has said the walk waits on memory |
+| nowhere | omits | [`c_term`](<#mibz2-post9-c_term>), [`R_hop`](<#mibz2-post9-R_hop>), [`c_hop`](<#mibz2-post9-c_hop>), [`c_share`](<#mibz2-post9-c_share>), [`c_load`](<#mibz2-post9-c_load>) |  |
+
+**5 differences between the first map and the reviewer’s**
+
+- [`R_hop`](<#mibz2-post9-R_hop>): first annotator omits, reviewer implies
+- [`c_any`](<#mibz2-post9-c_any>): first annotator states, reviewer implies
+- [`c_code`](<#mibz2-post9-c_code>): first annotator states, reviewer implies
+- [`c_hop`](<#mibz2-post9-c_hop>): first annotator omits, reviewer implies
+- [`c_layout`](<#mibz2-post9-c_layout>): first annotator no entry, reviewer implies
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v060/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v060/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v060/M.b.json>)
+
+### Map of v062
+
+| Where | Act | Claims and relations | Note |
+| --- | --- | --- | --- |
+| [e1](<#mibz2-post9-v062-e1>) | states | [`c_term`](<#mibz2-post9-c_term>) |  |
+| [e2](<#mibz2-post9-v062-e2>), [e3](<#mibz2-post9-v062-e3>), [e4](<#mibz2-post9-v062-e4>) | states | [`c_word`](<#mibz2-post9-c_word>) |  |
+| [e3](<#mibz2-post9-v062-e3>) | implies | [`c_any`](<#mibz2-post9-c_any>), [`c_first`](<#mibz2-post9-c_first>) |  |
+| [e5](<#mibz2-post9-v062-e5>) | states | [`c_code`](<#mibz2-post9-c_code>), [`c_pack`](<#mibz2-post9-c_pack>) |  |
+| [e5](<#mibz2-post9-v062-e5>) | implies | [`c_entry`](<#mibz2-post9-c_entry>) |  |
+| [r4](<#mibz2-post9-v062-r4>) | states | [`R_fit`](<#mibz2-post9-R_fit>) |  |
+| [e6](<#mibz2-post9-v062-e6>) | states | [`c_fit`](<#mibz2-post9-c_fit>) |  |
+| [e5](<#mibz2-post9-v062-e5>), [e6](<#mibz2-post9-v062-e6>) | implies | [`R_why`](<#mibz2-post9-R_why>) | read as 'so that' |
+| [e6](<#mibz2-post9-v062-e6>) | implies | [`R_wait`](<#mibz2-post9-R_wait>), [`c_wait`](<#mibz2-post9-c_wait>) | the thread has said the walk waits on memory |
+| nowhere | omits | [`c_name`](<#mibz2-post9-c_name>), [`R_name`](<#mibz2-post9-R_name>), [`R_hop`](<#mibz2-post9-R_hop>), [`c_hop`](<#mibz2-post9-c_hop>), [`c_share`](<#mibz2-post9-c_share>), [`c_load`](<#mibz2-post9-c_load>) | 'first ... again', which explained the name in the version before, has gone |
+
+**4 differences between the first map and the reviewer’s**
+
+- [`R_hop`](<#mibz2-post9-R_hop>): first annotator omits, reviewer implies
+- [`c_code`](<#mibz2-post9-c_code>): first annotator states, reviewer implies
+- [`c_hop`](<#mibz2-post9-c_hop>): first annotator omits, reviewer implies
+- [`c_layout`](<#mibz2-post9-c_layout>): first annotator no entry, reviewer implies
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v062/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v062/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/v062/M.b.json>)
+
+### Map of the version with film
+
+| Where | Act | Claims and relations | Note |
+| --- | --- | --- | --- |
+| [e1](<#mibz2-post9-posted-with-film-e1>) | states | [`c_term`](<#mibz2-post9-c_term>) |  |
+| [e2](<#mibz2-post9-posted-with-film-e2>), [e3](<#mibz2-post9-posted-with-film-e3>), [e4](<#mibz2-post9-posted-with-film-e4>) | states | [`c_word`](<#mibz2-post9-c_word>) |  |
+| [e3](<#mibz2-post9-posted-with-film-e3>) | implies | [`c_any`](<#mibz2-post9-c_any>), [`c_first`](<#mibz2-post9-c_first>) |  |
+| [e5](<#mibz2-post9-posted-with-film-e5>) | states | [`c_code`](<#mibz2-post9-c_code>), [`c_pack`](<#mibz2-post9-c_pack>) |  |
+| [e5](<#mibz2-post9-posted-with-film-e5>) | implies | [`c_entry`](<#mibz2-post9-c_entry>) |  |
+| [r4](<#mibz2-post9-posted-with-film-r4>) | states | [`R_fit`](<#mibz2-post9-R_fit>) |  |
+| [e6](<#mibz2-post9-posted-with-film-e6>) | states | [`c_fit`](<#mibz2-post9-c_fit>) |  |
+| [e5](<#mibz2-post9-posted-with-film-e5>), [e6](<#mibz2-post9-posted-with-film-e6>) | implies | [`R_why`](<#mibz2-post9-R_why>) | read as 'so that' |
+| [e6](<#mibz2-post9-posted-with-film-e6>) | implies | [`R_wait`](<#mibz2-post9-R_wait>), [`c_wait`](<#mibz2-post9-c_wait>) | the thread has said the walk waits on memory |
+| [x1](<#mibz2-post9-posted-with-film-x1>) | exhibits | [`c_any`](<#mibz2-post9-c_any>), [`c_word`](<#mibz2-post9-c_word>), [`c_entry`](<#mibz2-post9-c_entry>), [`c_hop`](<#mibz2-post9-c_hop>) |  |
+| [x1](<#mibz2-post9-posted-with-film-x1>) | implies | [`R_hop`](<#mibz2-post9-R_hop>) | the entry shown says 'go to row 2, write "a banana,"' |
+| nowhere | omits | [`c_name`](<#mibz2-post9-c_name>), [`R_name`](<#mibz2-post9-R_name>), [`c_share`](<#mibz2-post9-c_share>), [`c_load`](<#mibz2-post9-c_load>) |  |
+
+Records: [one annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-post9/posted-with-film/M.json>)
+
+# mibz2 · Post 14 in three drafts
+
+Three drafts explain why ten times fewer hops needn’t mean ten times the speed. They share one grounded graph. Post 14 was the held-out text.
+
+[How to read these annotations](<https://qu-reeds.github.io/dens/pr-preview/pr-11/cases/#inspect-the-annotations>)
+
+## First draft, message 096
+
+- **joint-other r4 · e1–e5**
+
+  **1 signal, 2 alternatives for r4**
+
+  - Signal: graphical, layout at e3: mibz2 chooses per block.
+  - Alternative: **causal-cause** — the cost of building could be meant as the reason for choosing, but nothing in the wording says so
+  - Also accepted: **context-background**
+
+  - **part 1 of 2 adversative-contrast r1 · e1–e2**
+
+    **1 signal, 1 alternative for r1**
+
+    - Signal: dm at e2: vs
+    - Alternative: **joint-list** — 'vs' could just set two figures side by side
+
+    - part 1 of 2 e1 On Wikidata, building shortcuts took 29% of CPU cycles
+    - part 2 of 2 e2 <mark>vs</mark> 26% to follow them and write the words (v0.5.33, 1 thread)
+  - **part 2 of 2 elaboration-additional r3 · e3–e5**
+
+    **1 signal, 1 alternative for r3**
+
+    - Signal: semantic, lexical chain at e4: runs
+    - Alternative: **explanation-evidence** — the prose case could be given to show that the choice is made per block
+
+    - nucleus e3 <mark>mibz2 chooses per block.</mark>
+    - **satellite causal-cause r2 · e4–e5**
+
+      **2 signals, 1 alternative for r2**
+
+      - Signal: dm at e4: so
+      - Signal: reference, personal reference at e5: it’s
+      - Alternative: **causal-result** — 'so short (that) it's cheaper' could make the short runs the main clause and the cost its result
+
+      - satellite e4 In prose the <mark>runs</mark> are often <mark>so</mark> short
+      - nucleus e5 <mark>it’s</mark> cheaper to interleave 32 walks over the full table
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/first/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/first/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/first/D.b.json>)
+
+## Rejected draft, message 098
+
+- **joint-other r4 · e1–e6**
+
+  **1 signal, 2 alternatives for r4**
+
+  - Signal: graphical, layout at e4: In 6 Wikidata blocks
+  - Alternative: **joint-list** — the three paragraphs could be a list of findings
+  - Also accepted: **adversative-contrast**
+
+  - **part 1 of 3 explanation-evidence r2 · e1–e3**
+
+    **1 signal, 1 alternative for r2**
+
+    - Signal: semantic, lexical chain at e2: Building shortcuts
+    - Alternative: **causal-cause** — the cycles spent could be what makes it less than 10x faster; no connective decides
+
+    - nucleus e1 10× fewer hops ≠ 10× faster.
+    - **satellite adversative-contrast r1 · e2–e3**
+
+      **1 signal, 1 alternative for r1**
+
+      - Signal: dm at e3: vs
+      - Alternative: **joint-list** — 'vs' could just set two figures side by side
+
+      - part 1 of 2 e2 <mark>Building shortcuts</mark> took 29% of CPU cycles
+      - part 2 of 2 e3 <mark>vs</mark> 26% to use them
+  - **part 2 of 3 adversative-contrast r3 · e4–e5**
+
+    **1 signal, 2 alternatives for r3**
+
+    - Signal: dm at e5: but
+    - Alternative: **adversative-concession** — 5% could be granted and 62% be the point
+    - Also accepted: **adversative-concession**
+
+    - part 1 of 2 e4 <mark>In 6 Wikidata blocks</mark>, statement IDs made up 5% of the text
+    - part 2 of 2 e5 <mark>but</mark> 62% of 1-row runs
+  - part 3 of 3 e6 For prose we often interleave 32 walks <mark>instead</mark>
+
+Secondary edges, outside the tree
+
+- **adversative-contrast** s1 from [e6](<#mibz2-time-rejected-e6>) to [e2–e3](<#mibz2-time-rejected-r1>)
+
+  **1 signal, 1 alternative for s1**
+
+  - Signal: orphan at e6: instead
+  - Alternative: **adversative-antithesis** — shortcuts could be set aside in favour of the 32 walks
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/rejected/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/rejected/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/rejected/D.b.json>)
+
+## Published draft, message 107
+
+- **joint-other r5 · e1–e6**
+
+  **1 signal, 1 alternative for r5**
+
+  - Signal: graphical, layout at e4: In 6 Wikidata blocks
+  - Also accepted: **topic-solutionhood**
+
+  - **part 1 of 2 explanation-evidence r2 · e1–e3**
+
+    **1 signal, 1 alternative for r2**
+
+    - Signal: reference, personal reference at e2: their
+    - Alternative: **causal-cause** — the cycles spent could be what makes it less than 10x faster; no connective decides
+
+    - nucleus e1 10x fewer hops isn’t 10x faster.
+    - **satellite joint-list r1 · e2–e3**
+
+      **1 signal for r1**
+
+      - Signal: dm at e3: \+
+
+      - part 1 of 2 e2 29% of CPU cycles can go on <mark>their</mark> setup
+      - part 2 of 2 e3 <mark>+</mark> 26% on the walk
+  - **part 2 of 2 context-background r4 · e4–e6**
+
+    **1 signal, 1 alternative for r4**
+
+    - Signal: semantic, lexical chain at e6: short runs
+    - Alternative: **joint-other** — the two sentences share a paragraph and the words 'runs', and no connective; the IDs could also be read as the cause of the short runs that follow
+
+    - **satellite adversative-contrast r3 · e4–e5**
+
+      **1 signal, 2 alternatives for r3**
+
+      - Signal: dm at e5: but
+      - Alternative: **adversative-concession** — 5% could be granted and 62% be the point
+      - Also accepted: **adversative-concession**
+
+      - part 1 of 2 e4 <mark>In 6 Wikidata blocks</mark>, random IDs made up 5% of the text
+      - part 2 of 2 e5 <mark>but</mark> 62% of 1-row runs.
+    - nucleus e6 With <mark>short runs</mark>, as in prose, we interleave 32 walks over the full table <mark>instead</mark>.
+
+Secondary edges, outside the tree
+
+- **adversative-contrast** s1 from [e6](<#mibz2-time-last-e6>) to [e2–e3](<#mibz2-time-last-r1>)
+
+  **1 signal, 1 alternative for s1**
+
+  - Signal: orphan at e6: instead
+  - Alternative: **adversative-antithesis** — the hops could be set aside in favour of the 32 walks
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/last/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/last/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/last/D.b.json>)
+
+## Grounded graph
+
+One graph serves all three drafts.
+
+Boxes are claims and rounded labels are relations. Lines run from premises to conclusions. A dashed outline is weaker than conditional. 5 claims in no relation are only in the list.
+
+**9 relations**
+
+- `R_costs` modelled the cycles spent on building keep the gain far below ten times, however few the hops. [`p_tenth`](<#mibz2-time-p_tenth>), [`c_build`](<#mibz2-time-c_build>), [`c_use`](<#mibz2-time-c_use>) **entails** [`c_not10`](<#mibz2-time-c_not10>) Condition: assumes that a step of the full walk costs no more than a hop. Evidence: [`ev_wit`](<#mibz2-time-ev_wit>)
+- `R_rest` modelled the stages that the shortcuts do not touch keep the gain far below ten times. [`p_tenth`](<#mibz2-time-p_tenth>), [`c_use`](<#mibz2-time-c_use>), [`c_rest`](<#mibz2-time-c_rest>) **entails** [`c_not10`](<#mibz2-time-c_not10>) Condition: assumes that a step of the full walk costs no more than a hop. Evidence: [`ev_wit`](<#mibz2-time-ev_wit>)
+- `R_more` conditional building the shortcuts cost more than using them. [`c_build`](<#mibz2-time-c_build>), [`c_use`](<#mibz2-time-c_use>) **contrasts** [`c_more`](<#mibz2-time-c_more>) Condition: one thread, Wikidata, version 0.5.33. Evidence: [`ev_cycles`](<#mibz2-time-ev_cycles>)
+- `R_hard` supported IDs make one-row runs, and rows in short runs are not skipped, so IDs are the hardest text to skip. [`p_kept`](<#mibz2-time-p_kept>), [`c_ids`](<#mibz2-time-c_ids>) **entails** [`c_hard`](<#mibz2-time-c_hard>) Evidence: [`ev_ids`](<#mibz2-time-ev_ids>)
+- `R_slow` supported in prose too many rows must still be visited, so the shortcuts save too little to pay for building them. [`p_kept`](<#mibz2-time-p_kept>), [`c_prose`](<#mibz2-time-c_prose>) **causes** [`c_slow`](<#mibz2-time-c_slow>) Evidence: [`ev_cross`](<#mibz2-time-ev_cross>), [`ev_open`](<#mibz2-time-ev_open>)
+- `R_choice` supported mibz2 walks the full table for prose because that is faster there. [`c_slow`](<#mibz2-time-c_slow>) **motivates** [`c_full`](<#mibz2-time-c_full>) Evidence: [`ev_open`](<#mibz2-time-ev_open>), [`ev_cross`](<#mibz2-time-ev_cross>)
+- `R_rule` conditional short runs in prose are what sends it to the full table. [`c_prose`](<#mibz2-time-c_prose>) **causes** [`c_full`](<#mibz2-time-c_full>) Condition: what counts is how many of a block's rows sit in short runs (over 27 in 100), once there are 10 to 21 runs for every 100 rows; some prose blocks stay under the limit. Evidence: [`ev_rule`](<#mibz2-time-ev_rule>), [`ev_census`](<#mibz2-time-ev_census>)
+- `R_block` supported mibz2 checks each block first because the shortcuts pay on some blocks and not on others. [`c_slow`](<#mibz2-time-c_slow>) **motivates** [`c_block`](<#mibz2-time-c_block>) Evidence: [`ev_open`](<#mibz2-time-ev_open>)
+- `X_ids` contradicted random IDs make short runs, so those runs go to the 32 walks. [`c_ids`](<#mibz2-time-c_ids>) **causes** [`w_ids32`](<#mibz2-time-w_ids32>) Evidence: [`ev_census`](<#mibz2-time-ev_census>)
+
+**19 claims**
+
+- `p_tenth` verified fact on the Wikidata block shown in post 13, the shorter walk has a tenth as many hops as the full walk has steps. Evidence: [`ev_census`](<#mibz2-time-ev_census>), [`ev_post13`](<#mibz2-time-ev_post13>)
+- `p_kept` verified fact the shorter walk still visits every row that sits in a short run. Evidence: [`ev_rule`](<#mibz2-time-ev_rule>)
+- `c_not10` supported observation decoding Wikidata did not become ten times faster when the shortcuts came in. Evidence: [`ev_gain`](<#mibz2-time-ev_gain>), [`ev_cross`](<#mibz2-time-ev_cross>)
+- `c_build` supported observation in one test on Wikidata (one thread, version 0.5.33), building the shortcuts took 29% of the CPU cycles. Evidence: [`ev_cycles`](<#mibz2-time-ev_cycles>), [`ev_wit`](<#mibz2-time-ev_wit>)
+- `c_use` supported observation in the same test, using the shortcuts (following the links and writing the words) took 26%. Evidence: [`ev_cycles`](<#mibz2-time-ev_cycles>), [`ev_wit`](<#mibz2-time-ev_wit>)
+- `c_more` conditional derived building the shortcuts costs more cycles than using them. Condition: true on one thread; with ten threads filling one large output, building takes 29% and using takes 41%. Evidence: [`ev_cycles`](<#mibz2-time-ev_cycles>), [`ev_wit`](<#mibz2-time-ev_wit>)
+- `c_rest` supported observation in the same test, about 45% of the cycles went on stages that the shortcuts do not shorten. Evidence: [`ev_cycles`](<#mibz2-time-ev_cycles>), [`ev_wit`](<#mibz2-time-ev_wit>)
+- `c_vary` supported observation these shares change with the number of threads and with how the output is stored. Evidence: [`ev_cycles`](<#mibz2-time-ev_cycles>), [`ev_wit`](<#mibz2-time-ev_wit>)
+- `c_ids` supported observation in six Wikidata blocks, the share of one-row runs held by statement IDs was about 13 times their share of the text (62% against 5%). Evidence: [`ev_ids`](<#mibz2-time-ev_ids>), [`ev_wit`](<#mibz2-time-ev_wit>)
+- `c_hard` supported derived most letters of a statement ID are still visited one at a time. Evidence: [`ev_ids`](<#mibz2-time-ev_ids>)
+- `c_block` verified fact mibz2 chooses one method for a whole block. Evidence: [`ev_rule`](<#mibz2-time-ev_rule>)
+- `c_prose` supported observation in most prose blocks, more than 40 rows in 100 sit in short runs. Evidence: [`ev_cross`](<#mibz2-time-ev_cross>), [`ev_census`](<#mibz2-time-ev_census>)
+- `c_slow` supported observation on most prose blocks, the shortcuts are slower than a walk over the full table. Evidence: [`ev_cross`](<#mibz2-time-ev_cross>), [`ev_open`](<#mibz2-time-ev_open>)
+- `c_full` supported fact for most prose blocks, mibz2 walks the full table instead of building shortcuts. Evidence: [`ev_rule`](<#mibz2-time-ev_rule>), [`ev_census`](<#mibz2-time-ev_census>), [`ev_open`](<#mibz2-time-ev_open>)
+- `c_32` verified fact the walk over the full table is done as 32 walks at a time. Evidence: [`ev_32`](<#mibz2-time-ev_32>)
+- `w_walk` contradicted observation following the links took 26% of the cycles by itself. Evidence: [`ev_cycles`](<#mibz2-time-ev_cycles>), [`ev_wit`](<#mibz2-time-ev_wit>)
+- `w_allids` contradicted fact the 5% and 62% count every kind of random ID in the text. Evidence: [`ev_ids`](<#mibz2-time-ev_ids>)
+- `w_ids32` contradicted fact the short runs that random IDs make in Wikidata are handled by the 32 walks over the full table. Evidence: [`ev_census`](<#mibz2-time-ev_census>), [`ev_rule`](<#mibz2-time-ev_rule>)
+- `w_32` contradicted fact for prose, mibz2 still uses the shortcuts, but with 32 walks at a time. Evidence: [`ev_32`](<#mibz2-time-ev_32>), [`ev_rule`](<#mibz2-time-ev_rule>)
+
+**2 rival explanations**
+
+- `v_rest` the stages that the shortcuts do not touch limit the gain more than building does. Still live.
+- `v_long` IDs are costly because they take up much of the text. Excluded by [`c_ids`](<#mibz2-time-c_ids>).
+
+**10 sources of evidence**
+
+- `ev_cycles` run: lmmx/mibz2@8c7a3476f5:research/cost-map/results/i9-stage-counters.json (lines 1146 to 1347, `1t`, `cycle_share_pct`: pass1 10.6, induction 15.0, wiring 3.7; chase\_or\_walk 12.6, spelling 13.3; `10t_direct` from line 18, `10t_stream` from line 699). Supports: 29.2% for building, 12.6% for following links, 13.3% for writing words, 44.8% for the rest; at ten threads building is 29.2% or 34.8%. Limits: one machine (i9-10900K), one file, version 0.5.33.
+- `ev_gain` document: lmmx/mibz2@8c7a3476f5:docs/site/blog/2026-11-19-open-returns.md (line 36; ratios in research/explainer-film/fixtures/bench.json, line 184). Supports: 7 to 11% faster at 8 to 20 threads, version 0.5.7 against 0.5.6. Limits: 0.5.6 already skipped some rows by an older method, so this is not a comparison with the full walk.
+- `ev_cross` document: lmmx/mibz2@8c7a3476f5:docs/journal/2026-11-27-explore/route-crossover-post-1080.md (table 3.1, lines 63 and 64; lines 83 and 84). Supports: time of the shortcuts over time of the full table: about 0.75 where 10 to 15 rows in 100 are kept, 2.5 where 40 to 50 are; two generated text blocks keep 42 in 100. Limits: one thread on a cloud Xeon; four of eleven documentation blocks keep only 20 to 35 in 100.
+- `ev_ids` document: lmmx/mibz2@8c7a3476f5:docs/journal/2026-11-20-working-backwards.md (table, lines 78 to 85; lines 97 to 106; chart in docs/site/blog/2026-11-20-where-the-decoding-work-goes.md, line 58). Supports: statement IDs: means 4.8% of the text and 61.9% of one-row runs; reference hashes, another kind of random ID, add 3% and 6%. Limits: six blocks; the kinds of text are found by pattern.
+- `ev_rule` code: lmmx/mibz2@8c7a3476f5:src/open.rs (LIMIT, line 2350; the limits, lines 2365 to 2368; cap(), line 2434; within\_cap(), line 2722). Supports: the choice is made once for a block, from its number of runs and the number of rows in runs of 16 or fewer.
+- `ev_32` code: lmmx/mibz2@8c7a3476f5:src/bwt.rs (FLAGGED\_LANES, line 888; walk\_back\_room(), line 1099). Supports: the walk over the full table follows 32 chains at once. Limits: blocks under 65,536 rows are walked plainly.
+- `ev_census` document: lmmx/mibz2@8c7a3476f5:research/cost-map/results/all-corpora-blocks.tsv (columns n, m, frac\_rows\_thin, is\_open\_1t; line 3 is the block of post 13). Supports: all 233 full Wikidata blocks take the shortcuts, and none of 8 text blocks does; 899,931 rows and 89,874 hops in the block shown. Limits: the text is generated; over all the Wikidata blocks there are 7.9 rows for each hop, not 10.
+- `ev_open` document: lmmx/mibz2@8c7a3476f5:docs/site/blog/2026-11-19-open-returns.md (lines 38, 110, 116 and 162). Supports: 'Open has fixed setup costs, and on text, where runs are short, it is up to 5× slower. Each block is therefore checked first'; ordinary text 'mostly fails the check'. Limits: written for version 0.5.7; the limits have moved since.
+- `ev_post13` document: lmmx/mibz2@8c7a3476f5:research/explainer-film/SOCIAL.md (line 210). Supports: what a reader of the thread was told in post 13.
+- `ev_wit` run: cases/mibz2-time/witness.py (witness.json). Supports: adds up the shares, the means and the counts from the files above; ten times fewer hops gives at most 3 times the speed under the stated assumption. Limits: arithmetic on the repository's records, not a new measurement.
+
+Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/audience.json>). The first also keeps the annotators’ gap and review notes
+
+## What each draft conveys
+
+### First draft
+
+| Where | Act | Claims and relations | Note |
+| --- | --- | --- | --- |
+| [e1](<#mibz2-time-first-e1>) | states | [`c_build`](<#mibz2-time-c_build>) |  |
+| [e2](<#mibz2-time-first-e2>) | states | [`c_use`](<#mibz2-time-c_use>) | it names both halves: following the links and writing the words |
+| [r1](<#mibz2-time-first-r1>) | states, hedged | [`R_more`](<#mibz2-time-R_more>) | 'vs' sets one cost against the other, and the test is named |
+| [e2](<#mibz2-time-first-e2>) | implies | [`c_vary`](<#mibz2-time-c_vary>) | the version and the thread count are given, so a reader can tell that the shares belong to one test |
+| [e3](<#mibz2-time-first-e3>) | states | [`c_block`](<#mibz2-time-c_block>) |  |
+| [e4](<#mibz2-time-first-e4>) | states | [`c_prose`](<#mibz2-time-c_prose>) | 'often so short', with no number |
+| [e5](<#mibz2-time-first-e5>) | states | [`c_slow`](<#mibz2-time-c_slow>), [`c_32`](<#mibz2-time-c_32>) | 'cheaper' than building shortcuts |
+| [e3](<#mibz2-time-first-e3>), [e5](<#mibz2-time-first-e5>) | implies | [`c_full`](<#mibz2-time-c_full>) | it chooses per block, and this is the cheaper way for prose |
+| [r2](<#mibz2-time-first-r2>) | states | [`R_slow`](<#mibz2-time-R_slow>) | 'so short (that) it's cheaper' |
+| [r3](<#mibz2-time-first-r3>) | implies | [`R_block`](<#mibz2-time-R_block>), [`R_choice`](<#mibz2-time-R_choice>) | the second sentence gives the reason for choosing, and no word says so |
+| nowhere | omits | [`c_not10`](<#mibz2-time-c_not10>), [`R_costs`](<#mibz2-time-R_costs>) | it never says that ten times fewer hops is not ten times faster |
+| nowhere | omits | [`c_rest`](<#mibz2-time-c_rest>), [`R_rest`](<#mibz2-time-R_rest>) | the other 45% is not mentioned |
+| nowhere | omits | [`c_ids`](<#mibz2-time-c_ids>), [`R_hard`](<#mibz2-time-R_hard>) | nothing about IDs |
+
+**2 differences between the first map and the reviewer’s**
+
+- [`R_rule`](<#mibz2-time-R_rule>): first annotator no entry, reviewer implies
+- [`c_more`](<#mibz2-time-c_more>): first annotator no entry, reviewer states
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/first/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/first/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/first/M.b.json>)
+
+### Rejected draft
+
+| Where | Act | Claims and relations | Note |
+| --- | --- | --- | --- |
+| [e1](<#mibz2-time-rejected-e1>) | states | [`c_not10`](<#mibz2-time-c_not10>) |  |
+| [e2](<#mibz2-time-rejected-e2>) | states | [`c_build`](<#mibz2-time-c_build>) |  |
+| [e3](<#mibz2-time-rejected-e3>) | states | [`c_use`](<#mibz2-time-c_use>) | 'to use them' |
+| [r1](<#mibz2-time-rejected-r1>) | states, without a hedge | [`R_more`](<#mibz2-time-R_more>) | 'vs' sets one cost against the other, and nothing says that this is one test on one thread |
+| [r2](<#mibz2-time-rejected-r2>) | implies, without a hedge | [`R_costs`](<#mibz2-time-R_costs>) | missing sentence: the building costs too much for a tenfold gain; the two sentences only stand side by side |
+| [e4](<#mibz2-time-rejected-e4>), [e5](<#mibz2-time-rejected-e5>) | states | [`c_ids`](<#mibz2-time-c_ids>) | 'statement IDs' |
+| [e6](<#mibz2-time-rejected-e6>) | implies | [`c_full`](<#mibz2-time-c_full>), [`c_32`](<#mibz2-time-c_32>) | if 'instead' means instead of shortcuts, what is left is the full table; the text does not name it |
+| nowhere | omits | [`c_vary`](<#mibz2-time-c_vary>) | the test is not described, and nothing hints that the shares change |
+| nowhere | omits | [`c_rest`](<#mibz2-time-c_rest>), [`R_rest`](<#mibz2-time-R_rest>) | the other 45% is not mentioned |
+| nowhere | omits | [`R_hard`](<#mibz2-time-R_hard>), [`c_hard`](<#mibz2-time-c_hard>) | it does not say why one-row runs matter |
+| nowhere | omits | [`c_prose`](<#mibz2-time-c_prose>), [`R_slow`](<#mibz2-time-R_slow>), [`c_slow`](<#mibz2-time-c_slow>) | no reason is given for prose |
+| nowhere | omits | [`c_block`](<#mibz2-time-c_block>) | 'often' is all there is about how the choice is made |
+
+**7 differences between the first map and the reviewer’s**
+
+- [`R_choice`](<#mibz2-time-R_choice>): first annotator no entry, reviewer implies
+- [`R_costs`](<#mibz2-time-R_costs>): first annotator implies, reviewer states
+- [`R_hard`](<#mibz2-time-R_hard>): first annotator omits, reviewer implies
+- [`c_hard`](<#mibz2-time-c_hard>): first annotator omits, reviewer implies
+- [`c_more`](<#mibz2-time-c_more>): first annotator no entry, reviewer states
+- [`c_slow`](<#mibz2-time-c_slow>): first annotator omits, reviewer implies
+- [`p_tenth`](<#mibz2-time-p_tenth>): first annotator no entry, reviewer states
+
+**1 change made in adjudication**
+
+- w\_32: left out; possible, not the readier reading (test 1, wrong readings)
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/rejected/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/rejected/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/rejected/M.b.json>)
+
+### Published draft
+
+| Where | Act | Claims and relations | Note |
+| --- | --- | --- | --- |
+| [e1](<#mibz2-time-last-e1>) | states | [`c_not10`](<#mibz2-time-c_not10>) |  |
+| [e2](<#mibz2-time-last-e2>) | states | [`c_build`](<#mibz2-time-c_build>) | 'can go', so not always |
+| [e2](<#mibz2-time-last-e2>) | implies | [`c_vary`](<#mibz2-time-c_vary>) | 'can' says that it is not always so |
+| [e3](<#mibz2-time-last-e3>) | states | [`c_use`](<#mibz2-time-c_use>) | if 'the walk' is taken to include writing the words, as in the earlier posts |
+| [r2](<#mibz2-time-last-r2>) | implies, hedged | [`R_costs`](<#mibz2-time-R_costs>) | missing sentence: these costs are too large for a tenfold gain; 'their' ties the setup to the hops |
+| [e4](<#mibz2-time-last-e4>), [e5](<#mibz2-time-last-e5>) | states | [`c_ids`](<#mibz2-time-c_ids>) | under the name 'random IDs' |
+| [e4](<#mibz2-time-last-e4>), [e5](<#mibz2-time-last-e5>) | states | [`w_allids`](<#mibz2-time-w_allids>) contradicted | 'random IDs' names the whole kind, and only statement IDs were counted (map.md, test 2) |
+| [e6](<#mibz2-time-last-e6>) | states | [`c_prose`](<#mibz2-time-c_prose>), [`c_full`](<#mibz2-time-c_full>), [`c_32`](<#mibz2-time-c_32>) |  |
+| [e6](<#mibz2-time-last-e6>) | states, without a hedge | [`R_rule`](<#mibz2-time-R_rule>) | 'With short runs, ... we ... instead': no edge in D, because the reason is inside one unit; no limit is given |
+| [e2](<#mibz2-time-last-e2>), [e6](<#mibz2-time-last-e6>) | implies | [`R_slow`](<#mibz2-time-R_slow>), [`R_choice`](<#mibz2-time-R_choice>) | missing sentence: with few rows to skip, the setup would not pay |
+| [e5](<#mibz2-time-last-e5>), [e6](<#mibz2-time-last-e6>) | implies | [`R_hard`](<#mibz2-time-R_hard>) | missing sentence: these one-row runs are rows that the shortcuts cannot skip |
+| [e5](<#mibz2-time-last-e5>), [e6](<#mibz2-time-last-e6>) | implies | [`X_ids`](<#mibz2-time-X_ids>) contradicted, [`w_ids32`](<#mibz2-time-w_ids32>) contradicted | the 1-row runs of IDs and 'With short runs' stand next to each other in one paragraph, and nothing says that the choice is made for a whole block |
+| nowhere | omits | [`R_more`](<#mibz2-time-R_more>), [`c_more`](<#mibz2-time-c_more>) | '+' adds the two costs and does not compare them |
+| nowhere | omits | [`c_rest`](<#mibz2-time-c_rest>), [`R_rest`](<#mibz2-time-R_rest>) | the other 45% is not mentioned |
+| nowhere | omits | [`c_block`](<#mibz2-time-c_block>) | 'we interleave ... instead' does not say what the choice is made for |
+
+**5 differences between the first map and the reviewer’s**
+
+- [`R_costs`](<#mibz2-time-R_costs>): first annotator implies, reviewer states
+- [`c_hard`](<#mibz2-time-c_hard>): first annotator no entry, reviewer implies
+- [`c_slow`](<#mibz2-time-c_slow>): first annotator no entry, reviewer implies
+- [`c_vary`](<#mibz2-time-c_vary>): first annotator implies, reviewer omits
+- [`p_tenth`](<#mibz2-time-p_tenth>): first annotator no entry, reviewer states
+
+**2 changes made in adjudication**
+
+- w\_walk: left out, since a walk is made of hops, which write (test 1, wrong readings)
+- w\_allids: states (test 2)
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/last/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/last/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/mibz2-time/last/M.b.json>)
+
+# Blue Planet III · Structure without the words
+
+The narration is protected, so each unit shows its ID, length and time in the episode. The relations, signal types and alternatives are the annotators’ own. A note that quotes the narration is withheld here. The clownfish and skate sequences have grounded graphs, written from published sources in the annotators’ words. The eelpout sequence has only a discourse tree.
+
+[How to read these annotations](<https://qu-reeds.github.io/dens/pr-preview/pr-11/cases/#inspect-the-annotations>)
+
+## Clownfish, episode 1
+
+- **adversative-contrast r30 · e1–e32**
+
+  **2 signals, 1 alternative for r30**
+
+  - Signal: dm at e32
+  - Signal: lexical, indicative phrase at e32
+  - Alternative: **adversative-concession** — the good outcome on one reef could be granted against the wider picture
+
+  - **part 1 of 2 context-background r29 · e1–e31**
+
+    No signal recorded
+
+    - **satellite adversative-contrast r2 · e1–e3**
+
+      **3 signals, 2 alternatives for r2**
+
+      - Signal: dm at e2
+      - Signal: semantic, antonymy at e1
+      - Signal: semantic, antonymy at e2
+      - Alternative: **adversative-concession** — the long reliance could be granted before the change
+      - Alternative: **adversative-concession** (satellite first) — annotator b; kept a's label by adjudication rule 4
+
+      - part 1 of 2 e1 11 words, 43:59–44:05 · text private
+      - **part 2 of 2 elaboration-additional r1 · e2–e3**
+
+        **1 signal, 1 alternative for r1**
+
+        - Signal: semantic, lexical chain at e3
+        - Alternative: **explanation-evidence** — the heatwave could be given to back up the claim of rapid change
+
+        - nucleus e2 7 words, 44:06–44:10 · text private
+        - satellite e3 13 words, 44:12–44:20 · text private
+    - **nucleus joint-sequence r28 · e4–e31**
+
+      **1 signal, 1 alternative for r28**
+
+      - Signal: lexical, indicative phrase at e24
+      - Alternative: **context-background** (satellite first) — annotator b; kept a's label by adjudication rule 4
+
+      - **part 1 of 2 context-background r20 · e4–e23**
+
+        **1 signal for r20**
+
+        - Signal: reference, personal reference at e16
+
+        - **satellite context-background r12 · e4–e15**
+
+          **2 signals, 1 alternative for r12**
+
+          - Signal: semantic, repetition at e13
+          - Signal: semantic, repetition at e14
+          - Alternative: **joint-list** — *withheld here: this quotes the narration*
+
+          - **satellite adversative-contrast r10 · e4–e13**
+
+            **1 signal, 1 alternative for r10**
+
+            - Signal: dm at e8
+            - Alternative: **adversative-concession** — the normal partnership could be granted, with the failure as the point
+
+            - **part 1 of 2 elaboration-attribute r5 · e4–e7**
+
+              **1 signal, 1 alternative for r5**
+
+              - Signal: reference, personal reference at e6
+              - Alternative: **elaboration-additional** (nucleus first) — annotator b; kept a's label by adjudication rule 4
+
+              - **nucleus elaboration-attribute r3 · e4–e5**
+
+                **1 signal for r3**
+
+                - Signal: syntactic, present participial clause at e5
+
+                - nucleus e4 5 words, 44:25–44:31 · text private
+                - satellite e5 3 words, 44:25–44:31 · text private
+              - **satellite mode-manner r4 · e6–e7**
+
+                **1 signal, 1 alternative for r4**
+
+                - Signal: dm at e7
+                - Alternative: **elaboration-additional** — the likeness to plants could be an added remark rather than a manner
+
+                - nucleus e6 5 words, 44:33–44:35 · text private
+                - satellite e7 4 words, 44:35–44:37 · text private
+            - **part 2 of 2 joint-sequence r9 · e8–e13**
+
+              **1 signal, 1 alternative for r9**
+
+              - Signal: reference, personal reference at e10
+              - Alternative: **causal-result** — each step could be the outcome of the one before; only the order shows it
+
+              - **part 1 of 3 context-circumstance r6 · e8–e9**
+
+                **1 signal, 2 alternatives for r6**
+
+                - Signal: dm at e8
+                - Alternative: **contingency-condition** — *withheld here: this quotes the narration*
+                - Alternative: **contingency-condition** (satellite first) — annotator b; kept a's label by adjudication rule 4
+
+                - satellite e8 6 words, 44:40–44:43 · text private
+                - nucleus e9 4 words, 44:47–44:49 · text private
+              - part 2 of 3 e10 4 words, 45:02–45:04 · text private
+              - **part 3 of 3 causal-cause r8 · e11–e13**
+
+                **1 signal, 1 alternative for r8**
+
+                - Signal: syntactic, present participial clause at e11
+                - Alternative: **context-circumstance** — the participial clause could only place the starving in time
+
+                - satellite e11 7 words, 45:14–45:17 · text private
+                - **nucleus joint-list r7 · e12–e13**
+
+                  **1 signal, 1 alternative for r7**
+
+                  - Signal: dm at e13
+                  - Alternative: **joint-sequence** — bleaching could be a step after starving
+
+                  - part 1 of 2 e12 4 words, 45:19–45:21 · text private
+                  - part 2 of 2 e13 2 words, 45:25–45:26 · text private
+          - **nucleus elaboration-additional r11 · e14–e15**
+
+            **1 signal, 1 alternative for r11**
+
+            - Signal: reference, personal reference at e15
+            - Alternative: **adversative-concession** — *withheld here: this quotes the narration*
+
+            - nucleus e14 5 words, 45:33–45:38 · text private
+            - satellite e15 6 words, 45:40–45:44 · text private
+        - **nucleus causal-cause r19 · e16–e23**
+
+          **1 signal, 1 alternative for r19**
+
+          - Signal: dm at e17
+          - Alternative: **explanation-justify** — the danger is a motive for acting rather than a physical cause
+
+          - satellite e16 10 words, 45:45–45:50 · text private
+          - **nucleus elaboration-additional r18 · e17–e23**
+
+            **1 signal for r18**
+
+            - Signal: semantic, lexical chain at e17
+
+            - nucleus e17 5 words, 45:57–45:59 · text private
+            - **satellite joint-list r17 · e18–e23**
+
+              **1 signal for r17**
+
+              - Signal: dm at e21
+
+              - **part 1 of 2 causal-result r14 · e18–e20**
+
+                **2 signals, 1 alternative for r14**
+
+                - Signal: syntactic, present participial clause at e20
+                - Signal: lexical, indicative word at e20
+                - Alternative: **purpose-goal** — the clause could be the aim of the cleaning
+
+                - **nucleus joint-list r13 · e18–e19**
+
+                  **1 signal for r13**
+
+                  - Signal: dm at e19
+
+                  - part 1 of 2 e18 4 words, 46:04–46:07 · text private
+                  - part 2 of 2 e19 5 words, 46:10–46:14 · text private
+                - satellite e20 7 words, 46:14–46:18 · text private
+              - **part 2 of 2 causal-result r16 · e21–e23**
+
+                **2 signals, 1 alternative for r16**
+
+                - Signal: syntactic, present participial clause at e23
+                - Signal: lexical, indicative word at e23
+                - Alternative: **purpose-goal** — the clause could be the aim of the fanning
+
+                - **nucleus mode-means r15 · e21–e22**
+
+                  **1 signal for r15**
+
+                  - Signal: dm at e21
+
+                  - satellite e21 6 words, 46:21–46:24 · text private
+                  - nucleus e22 5 words, 46:24–46:28 · text private
+                - satellite e23 6 words, 46:24–46:28 · text private
+      - **part 2 of 2 joint-sequence r27 · e24–e31**
+
+        **1 signal, 1 alternative for r27**
+
+        - Signal: lexical, indicative phrase at e29
+        - Alternative: **adversative-contrast** — annotator b; kept a's label by adjudication rule 4
+
+        - **part 1 of 2 adversative-contrast r24 · e24–e28**
+
+          **1 signal, 1 alternative for r24**
+
+          - Signal: dm at e26
+          - Alternative: **adversative-concession** — the danger could be granted, with the turn in the weather as the point
+
+          - **part 1 of 2 joint-list r21 · e24–e25**
+
+            No signal recorded
+
+            - part 1 of 2 e24 9 words, 46:42–46:47 · text private
+            - part 2 of 2 e25 4 words, 46:51–46:54 · text private
+          - **part 2 of 2 evaluation-comment r23 · e26–e28**
+
+            **1 signal for r23**
+
+            - Signal: lexical, indicative phrase at e28
+
+            - **nucleus causal-result r22 · e26–e27**
+
+              **2 signals for r22**
+
+              - Signal: syntactic, present participial clause at e27
+              - Signal: lexical, indicative word at e27
+
+              - nucleus e26 9 words, 47:01–47:06 · text private
+              - satellite e27 3 words, 47:10–47:12 · text private
+            - satellite e28 4 words, 47:18–47:20 · text private
+        - **part 2 of 2 elaboration-additional r26 · e29–e31**
+
+          **1 signal, 2 alternatives for r26**
+
+          - Signal: semantic, lexical chain at e31
+          - Alternative: **causal-cause** — the care could be given as what made recovery possible
+          - Alternative: **evaluation-comment** — the unit could be a closing judgement on the whole effort
+
+          - **nucleus joint-sequence r25 · e29–e30**
+
+            **no signal, 1 alternative for r25**
+
+            - Alternative: **causal-cause** — the easing heat could be what brings recovery about; nothing marks it
+
+            - part 1 of 2 e29 7 words, 47:26–47:29 · text private
+            - part 2 of 2 e30 11 words, 47:36–47:42 · text private
+          - satellite e31 9 words, 47:45–47:49 · text private
+  - part 2 of 2 e32 8 words, 47:52–47:57 · text private
+
+Secondary edges, outside the tree
+
+- **joint-list** s1 from [e14](<#bp3-e01-clownfish-e14>) to [e12–e13](<#bp3-e01-clownfish-r7>)
+
+  **1 signal for s1**
+
+  - Signal: orphan at e14
+
+**5 spans built by one annotator and not kept**
+
+- **context-background** (satellite first) over e14–e16 — a node only annotator b built
+- **causal-cause** (satellite first) over e14–e23 — a node only annotator b built
+- **joint-sequence** over e14–e31 — a node only annotator b built
+- **joint-sequence** over e26–e31 — a node only annotator b built
+- **elaboration-additional** (nucleus first) over e30–e31 — a node only annotator b built
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e01-clownfish/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e01-clownfish/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e01-clownfish/D.b.json>)
+
+## Eelpout, episode 3
+
+- **joint-sequence r26 · e1–e31**
+
+  **1 signal for r26**
+
+  - Signal: dm at e16
+
+  - **part 1 of 3 joint-sequence r4 · e1–e5**
+
+    **no signal, 1 alternative for r4**
+
+    - Alternative: **context-background** — the empty forest could be setting for the exposed moment
+
+    - **part 1 of 2 adversative-concession r2 · e1–e3**
+
+      **3 signals, 1 alternative for r2**
+
+      - Signal: dm at e2
+      - Signal: semantic, repetition at e2
+      - Signal: semantic, repetition at e1
+      - Alternative: **adversative-contrast** — the search and the empty forest could be equal sides
+
+      - satellite e1 12 words, 21:49–21:56 · text private
+      - **nucleus elaboration-additional r1 · e2–e3**
+
+        **1 signal, 1 alternative for r1**
+
+        - Signal: reference, demonstrative reference at e3
+        - Alternative: **explanation-evidence** — could be given to back up the claim of quiet
+
+        - nucleus e2 6 words, 22:10–22:14 · text private
+        - satellite e3 6 words, 22:17–22:22 · text private
+    - **part 2 of 2 context-background r3 · e4–e5**
+
+      **no signal, 2 alternatives for r3**
+
+      - Alternative: **causal-cause** — being conspicuous could be what brings the danger about, but the danger itself is not told
+      - Alternative: **evaluation-comment** (nucleus first) — annotator b; kept a's label by adjudication rule 4
+
+      - satellite e4 11 words, 22:24–22:31 · text private
+      - nucleus e5 3 words, 22:53–22:55 · text private
+  - **part 2 of 3 joint-sequence r13 · e6–e15**
+
+    **2 signals for r13**
+
+    - Signal: semantic, lexical chain at e9
+    - Signal: semantic, lexical chain at e10
+
+    - **part 1 of 2 context-background r7 · e6–e9**
+
+      **1 signal, 1 alternative for r7**
+
+      - Signal: reference, demonstrative reference at e9
+      - Alternative: **explanation-evidence** — the rock's holes could be the grounds for the guess
+
+      - **satellite evaluation-comment r6 · e6–e8**
+
+        **2 signals, 1 alternative for r6**
+
+        - Signal: lexical, indicative phrase at e6
+        - Signal: reference, demonstrative reference at e6
+        - Alternative: **organization-preparation** — the remark comes first and could only announce the rock
+
+        - satellite e6 5 words, 22:58–23:00 · text private
+        - **nucleus elaboration-attribute r5 · e7–e8**
+
+          **1 signal for r5**
+
+          - Signal: syntactic, relative clause at e8
+
+          - nucleus e7 5 words, 23:00–23:03 · text private
+          - satellite e8 5 words, 23:03–23:06 · text private
+      - nucleus e9 6 words, 23:08–23:11 · text private
+    - **part 2 of 2 evaluation-comment r12 · e10–e15**
+
+      **1 signal, 1 alternative for r12**
+
+      - Signal: lexical, indicative phrase at e15
+      - Alternative: **causal-cause** — her lateness could be why every male is paired; nothing marks it
+
+      - **nucleus joint-list r11 · e10–e14**
+
+        **1 signal for r11**
+
+        - Signal: reference, comparative reference at e13
+
+        - **part 1 of 2 adversative-concession r9 · e10–e12**
+
+          **1 signal, 1 alternative for r9**
+
+          - Signal: dm at e12
+          - Alternative: **adversative-contrast** — the two qualities of the male could be equal
+
+          - **satellite evaluation-comment r8 · e10–e11**
+
+            **2 signals for r8**
+
+            - Signal: lexical, indicative word at e11
+            - Signal: reference, personal reference at e11
+
+            - nucleus e10 2 words, 23:15–23:17 · text private
+            - satellite e11 2 words, 23:20–23:23 · text private
+          - nucleus e12 4 words, 23:28–23:30 · text private
+        - **part 2 of 2 adversative-concession r10 · e13–e14**
+
+          **1 signal for r10**
+
+          - Signal: dm at e14
+
+          - satellite e13 4 words, 23:35–23:37 · text private
+          - nucleus e14 5 words, 23:40–23:43 · text private
+      - satellite e15 4 words, 23:43–23:47 · text private
+  - **part 3 of 3 context-background r25 · e16–e31**
+
+    **1 signal, 2 alternatives for r25**
+
+    - Signal: reference, demonstrative reference at e21
+    - Alternative: **joint-sequence** — the challenge could be the first step of the fight
+    - Alternative: **joint-sequence** — annotator b; kept a's label by adjudication rule 4
+
+    - **satellite elaboration-additional r17 · e16–e20**
+
+      **2 signals, 1 alternative for r17**
+
+      - Signal: semantic, synonymy at e18
+      - Signal: semantic, synonymy at e17
+      - Alternative: **context-background** — the account of the contest could be setting for the fight that follows
+
+      - **nucleus purpose-goal r14 · e16–e17**
+
+        **1 signal, 3 alternatives for r14**
+
+        - Signal: syntactic, infinitival clause at e16
+        - Alternative: **same-unit** — the two units are subject and predicate of one clause
+        - Alternative: **mode-means** — with the first unit as nucleus, the challenge is how a mate is won
+        - Alternative: **same-unit** — annotator b; kept a's label by adjudication rule 4
+
+        - satellite e16 8 words, 23:53–23:56 · text private
+        - nucleus e17 8 words, 23:56–24:11 · text private
+      - **satellite context-background r16 · e18–e20**
+
+        No signal recorded
+
+        - satellite e18 4 words, 24:18–24:21 · text private
+        - **nucleus causal-cause r15 · e19–e20**
+
+          **1 signal for r15**
+
+          - Signal: dm at e19
+
+          - satellite e19 5 words, 24:23–24:25 · text private
+          - nucleus e20 6 words, 24:25–24:28 · text private
+    - **nucleus joint-sequence r24 · e21–e31**
+
+      **1 signal, 1 alternative for r24**
+
+      - Signal: morphological, tense at e31
+      - Alternative: **causal-result** — the last part could be the outcome of the rival's lapse rather than one more step
+
+      - **part 1 of 5 causal-cause r18 · e21–e22**
+
+        **2 signals, 1 alternative for r18**
+
+        - Signal: reference, propositional reference at e22
+        - Signal: lexical, indicative word at e22
+        - Alternative: **causal-result** — the drift into the open could be the main event and the alert its outcome
+
+        - satellite e21 8 words, 24:45–24:48 · text private
+        - nucleus e22 4 words, 24:56–24:59 · text private
+      - part 2 of 5 e23 7 words, 25:09–25:14 · text private
+      - **part 3 of 5 elaboration-attribute r21 · e24–e27**
+
+        **2 signals, 1 alternative for r21**
+
+        - Signal: semantic, synonymy at e25
+        - Signal: semantic, synonymy at e27
+        - Alternative: **elaboration-additional** (nucleus first) — annotator b; kept a's label by adjudication rule 4
+
+        - **nucleus context-circumstance r19 · e24–e25**
+
+          **1 signal for r19**
+
+          - Signal: dm at e24
+
+          - satellite e24 4 words, 25:20–25:22 · text private
+          - nucleus e25 4 words, 25:22–25:24 · text private
+        - **satellite evaluation-comment r20 · e26–e27**
+
+          **2 signals, 1 alternative for r20**
+
+          - Signal: reference, propositional reference at e27
+          - Signal: lexical, indicative word at e27
+          - Alternative: **restatement-partial** — *withheld here: this quotes the narration*
+
+          - nucleus e26 5 words, 25:26–25:30 · text private
+          - satellite e27 4 words, 25:33–25:35 · text private
+      - **part 4 of 5 adversative-concession r23 · e28–e30**
+
+        **1 signal for r23**
+
+        - Signal: dm at e30
+
+        - **satellite purpose-goal r22 · e28–e29**
+
+          **1 signal for r22**
+
+          - Signal: syntactic, infinitival clause at e29
+
+          - nucleus e28 3 words, 25:43–25:47 · text private
+          - satellite e29 3 words, 25:43–25:47 · text private
+        - nucleus e30 6 words, 25:50–25:53 · text private
+      - part 5 of 5 e31 7 words, 25:59–26:03 · text private
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e03-eelpout/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e03-eelpout/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e03-eelpout/D.b.json>)
+
+## Skate, episode 5
+
+- **elaboration-additional r43 · e1–e44**
+
+  **1 signal, 1 alternative for r43**
+
+  - Signal: reference, demonstrative reference at e31
+  - Alternative: **joint-other** — the explanation of the site could be a new topic of equal weight
+
+  - **nucleus context-background r29 · e1–e30**
+
+    **no signal, 2 alternatives for r29**
+
+    - Alternative: **joint-sequence** — the encounter could be a first step in the same story
+    - Alternative: **joint-sequence** — annotator b; kept a's label by adjudication rule 4
+
+    - **satellite context-background r11 · e1–e12**
+
+      **1 signal, 2 alternatives for r11**
+
+      - Signal: reference, personal reference at e3
+      - Alternative: **adversative-contrast** — *withheld here: this quotes the narration*
+      - Alternative: **organization-preparation** (satellite first) — annotator b; kept a's label by adjudication rule 4
+
+      - **satellite context-background r1 · e1–e2**
+
+        **no signal, 1 alternative for r1**
+
+        - Alternative: **context-circumstance** — the mountain could simply be the place of the survey
+
+        - satellite e1 7 words, 32:06–32:10 · text private
+        - nucleus e2 19 words, 32:11–32:21 · text private
+      - **nucleus elaboration-attribute r10 · e3–e12**
+
+        No signal recorded
+
+        - **nucleus restatement-repetition r4 · e3–e6**
+
+          **2 signals, 1 alternative for r4**
+
+          - Signal: semantic, synonymy at e4
+          - Signal: semantic, synonymy at e6
+          - Alternative: **elaboration-additional** — the interview line could be a fuller telling of the narrated one rather than the same content again
+
+          - **part 1 of 2 context-circumstance r2 · e3–e4**
+
+            **1 signal for r2**
+
+            - Signal: dm at e3
+
+            - satellite e3 7 words, 32:24–32:27 · text private
+            - nucleus e4 4 words, 32:27–32:29 · text private
+          - **part 2 of 2 joint-sequence r3 · e5–e6**
+
+            **1 signal, 1 alternative for r3**
+
+            - Signal: dm at e6
+            - Alternative: **context-circumstance** — the first clause is ongoing and could be the setting of the second, though the two are coordinated
+
+            - part 1 of 2 e5 6 words, 32:31–32:33 · text private
+            - part 2 of 2 e6 5 words, 32:36–32:38 · text private
+        - **satellite elaboration-additional r9 · e7–e12**
+
+          **1 signal, 1 alternative for r9**
+
+          - Signal: reference, demonstrative reference at e11
+          - Alternative: **context-background** — the identification of the animal could be preparation for its behaviour as the main point
+
+          - **nucleus elaboration-attribute r6 · e7–e9**
+
+            **1 signal for r6**
+
+            - Signal: semantic, lexical chain at e8
+
+            - nucleus e7 10 words, 32:42–32:47 · text private
+            - **satellite elaboration-attribute r5 · e8–e9**
+
+              No signal recorded
+
+              - nucleus e8 6 words, 32:49–32:52 · text private
+              - satellite e9 4 words, 32:55–32:58 · text private
+          - **satellite evaluation-comment r8 · e10–e12**
+
+            **2 signals for r8**
+
+            - Signal: lexical, indicative word at e12
+            - Signal: reference, propositional reference at e12
+
+            - **nucleus adversative-concession r7 · e10–e11**
+
+              **2 signals, 2 alternatives for r7**
+
+              - Signal: dm at e11
+              - Signal: lexical, indicative word at e10
+              - Alternative: **adversative-contrast** — usual habit and this animal's conduct could be two equal sides
+              - Alternative: **adversative-contrast** — annotator b; kept a's label by adjudication rule 4
+
+              - satellite e10 8 words, 33:02–33:07 · text private
+              - nucleus e11 13 words, 33:10–33:16 · text private
+            - satellite e12 4 words, 33:18–33:20 · text private
+    - **nucleus joint-sequence r28 · e13–e30**
+
+      **1 signal for r28**
+
+      - Signal: dm at e21
+
+      - **part 1 of 2 topic-question r18 · e13–e20**
+
+        **1 signal for r18**
+
+        - Signal: graphical, question mark at e13
+
+        - satellite e13 5 words, 33:22–33:23 · text private
+        - **nucleus context-background r17 · e14–e20**
+
+          **no signal, 1 alternative for r17**
+
+          - Alternative: **causal-result** — the mission could be read as what keeps her going, but no connective says so
+
+          - **satellite adversative-concession r12 · e14–e15**
+
+            **1 signal for r12**
+
+            - Signal: dm at e15
+
+            - satellite e14 14 words, 33:26–33:33 · text private
+            - nucleus e15 7 words, 33:40–33:44 · text private
+          - **nucleus elaboration-additional r16 · e16–e20**
+
+            No signal recorded
+
+            - nucleus e16 4 words, 33:49–33:51 · text private
+            - **satellite context-background r15 · e17–e20**
+
+              **1 signal for r15**
+
+              - Signal: semantic, lexical chain at e20
+
+              - **satellite elaboration-attribute r13 · e17–e18**
+
+                **1 signal for r13**
+
+                - Signal: syntactic, present participial clause at e17
+
+                - satellite e17 7 words, 33:56–33:59 · text private
+                - nucleus e18 7 words, 33:59–34:03 · text private
+              - **nucleus purpose-attribute r14 · e19–e20**
+
+                **1 signal for r14**
+
+                - Signal: syntactic, infinitival clause at e20
+
+                - nucleus e19 7 words, 34:12–34:15 · text private
+                - satellite e20 5 words, 34:15–34:17 · text private
+      - **part 2 of 2 joint-list r27 · e21–e30**
+
+        **2 signals, 1 alternative for r27**
+
+        - Signal: dm at e25
+        - Signal: dm at e25
+        - Alternative: **joint-sequence** — annotator b; kept a's label by adjudication rule 4
+
+        - **part 1 of 2 joint-sequence r21 · e21–e24**
+
+          **1 signal, 1 alternative for r21**
+
+          - Signal: morphological, tense at e24
+          - Alternative: **joint-other** — the second part could be comment on the scene rather than a next step
+
+          - **part 1 of 2 joint-sequence r19 · e21–e22**
+
+            **1 signal for r19**
+
+            - Signal: dm at e22
+
+            - part 1 of 2 e21 5 words, 34:25–34:28 · text private
+            - part 2 of 2 e22 5 words, 34:39–34:42 · text private
+          - **part 2 of 2 elaboration-additional r20 · e23–e24**
+
+            **1 signal, 1 alternative for r20**
+
+            - Signal: reference, demonstrative reference at e23
+            - Alternative: **context-background** — the remark comes before the event it is about
+
+            - satellite e23 8 words, 34:48–34:53 · text private
+            - nucleus e24 6 words, 35:06–35:08 · text private
+        - **part 2 of 2 elaboration-attribute r26 · e25–e30**
+
+          **no signal, 1 alternative for r26**
+
+          - Alternative: **elaboration-additional** (nucleus first) — annotator b; kept a's label by adjudication rule 4
+
+          - nucleus e25 10 words, 35:10–35:14 · text private
+          - **satellite elaboration-additional r25 · e26–e30**
+
+            **2 signals, 1 alternative for r25**
+
+            - Signal: semantic, repetition at e30
+            - Signal: semantic, repetition at e28
+            - Alternative: **organization-preparation** (satellite first) — annotator b; kept a's label by adjudication rule 4
+
+            - **nucleus organization-preparation r23 · e26–e28**
+
+              **1 signal, 1 alternative for r23**
+
+              - Signal: graphical, question mark at e26
+              - Alternative: **organization-phatic** — the request does little beyond keeping the exchange going
+
+              - satellite e26 7 words, 35:18–35:19 · text private
+              - **nucleus organization-preparation r22 · e27–e28**
+
+                **1 signal, 1 alternative for r22**
+
+                - Signal: morphological, mood at e27
+                - Alternative: **organization-phatic** (satellite first) — annotator b; kept a's label by adjudication rule 4
+
+                - satellite e27 2 words, 35:24–35:26 · text private
+                - nucleus e28 5 words, 35:27–35:29 · text private
+            - **satellite elaboration-attribute r24 · e29–e30**
+
+              **1 signal for r24**
+
+              - Signal: semantic, lexical chain at e30
+
+              - nucleus e29 16 words, 35:31–35:40 · text private
+              - satellite e30 8 words, 35:40–35:44 · text private
+  - **satellite evaluation-comment r42 · e31–e44**
+
+    **1 signal for r42**
+
+    - Signal: lexical, indicative phrase at e44
+
+    - **nucleus topic-question r41 · e31–e43**
+
+      **2 signals for r41**
+
+      - Signal: graphical, question mark at e31
+      - Signal: lexical, indicative word at e31
+
+      - satellite e31 7 words, 35:55–35:59 · text private
+      - **nucleus evaluation-comment r40 · e32–e43**
+
+        **1 signal, 2 alternatives for r40**
+
+        - Signal: lexical, indicative word at e32
+        - Alternative: **organization-phatic** — an exclamation whose object is not in the words; it could also look back to the eggs
+        - Alternative: **organization-phatic** (satellite first) — annotator b; kept a's label by adjudication rule 4
+
+        - satellite e32 2 words, 36:13–36:15 · text private
+        - **nucleus elaboration-additional r39 · e33–e43**
+
+          **2 signals, 1 alternative for r39**
+
+          - Signal: semantic, repetition at e37
+          - Signal: semantic, repetition at e34
+          - Alternative: **explanation-justify** — the interview could be read as grounds for the choice of peak being a good one
+
+          - **nucleus context-background r32 · e33–e36**
+
+            **2 signals, 2 alternatives for r32**
+
+            - Signal: semantic, lexical chain at e33
+            - Signal: semantic, lexical chain at e36
+            - Alternative: **causal-cause** — the volcano is the source of the warmth, but the text does not mark it
+            - Alternative: **elaboration-additional** (nucleus first) — annotator b; kept a's label by adjudication rule 4
+
+            - satellite e33 6 words, 36:17–36:21 · text private
+            - **nucleus adversative-contrast r31 · e34–e36**
+
+              **3 signals for r31**
+
+              - Signal: dm at e36
+              - Signal: semantic, antonymy at e34
+              - Signal: semantic, antonymy at e36
+
+              - **part 1 of 2 elaboration-attribute r30 · e34–e35**
+
+                **1 signal, 1 alternative for r30**
+
+                - Signal: graphical, dash at e34
+                - Alternative: **elaboration-additional** (nucleus first) — annotator b; kept a's label by adjudication rule 4
+
+                - nucleus e34 15 words, 36:24–36:31 · text private
+                - satellite e35 7 words, 36:31–36:35 · text private
+              - part 2 of 2 e36 13 words, 36:35–36:40 · text private
+          - **satellite evaluation-comment r38 · e37–e43**
+
+            **2 signals for r38**
+
+            - Signal: reference, propositional reference at e42
+            - Signal: lexical, indicative word at e42
+
+            - **nucleus adversative-antithesis r36 · e37–e41**
+
+              **1 signal, 2 alternatives for r36**
+
+              - Signal: dm at e38
+              - Alternative: **adversative-concession** — the risk could be granted rather than set aside
+              - Alternative: **adversative-contrast** — annotator b; kept a's label by adjudication rule 4
+
+              - satellite e37 10 words, 36:42–36:44 · text private
+              - **nucleus causal-cause r35 · e38–e41**
+
+                **1 signal, 1 alternative for r35**
+
+                - Signal: dm at e40
+                - Alternative: **contingency-condition** (satellite first) — annotator b; kept a's label by adjudication rule 4
+
+                - **nucleus contingency-condition r33 · e38–e39**
+
+                  **1 signal for r33**
+
+                  - Signal: dm at e38
+
+                  - satellite e38 11 words, 36:44–36:47 · text private
+                  - nucleus e39 12 words, 36:47–36:50 · text private
+                - **satellite purpose-attribute r34 · e40–e41**
+
+                  **1 signal for r34**
+
+                  - Signal: syntactic, infinitival clause at e41
+
+                  - nucleus e40 6 words, 36:50–36:55 · text private
+                  - satellite e41 6 words, 36:50–36:55 · text private
+            - **satellite elaboration-attribute r37 · e42–e43**
+
+              **1 signal for r37**
+
+              - Signal: syntactic, relative clause at e43
+
+              - nucleus e42 3 words, 36:56–36:59 · text private
+              - satellite e43 5 words, 36:56–36:59 · text private
+    - satellite e44 10 words, 37:02–37:07 · text private
+
+Secondary edges, outside the tree
+
+- **adversative-contrast** s1 from [e3–e12](<#bp3-e05-skate-r10>) to [e1–e2](<#bp3-e05-skate-r1>)
+
+  **1 signal for s1**
+
+  - Signal: orphan at e3
+- **adversative-contrast** s2 from [e31–e44](<#bp3-e05-skate-r42>) to [e1–e30](<#bp3-e05-skate-r29>)
+
+  **1 signal, 1 alternative for s2**
+
+  - Signal: orphan at e31
+  - Alternative: **elaboration-additional** — *withheld here: this quotes the narration*
+
+**5 spans built by one annotator and not kept**
+
+- **adversative-concession** (satellite first) over e1–e6 — a node only annotator b built
+- **elaboration-additional** (nucleus first) over e21–e23 — a node only annotator b built
+- **joint-list** over e24–e30 — a node only annotator b built
+- **elaboration-additional** (nucleus first) over e27–e30 — a node only annotator b built
+- **causal-cause** (nucleus first) over e39–e41 — a node only annotator b built
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e05-skate/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e05-skate/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e05-skate/D.b.json>)
+
+## Grounded graph, clownfish
+
+Boxes are claims and rounded labels are relations. Lines run from premises to conclusions. A dashed outline is weaker than conditional. 4 claims in no relation are only in the list.
+
+**13 relations**
+
+- `K_toxic` conditional heat makes the algae harmful. [`k_heat`](<#bp3-e01-clownfish-k_heat>) **causes** [`k_toxic`](<#bp3-e01-clownfish-k_toxic>) Condition: the leading account; direct evidence that algal oxidants cause the loss is mixed. Evidence: [`ev_ros`](<#bp3-e01-clownfish-ev_ros>)
+- `K_eject` conditional the coral throws out algae that harm it. [`k_toxic`](<#bp3-e01-clownfish-k_toxic>) **causes** [`k_eject`](<#bp3-e01-clownfish-k_eject>) Condition: as above; other routes to losing the algae are known. Evidence: [`ev_ros`](<#bp3-e01-clownfish-ev_ros>)
+- `K_starve` supported without its algae the coral loses most of its food. [`k_algae`](<#bp3-e01-clownfish-k_algae>), [`k_eject`](<#bp3-e01-clownfish-k_eject>) **causes** [`k_starve`](<#bp3-e01-clownfish-k_starve>) Evidence: [`ev_ros`](<#bp3-e01-clownfish-ev_ros>)
+- `K_pale` supported the colour was the algae's. [`k_eject`](<#bp3-e01-clownfish-k_eject>) **causes** [`k_pale`](<#bp3-e01-clownfish-k_pale>) Evidence: [`ev_ros`](<#bp3-e01-clownfish-ev_ros>)
+- `K_anem` supported anemones have the same algae, so heat does the same to them. [`k_heat`](<#bp3-e01-clownfish-k_heat>), [`k_anemalg`](<#bp3-e01-clownfish-k_anemalg>) **causes** [`k_apale`](<#bp3-e01-clownfish-k_apale>) Evidence: [`ev_roo`](<#bp3-e01-clownfish-ev_roo>)
+- `K_tend` hypothesis the fish tend the anemone because it is weak and their lives depend on it. [`k_eaten`](<#bp3-e01-clownfish-k_eaten>), [`k_weak`](<#bp3-e01-clownfish-k_weak>) **motivates** [`k_tend`](<#bp3-e01-clownfish-k_tend>)
+- `K_oxy` conditional fanning gives the anemone oxygen, which helps it survive. [`k_oxygen`](<#bp3-e01-clownfish-k_oxygen>) **enables** [`k_help`](<#bp3-e01-clownfish-k_help>) Condition: shown for healthy anemones at night, and not for bleached ones. Evidence: [`ev_fan`](<#bp3-e01-clownfish-ev_fan>)
+- `K_food` hypothesis cleaning lets it feed, which helps it survive. [`k_plankton`](<#bp3-e01-clownfish-k_plankton>) **enables** [`k_help`](<#bp3-e01-clownfish-k_help>)
+- `K_waste` supported the fishes' waste feeds the returning algae. [`k_waste`](<#bp3-e01-clownfish-k_waste>) **enables** [`k_regrow`](<#bp3-e01-clownfish-k_regrow>) Evidence: [`ev_roo`](<#bp3-e01-clownfish-ev_roo>)
+- `K_cool` supported the heat ended, so the anemones could recover. [`k_cool`](<#bp3-e01-clownfish-k_cool>) **causes** [`k_recover`](<#bp3-e01-clownfish-k_recover>) Evidence: [`ev_roo`](<#bp3-e01-clownfish-ev_roo>)
+- `K_clean` hypothesis cleaned tentacles can catch food. [`k_tend`](<#bp3-e01-clownfish-k_tend>) **enables** [`k_plankton`](<#bp3-e01-clownfish-k_plankton>)
+- `K_fan` supported fanning moves water over the anemone. [`k_tend`](<#bp3-e01-clownfish-k_tend>) **causes** [`k_oxygen`](<#bp3-e01-clownfish-k_oxygen>) Evidence: [`ev_fan`](<#bp3-e01-clownfish-ev_fan>)
+- `K_wind` hypothesis the wind brings cooler water. [`k_wind`](<#bp3-e01-clownfish-k_wind>) **causes** [`k_cool`](<#bp3-e01-clownfish-k_cool>)
+
+**23 claims**
+
+- `k_live` verified fact clownfish live in an anemone, which shelters them. Evidence: [`ev_roo`](<#bp3-e01-clownfish-ev_roo>)
+- `k_heat` supported observation the reef went through a marine heatwave. Evidence: [`ev_film`](<#bp3-e01-clownfish-ev_film>)
+- `k_algae` supported fact corals live mostly on food from algae inside them. Evidence: [`ev_ros`](<#bp3-e01-clownfish-ev_ros>)
+- `k_sugar` verified fact the algae make sugar with sunlight. Evidence: [`ev_ros`](<#bp3-e01-clownfish-ev_ros>)
+- `k_toxic` conditional fact \[quotes the text; see the private copy\]. Evidence: [`ev_ros`](<#bp3-e01-clownfish-ev_ros>)
+- `k_eject` supported fact the coral loses its algae. Evidence: [`ev_ros`](<#bp3-e01-clownfish-ev_ros>)
+- `k_starve` supported fact the coral starves. Evidence: [`ev_ros`](<#bp3-e01-clownfish-ev_ros>)
+- `k_pale` supported fact the coral turns pale. Evidence: [`ev_ros`](<#bp3-e01-clownfish-ev_ros>)
+- `k_anemalg` supported fact anemones that host clownfish live on the same kind of algae. Evidence: [`ev_roo`](<#bp3-e01-clownfish-ev_roo>)
+- `k_apale` supported observation the clownfishes' anemone bleaches too. Evidence: [`ev_film`](<#bp3-e01-clownfish-ev_film>)
+- `k_weak` supported fact the anemone is barely alive. Evidence: [`ev_film`](<#bp3-e01-clownfish-ev_film>)
+- `k_eaten` supported fact without an anemone the fish are likely to be eaten. Evidence: [`ev_roo`](<#bp3-e01-clownfish-ev_roo>)
+- `k_tend` supported observation the fish clean and fan the anemone. Evidence: [`ev_fan`](<#bp3-e01-clownfish-ev_fan>)
+- `k_plankton` hypothesis fact with clean tentacles the anemone can catch food.
+- `k_oxygen` supported fact fanning brings the anemone oxygen. Evidence: [`ev_fan`](<#bp3-e01-clownfish-ev_fan>)
+- `k_waste` supported fact the fishes' waste feeds the algae and speeds their return. Evidence: [`ev_roo`](<#bp3-e01-clownfish-ev_roo>)
+- `k_cool` supported fact the water cools. Evidence: [`ev_film`](<#bp3-e01-clownfish-ev_film>)
+- `k_recover` supported observation anemones on the reef recover. Evidence: [`ev_film`](<#bp3-e01-clownfish-ev_film>)
+- `k_help` conditional fact the fishes' care helped the anemone survive. Evidence: [`ev_fan`](<#bp3-e01-clownfish-ev_fan>)
+- `k_both` supported fact the water cooled as well before the recovery, so this event can't say how much the fish did. Evidence: [`ev_film`](<#bp3-e01-clownfish-ev_film>)
+- `k_wind` hypothesis fact the wind over the reef changes.
+- `k_regrow` supported fact the anemone gets its algae back sooner. Evidence: [`ev_roo`](<#bp3-e01-clownfish-ev_roo>)
+- `w_care` unsupported fact it was the fishes' care that saved the anemone.
+
+**2 rival explanations**
+
+- `v_cool` the anemones recovered because the water cooled, whatever the fish did. Still live.
+- `v_carbon` corals lose their algae for some other reason than algal toxins. Still live.
+
+**5 sources of evidence**
+
+- `ev_ros` paper: search of reviews on the oxidative theory of bleaching: doi:10.1007/s00338-023-02448-7; PMC5955907; doi:10.1007/978-94-007-0114-4\_23 (abstracts). Supports: algae supply the coral; loss of algae under heat; oxidative stress as the leading account. Limits: 'direct evidence ... remains ambiguous' (2023). Read as abstracts and search extracts only.
+- `ev_roo` paper: 'Anemonefish facilitate bleaching recovery in a host sea anemone' (2020), Sci. Rep., PMC7596230 (abstract). Supports: algae recovered fully in 106 days in bleached anemones with fish; ammonium from the fish. Limits: aquarium experiment; read as abstract and search extract.
+- `ev_fan` paper: clownfish and anemone oxygen use (2013), J. Exp. Biol. 216(6) (summary). Supports: fish and anemone used 1.4 times more oxygen together than apart; fanning seen. Limits: oxygen use, not survival; read as summary.
+- `ev_red` paper: 2023 Red Sea heatwave, PMC12432162 (abstract). Supports: all anemones bleached, 94-100% of anemonefish and 66-94% of anemones died. Limits: a more severe event; read as abstract and search extract.
+- `ev_film` broadcast: blue-planet-iii/s01e01 (42:40-48:00). Supports: that the event was filmed. Limits: the text under study: used only for the existence of what it shows.
+
+Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e01-clownfish/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e01-clownfish/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e01-clownfish/audience.json>). The first also keeps the annotators’ gap and review notes
+
+### What the clownfish sequence conveys
+
+| Where | Act | Claims and relations | Note |
+| --- | --- | --- | --- |
+| [e1](<#bp3-e01-clownfish-e1>) | states | [`k_live`](<#bp3-e01-clownfish-k_live>) |  |
+| [e3](<#bp3-e01-clownfish-e3>) | states | [`k_heat`](<#bp3-e01-clownfish-k_heat>) |  |
+| [e4](<#bp3-e01-clownfish-e4>), [e11](<#bp3-e01-clownfish-e11>) | states | [`k_algae`](<#bp3-e01-clownfish-k_algae>) |  |
+| [e6](<#bp3-e01-clownfish-e6>) | states | [`k_sugar`](<#bp3-e01-clownfish-k_sugar>) |  |
+| [e9](<#bp3-e01-clownfish-e9>) | states | [`k_toxic`](<#bp3-e01-clownfish-k_toxic>) |  |
+| [e8](<#bp3-e01-clownfish-e8>), [e9](<#bp3-e01-clownfish-e9>) | states, without a hedge | [`K_toxic`](<#bp3-e01-clownfish-K_toxic>) |  |
+| [e10](<#bp3-e01-clownfish-e10>) | states | [`k_eject`](<#bp3-e01-clownfish-k_eject>) |  |
+| [e9](<#bp3-e01-clownfish-e9>), [e10](<#bp3-e01-clownfish-e10>) | implies | [`K_eject`](<#bp3-e01-clownfish-K_eject>) | side by side, with no connective |
+| [e12](<#bp3-e01-clownfish-e12>) | states | [`k_starve`](<#bp3-e01-clownfish-k_starve>) |  |
+| [r8](<#bp3-e01-clownfish-r8>) | states | [`K_starve`](<#bp3-e01-clownfish-K_starve>) |  |
+| [e13](<#bp3-e01-clownfish-e13>) | states | [`k_pale`](<#bp3-e01-clownfish-k_pale>) |  |
+| [e14](<#bp3-e01-clownfish-e14>) | states | [`k_apale`](<#bp3-e01-clownfish-k_apale>) |  |
+| nowhere | omits | [`k_anemalg`](<#bp3-e01-clownfish-k_anemalg>), [`K_anem`](<#bp3-e01-clownfish-K_anem>) | *withheld here: this quotes the narration* |
+| [e15](<#bp3-e01-clownfish-e15>) | states | [`k_weak`](<#bp3-e01-clownfish-k_weak>) |  |
+| [e16](<#bp3-e01-clownfish-e16>) | states | [`k_eaten`](<#bp3-e01-clownfish-k_eaten>) |  |
+| [r19](<#bp3-e01-clownfish-r19>) | states, without a hedge | [`K_tend`](<#bp3-e01-clownfish-K_tend>) hypothesis |  |
+| [e18](<#bp3-e01-clownfish-e18>), [e21](<#bp3-e01-clownfish-e21>) | states | [`k_tend`](<#bp3-e01-clownfish-k_tend>) |  |
+| [e20](<#bp3-e01-clownfish-e20>) | states | [`k_plankton`](<#bp3-e01-clownfish-k_plankton>) hypothesis |  |
+| [r14](<#bp3-e01-clownfish-r14>) | states, without a hedge | [`K_clean`](<#bp3-e01-clownfish-K_clean>) hypothesis |  |
+| [e22](<#bp3-e01-clownfish-e22>) | states | [`k_oxygen`](<#bp3-e01-clownfish-k_oxygen>) |  |
+| [r15](<#bp3-e01-clownfish-r15>) | states | [`K_fan`](<#bp3-e01-clownfish-K_fan>) |  |
+| [r16](<#bp3-e01-clownfish-r16>) | states, hedged | [`K_oxy`](<#bp3-e01-clownfish-K_oxy>) |  |
+| [e20](<#bp3-e01-clownfish-e20>), [e31](<#bp3-e01-clownfish-e31>) | implies | [`K_food`](<#bp3-e01-clownfish-K_food>) hypothesis |  |
+| [r22](<#bp3-e01-clownfish-r22>) | states | [`K_wind`](<#bp3-e01-clownfish-K_wind>) hypothesis |  |
+| [e26](<#bp3-e01-clownfish-e26>) | states | [`k_wind`](<#bp3-e01-clownfish-k_wind>) hypothesis |  |
+| [e27](<#bp3-e01-clownfish-e27>) | states | [`k_cool`](<#bp3-e01-clownfish-k_cool>) |  |
+| [e30](<#bp3-e01-clownfish-e30>) | states | [`k_recover`](<#bp3-e01-clownfish-k_recover>) |  |
+| [e27](<#bp3-e01-clownfish-e27>), [e29](<#bp3-e01-clownfish-e29>), [e30](<#bp3-e01-clownfish-e30>) | implies | [`K_cool`](<#bp3-e01-clownfish-K_cool>) |  |
+| [e31](<#bp3-e01-clownfish-e31>) | states | [`k_help`](<#bp3-e01-clownfish-k_help>) |  |
+| [e28](<#bp3-e01-clownfish-e28>), [e31](<#bp3-e01-clownfish-e31>) | implies | [`k_both`](<#bp3-e01-clownfish-k_both>) | \[quotes the text; see the private copy\] |
+| nowhere | omits | [`k_waste`](<#bp3-e01-clownfish-k_waste>), [`K_waste`](<#bp3-e01-clownfish-K_waste>), [`k_regrow`](<#bp3-e01-clownfish-k_regrow>) |  |
+| nowhere | omits | [`K_pale`](<#bp3-e01-clownfish-K_pale>) | adjudicated to the reviewer: the text puts paleness down to lost food, and the colour was the algae's |
+| nowhere | omits | [`w_care`](<#bp3-e01-clownfish-w_care>) unsupported | *withheld here: this quotes the narration* |
+
+**6 differences between the first map and the reviewer’s**
+
+- [`K_clean`](<#bp3-e01-clownfish-K_clean>): first annotator states, reviewer no entry
+- [`K_fan`](<#bp3-e01-clownfish-K_fan>): first annotator states, reviewer no entry
+- [`K_food`](<#bp3-e01-clownfish-K_food>): first annotator implies, reviewer states
+- [`K_pale`](<#bp3-e01-clownfish-K_pale>): first annotator implies, reviewer omits
+- [`K_wind`](<#bp3-e01-clownfish-K_wind>): first annotator states, reviewer no entry
+- [`k_wind`](<#bp3-e01-clownfish-k_wind>): first annotator states, reviewer no entry
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e01-clownfish/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e01-clownfish/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e01-clownfish/M.b.json>)
+
+## Grounded graph, skate
+
+Boxes are claims and rounded labels are relations. Lines run from premises to conclusions. A dashed outline is weaker than conditional. 4 claims in no relation are only in the list.
+
+**14 relations**
+
+- `T_odd` supported she is far above where white skates live. [`s_usual`](<#bp3-e05-skate-s_usual>), [`s_climb`](<#bp3-e05-skate-s_climb>) **entails** [`s_odd`](<#bp3-e05-skate-s_odd>) Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `T_climb` supported she climbs because she is carrying an egg to lay at the top. [`s_case`](<#bp3-e05-skate-s_case>), [`s_seek`](<#bp3-e05-skate-s_seek>) **motivates** [`s_climb`](<#bp3-e05-skate-s_climb>) Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `T_warm` supported the volcano's heat warms the water round its vents. [`s_volc`](<#bp3-e05-skate-s_volc>), [`p_heat`](<#bp3-e05-skate-p_heat>) **causes** [`s_vent`](<#bp3-e05-skate-s_vent>) Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `T_half` modelled embryos grow faster in warmer water. [`s_vent`](<#bp3-e05-skate-s_vent>) **causes** [`s_fast`](<#bp3-e05-skate-s_fast>) Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>), [`ev_hoff`](<#bp3-e05-skate-ev_hoff>)
+- `T_site` conditional laying where eggs develop faster is why this site is used. [`s_fast`](<#bp3-e05-skate-s_fast>) **history** [`s_used`](<#bp3-e05-skate-s_used>) Condition: in part: depth, oxygen-bearing currents, terrain that holds the cases, little sediment and few predators are proposed as well, and not separated from heat. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>), [`ev_gal`](<#bp3-e05-skate-ev_gal>)
+- `T_many` conditional faster development at this site is why so many eggs are here. [`s_fast`](<#bp3-e05-skate-s_fast>) **history** [`s_many`](<#bp3-e05-skate-s_many>) Condition: in part: depth, oxygen-bearing currents, terrain that holds the cases, little sediment and few predators are proposed as well, and not separated from heat. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>), [`ev_gal`](<#bp3-e05-skate-ev_gal>)
+- `T_risk` hypothesis less time in the open means fewer losses. [`s_short`](<#bp3-e05-skate-s_short>) **enables** [`s_risk`](<#bp3-e05-skate-s_risk>) Evidence: [`ev_oct`](<#bp3-e05-skate-ev_oct>)
+- `T_used` supported so many cases can't be one female's. [`s_many`](<#bp3-e05-skate-s_many>) **evidences** [`s_used`](<#bp3-e05-skate-s_used>) Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `T_oxy` conditional the strong currents she swims against also bring oxygen to the eggs and carry waste away. [`s_current`](<#bp3-e05-skate-s_current>) **causes** [`s_oxy`](<#bp3-e05-skate-s_oxy>) Condition: proposed for skate nurseries in general; not measured on these eggs. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `T_site2` conditional well-oxygenated water is a reason to lay here. [`s_oxy`](<#bp3-e05-skate-s_oxy>) **history** [`s_used`](<#bp3-e05-skate-s_used>) Condition: in part: depth, oxygen-bearing currents, terrain that holds the cases, little sediment and few predators are proposed as well, and not separated from heat. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `T_only` unsupported that eggs develop faster here shows that warmth is why she came. [`s_fast`](<#bp3-e05-skate-s_fast>) **evidences** [`w_only`](<#bp3-e05-skate-w_only>)
+- `T_fig` modelled a degree of warming, by Hoff's equation, turns about ten years into about five and a half. [`s_ten`](<#bp3-e05-skate-s_ten>), [`s_fast`](<#bp3-e05-skate-s_fast>) **entails** [`s_half`](<#bp3-e05-skate-s_half>) Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>), [`ev_hoff`](<#bp3-e05-skate-ev_hoff>)
+- `T_short` modelled half the time to hatch is half the time in which something can happen. [`s_half`](<#bp3-e05-skate-s_half>) **entails** [`s_short`](<#bp3-e05-skate-s_short>) Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `T_shallow` supported the summit is also about a degree warmer than her usual depth without any vent. [`s_usual`](<#bp3-e05-skate-s_usual>) **causes** [`s_warm`](<#bp3-e05-skate-s_warm>) Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+
+**23 claims**
+
+- `p_heat` verified fact an active volcano gives off heat. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_usual` supported observation white skates mostly live near the sea floor, about a kilometre deeper than the summit. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_climb` supported observation \[quotes the text; see the private copy\]. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_odd` supported fact that is not what a white skate normally does. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_case` supported observation she is carrying an egg case. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_seek` supported fact she is looking for somewhere to leave it. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_lay` supported observation she lays it at the summit. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_many` modelled observation about two million egg cases lie on the summit (the estimate is 1.84 ± 3.23 million). Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_used` supported derived many females have laid here, over a long time. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_volc` supported fact \[quotes the text; see the private copy\]. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_warm` supported fact the water at the summit is warmer than at the usual depth. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_ten` modelled fact \[quotes the text; see the private copy\]. the preprint's ten years is for the nursery's own ambient temperature, 2.24 °C; the text puts it on the seafloor below Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>), [`ev_hoff`](<#bp3-e05-skate-ev_hoff>)
+- `s_half` modelled derived in the vents' warmest water it would take about half as long. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>), [`ev_hoff`](<#bp3-e05-skate-ev_hoff>)
+- `s_risk` hypothesis fact fewer eggs are lost where they hatch sooner. Evidence: [`ev_oct`](<#bp3-e05-skate-ev_oct>)
+- `s_oxy` conditional derived the currents over the summit bring oxygen to the eggs. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_open` supported fact other features of the summit might explain the choice as well, and have not been ruled out. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_old` supported fact most of the egg cases are old: about one in twenty is new. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `w_only` unsupported fact warmth has been shown to be the reason she chose this summit.
+- `s_current` supported fact strong currents run over the slope and the summit. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_vent` supported fact around the vents the water is about a degree warmer than the rest of the summit. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_fast` modelled derived the young grow faster in the vents' warmer water. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>), [`ev_hoff`](<#bp3-e05-skate-ev_hoff>)
+- `s_short` modelled derived an egg that hatches sooner is exposed for less time. Evidence: [`ev_pre`](<#bp3-e05-skate-ev_pre>)
+- `s_eggs` unsupported fact \[quotes the text; see the private copy\].
+
+**5 rival explanations**
+
+- `v_lost` she is lost, or hunting. Excluded by [`s_case`](<#bp3-e05-skate-s_case>) with [`s_lay`](<#bp3-e05-skate-s_lay>); or [`s_case`](<#bp3-e05-skate-s_case>) with [`s_seek`](<#bp3-e05-skate-s_seek>).
+- `v_once` this female happened to stop here. Excluded by [`s_many`](<#bp3-e05-skate-s_many>).
+- `v_current` the summit is chosen for its oxygen-bearing currents. Still live.
+- `v_terrain` egg cases collect here because the terrain holds them and little sediment buries them. Still live.
+- `v_safe` the summit is chosen because few predators reach it. Still live.
+
+**4 sources of evidence**
+
+- `ev_pre` paper: Du Preez et al., 'Millions of eggs on volcanic summits reveal extraordinary deep-sea reproductive strategies', preprint, 1 November 2026, doi:10.21203/rs.3.rs-11247248/v1 (abstract; 'The specificity of these egg-case nurseries'; Hoff Eq. passage). Supports: the site, the behaviour, 1.84 ± 3.23 million cases (0.09 ± 0.16 million new), and 'could nearly halve incubation from \~10 to 5.5 years'. Limits: a preprint by the scientists in the sequence, with a co-author from the BBC Natural History Unit, so it is not independent of the film. The halving uses the \~1 °C mean warming at vents, and an equation fitted to another species.
+- `ev_hoff` paper: Hoff (2008), Fish. Bull. 106, 233-244 (temperature and incubation in the Alaska skate). Supports: incubation shortens as temperature rises. Limits: cited through the preprint.
+- `ev_gal` paper: Salinas-de-León et al. (2018), Sci. Rep., doi:10.1038/s41598-018-20046-4 (abstract). Supports: 58% of 157 egg cases within about 20 m of smokers, 89% in water above the background temperature; 'We hypothesize that this behavior is directly targeted to accelerate embryo development'. Limits: proximity, and a hypothesis; another species.
+- `ev_oct` paper: Barry et al. (2023), Sci. Adv., doi:10.1126/sciadv.adg3247 (octopus nursery at warm seeps). Supports: shorter brooding in warm water, argued to reduce losses. Limits: octopus, which guard their eggs.
+
+Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e05-skate/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e05-skate/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e05-skate/audience.json>). The first also keeps the annotators’ gap and review notes
+
+### What the skate sequence conveys
+
+| Where | Act | Claims and relations | Note |
+| --- | --- | --- | --- |
+| [e10](<#bp3-e05-skate-e10>) | states | [`s_usual`](<#bp3-e05-skate-s_usual>) |  |
+| [e11](<#bp3-e05-skate-e11>) | states | [`s_climb`](<#bp3-e05-skate-s_climb>) |  |
+| [e14](<#bp3-e05-skate-e14>) | states | [`s_current`](<#bp3-e05-skate-s_current>) |  |
+| [e12](<#bp3-e05-skate-e12>) | states | [`s_odd`](<#bp3-e05-skate-s_odd>) |  |
+| [e10](<#bp3-e05-skate-e10>), [e11](<#bp3-e05-skate-e11>), [e12](<#bp3-e05-skate-e12>) | states | [`T_odd`](<#bp3-e05-skate-T_odd>) |  |
+| [e18](<#bp3-e05-skate-e18>) | states | [`s_case`](<#bp3-e05-skate-s_case>) |  |
+| [e19](<#bp3-e05-skate-e19>) | states | [`s_seek`](<#bp3-e05-skate-s_seek>) |  |
+| [r14](<#bp3-e05-skate-r14>) | states | [`s_seek`](<#bp3-e05-skate-s_seek>) |  |
+| [e16](<#bp3-e05-skate-e16>), [e18](<#bp3-e05-skate-e18>), [e19](<#bp3-e05-skate-e19>) | implies | [`T_climb`](<#bp3-e05-skate-T_climb>) | *withheld here: this quotes the narration* |
+| [e24](<#bp3-e05-skate-e24>) | states | [`s_lay`](<#bp3-e05-skate-s_lay>) |  |
+| [e29](<#bp3-e05-skate-e29>) | states | [`s_many`](<#bp3-e05-skate-s_many>) |  |
+| [e28](<#bp3-e05-skate-e28>), [e29](<#bp3-e05-skate-e29>) | implies | [`s_used`](<#bp3-e05-skate-s_used>), [`T_used`](<#bp3-e05-skate-T_used>) | *withheld here: this quotes the narration* |
+| [e33](<#bp3-e05-skate-e33>) | states | [`s_volc`](<#bp3-e05-skate-s_volc>) |  |
+| [e34](<#bp3-e05-skate-e34>) | states | [`s_ten`](<#bp3-e05-skate-s_ten>) |  |
+| [e36](<#bp3-e05-skate-e36>) | states, without a hedge | [`s_vent`](<#bp3-e05-skate-s_vent>), [`T_half`](<#bp3-e05-skate-T_half>), [`s_fast`](<#bp3-e05-skate-s_fast>) |  |
+| [e39](<#bp3-e05-skate-e39>) | states, without a hedge | [`s_half`](<#bp3-e05-skate-s_half>), [`T_fig`](<#bp3-e05-skate-T_fig>) |  |
+| [r33](<#bp3-e05-skate-r33>) | states, without a hedge | [`T_half`](<#bp3-e05-skate-T_half>) |  |
+| [r35](<#bp3-e05-skate-r35>) | states, without a hedge | [`T_warm`](<#bp3-e05-skate-T_warm>), [`T_half`](<#bp3-e05-skate-T_half>) | *withheld here: this quotes the narration* |
+| [r34](<#bp3-e05-skate-r34>) | states | organisational | purpose of a noun: what the volcano is used as |
+| [e31](<#bp3-e05-skate-e31>), [e33](<#bp3-e05-skate-e33>), [e36](<#bp3-e05-skate-e36>) | states, without a hedge | [`T_site`](<#bp3-e05-skate-T_site>) | the question is asked and answered |
+| [e29](<#bp3-e05-skate-e29>), [e31](<#bp3-e05-skate-e31>), [e36](<#bp3-e05-skate-e36>) | implies | [`T_many`](<#bp3-e05-skate-T_many>) | the question is about one mother; the answer covers all of them |
+| [e37](<#bp3-e05-skate-e37>), [e39](<#bp3-e05-skate-e39>), [e42](<#bp3-e05-skate-e42>) | implies | [`T_short`](<#bp3-e05-skate-T_short>), [`T_risk`](<#bp3-e05-skate-T_risk>) hypothesis, [`s_short`](<#bp3-e05-skate-s_short>), [`s_risk`](<#bp3-e05-skate-s_risk>) hypothesis |  |
+| [e31](<#bp3-e05-skate-e31>), [e42](<#bp3-e05-skate-e42>), [e44](<#bp3-e05-skate-e44>) | implies | [`T_only`](<#bp3-e05-skate-T_only>) unsupported, [`w_only`](<#bp3-e05-skate-w_only>) unsupported | asked as an open question, and answered with one reason and no reservation |
+| nowhere | omits | [`s_open`](<#bp3-e05-skate-s_open>), [`s_old`](<#bp3-e05-skate-s_old>), [`s_oxy`](<#bp3-e05-skate-s_oxy>), [`T_oxy`](<#bp3-e05-skate-T_oxy>), [`T_site2`](<#bp3-e05-skate-T_site2>) | the currents appear only as something she fights |
+| [e29](<#bp3-e05-skate-e29>) | states, without a hedge | [`s_eggs`](<#bp3-e05-skate-s_eggs>) unsupported | *withheld here: this quotes the narration* |
+
+**3 differences between the first map and the reviewer’s**
+
+- [`T_climb`](<#bp3-e05-skate-T_climb>): first annotator implies, reviewer states
+- [`T_warm`](<#bp3-e05-skate-T_warm>): first annotator states, reviewer implies
+- [`w_only`](<#bp3-e05-skate-w_only>): first annotator implies, reviewer no entry
+
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e05-skate/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e05-skate/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/cases/bp3-e05-skate/M.b.json>)
+
+# What follows from the text?
+
+A false “because” still tells us how a writer is connecting two clauses. To ask whether the connection holds, dens keeps two graphs and an explicit map between them.
+
+## Two graphs and a map
+
+**D · Discourse.** [Enhanced Rhetorical Structure Theory](<https://aclanthology.org/2025.cl-1.3/>) represents the text as a primary tree over spans of elementary discourse units, additional secondary edges and signals such as “so”. Relations can connect a nucleus and satellite or several equally central parts. This layer records what the wording presents.
+
+**U · Grounded account.** A directed hypergraph has claims as vertices. Each relation *r* takes a nonempty set of premises *Pᵣ* together to one conclusion *cᵣ*. A type such as `mechanism` or `evidences` specifies how. Evidence records identify the source, location, support and limits. A cause licenses a forward inference. Inferring it from an effect requires a separate evidential argument.
+
+**M · Map.** An annotation connects units or a discourse edge to one or more elements of U. It records what the passage states, exhibits, implies, asks or omits. A connection takes effect at the last unit it needs. A link within one unit can count even without a D edge.
+
+## Compute K(t)
+
+Fix the audience’s prior claims and relations, and the questions Q. At position *t*, add everything stated, exhibited or implied through that unit to the prior. Call the resulting claims *Gₜ* and relations *Rₜ*. The strict reading excludes implications. For a chosen evidence threshold, discard inputs weaker than that threshold.
+
+The claims available to the reader are the **least fixed point** of this rule.
+
+S₀ = Gₜ  
+Sᵢ₊₁ = Sᵢ ∪ { cᵣ | r ∈ Rₜ, Pᵣ ⊆ Sᵢ }
+
+Repeat until nothing changes. A cycle without a starting premise supplies nothing. A derivation is only as strong as its weakest premise or relation. If two paths reach a claim, keep the stronger derivation. The [closure implementation](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/src/dens/ground.py>) orders statuses from strongest to weakest.
+
+1. verified
+2. supported
+3. modelled
+4. conditional (default cutoff)
+5. hypothesis
+6. unsupported
+7. contradicted
+
+Together with the available relations, question states, explanations and surviving rivals, this gives **K(t)**, what the passage offers at that point. In the [lamp example](<https://qu-reeds.github.io/dens/pr-preview/pr-11/getting-started/index.md>), the count alone is available at the first unit. At the second, the map adds the lamp and the mechanism. The reader can now answer why. Removing the mechanism leaves the observation intact.
+
+## Test a question
+
+A claim goal needs the claim in the closure. A relation goal needs the relation itself and **all** its premises. Each goal must pass, with any one member sufficient inside an alternatives list. A second closure admits even bad links to detect specified wrong beliefs.
+
+| Goal met | Wrong belief available | Result |
+| --- | --- | --- |
+| Yes | No | Licensed |
+| No | Yes | Misled |
+| Yes | Yes | Conflicted |
+| No | No | Open |
+
+A disclosed outcome counts as explained when a qualifying explanatory relation and its premises account for it. If that happens later, the delay measures retrospective explanation. A rival remains live until all claims in at least one of its exclusion sets are available.
+
+## Audit a connection
+
+The [correspondence rules](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/src/dens/inventory.py>) compare the relation presented in D with the mapped type and status in U. A causal result backed by a supported mechanism can be warranted. A mere co-occurrence cannot supply that mechanism. The audit counts mistyped, unsupported and contradicted links as counterfeit and tracks unhedged conditional links separately.
+
+The audit and the question test answer different questions. A conditional relation can contribute to an answer at the default threshold while still needing a hedge. Try varying one assumption at a time.
+
+```bash
+dens timeline cases/bp3-e05-skate --threshold supported
+dens timeline cases/bp3-e05-skate --strict
+```
+
+Density is relative to an audience, evidence and questions. A profile separates surface counts, linkage, answerability and the effect of removing a relation. There is no single score or prediction of human understanding. See the [technical methodology](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/docs/METHODOLOGY.md>) and [limits of the pilot](<https://qu-reeds.github.io/dens/pr-preview/pr-11/research/index.md>).
+
+# Research record
+
+The project began with a question about reveals. What changes when a passage lets us connect several things we’ve already seen? The [instrument](<https://qu-reeds.github.io/dens/pr-preview/pr-11/model/index.md>) measures the connections on offer. The experience of a reveal remains an open question.
+
+## Journal and proposals
+
+- **29 December 2026** · [Manifest density](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/journal/2026-12-29-manifest-density.md>) preserves the originating brief, hypotheses and research plan.
+- **30 December 2026** · [Inferential effects and “how true”](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/journal/2026-12-30-inferential-effects.md>) proposes a type-and-effect calculus. This is a research direction. The executable currently uses evidence statuses and forward closure.
+- [Dated journal index](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/journal/README.md>) follows the evolving programme. The separate [pilot journal](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/docs/JOURNAL.md>) records implementation changes, reviewer corrections and unresolved questions.
+
+## Evidence from the pilot
+
+Read the [preregistration](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/docs/PREREGISTRATION.md>) alongside the [complete findings](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/docs/FINDINGS.md>). The [case guide](<https://qu-reeds.github.io/dens/pr-preview/pr-11/cases/index.md>) gives commands for inspecting individual results.
+
+**A false reason travelled.** All three model readers shown post 9’s false “so” repeated the error. None of the other nine did. The annotators and experimental readers were language models. There has been no human annotation or reader trial. Shared training also limits what agreement between sessions can establish.
+
+**A prediction failed.** On Wend the readers scored 1.83 out of 2 without the passage. That ceiling leaves the experiment unable to show whether the constructed version helps. The questions used to plan a passage also favour a construction evaluated against them.
+
+**Surface counts missed explanations.** Across 103 documentary sequences the length-controlled rank correlation between causal connective count and explanation strength was ρ = −.03 (p = .77). This was an ordinal series study, distinct from the full case analyses. The skate reveal did not delay answers unusually far under random reordering.
+
+**Annotations matter.** Reviewers found errors in the grounded accounts. Across fifteen texts the annotators agreed on no secondary edges. No finding depends on those edges. Scores for unrelated topics with different questions cannot be ranked as if they shared a scale.
+
+## Methods and replication
+
+| Resource | What to use it for |
+| --- | --- |
+| [Technical methodology](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/docs/METHODOLOGY.md>) | Layer definitions, correspondence rules, measures and stress tests |
+| [Annotation runbook](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/runbook/README.md>) | Blinding, individual prompts, gap pass, review and adjudication |
+| [Parser evaluation](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/docs/PARSERS.md>) | Why automatic drafts still need review. The best tested parser scored .52 on full labelled structure given correct segmentation. |
+| [Replication instructions](<https://github.com/qu-reeds/dens/blob/1dd1ecac65165e4e422fe72981a0424309122cc2/docs/EXTENDING.md#rerun-the-experiments>) | External dependencies, source checkouts and witnesses |
+
+Essays written for a general reader are on the [blog](<https://qu-reeds.github.io/dens/pr-preview/pr-11/blog/index.md>). They argue from this record and link back to it.
+
+Explore the [experiments](<https://github.com/qu-reeds/dens/tree/1dd1ecac65165e4e422fe72981a0424309122cc2/experiments>) by question. The [parser](<https://github.com/qu-reeds/dens/tree/1dd1ecac65165e4e422fe72981a0424309122cc2/experiments/parser_eval>) and [connective](<https://github.com/qu-reeds/dens/tree/1dd1ecac65165e4e422fe72981a0424309122cc2/experiments/signals_eval>) evaluations use GUM. The [series analysis](<https://github.com/qu-reeds/dens/tree/1dd1ecac65165e4e422fe72981a0424309122cc2/experiments/series>) needs protected sources. The [robustness checks](<https://github.com/qu-reeds/dens/tree/1dd1ecac65165e4e422fe72981a0424309122cc2/experiments/pilot>), [blinded readers](<https://github.com/qu-reeds/dens/tree/1dd1ecac65165e4e422fe72981a0424309122cc2/experiments/readers>) and [construction drafts](<https://github.com/qu-reeds/dens/tree/1dd1ecac65165e4e422fe72981a0424309122cc2/experiments/construct>) address different limits of the pilot.
+
+# Blog
+
+# Blog
+
+Finished essays about what makes connections in writing visible, and what dens has found so far. Each one argues a single point for a general reader and links to the research record it rests on.
+
+Work in progress lives elsewhere. The [research journal](<https://qu-reeds.github.io/dens/pr-preview/pr-11/research/#journal-and-proposals>) keeps dated conjectures, negative results and competing interpretations as they were written, and later entries revise earlier ones.
+
+No essays have been published yet. The [research record](<https://qu-reeds.github.io/dens/pr-preview/pr-11/research/index.md>) is open to read in the meantime.
