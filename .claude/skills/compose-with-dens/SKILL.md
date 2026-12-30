@@ -114,8 +114,8 @@ Read the output against the arrows, not as a ranking of topics.
 | `U cannot support` in the plan | an arrow has no warrant: tell the author, and narrow the claim or show it as open |
 
 `dens effects` checks in Lean which witnesses each point of a passage makes available, once `formal/` is built
-([formal/README.md](../../../formal/README.md)). If `dens --help` lists them, `suggest` ranks candidate connections without reading
-your questions, and `focus` models a reader with limited memory. All three are optional, and none has been tested on readers.
+([formal/README.md](../../../formal/README.md)). `dens suggest CASE --brief` ranks candidate connections without reading your questions. If
+`dens --help` lists it, `focus` models a reader with limited memory. All are optional, and none has been tested on readers.
 
 Take up a connection when it strengthens an arrow, or when it lets a later point change how an earlier one reads. List the others in
 `README.md` with the reason each was left out. A connection being true, or often used, is no reason to include it.
