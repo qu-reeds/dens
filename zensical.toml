@@ -5,13 +5,20 @@ edit_uri = "edit/master/docs/site/"
 extra_css = [
   "assets/stylesheets/extra.css?v=dev",
   "assets/stylesheets/blog.css?v=dev",
+  "assets/stylesheets/annotations.css?v=dev",
 ]
-extra_javascript = ["assets/javascripts/accessibility.js?v=dev"]
+extra_javascript = ["assets/javascripts/accessibility.js?v=dev", "assets/javascripts/annotations.js?v=dev"]
 nav = [
   { "Home" = "index.md" },
   { "Get started" = "getting-started/index.md" },
   { "Construction" = "construct.md" },
-  { "Cases" = "cases.md" },
+  { "Cases" = [
+    "cases.md",
+    { "Wend tutorial" = "cases/wend-catch.md" },
+    { "mibz2 post 9" = "cases/mibz2-post9.md" },
+    { "mibz2 post 14" = "cases/mibz2-time.md" },
+    { "Blue Planet III" = "cases/blue-planet-iii.md" },
+  ] },
   { "Model" = "model.md" },
   { "Research" = "research.md" },
   # Newest first, after the index: { "Short title" = "blog/YYYY-MM-DD-slug.md" }
@@ -42,7 +49,7 @@ pygments_lang_class = true
 [project.markdown_extensions.pymdownx.keys]
 [project.markdown_extensions.pymdownx.snippets]
 check_paths = true
-base_path = ["examples/lamp"]
+base_path = ["examples/lamp", "docs/generated"]
 [project.markdown_extensions.pymdownx.superfences]
 [project.markdown_extensions.pymdownx.tabbed]
 alternate_style = true
@@ -109,6 +116,10 @@ markdown_description = "dens compares eRST discourse graphs with evidence-backed
   { "getting-started/index.md" = "Segment a sentence, prepare an eRST packet, check JSON, ground and map claims, then run the analysis." },
   { "construct.md" = "Plan a passage, verify tagged prose and commission an independent reading." },
   { "cases.md" = "Run the Wend, mibz2 and Blue Planet III cases and interpret their limits." },
+  { "cases/wend-catch.md" = "Inspect the eRST tree and grounded graph of the Wend taxi tutorial section." },
+  { "cases/mibz2-post9.md" = "Inspect the eRST trees of nine versions of mibz2 post 9 and the grounded graph they share." },
+  { "cases/mibz2-time.md" = "Inspect the eRST trees of three drafts of mibz2 post 14 and the grounded graph they share." },
+  { "cases/blue-planet-iii.md" = "Inspect the public eRST structure of three documentary sequences, with the narration withheld." },
   { "model.md" = "How discourse, evidence, the map and audience determine what follows at each unit." },
   { "research.md" = "The research brief, dated journal, pilot findings, methods, experiments and annotation runbook." },
 ]

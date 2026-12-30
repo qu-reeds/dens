@@ -8,3 +8,4 @@ dist/
 /site-shots/
 /.cache/
 /.corpus/
+/docs/generated/

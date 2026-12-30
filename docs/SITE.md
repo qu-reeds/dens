@@ -17,15 +17,25 @@ The first command serves a live preview at the URL Zensical prints. The second r
 Without just, use the same commands as CI.
 
 ```sh
+uv run --no-project -p 3.13 python docs/scripts/build_annotations.py
 uv run --no-project -p 3.13 --with-requirements docs/requirements.txt zensical build --clean --strict
 uv run --no-project -p 3.13 python docs/scripts/check_site.py
 uv run --no-project -p 3.13 python docs/scripts/check_render.py
+uv run --no-project -p 3.13 python docs/scripts/check_annotations.py
 uv run --no-project -p 3.13 python docs/scripts/check_example.py
 ```
 
 Replace `build --clean --strict` with `serve` for live reload. The site uses its own Python 3.13 toolchain. To update it, change `docs/requirements.in`, rerun the compile command at the top of `docs/requirements.txt` and review the diff.
 
 For a new page, add one H1 and a double-quoted front-matter description. List the page in both `project.nav` and `project.plugins.llmstxt.sections` in [zensical.toml](../zensical.toml), using the same description. Link local Markdown files by relative path. The build generates `llms.txt`, `llms-full.txt` and per-page Markdown copies.
+
+## Annotation pages
+
+The pages under `docs/site/cases/` hold headings and prose. Their trees, maps and grounded graphs come from the JSON in `cases/`. [build_annotations.py](scripts/build_annotations.py) draws them into `docs/generated/`, which Git ignores, and the pages include them as snippets. Run `just docs-annotations` after editing a case while the live preview is open. Never edit the generated files. [check_annotations.py](scripts/check_annotations.py) reads the built pages back and compares the trees, signals, alternatives, maps and grounded graphs with the records.
+
+To add a case, add a heading and its snippets to one of those pages. The names are the case path joined by hyphens, then `.tree.html`, `.map.html` or `.graph.html`. The check fails while a case with a `D.json` has no page.
+
+The builder reads only `cases/`, even when `DENS_CORPUS` is set. A case is protected if it has a `rights` value of any kind or its source is the private corpus. Such a case shows IDs, times, lengths and structure, and the build stops if it carries text. Annotators’ notes and glosses that contain a quotation mark are withheld from the page. Evidence entries are shown, because their quotations come from the cited papers. None of this can recognise narration repeated without quotation marks. `dens leakcheck` is the guard for that. It needs the private sources and should be run over the built `site/` too.
 
 ## Blog posts and journal entries
 
