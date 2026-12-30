@@ -1,0 +1,43 @@
+# No AI attribution in commits, pull request text or documentation footers (CONTRIBUTING.md).
+# Adapted from lmmx/mibz2 and lmmx/upigz. On a pull request it judges what the head adds to the
+# base, and the live title and body. On master it judges every commit the push brought in, so a
+# violation pushed directly is reported, though not prevented.
+name: Attribution
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+  pull-requests: write # to strip a footer that an integration appended to the body
+
+concurrency:
+  group: attribution-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  attribution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test the check
+        run: python3 tests/test_attribution.py
+      - name: Check commits, files and pull request text
+        env:
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/attribution/check.py ci
