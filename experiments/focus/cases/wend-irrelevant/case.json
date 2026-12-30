@@ -1,0 +1,364 @@
+{
+ "id": "wend-irrelevant",
+ "title": "Wend taxi tutorial (irrelevant callbacks)",
+ "source": {"repo": "lmmx/wend", "commit": "9fbaece", "file": "docs/site/tutorial/taxi-dataset.md", "lines": [220, 295], "licence": "MIT"},
+ "situation": "Controlled variant of wend-catch with 5 irrelevant callbacks (68 words) recalling already-disclosed facts without adding any new claims or rules to U.",
+ "units": [
+  {
+   "id": "e1",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "13b2e7d3825e6ccd99e1ea0cbff9dfa16019eb77b7ad9a5fc7833341a4c140ae",
+   "text": "## Catch the overwriting"
+  },
+  {
+   "id": "e2",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "b3283584b706e1c2fa09535a7feaeb63ffe156ecd27a6951e4ae3b88e5db9bd5",
+   "text": "Can splitting two *different* input files write the same path?"
+  },
+  {
+   "id": "e3",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "f4c973b87edac4b3141f90b5ea88441168a78447ec1803f5d7f4da2617550e72",
+   "text": "[`relate_runs`][wend.relate_runs] answers that from the descriptions:"
+  },
+  {
+   "id": "x1",
+   "kind": "exhibit",
+   "n": 23,
+   "sha256": "d7dfffbe47c04be142ffba54929806fea3553771e2b7463f4ae279bbdac362ec",
+   "text": ">>> from wend import Differ, Same, relate_runs\n>>> two_files = Same(\"lake\"), Differ(\"file_year\", \"file_month\")\n>>> relate_runs(fixed_name.paths[\"out\"], fixed_name.paths[\"out\"], *two_files).same\n'sometimes'\n>>> relate_runs(partition.paths[\"out\"], partition.paths[\"out\"], *two_files).same\n'never'"
+  },
+  {
+   "id": "e4",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "e0d184f619626497bc92674509195310bc4664edcbc75d9bcaa8e28ae5b53ffe",
+   "text": "`two_files` describes the question."
+  },
+  {"id": "e5", "kind": "edu", "n": 2, "sha256": "e38681b3f96021fbc8a00e3bc0375c29396e226643fcce99b2d3315244c756a8", "text": "`Same` says"},
+  {
+   "id": "e6",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "781a8e8147d35eae364822a19ffcf2c62b38d17a9eea5079c54ef0e114f34edb",
+   "text": "that both runs use one dataset,"
+  },
+  {
+   "id": "e7",
+   "kind": "edu",
+   "n": 13,
+   "sha256": "4c69cb1c69764243a677211516f52b24b3291a7ddb422998264c995704294aca",
+   "text": "and `Differ` that they have a different published year or month, or both."
+  },
+  {
+   "id": "e8",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "ca91961cc6dbb342e9bac40e0b19fd765ee39fcd54307f3144c5b998f8b5ec06",
+   "text": "`year` and `month` are in neither,"
+  },
+  {
+   "id": "e9",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "9b92cbc8f8dd3baeac105e1b9ea59dadec8d4b5bf10b9256507e1fbf6ec40f1e",
+   "text": "so they may be the same or not,"
+  },
+  {"id": "e10", "kind": "edu", "n": 3, "sha256": "b918745d6569ece399006426fa8892185f9a2b42a17e57ecc6be4e4e7957da5c", "text": "which is right:"},
+  {
+   "id": "e11",
+   "kind": "edu",
+   "n": 11,
+   "sha256": "19fd02db56b178ac9d4bbf6ab42837aecc1c5a991717a7a323d48e857caf6fb7",
+   "text": "two input files can hold trips from the same pickup month."
+  },
+  {
+   "id": "e12",
+   "kind": "edu",
+   "n": 15,
+   "sha256": "b032122975541504199cf13860aa4ef3e7c037f150260986c5d8ee321e8917bc",
+   "text": "Recall that the monthly loop splits one file, joins that month, then takes the next."
+  },
+  {
+   "id": "e13",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "54560ba76b40f9275151100213212662401fb6fdc19480f7e7fd9fa67836dc7e",
+   "text": "**`'sometimes'`**: with the fixed name, two input files can write one path,"
+  },
+  {
+   "id": "e14",
+   "kind": "edu",
+   "n": 11,
+   "sha256": "3d56a3d9dbfc8005edd10b3d2bd9c77f8fd0fd1de0aeef839af981b5a3cef10a",
+   "text": "Recall that joining a month reads whatever sits in its directory."
+  },
+  {
+   "id": "e15",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "d1faf57d690278dc2a9cf7b3038c61790803dd5b1f6a64e77d98c49e7e2f490b",
+   "text": "so one can overwrite the other."
+  },
+  {
+   "id": "e16",
+   "kind": "edu",
+   "n": 16,
+   "sha256": "3561250d15b32ca3b6957a64c5ead14cf95db76c807ac60797d56419dfb71fc6",
+   "text": "Recall that February's file holds a January trip, while the loop joins each month in turn."
+  },
+  {
+   "id": "e17",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "75aa324f844c42aad16e1051d90d6b3b3a3da11f28aba878553e4ff4be5c704d",
+   "text": "**`'never'`**: with the published month in the name, they can't."
+  },
+  {
+   "id": "e18",
+   "kind": "edu",
+   "n": 11,
+   "sha256": "9d6e2fdf25f49f1fb657c5f1f1ad262bab48975ada55a309e34d2b81574dda2c",
+   "text": "Recall that writing a file to an existing path replaces it."
+  },
+  {
+   "id": "e19",
+   "kind": "edu",
+   "n": 9,
+   "sha256": "232dbc6122bceaef07f21bff3e5e4caa659db4091f144689adb81900c37bb666",
+   "text": "This covers every possible month, not only these three."
+  },
+  {
+   "id": "e20",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "4ca93d5945abd88ee56dfcccc48ea73f16692285c6315491e68777dab225c21c",
+   "text": "It assumes ordinary values, of Python's builtin types."
+  },
+  {
+   "id": "e21",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "486fbfd9ff5b8ab9f4fccf848a5512c4cf4946a911f2fe14be52188a9acf82d8",
+   "text": "## Catch the early join"
+  },
+  {
+   "id": "e22",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "0c4f9d2cb8e231278930025c2c4cf4cc449a44965931f9352bd38cce781043d9",
+   "text": "Now list the whole job:"
+  },
+  {
+   "id": "e23",
+   "kind": "edu",
+   "n": 13,
+   "sha256": "346c6120dc511222135e8a7c0d8505c7b7b9c0d9914b966d65bec3ca6aa81549",
+   "text": "three files to split, three months to join and three files to delete."
+  },
+  {
+   "id": "e24",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "961a50f28c6ce602918c2288af932cf1f4135b5a198616ddd2759d5953176da0",
+   "text": "[`Step.bind`][wend.conditions.Step.bind] fills in the blanks"
+  },
+  {
+   "id": "e25",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "6449ca9c6140cfe382bac6dba722cac596011abe9f7e126667a614a44fd0e001",
+   "text": "that are known in advance,"
+  },
+  {
+   "id": "e26",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "5226cac8feef76893fcf4289d3b934ad01d84332a44dee405afe3b3e01d33dd9",
+   "text": "and an [`EffectGraph`][wend.effects.EffectGraph] compares every step's paths with every other's:"
+  },
+  {
+   "id": "x2",
+   "kind": "exhibit",
+   "n": 44,
+   "sha256": "61ac869a156f0fbd0af5f89af2a9d07a129f73b00b0565ed7ec3a5088da95606",
+   "text": "from wend.effects import EffectGraph\n\n\ndef plan(root, partition=partition):\n    runs = {}\n    for y, m in RAW:\n        source = {\"lake\": root, \"file_year\": y, \"file_month\": m}\n        runs[f\"compact {y}-{m:02d}\"] = compact.bind(lake=root, year=y, month=m)\n        runs[f\"purge {y}-{m:02d}\"] = purge.bind(source)\n        runs[f\"partition {y}-{m:02d}\"] = partition.bind(source)\n    return EffectGraph(runs, shared=False, existing=[root])\n\n\ngraph = plan(\"planned\")"
+  },
+  {
+   "id": "e27",
+   "kind": "edu",
+   "n": 9,
+   "sha256": "95742a7ed350e860142c77095d59e1041272e3eb4f833f68a053b8b4f1abfcba",
+   "text": "The two extra arguments tell wend about this job."
+  },
+  {
+   "id": "e28",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "f72dabe1dd1173427f9567317bf2ae0ff907bc2902023694135473167ef2fd32",
+   "text": "`partition` still has `year` and `month` blank,"
+  },
+  {
+   "id": "e29",
+   "kind": "edu",
+   "n": 3,
+   "sha256": "4fc198e300925c9907ea381a4a723ac0cda066ae82e378a13e58a87d4a19a516",
+   "text": "and `shared=False` says"
+  },
+  {
+   "id": "e30",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "2340eafa9ce882bb4eb016c725a020e5309b6800d0f4c325d09c2118a73e6f6a",
+   "text": "that each run fills them in for itself:"
+  },
+  {
+   "id": "e31",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "3935ebfa8a8c87dfd36feeaf8278da79fd82e9f23fbcdf12deb68e7714db1d00",
+   "text": "February's file can write to January"
+  },
+  {
+   "id": "e32",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "e690cc81232d50bdae35e13374737e2d1ada2a577a15ffb09c3fd05bc14d990d",
+   "text": "while March's writes to February."
+  },
+  {"id": "e33", "kind": "edu", "n": 2, "sha256": "505e9ed1146e2aa532b2cd5d1a7a79cd68eca52c7a88e7ebc400ddac6242fde2", "text": "`existing=[root]` says"},
+  {
+   "id": "e34",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "06597ffbbc7f1e440f96df91c003581f1e045769bea024c5da2c5f0cae7a3b89",
+   "text": "that the dataset's directory is there already,"
+  },
+  {
+   "id": "e35",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "03509b2828b64cdc82c590a6646de1dc7be7aa7fd927fef87bcd2a4068a854c6",
+   "text": "so no step has to wait for another"
+  },
+  {"id": "e36", "kind": "edu", "n": 3, "sha256": "cd39c90aa6b24f5272ce1fff3752f7d03a7b677b883b646f0066688e14cc8aa2", "text": "to make it."},
+  {
+   "id": "e37",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "8fcbc44de5d9a659b597bee8b1ada0efdc59e73ddb9dfef0cb28998207546d04",
+   "text": "What does joining January have to wait for?"
+  },
+  {
+   "id": "x3",
+   "kind": "exhibit",
+   "n": 13,
+   "sha256": "519e63e161e0b60393a05e943a19ffae83120cf4c6c7195ff4e3a4fca7ec2ea6",
+   "text": ">>> needs = graph.dependencies()\n>>> sorted(needs[\"compact 2024-01\"])\n['partition 2024-01', 'partition 2024-02', 'partition 2024-03']"
+  },
+  {
+   "id": "e38",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "5b09fe61942baa576b8f25158a16db707d1f27c34490b0734ba60ebd3a58b310",
+   "text": "All three files, not only January's."
+  },
+  {
+   "id": "e39",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "1d848748f2d40402b6f3295db575397e86292ce769a88237d259c5e469922761",
+   "text": "`compact` reads January's *directory*,"
+  },
+  {
+   "id": "e40",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "6bcd3370cfc5676c0733b5466a50e04193239fd7f71eb9902bc1c7d233ed003f",
+   "text": "each `partition` may write a file inside any month's directory,"
+  },
+  {
+   "id": "e41",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "2539d4abaad0117e7ded451447f4a5d566adb9e0604b88aae725b2f52c1dbffb",
+   "text": "and so any of the three may add to January."
+  },
+  {
+   "id": "e42",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "de8b994f5cc62530bc31df49d905673058f364181e833b52a1a4fd62097f20a6",
+   "text": "Now hold your own plan against that."
+  },
+  {
+   "id": "e43",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "21aa0856c322c2633b99d66d6f199a16f405506fe3a6e01e8ffa208d241d536e",
+   "text": "wend doesn't see the month-by-month loop"
+  },
+  {"id": "e44", "kind": "edu", "n": 4, "sha256": "e57cb3970be9633e5cef076b22de9a04124fa1ce35313260a249f35b28d7ab82", "text": "unless you show it,"},
+  {
+   "id": "e45",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "37f883ff9cfa0ceaa06d6dfc77b97d4a6a3923a3d5170a00b086fbc404958b3e",
+   "text": "so write down its order"
+  },
+  {"id": "e46", "kind": "edu", "n": 2, "sha256": "b51a39c3d0da5f4579cb483bae3911554edbacf142549da5830e0db334f8fa3e", "text": "and ask"},
+  {
+   "id": "e47",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "0dd313abb826a2d6106870c7bbf929d023e59cf41d51f85e2f2e4fd85edebc96",
+   "text": "which of the needed steps come too late:"
+  },
+  {
+   "id": "x4",
+   "kind": "exhibit",
+   "n": 40,
+   "sha256": "64c939611d2f1d31ed239338a829f3a39dc332fc9d6b64e630f6581d23855cff",
+   "text": ">>> loop = [\n...     f\"{kind} {y}-{m:02d}\" for y, m in RAW for kind in (\"partition\", \"compact\", \"purge\")\n... ]\n>>> joined = loop.index(\"compact 2024-01\")\n>>> [step for step in loop[joined:] if step in needs[\"compact 2024-01\"]]\n['partition 2024-02', 'partition 2024-03']"
+  },
+  {
+   "id": "e48",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "d868149960e0269c5d5ac5a6c1d6d14ef3d41507e63f536bd4781e9b589f49be",
+   "text": "February's and March's files would be split"
+  },
+  {
+   "id": "e49",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "15bdef0870e0dc51f8adae8ed136d5381298e7902fe9b99a559dfc2456584858",
+   "text": "after January is joined."
+  },
+  {
+   "id": "e50",
+   "kind": "edu",
+   "n": 15,
+   "sha256": "0933a562c1d2243dbb79243cdb2898b5ccdf9470cb5b97f06277fdc2ba5acbb6",
+   "text": "Recall that the fixed name drops the source file, whereas the good name includes it."
+  },
+  {
+   "id": "e51",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "14cc8f60ec524c02024ebae28008b80eaea235cdf67a535b44d2f273d6279f5f",
+   "text": "That is the first mistake,"
+  },
+  {
+   "id": "e52",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "42a892ca9fea63c93d09f339509ffba6f47d6d82b972bf97d919d90c142db8f9",
+   "text": "and nothing has run yet."
+  }
+ ]
+}
