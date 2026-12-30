@@ -14,9 +14,9 @@ LINKS = ("warranted", "conditional", "mistyped", "unsupported", "contradicted")
 
 
 def surface(case):
-    n, w = len(case.edus), max(case.words(), 1)
+    n, w = max(len(case.edus), 1), max(case.words(), 1)    # a case may hold only the ground, before any text exists
     E = edges(case)
-    out = {"edus": n, "words": w}
+    out = {"edus": len(case.edus), "words": w}
     if case.D:
         out["inferential_per_edu"] = sum(e["rel"] in I.INFERENTIAL for e in E.values()) / n
         out["signals_per_edu"] = len(case.D.get("signals", [])) / n

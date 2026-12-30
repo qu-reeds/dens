@@ -15,7 +15,8 @@ without exceeding the second, and dens never writes a sentence.
 Every result here is relative to the evidence you recorded and the reader you declared. A question that comes out *licensed*
 means the text gives that reader what the answer needs. It doesn't mean that a person will understand it.
 
-Run commands from the repository root. `dens COMMAND --help` gives the current arguments.
+The general skill [dens](../../../skills/dens/SKILL.md) covers the working loop: how the files fit together, what an edit costs and how versions
+are compared. This one adds what an essay on this blog needs. Run commands from the repository root.
 
 ## 1. Write down the trajectory
 
@@ -46,6 +47,7 @@ cases/<essay>/
   README.md        the trajectory, the sources, the connections kept and cut with reasons, what each revision changed
   audience.json    who the reader is and what they already know
   U.json  Q.json   what is so, and what the reader should be able to answer
+  objectives.json  the arrows and delays that must survive revision
   source/          the passage of the research record that makes the argument now
   v1/  v2/         each draft: draft.dens.md (tagged), then case.json, D.json and M.json from an independent reading
 ```
@@ -59,8 +61,8 @@ checked against the protected passage too. Never copy them across by hand.
 
 ```bash
 P=$DENS_CORPUS/annotations/<essay>; C=cases/<essay>
-cp $P/U.json $P/Q.json $P/audience.json $P/source/
-dens publish $P/source $C/source && mv $C/source/{U,Q,audience}.json $C/ && rm $P/source/{U,Q,audience}.json
+cp $P/{U,Q,audience,objectives}.json $P/source/
+dens publish $P/source $C/source && mv $C/source/{U,Q,audience,objectives}.json $C/ && rm $P/source/{U,Q,audience,objectives}.json
 dens publish $P/v2 $C/v2                         # and each other version that may be public
 ```
 
@@ -76,7 +78,8 @@ leak check in step 8 looks for. Protected wording never enters this repository, 
    every joint premise on a relation, a status and evidence for each, and at least one rival for each explanation. Include what
    is refuted, so that a draft can be caught saying it.
 3. **The arrows.** Give each one the relation in `U.json` that warrants it, and a question in `Q.json` that has that relation as its
-   goal. Note both IDs beside the arrow in `README.md`. An arrow about the order of telling (a contrast, a change of subject, a
+   goal. Note both IDs beside the arrow in `README.md`, and write it as an objective in `objectives.json`, with each delay held back on
+   purpose ([the form](../../../skills/dens/SKILL.md#1-set-up-once)). An arrow about the order of telling (a contrast, a change of subject, a
    question raised) may have no relation in the world. Say which it is, so that nobody writes "because" for it.
 4. **What else the reader should be able to answer.** Add a *limit* question and a *transfer* question that
    applies the idea to a case the essay won't discuss. Keep one or two back in `README.md` for step 7. Don't change the questions once you have seen results.
@@ -85,9 +88,13 @@ leak check in step 8 looks for. Protected wording never enters this repository, 
 ```bash
 dens units --edus cases/<essay>/source/edus.txt --source journal/<entry>.md --case cases/<essay>/source
 dens packet discourse cases/<essay>/source      # one annotator is enough here: save the answer as D.a.json, copy it to D.json
-dens packet map cases/<essay>/source            # save as M.a.json, copy it to M.json
+dens packet map cases/<essay>/source            # save as M.json
+dens bind cases/<essay>/source                  # records which D the map was written against
 dens validate cases/<essay>
 ```
+
+After `dens units`, give each new `case.json` a `title` and a `situation` (what the text is and who reads it). The packets show the
+situation, and the site can't draw a case without a title.
 
 Hand each packet to a fresh session with nothing else in view. Record who did which stage.
 
@@ -113,9 +120,9 @@ Read the output against the arrows, not as a ranking of topics.
 | `counterfeit` or `overstated` in the audit | don't repeat the link: correct it, or say what is missing |
 | `U cannot support` in the plan | an arrow has no warrant: tell the author, and narrow the claim or show it as open |
 
-`dens effects` checks in Lean which witnesses each point of a passage makes available, once `formal/` is built
-([formal/README.md](../../../formal/README.md)). `dens suggest CASE --brief` ranks candidate connections without reading your questions. If
-`dens --help` lists it, `focus` models a reader with limited memory. All are optional, and none has been tested on readers.
+`dens suggest CASE --brief` ranks candidate connections without reading your questions. `dens effects` shows which witnesses each point of
+a passage makes available, and `dens focus` models a reader with limited memory. Both check their results in Lean, once `formal/` is built
+([formal/README.md](../../../formal/README.md)). All three are optional, and none has been tested on readers.
 
 Take up a connection when it strengthens an arrow, or when it lets a later point change how an earlier one reads. List the others in
 `README.md` with the reason each was left out. A connection being true, or often used, is no reason to include it.
@@ -161,6 +168,9 @@ dens plain cases/<essay>/v1/draft.dens.md > work/v1.txt
 missing matters, and a transfer question answered in the text may be a choice. A relation used before its premises is
 reported too: check that each is a delay you recorded.
 
+Work in this loop. The tags are the annotation and they stay on their lines, so an edit means re-tagging the lines it changed and running
+`verify` again, with nothing to annotate afresh. `diff` the output from before and after to see what the edit did.
+
 Tag a line only with what its words say. The checker trusts the tags, so a generous tag hides the gap you are looking for.
 
 ## 6. Turn it into prose
@@ -185,10 +195,18 @@ the plan or `README.md`.
 
 ```bash
 dens units --edus cases/<essay>/v2/edus.txt --case cases/<essay>/v2
-dens profile cases/<essay>                      # source and drafts side by side
-dens why cases/<essay>/v2
+# D.json and M.json from the packets, then:
+dens bind cases/<essay>/v2
 dens audit cases/<essay>/v2
+dens project migrate cases/<essay> --out work/essay.json
+dens project update work/essay.json --ops cases/<essay>/objectives.json
+dens project compare work/essay.json source v2
 ```
+
+For an essay kept in the private corpus, publish first and run the three `project` commands on the published copy.
+
+For an edit after this reading, keep the entries it didn't touch
+([what an edit costs](../../../skills/dens/SKILL.md#what-an-edit-costs)).
 
 Go down the arrows in `README.md` and mark each one stated, left to the reader on purpose, or lost, using its question and relation.
 Then look for a link the essay now presents that nothing supports. Compare arrow by arrow and never by totals: a version with a
