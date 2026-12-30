@@ -12,7 +12,7 @@ All explanatory opportunities are discovered purely from:
 
 from itertools import combinations, product
 
-from . import effects, ground
+from . import disclose, effects, ground
 from . import witness as W
 from .model import CaseError
 
@@ -602,6 +602,7 @@ def command(args):
     if args.at and not args.from_draft:
         raise CaseError("--at requires --from-draft")
     case = Case(args.case)
+    disclose._require_binding(case)
     # Explicitly drop Q so nothing downstream can ever touch reserved questions.
     case.Q = None
     assume = "all" if args.assume == ["all"] else args.assume

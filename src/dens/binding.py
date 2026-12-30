@@ -49,6 +49,12 @@ def _meaning(edge):
     return {k: v for k, v in edge.items() if f"{k}_units" not in edge}
 
 
+def _without_units(table, refs):
+    """Referenced edges that count units by position alone, so that moving a unit would change them unseen."""
+    return [x for x in refs if x in table and any(
+        k in table[x] and f"{k}_units" not in table[x] for k in ("nucleus", "satellite", "parts", "source", "target"))]
+
+
 def references(cmap):
     """Edge ids a map uses, in either form (`edge_id` in an artifact, `edge` in a case folder)."""
     rows = cmap.get("entries", cmap.get("map", []))
@@ -60,6 +66,8 @@ def bind(cmap, graph, name):
     table = edges(graph)
     if gone := [x for x in references(cmap) if x not in table]:
         raise CaseError(f"cannot bind to {name}: it has no edge {', '.join(gone)}")
+    if bare := _without_units(table, references(cmap)):
+        raise CaseError(f"cannot bind to {name}: {', '.join(bare)} give positions and no unit ids")
     return {"graph": name, "digest": DIGEST, "sha256": graph_digest(graph), "edges": {x: table[x] for x in references(cmap)}}
 
 
@@ -85,8 +93,9 @@ def rebind(cmap, graph, name, accept=(), what="map"):
     old = cmap.get("graph_binding") or {}
     if not old.get("sha256"):
         raise CaseError(f"{what} is not bound, so there is nothing to check a move against. State the graph it was written against first")
-    diff = check_changes(old.get("edges", {}), graph, references(cmap), accept, what)
     new = bind(cmap, graph, name)
+    # On the same graph, an edge the binding doesn't know belongs to a new entry
+    diff = [] if new["sha256"] == old["sha256"] else check_changes(old.get("edges", {}), graph, references(cmap), accept, what)
     if new["sha256"] != old["sha256"]:
         new["rebound"] = [*old.get("rebound", []), {"digest": DIGEST, "from": old["sha256"], "to": new["sha256"], "changed": diff}]
     elif old.get("rebound"):
@@ -119,6 +128,8 @@ def problem(cmap, graph, name, label):
         what = f"; {len(diff)} of its {len(refs)} edges differ there: {', '.join(diff[:6])}" if diff else ""
         return f"{label}: graph binding mismatch. It was written against {b['sha256']} and {name} is {now}{what}"
     table = edges(graph)
+    if bare := _without_units(table, refs):
+        return f"{label}: {', '.join(bare)} give positions and no unit ids, so a change to the units wouldn't show"
     if b.get("edges", {}) != {x: table.get(x) for x in refs}:
         return f"{label}: the binding's record of edges doesn't match the map's references. Entries were added or changed without binding them"
     return None
@@ -138,8 +149,8 @@ def file_record(M, D, name="D.json"):
 def rebind_file(M, D, accept=(), name="D.json"):
     """`rebind` for a case folder's map. Returns (record, changed edges)."""
     old = (M.get("graph") or {})
-    diff = check_changes(old.get("edges", {}), D, references(M), accept, name)
     new = file_record(M, D, name)
+    diff = [] if new["sha256"] == old["sha256"] else check_changes(old.get("edges", {}), D, references(M), accept, name)
     if new["sha256"] != old["sha256"]:
         new["rebound"] = [*old.get("rebound", []), {"digest": "file", "from": old["sha256"], "to": new["sha256"], "changed": diff}]
     elif old.get("rebound"):

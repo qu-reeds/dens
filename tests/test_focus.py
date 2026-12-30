@@ -171,6 +171,9 @@ def test_wend_callback_conditions_parity_and_separation(focus_binary):
             k = Case(p, annotator=ann)
             if (p / f"M.{ann}.json").exists():
                 k.M = read(p / f"M.{ann}.json")
+                # The recorded annotator B arm for the original reads M.b with D.b, though M.b was written against D. Dropping the
+                # record keeps that result reproducible (journal/2026-12-30-graph-binding.md). Don't copy this into new work.
+                k.M.pop("graph", None)
             cases.append(k)
         # lru-erst-soft at B=1 separates original Q; at B=2 separates BOTH original Q and held-out transfer!
         for model, b, check_ht in (("lru-erst-soft", 1, False), ("lru-erst-soft", 2, True), ("lru-uniform", 1, True)):

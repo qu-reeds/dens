@@ -2417,6 +2417,9 @@ def apply_update(
                 dest = rend["correspondence"]["drafts"].get(target_key) if target_key else rend["correspondence"].get("primary")
                 if dest:
                     held = dest.get("graph_binding") or {}
+                    if not held.get("sha256") and binding.references(dest):
+                        raise CaseError(f"set_correspondence: {mlabel} is unbound. Naming a graph for new entries would claim the old "
+                                        "ones were written against it too. Replace the whole map, with `graph`")
                     if held.get("sha256"):
                         # New entries join a map that must still fit its graph. They don't move it to another.
                         graph = graphs_of(rend).get(held["graph"])
@@ -2431,10 +2434,20 @@ def apply_update(
                     cmap = dest
                     if held.get("sha256"):
                         cmap["graph_binding"] = {**held, **binding.bind(cmap, graph, held["graph"])}
+            before = (rend["correspondence"]["drafts"].get(target_key) if target_key else rend["correspondence"].get("primary")) or {}
+            before = before.get("graph_binding") or {}
             if op.get("graph") and not (cmap.get("graph_binding") or {}).get("sha256"):
                 if op["graph"] not in graphs_of(rend):
                     raise CaseError(f"set_correspondence: {rend['id']} has no graph {op['graph']!r}")
                 cmap["graph_binding"] = binding.bind(cmap, graphs_of(rend)[op["graph"]], op["graph"])
+            now = cmap.get("graph_binding") or {}
+            if now.get("sha256") and before.get("sha256") not in (None, now["sha256"]):
+                # Replacing a map must not be a way round rebinding it
+                graph = graphs_of(rend).get(now["graph"])
+                shared = [x for x in binding.references(cmap) if x in before.get("edges", {})]
+                diff = binding.check_changes(before.get("edges", {}), graph, shared, op.get("accept_changed", ()), mlabel)
+                now["rebound"] = [*before.get("rebound", []), {"digest": binding.DIGEST, "from": before["sha256"], "to": now["sha256"], "changed": diff}]
+                touched.append(f"rebind:{mlabel}:{before['sha256'][:12]}->{now['sha256'][:12]}:changed={'+'.join(diff) or 'none'}")
             if target_key:
                 rend["correspondence"]["drafts"][target_key] = cmap
                 if rend["correspondence"]["status"] == "unannotated":

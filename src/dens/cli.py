@@ -32,8 +32,15 @@ def problems(case):
                 bad.append(f"D: {e}")
     if case.U:
         bad += [f"U: {b}" for b in ground.validate(case.U)]
-    if case.M:
-        bad += [f"M: {b}" for b in disclose.validate(case)]
+    for f in sorted(case.path.glob("M.*.json")) if case.M else []:
+        rec = (M := read(f)).get("graph") or {}
+        if rec.get("sha256"):
+            g = case.path / rec["file"]
+            if why := binding.file_problem(M, read(g) if g.exists() else None, name=rec["file"]):
+                bad.append(f"{f.name}: {why}")
+    if case.M and (ms := [f"M: {b}" for b in disclose.validate(case)]):
+        bad += ms
+    elif case.M:
         bad += [f"M: {r['edge']} ({r['rel']}) presents a dependency and has no entry"
                 for r in disclose.audit(case) if r["verdict"] == "unmapped" and r["inferential"]] if case.D else []
     return bad
@@ -149,6 +156,8 @@ def cmd_bind(a):
     diff = []
     if not (M.get("graph") or {}).get("sha256"):
         M["graph"], did = binding.file_record(M, D, a.graph), "bound"
+    elif M["graph"]["sha256"] == binding.file_digest(D) and set(binding.references(M)) - set(M["graph"]["edges"]):
+        (M["graph"], _), did = binding.rebind_file(M, D, name=a.graph), "new entries bound"
     elif not (why := binding.file_problem(M, D, name=a.graph)):
         print(f"{f}: already bound to {a.graph} {M['graph']['sha256'][:12]}")
         return
@@ -384,8 +393,15 @@ def cmd_project_update(a):
     print(f"updated {out_path} ({len(ops)} op(s), digest {artifact.canonical_hash(updated)[:12]})")
 
 
+def _valid_project(path):
+    proj = artifact.load_project(path)
+    if errs := artifact.validate_project(proj, allow_private_text=True):
+        sys.exit(f"{path} is not valid, so it can't be analysed:\n" + "\n".join(errs))
+    return proj
+
+
 def cmd_project_analyze(a):
-    proj = artifact.load_project(a.project)
+    proj = _valid_project(a.project)
     opts = _parse_json_options(a.opt)
     receipt = semantics.evaluate_rendering(
         proj,
@@ -405,7 +421,7 @@ def cmd_project_analyze(a):
 
 
 def cmd_project_compare(a):
-    proj = artifact.load_project(a.project)
+    proj = _valid_project(a.project)
     opts = _parse_json_options(a.opt)
     diff = semantics.compare_renderings(
         proj,
@@ -442,7 +458,7 @@ def cmd_project_compare(a):
 
 
 def cmd_project_sequence(a):
-    proj = artifact.load_project(a.project)
+    proj = _valid_project(a.project)
     opts = _parse_json_options(a.opt)
     seq = semantics.compare_sequence(proj, a.renderings or None, semantics_id=a.semantics, audience_id=a.audience, options=opts)
     if a.json:

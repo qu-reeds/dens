@@ -19,7 +19,8 @@ Read from the committed files, by comparing each map's entries and notes with th
 
 In the `mibz2` cases the two graphs agree on every edge that `M.b` uses. So do `D` and `D.a` for every `M.a`.
 
-The three original files now record their graph. The two focus files are unchanged, and migrate as unbound drafts.
+The three original files now record their graph, and so does `M.json` in `wend-catch`. The two focus files are unchanged, and migrate as unbound
+drafts.
 
 ## What it affects
 
@@ -38,8 +39,11 @@ Each cell gives the frozen questions answered, then the held-out ones.
 - **No longer holds:** at those two settings the relevant callback *ties* with the original on the frozen questions under annotator B. The
   entry, the review and `tests/test_focus.py` have it strictly ahead.
 
-Annotator A's results aren't affected. The recorded results and tests are left as they were. Only these three cells were repeated, so the review's count of 16
-comparisons needs a full rerun before anyone relies on its annotator B half.
+Annotator A's results aren't affected. An independent reviewer repeated the evaluation for all six models at budgets 0 to 4: of the earlier review's 16
+comparisons, the relevant callback comes first in 14 and not 16. The two losses are the ties above. Lean wasn't run on the corrected arm.
+
+The recorded results are left as they were and still regenerate. Since `M.b` now records its graph, the evaluation script and the test drop that
+record on purpose to reproduce the pairing they were made with.
 
 ## What changed in the instrument
 

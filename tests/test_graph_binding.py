@@ -350,6 +350,8 @@ def test_bind_records_the_graph_of_a_case_and_moves_it_on_purpose(tmp_path, caps
     assert _run("bind", case, "--rebind") != 0
     assert _run("bind", case, "--rebind", "--accept", "r32") == 0
     assert read(case / "M.json")["graph"]["rebound"][0]["changed"] == ["r32"]
+    assert _run("validate", case) == 1, "M.b is still on the old graph"
+    assert _run("bind", case, "--annotator", "b", "--rebind", "--accept", "r32") == 0
     assert _run("validate", case) == 0
     capsys.readouterr()
 
@@ -369,3 +371,91 @@ def test_an_annotators_map_that_could_mean_two_graphs_is_left_unbound(tmp_path):
     assert _rend(proj)["correspondence"]["drafts"]["b"]["graph_binding"]["graph"] == "b"
     assert artifact.validate_project(proj, strict=True) == []
     assert semantics.evaluate_rendering(proj, options={"annotator": "b"})["graphs"][0]["graph"] == "b"
+
+
+# --- Ways round the check that a review found ------------------------------------------------------
+
+
+def test_naming_a_graph_for_new_entries_cannot_bind_old_ones(wend):
+    _rend(wend)["correspondence"]["drafts"]["b"]["graph_binding"] = {"unbound": True}
+    op = {"op": "set_correspondence", "rendering_id": "original", "draft": "b", "graph": "b", "mode": "merge", "correspondence": {"entries": []}}
+    with pytest.raises(CaseError, match="is unbound"):
+        artifact.apply_update(wend, [op], timestamp=TS)
+
+
+def test_replacing_a_map_is_no_way_round_rebinding_it(wend):
+    corr = _rend(wend)["correspondence"]
+    ops = [{"op": "set_discourse", "rendering_id": "original", "graph": _rend(wend)["discourse"]["drafts"]["b"]}]
+    for draft, cmap in ((None, corr["primary"]), ("a", corr["drafts"]["a"]), ("b", corr["drafts"]["b"])):
+        ops.append({"op": "set_correspondence", "rendering_id": "original", "draft": draft, "graph": "primary",
+                    "correspondence": {**cmap, "graph_binding": None}})
+    with pytest.raises(CaseError, match="r32 was explanation-evidence"):
+        artifact.apply_update(wend, ops, timestamp=TS)
+    used = binding.references(corr["primary"])
+    out = artifact.apply_update(wend, [ops[0], *({**o, "accept_changed": used} for o in ops[1:])], timestamp=TS)
+    assert _rend(out)["correspondence"]["primary"]["graph_binding"]["rebound"][0]["changed"] == used
+    assert "rebind:original/M.primary" in out["provenance"][-1]["target"]["layer"]
+
+
+def test_an_edge_without_unit_ids_cannot_carry_a_binding(wend):
+    disc = _rend(wend)["discourse"]["primary"]
+    for r in disc["relations"]:
+        r.pop("nucleus_units", None)
+    with pytest.raises(CaseError, match="no unit ids"):
+        binding.bind(_rend(wend)["correspondence"]["primary"], disc, "primary")
+
+
+@pytest.mark.parametrize("command", ["audit", "timeline", "why", "profile", "stress", "suggest", "validate"])
+def test_every_case_analysis_refuses_a_recorded_mismatch(tmp_path, capsys, command):
+    case = tmp_path / "wend"
+    shutil.copytree(WEND, case)
+    assert _run(command, case) == 0
+    shutil.copy(case / "D.b.json", case / "D.json")
+    code = _run(command, case)
+    assert "graph binding mismatch" in f"{code}{capsys.readouterr().out}" and code
+
+
+def test_validate_checks_annotators_maps_beside_the_final_one(tmp_path, capsys):
+    case = tmp_path / "wend"
+    shutil.copytree(WEND, case)
+    M = read(case / "M.json")
+    del M["graph"]
+    (case / "M.json").write_text(json.dumps(M), encoding="utf8")
+    D = read(case / "D.json")
+    next(r for r in D["relations"] if r["id"] == "r32")["rel"] = "explanation-justify"
+    (case / "D.json").write_text(json.dumps(D), encoding="utf8")
+    assert _run("validate", case) == 1 and "M.b.json: graph binding mismatch" in capsys.readouterr().out
+
+
+def test_publishing_keeps_a_maps_binding(tmp_path):
+    from dens import redact
+    case, pub = tmp_path / "wend", tmp_path / "pub"
+    shutil.copytree(WEND, case)
+    redact.publish(case, pub)
+    assert read(pub / "D.json") != read(case / "D.json")
+    proj = artifact.migrate_case(pub)
+    assert _rend(proj)["correspondence"]["drafts"]["b"]["graph_binding"]["graph"] == "primary"
+    shutil.copy(case / "D.b.json", case / "D.json")
+    with pytest.raises(CaseError, match="graph binding mismatch"):
+        redact.publish(case, tmp_path / "pub2")
+
+
+def test_a_new_entry_on_an_unchanged_graph_is_bound_without_accepting_anything(tmp_path, capsys):
+    case = tmp_path / "wend"
+    shutil.copytree(WEND, case)
+    M = read(case / "M.json")
+    M["map"].append({"id": "m_new", "edge": "r1", "act": "states", "u": [], "verdict": "organisational"})
+    (case / "M.json").write_text(json.dumps(M), encoding="utf8")
+    assert _run("validate", case) == 1 and "Run dens bind" in capsys.readouterr().out
+    assert _run("bind", case) == 0 and _run("validate", case) == 0
+    assert "r1" in read(case / "M.json")["graph"]["edges"] and "rebound" not in read(case / "M.json")["graph"]
+
+
+def test_the_pipeline_believes_a_map_that_says_it_is_unbound(workspace, tmp_path):
+    ws, D, M = workspace
+    pipeline.ingest_stage(ws, "discourse", D, annotator="a", timestamp=TS)
+    pipeline.build_packet(ws, "map", timestamp=TS)
+    with pytest.raises(CaseError, match="says it is unbound"):
+        pipeline.ingest_stage(ws, "map", {**M, "graph": {"unbound": True}}, timestamp=TS)
+    with pytest.raises(CaseError, match="already holds annotations"):
+        pipeline.init_workspace(ws, project_id="lamp", title="Lamp", source_path=tmp_path / "s.txt", timestamp=TS)

@@ -189,6 +189,8 @@ def init_workspace(
     """Run Stage 0 (ingest) and Stage 1 (segmentation/units), persisting and validating both."""
     t0 = time.perf_counter()
     ws = Path(workspace_dir)
+    if done := sorted(p.name for n in ("03_discourse.*.json", "05_map.*.json", "05_cross_links.json") for p in (ws / "stages").glob(n)):
+        raise CaseError(f"{ws} already holds annotations of its present units ({', '.join(done[:4])}). Start a new workspace for a new text")
     (ws / "stages").mkdir(parents=True, exist_ok=True)
     src = Path(source_path)
     if not src.exists():
@@ -1152,6 +1154,8 @@ def _graph_for_map(
         return name, graphs[name]
     if named:
         return named, graphs[named]
+    if (raw.get("graph") or {}).get("unbound") and binding.references(v1_map):
+        raise CaseError("map submission says it is unbound: name the graph it was written against with --graph")
     packets_made = [h["summary"] for h in manifest["history"]
                     if h["status"] == "packet_generated" and (h.get("summary") or {}).get("graph_sha256")]
     given = {(p["graph"], p["graph_sha256"]) for p in packets_made}
@@ -1160,13 +1164,11 @@ def _graph_for_map(
         now = binding.graph_digest(graphs[name]) if name in graphs else "absent"
         if now != digest:
             raise CaseError(f"map submission: graph binding mismatch. Its packet showed {name} at {digest}, which is now {now}. "
-                            "Make a new packet, or name the graph with --graph if the map was written against the new one")
+                            "If the map was written against the new one, say so with --graph. If not, map it again from a new packet and name the graph then")
         return name, graphs[name]
     if not binding.references(v1_map):
         name = "adjudicated" if "adjudicated" in graphs else (next(iter(graphs)) if len(graphs) == 1 else None)
         return name, graphs.get(name) if name else None
-    if (raw.get("graph") or {}).get("unbound"):
-        raise CaseError("map submission says it is unbound: name the graph it was written against with --graph")
     raise CaseError(
         "map submission has edge references and nothing says which graph they were written against"
         + (" (packets showed more than one)" if given else "") + ": name it with --graph"

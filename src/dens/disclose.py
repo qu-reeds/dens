@@ -9,6 +9,7 @@ from . import binding
 from . import inventory as I
 from .erst import extent
 from .ground import closure, index
+from .model import CaseError
 
 
 def anchor(case, m, order=None):
@@ -28,6 +29,12 @@ def anchor(case, m, order=None):
 def edges(case):
     D = case.D or {}
     return {e["id"]: e for e in [*D.get("relations", []), *D.get("secondary", [])]}
+
+
+def _require_binding(case):
+    """Refuse to analyse a map with a graph other than the one it records."""
+    if case.M and (why := binding.file_problem(case.M, case.D, getattr(case, "D_sha", None), getattr(case, "D_name", "D"))):
+        raise CaseError(f"{case.id}: {why}")
 
 
 def validate(case):
@@ -115,6 +122,7 @@ def timeline(case, threshold=I.WARRANTED, drop=(), order=None, acts=None):
     """States after the audience's prior knowledge and after each unit. `drop` hides U elements from the
     text (not from the audience); `order` presents the units in another order; `acts` limits what counts
     as disclosure, so I.STRICT gives the reading that credits nothing merely implied."""
+    _require_binding(case)
     C, _ = index(case.U)
     at = {}
     for m in case.M["map"]:
@@ -168,6 +176,7 @@ def audit(case):
     the text gives without one: inside a unit, in a layout, or across a join D calls neutral. Counting both keeps the
     result from depending on how finely the text was cut. A link the text only `implies` is listed and not counted as
     presented. Inferential relations with no map entry are reported as unmapped."""
+    _require_binding(case)
     by, seen, (_, R) = {}, set(), index(case.U)
     E = edges(case)
     for m in case.M["map"]:
