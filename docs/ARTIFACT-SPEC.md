@@ -238,8 +238,8 @@ class EffectSemantics(Protocol):
 ```
 
 - Built-in evaluators:
-  - `closure.v1`: reproduces `dens.disclose.timeline`, `audit`, `measures.profile`, `leverage`, `bridges`, strict vs charitable readings, objective evaluation, and cross-scene reach metrics.
-  - `scoped-witness.v1`: evaluates scoped evidence, explicit assumptions, height-bounded derivations, witness gain at fixed accepted facts ("how true"), and blocked-certificate diagnostics compatible with PR #3 without duplicating Lean proofs.
+  - `closure.v1`: reproduces `dens.disclose.timeline`, `audit`, `measures.profile`, `leverage`, `bridges`, strict vs charitable readings, lure/misleading evaluation (`wrong` answers and counterfeit verdicts), objective evaluation, and cross-scene reach metrics.
+  - `scoped-witness.v1`: evaluates scoped evidence, explicit assumptions (`--opt assume=all` or specific scoped IDs), height-bounded derivations (`--opt budget=N`), witness gain at fixed accepted facts ("how true"), and blocked-certificate diagnostics compatible with PR #3 without duplicating Lean proofs. Following PR #3's witness-accessibility layer, `scoped-witness.v1` classifies each question as `licensed` or `open` over accessible scoped certificates and does not evaluate `wrong` lures (use `closure.v1` for lure/misleading checks). Pass `--opt include_trace=false` for compact summary receipts without per-unit frame traces.
 - Independent research lines plug in without changing `dens.project.v1`:
   - **Inferential capability (`research/witness-premises`):** attaches witness-premise requirements (`WReq`) under `domain.relations[*].extensions["witness_premises"]` and registers a semantics evaluator reading those extension records plus core `domain`/`correspondence`.
   - **Discourse accessibility (`research/focus-retrieval`):** attaches bounded-focus/retrieval parameters under `renderings[*].extensions["focus_retrieval"]` (or passes them in `options`) and reads core `discourse` eRST trees/secondary edges plus `disclosure.order` and `correspondence`.

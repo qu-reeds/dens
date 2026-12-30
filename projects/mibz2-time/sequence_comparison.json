@@ -40,7 +40,7 @@
       "rendering": "last"
     }
   ],
-  "project_digest": "d5a556854e69b5183b4998eb86c8095b9fcafb7e91dc26fe26ef6196a01c12c1",
+  "project_digest": "0a60ac13b6c200e32e39feb4d8149d183271650d124411892125d89513eccaa9",
   "project_id": "mibz2-time",
   "renderings": [
     "first",
@@ -81,7 +81,8 @@
       },
       "objective_diff": {
         "newly_satisfied": [],
-        "preserved_capability_broken": [],
+        "preserved_capability_regressed": [],
+        "preserved_capability_unsatisfied": [],
         "regressed": [],
         "still_unsatisfied": []
       },
@@ -195,7 +196,8 @@
       },
       "objective_diff": {
         "newly_satisfied": [],
-        "preserved_capability_broken": [],
+        "preserved_capability_regressed": [],
+        "preserved_capability_unsatisfied": [],
         "regressed": [],
         "still_unsatisfied": []
       },

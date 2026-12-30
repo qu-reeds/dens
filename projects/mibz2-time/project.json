@@ -721,7 +721,7 @@
           "prose_uses_32_walks": true,
           "using_is_half_following_and_half_writing": true
         },
-        "command": "python /home/antigravity/qu-reeds/dens/cases/mibz2-time/witness.py",
+        "command": "python cases/mibz2-time/witness.py",
         "conditions": null,
         "evidence": [
           "ev_cycles",
@@ -931,7 +931,7 @@
       "id": "prov_mig_domain",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/U.json",
+          "ref": "cases/mibz2-time/U.json",
           "sha256": "dec8852ca1e3f204e460ebdfdb751bc0678d0195142a82c507ecd43f14de0b89"
         }
       ],
@@ -961,7 +961,7 @@
       "id": "prov_mig_first_d",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/first/D.json",
+          "ref": "cases/mibz2-time/first/D.json",
           "sha256": "4677a559be4dc7bc4426b9e96af74a6d7b887c1d3e1df6611c9de72a5e86b822"
         }
       ],
@@ -991,7 +991,7 @@
       "id": "prov_mig_first_d_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/first/D.a.json",
+          "ref": "cases/mibz2-time/first/D.a.json",
           "sha256": "88c1df9923990f54584c617de24a34f3cf3aa00fbf9ffe87bef1ad2cc8e71727"
         }
       ],
@@ -1021,7 +1021,7 @@
       "id": "prov_mig_first_d_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/first/D.b.json",
+          "ref": "cases/mibz2-time/first/D.b.json",
           "sha256": "96dc4fe8ea45d48d58483b88538aee098b90fad828d8c1df43d2b2d358cdccda"
         }
       ],
@@ -1051,7 +1051,7 @@
       "id": "prov_mig_first_m",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/first/M.json",
+          "ref": "cases/mibz2-time/first/M.json",
           "sha256": "0d228d7677f7ecce40297d52cf18cae3a320cb11dffd2561f28904caa7464c01"
         }
       ],
@@ -1081,7 +1081,7 @@
       "id": "prov_mig_first_m_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/first/M.a.json",
+          "ref": "cases/mibz2-time/first/M.a.json",
           "sha256": "a4de9cbd0cccafcf5e4e8bdefa10d328ba912828792a2dba5569fb8d51963746"
         }
       ],
@@ -1111,7 +1111,7 @@
       "id": "prov_mig_first_m_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/first/M.b.json",
+          "ref": "cases/mibz2-time/first/M.b.json",
           "sha256": "d1bc6abdfce7b8c6fdae447c20b7ffa7bdcd0b9f23be440112f6ee93ce0be07e"
         }
       ],
@@ -1141,7 +1141,7 @@
       "id": "prov_mig_last_d",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/last/D.json",
+          "ref": "cases/mibz2-time/last/D.json",
           "sha256": "94132de34d37190d8ba7116c4bf4394ad2ccfb56ef4ae50005ee9f9f8dfbefc7"
         }
       ],
@@ -1171,7 +1171,7 @@
       "id": "prov_mig_last_d_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/last/D.a.json",
+          "ref": "cases/mibz2-time/last/D.a.json",
           "sha256": "013a097a876b32471b08dbfa774f75ba9e386c0d421d5a2f5672e4a7e5f2bbcf"
         }
       ],
@@ -1201,7 +1201,7 @@
       "id": "prov_mig_last_d_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/last/D.b.json",
+          "ref": "cases/mibz2-time/last/D.b.json",
           "sha256": "764bec3a744415ee201027f2250e4494ae530a4b34fd5bd089856c4a05a3b6b4"
         }
       ],
@@ -1231,7 +1231,7 @@
       "id": "prov_mig_last_m",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/last/M.json",
+          "ref": "cases/mibz2-time/last/M.json",
           "sha256": "04d323946f9004d2b5a0fad2dcdeb10bd9de220f74f88363f10c0ecd909ded25"
         }
       ],
@@ -1261,7 +1261,7 @@
       "id": "prov_mig_last_m_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/last/M.a.json",
+          "ref": "cases/mibz2-time/last/M.a.json",
           "sha256": "10effb597b395e4ba6df4507da68405f48438f9c352d45aba4e295dfb3f5eab7"
         }
       ],
@@ -1291,7 +1291,7 @@
       "id": "prov_mig_last_m_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/last/M.b.json",
+          "ref": "cases/mibz2-time/last/M.b.json",
           "sha256": "597d4a55671862568f585237c0780d591da79b79e422461c4e558c1e275e132e"
         }
       ],
@@ -1321,7 +1321,7 @@
       "id": "prov_mig_rejected_d",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/rejected/D.json",
+          "ref": "cases/mibz2-time/rejected/D.json",
           "sha256": "9871d8d07e6e203afd986ade0ef01c2599a711746e9b40b8143a645a391fc14b"
         }
       ],
@@ -1351,7 +1351,7 @@
       "id": "prov_mig_rejected_d_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/rejected/D.a.json",
+          "ref": "cases/mibz2-time/rejected/D.a.json",
           "sha256": "6975fcb08c1b1f77f214dc01fe797b95a7a2ae5c8c3be998412093bae9374b2b"
         }
       ],
@@ -1381,7 +1381,7 @@
       "id": "prov_mig_rejected_d_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/rejected/D.b.json",
+          "ref": "cases/mibz2-time/rejected/D.b.json",
           "sha256": "4a51eae7247c895d6509a06944ea5aa8ceec9bb524987de3b7dbdf511139ec69"
         }
       ],
@@ -1411,7 +1411,7 @@
       "id": "prov_mig_rejected_m",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/rejected/M.json",
+          "ref": "cases/mibz2-time/rejected/M.json",
           "sha256": "1922c22b1784235878ebc611029ef69bc939baad16e9ba345396e80cb0cceb01"
         }
       ],
@@ -1441,7 +1441,7 @@
       "id": "prov_mig_rejected_m_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/rejected/M.a.json",
+          "ref": "cases/mibz2-time/rejected/M.a.json",
           "sha256": "efb53c9d9c7a1fae5ae93ed5a894a70ddb00fb929317454f7fc84f2bb8fe1b30"
         }
       ],
@@ -1471,7 +1471,7 @@
       "id": "prov_mig_rejected_m_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/rejected/M.b.json",
+          "ref": "cases/mibz2-time/rejected/M.b.json",
           "sha256": "94c5bdf5c6782a59502364363c1a67d7179f33e933e5241b7a4e5b44b815c999"
         }
       ],
@@ -1990,6 +1990,24 @@
                 "verdict": null
               }
             ],
+            "legacy_extra": {
+              "review": {
+                "against": "The measures will probably show a clean text with no false element. The case for the opposite: it is clean partly because it leaves things out. It never says that the gain is less than tenfold, so a reader coming from post 13 with '900,000 steps to 90,000 hops' may keep the belief that decoding is ten times faster, and will not see why the cost of building is being reported. The two halves are not joined, 'cheaper' does not say than what, and all questions on IDs stay open.",
+                "closest_calls": [
+                  "c_vary at e2 as implies. The other choice was omits: naming a condition says that the figures may not hold elsewhere, not that they are known to change.",
+                  "c_full at e3-e5 as implies. The other choice was states, since 'chooses' and 'cheaper' leave little doubt what it does.",
+                  "R_block at e3-e5 as implies. The other choice was omits, because D has only an elaboration there and the text gives no reason for choosing by block."
+                ],
+                "u_problems": [
+                  "c_use is compound: a total (using the shortcuts took 26%) and its make-up (following links and writing words). A text that says only 'to use them' or 'on the walk' gives the first half, but q_walk asks for the second, so its goal can be met by a text that never says the 26% pays for two things.",
+                  "c_vary is compound: it names two causes of change (number of threads, how the output is stored). A text can bring the reader to one and not the other, or only to 'it varies'.",
+                  "R_hard and c_hard: that statement IDs hold 62% of the one-row runs does not entail that most letters of an ID are in short runs. That needs the share of ID letters in short runs, which no claim in U gives. 'entails' looks too strong.",
+                  "Missing: 'every full Wikidata block takes the shortcuts'. The answer to q_where rests on it as much as on c_block, but it is only in ev_census, so c_block alone counts as answering.",
+                  "Missing: a contradicted claim that all prose goes to the full table. The conditions of R_rule say some prose blocks stay under the limit, so an unqualified 'as in prose, we ...' overstates and U has nothing to map it to.",
+                  "X_ids and w_ids32 are one mistake recorded twice (the link and its conclusion), so a count of false elements doubles it."
+                ]
+              }
+            },
             "provenance_ref": "prov_mig_first_m_b",
             "reviewer_differs": {}
           }
@@ -2227,6 +2245,9 @@
               "verdict": null
             }
           ],
+          "legacy_extra": {
+            "changed": []
+          },
           "provenance_ref": "prov_mig_first_m",
           "reviewer_differs": {
             "R_rule": [
@@ -3503,6 +3524,24 @@
                 "verdict": null
               }
             ],
+            "legacy_extra": {
+              "review": {
+                "against": "The measures will probably show a text with no false element and correct names. The case for the opposite: its last line may mislead more than the map says. '32 walks instead' never says instead of what or over what, and a reader fresh from post 13, with its 12 walks over the shortcuts, can come away believing that prose gets the same shortcuts with more walks. The post also gives no hint of why prose differs, and it gives the shares without the one-thread condition they need.",
+                "closest_calls": [
+                  "w_32 at e6 left out, with c_full as implies. The other choice was w_32 as implies and c_full as omits: the audience knows that the shortcuts are walked 12 at a time, the full table is not named, and 32 is the only new thing in the sentence. This was the closest call in the three texts.",
+                  "c_slow and R_choice at e6 as implies. The other choice was omits, since the post gives no reason for the exception.",
+                  "R_costs at r2 as states. The other choice was implies: there is no connective, and 'vs' turns e2-e3 towards comparing building with use."
+                ],
+                "u_problems": [
+                  "c_use is compound: a total (using the shortcuts took 26%) and its make-up (following links and writing words). A text that says only 'to use them' or 'on the walk' gives the first half, but q_walk asks for the second, so its goal can be met by a text that never says the 26% pays for two things.",
+                  "c_vary is compound: it names two causes of change (number of threads, how the output is stored). A text can bring the reader to one and not the other, or only to 'it varies'.",
+                  "R_hard and c_hard: that statement IDs hold 62% of the one-row runs does not entail that most letters of an ID are in short runs. That needs the share of ID letters in short runs, which no claim in U gives. 'entails' looks too strong.",
+                  "Missing: 'every full Wikidata block takes the shortcuts'. The answer to q_where rests on it as much as on c_block, but it is only in ev_census, so c_block alone counts as answering.",
+                  "Missing: a contradicted claim that all prose goes to the full table. The conditions of R_rule say some prose blocks stay under the limit, so an unqualified 'as in prose, we ...' overstates and U has nothing to map it to.",
+                  "X_ids and w_ids32 are one mistake recorded twice (the link and its conclusion), so a count of false elements doubles it."
+                ]
+              }
+            },
             "provenance_ref": "prov_mig_rejected_m_b",
             "reviewer_differs": {}
           }
@@ -3720,6 +3759,11 @@
               "verdict": null
             }
           ],
+          "legacy_extra": {
+            "changed": [
+              "w_32: left out; possible, not the readier reading (test 1, wrong readings)"
+            ]
+          },
           "provenance_ref": "prov_mig_rejected_m",
           "reviewer_differs": {
             "R_choice": [
@@ -5295,6 +5339,24 @@
                 "verdict": null
               }
             ],
+            "legacy_extra": {
+              "review": {
+                "against": "The measures will probably show a text that misleads on the IDs. The case for the opposite: it is the most connected of texts for its size. It says why ten times fewer hops is not ten times faster, says that short runs are what sends prose to the full table, and names that table. A reader who takes 'as in prose' as the limit of the last sentence, and recalls from post 13 that Wikidata takes the shortcuts, is not misled about where the 32 walks are used, and 'random IDs' for 'statement IDs' changes nothing they would do.",
+                "closest_calls": [
+                  "w_ids32 and X_ids at e4-e6 as implies. The other choice was to leave them out, because 'as in prose' sets prose against Wikidata and the audience saw a Wikidata block take the shortcuts in post 13. I kept them because 'With short runs' is general and comes straight after '1-row runs'.",
+                  "c_use at e3 as states, with w_walk left out. The other choices were implies for c_use, since a careful reader could miss that writing words is included, or w_walk as implies.",
+                  "c_more as omits. The other choice was implies, because 29 and 26 stand side by side; '+' asks for a sum and not a comparison."
+                ],
+                "u_problems": [
+                  "c_use is compound: a total (using the shortcuts took 26%) and its make-up (following links and writing words). A text that says only 'to use them' or 'on the walk' gives the first half, but q_walk asks for the second, so its goal can be met by a text that never says the 26% pays for two things.",
+                  "c_vary is compound: it names two causes of change (number of threads, how the output is stored). A text can bring the reader to one and not the other, or only to 'it varies'.",
+                  "R_hard and c_hard: that statement IDs hold 62% of the one-row runs does not entail that most letters of an ID are in short runs. That needs the share of ID letters in short runs, which no claim in U gives. 'entails' looks too strong.",
+                  "Missing: 'every full Wikidata block takes the shortcuts'. The answer to q_where rests on it as much as on c_block, but it is only in ev_census, so c_block alone counts as answering.",
+                  "Missing: a contradicted claim that all prose goes to the full table. The conditions of R_rule say some prose blocks stay under the limit, so an unqualified 'as in prose, we ...' overstates and U has nothing to map it to.",
+                  "X_ids and w_ids32 are one mistake recorded twice (the link and its conclusion), so a count of false elements doubles it."
+                ]
+              }
+            },
             "provenance_ref": "prov_mig_last_m_b",
             "reviewer_differs": {}
           }
@@ -5577,6 +5639,12 @@
               "verdict": null
             }
           ],
+          "legacy_extra": {
+            "changed": [
+              "w_walk: left out, since a walk is made of hops, which write (test 1, wrong readings)",
+              "w_allids: states (test 2)"
+            ]
+          },
           "provenance_ref": "prov_mig_last_m",
           "reviewer_differs": {
             "R_costs": [
@@ -6640,7 +6708,7 @@
       "language": "python",
       "locator": {},
       "notes": null,
-      "path": "/home/antigravity/qu-reeds/dens/cases/mibz2-time/witness.py",
+      "path": "cases/mibz2-time/witness.py",
       "repo": "qu-reeds/dens",
       "rights": "public",
       "sha256": "4fd6a405d9011f1647a4b882dc10c26f69a217ab5c96c64e9155fb0cda53c467",

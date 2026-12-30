@@ -43,12 +43,12 @@ Every pipeline run persists and validates every intermediate output inside a str
 
 ## 3. Repeatable LLM / human annotation protocol
 
-1. **Generate a blind packet:** `dens pipeline packet <workspace> --stage discourse` (or `map`, `review`, `sequence`). The packet embeds the exact runbook rules, numbered units, and (when requested for `discourse`) candidate DMs labelled explicitly as non-binding statistical hints.
+1. **Generate a blind packet:** `dens pipeline packet <workspace> --stage discourse` (or `map`, `review`). The packet embeds the exact runbook rules, numbered units, and (when requested for `discourse`) candidate DMs labelled explicitly as non-binding statistical hints.
 2. **Run in a fresh, isolated session:** Give the annotator *only* the packet file. Do not disclose the hypothesis, U (during `discourse`), or the other annotator's file.
-3. **Validate and repair:** Submit the returned bare JSON to `dens pipeline ingest-stage <workspace> --stage discourse --annotator a --input D.a.json --actor-kind model --actor-model <model-id>`. The command validates all eRST constraints and signal spans immediately; invalid files are rejected with exact diagnostics for a repair loop without modifying prior stages.
+3. **Validate and repair:** Submit the returned bare JSON to `dens pipeline ingest <workspace> --stage discourse --annotator a --input D.a.json --actor-kind model --model <model-id>`. The command validates all eRST constraints and signal spans immediately; invalid files are rejected with exact diagnostics for a repair loop without modifying prior stages.
 4. **Score agreement before adjudication:** When two annotators submit `a` and `b`, `dens pipeline agree <workspace> --stage discourse` computes mutual Parseval F1, signal F1, and disagreements (or Cohen's kappa for `map`) and records them in `manifest.json` and project `provenance`.
-5. **Adjudicate and assemble:** `dens pipeline assemble <workspace> --output project.json` builds the canonical `dens.project.v1` artifact, validates it, and attaches the full provenance ledger.
-6. **Deterministic analysis:** `dens pipeline analyze <workspace>` (or `dens project analyze` / `dens project compare`) runs all post-annotation computations deterministically with zero LLM calls and records resource usage.
+5. **Adjudicate and assemble:** `dens pipeline assemble <workspace> --out project.json` builds the canonical `dens.project.v1` artifact, validates it, and attaches the full provenance ledger (excluding volatile runtime timing/RSS from the canonical project artifact so identical runs yield identical digests).
+6. **Deterministic analysis:** `dens pipeline analyze <workspace>` (or `dens project analyze` / `dens project compare`) runs all post-annotation computations deterministically with zero LLM calls and records resource usage in workspace `manifest.json`.
 
 ## 4. Incremental updates
 

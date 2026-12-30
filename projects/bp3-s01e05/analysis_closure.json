@@ -781,6 +781,7 @@
     },
     "objectives": [
       {
+        "audience_id": "viewer",
         "id": "obj_skate_retro_reveal",
         "kind": "delayed_reveal",
         "mode": "charitable",
@@ -789,6 +790,7 @@
         "satisfied": true
       },
       {
+        "audience_id": "viewer",
         "id": "obj_skate_qualify_model",
         "kind": "qualify_scope",
         "mode": "charitable",
@@ -802,6 +804,7 @@
         "satisfied": false
       },
       {
+        "audience_id": "viewer",
         "id": "obj_skate_no_overclaim",
         "kind": "avoid_misleading",
         "mode": "charitable",
@@ -1438,15 +1441,17 @@
       "v_safe"
     ],
     "surface": {
-      "dm_annotated_per_edu": 0.033,
+      "annotated_discourse_edus": 44,
+      "discourse_coverage_ratio": 0.103,
+      "dm_annotated_per_edu": 0.318,
       "edus": 429,
-      "inferential_per_edu": 0.009,
-      "signals_per_edu": 0.114,
+      "inferential_per_edu": 0.091,
+      "signals_per_edu": 1.114,
       "words": 3690
     }
   },
   "epistemic_limits": "Derived quantities are computed deterministically from the supplied domain model (U), correspondence (M), discourse graph (D), audience prior and objectives. They do not establish human comprehension, verify the truth of ungrounded claims, or define a universal density score.",
-  "project_digest": "f9103049b68bf36f281cffd37a3960a1974c4f0b6dffee07ddb525800e054aca",
+  "project_digest": "833732087cfcc70e4e240a45acafb4595b55b5df394021925a58223c3898ec24",
   "project_id": "bp3-s01e05",
   "rendering_id": "broadcast",
   "schedule": "order",

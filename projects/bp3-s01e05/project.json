@@ -1373,7 +1373,7 @@
         ],
         "id": "q_ep_bts_night",
         "kind": "why",
-        "text": "Why did the behind-the-scenes dive team have to work in open ocean at night to film argonauts?",
+        "text": "[quotes the text; see the private copy]",
         "wrong": []
       }
     ]
@@ -1406,10 +1406,7 @@
           "sha256": "c8dbe24b845ace9cc2278a136c0aced0e574f59ae6a76e4ccbae1a52ff490325"
         }
       ],
-      "metrics": {
-        "elapsed_ms": 18.59,
-        "peak_rss_kb": 27056
-      },
+      "metrics": {},
       "notes": null,
       "protocol": {
         "blind_to": [],
@@ -1439,10 +1436,7 @@
           "sha256": "07edaa3da49c94babc2693b0ad8a2f0b80bbcd09fd2bb76cbf0aeff48912dec6"
         }
       ],
-      "metrics": {
-        "elapsed_ms": 38.17,
-        "peak_rss_kb": 27056
-      },
+      "metrics": {},
       "notes": null,
       "protocol": {
         "blind_to": [],
@@ -1472,10 +1466,7 @@
           "sha256": "34a6d5a41758f96a816daba017b6089a67e16bc8121bb2d26ccd487e2047910c"
         }
       ],
-      "metrics": {
-        "elapsed_ms": 46.01,
-        "peak_rss_kb": 27056
-      },
+      "metrics": {},
       "notes": null,
       "protocol": {
         "blind_to": [],
@@ -1505,10 +1496,7 @@
           "sha256": "32582ceacc8afeed455550f233517c286f32559be9555d4803f0c57b515093db"
         }
       ],
-      "metrics": {
-        "elapsed_ms": 12.17,
-        "peak_rss_kb": 27056
-      },
+      "metrics": {},
       "notes": null,
       "protocol": {
         "blind_to": [
@@ -1542,10 +1530,7 @@
           "sha256": "49cd737505bdefeb8c2ba609f368257f2da5f001c219075c85d84416321b1125"
         }
       ],
-      "metrics": {
-        "elapsed_ms": 10.3,
-        "peak_rss_kb": 27056
-      },
+      "metrics": {},
       "notes": null,
       "protocol": {
         "blind_to": [
@@ -1626,10 +1611,7 @@
           "sha256": "0e0c7dda84051dcdf2f541a218e8ce54bb852c4c18df7531b08de7fcd1a6195a"
         }
       ],
-      "metrics": {
-        "elapsed_ms": 4.08,
-        "peak_rss_kb": 27056
-      },
+      "metrics": {},
       "notes": null,
       "protocol": {
         "blind_to": [],
@@ -1659,10 +1641,7 @@
           "sha256": "9aa8956d912b664de48eb9e52527049c0d20161ed76ba18c8fa8977d91c46084"
         }
       ],
-      "metrics": {
-        "elapsed_ms": 11.51,
-        "peak_rss_kb": 27056
-      },
+      "metrics": {},
       "notes": null,
       "protocol": {
         "blind_to": [],
@@ -1692,10 +1671,7 @@
           "sha256": "e8adef1a3ff5a7ba04c624f114b93d2b59b1dea13824c7d8bcc60ec09dcf1ad0"
         }
       ],
-      "metrics": {
-        "elapsed_ms": 9.83,
-        "peak_rss_kb": 27056
-      },
+      "metrics": {},
       "notes": "Combines literature-grounded e05s14 domain with explicitly tentative/hypothesis episode-wide framing from series/s01e05.{a,b}.json.",
       "protocol": {
         "blind_to": [],
@@ -1725,10 +1701,7 @@
           "sha256": "4c0a44793c4c95a9cb0bcf04ae8680f48fe3cd674dfbc21b6322867a88c85fd7"
         }
       ],
-      "metrics": {
-        "elapsed_ms": 15.18,
-        "peak_rss_kb": 27056
-      },
+      "metrics": {},
       "notes": null,
       "protocol": {
         "blind_to": [],
@@ -1758,10 +1731,7 @@
           "sha256": "d20e1b74eb1bd17909d3893904ce1bf1c496a17b1368b84c69b2c5fa7e1982a2"
         }
       ],
-      "metrics": {
-        "elapsed_ms": 14.83,
-        "peak_rss_kb": 27056
-      },
+      "metrics": {},
       "notes": null,
       "protocol": {
         "blind_to": [],
@@ -1816,13 +1786,10 @@
         },
         {
           "ref": "stages/05_map.b.json",
-          "sha256": "908828556b316cd59046246435158a84fc57a4e3890b5e6144e2f9f9418dc3c4"
+          "sha256": "761824940ebc767131ec948618010bb99522e0c33304763ecdffd81a50816d9e"
         }
       ],
-      "metrics": {
-        "elapsed_ms": 1.39,
-        "peak_rss_kb": 27056
-      },
+      "metrics": {},
       "notes": null,
       "protocol": {
         "blind_to": [],
@@ -1852,10 +1819,7 @@
           "sha256": "c026e4839668abc0671e04479f34af9356dbe6ab9345e9ddd4fb41287123d9dd"
         }
       ],
-      "metrics": {
-        "elapsed_ms": 17.01,
-        "peak_rss_kb": 27056
-      },
+      "metrics": {},
       "notes": null,
       "protocol": {
         "blind_to": [],
@@ -1885,10 +1849,7 @@
           "sha256": "ee84b43582148d5b202d8e539fec3c5782b5b889120bb84be1524f0f0197cde6"
         }
       ],
-      "metrics": {
-        "elapsed_ms": 10.96,
-        "peak_rss_kb": 27056
-      },
+      "metrics": {},
       "notes": null,
       "protocol": {
         "blind_to": [],
@@ -1915,14 +1876,14 @@
       "inputs": [
         {
           "ref": "project:bp3-s01e05",
-          "sha256": "5a620a55beaca98d8ad655584374f22b82fe19c25e65143d47d8414fd4752ee7"
+          "sha256": "5ea1789e9329a4f9a313a54851e2f0754e1578d807933f7e5d44b79a8ec5fa43"
         }
       ],
       "metrics": {
-        "scrubbed_strings": 9,
+        "scrubbed_strings": 10,
         "withheld_units": 385
       },
-      "notes": "Stripped unit/signal text and scrubbed 9 string(s) sharing >= 4 words with protected text.",
+      "notes": "Stripped unit/signal text and scrubbed 10 string(s) sharing >= 4 words with protected text.",
       "protocol": {
         "blind_to": [],
         "name": "dens.project.v1",
@@ -1948,7 +1909,7 @@
       "inputs": [
         {
           "ref": "project:bp3-s01e05",
-          "sha256": "d340e1b942bb2573e17c4012613afe17ab85dabd96495c05cef9438e68ae6e84"
+          "sha256": "d943573b26232d522f1427bbf206462b455984f4d5f34a76821a2889df676ab0"
         }
       ],
       "metrics": null,
@@ -2990,6 +2951,35 @@
                 "verdict": null
               }
             ],
+            "legacy_extra": {
+              "review": {
+                "against": "[quotes the text; see the private copy]",
+                "closest_calls": [
+                  "[quotes the text; see the private copy]",
+                  "m27, T_many as 'implies'. The other choice is 'omits': the text gives the number (e29) and the reason (e36-e43) but asks only about one female and never links the reason to the number. The generic 'you' and the phrase about making a nursery tipped it.",
+                  "m8/m9, T_climb as 'states'. The other choice is 'implies': no connective joins the climb to the egg. The question in e13 and 'mission' in e16 do the joining. Under 'implies', q_climb would be lost in the strict reading.",
+                  "Also close: m18/m23, T_warm as 'implies' and not 'states'. The 'because' in e40 is nearly enough, but it links the volcano to time and not to warm water. In the strict reading this alone loses q_heat."
+                ],
+                "u_problems": [
+                  "s_climb is compound: she swims up the slope, and the currents are strong. The first is complete at e11, the second at e14, so T_odd (premises s_usual, s_climb) can't be reached at e12, where the text in fact completes it. Split off s_current.",
+                  "T_oxy has the wrong premise. Its gloss is that the currents bring oxygen, but its premise is s_climb, so formally her swimming causes the oxygen supply. It should start from the split-off s_current.",
+                  "T_climb lists s_lay as a premise. The laying comes after the climb and can't be what moves her; the goal can, and s_seek already holds it. By the guideline's own test (remove one and see if the rest carries it) s_lay is not a joint premise. The effect is real: q_climb stays unanswered until e24 although the text answers it by e20.",
+                  "s_risk / T_risk is two claims under one grade. That a shorter incubation is a shorter exposure follows from s_half and is an entailment. That fewer eggs are therefore lost is the untested part. The gloss gives the first and the status (hypothesis) fits the second. Because hypothesis is below the threshold, q_risk can't be licensed by any text whatever, so it measures nothing.",
+                  "T_site is typed and graded for the use of the site by the species (history), but its conclusion is s_lay, one female laying one egg. It needs a conclusion such as 'skates use this summit as a nursery'. As it stands T_site and T_many are nearly the same relation with different ends, and the text's shift from a species-level account to one mother's choice can't be recorded.",
+                  "w_only is compound: warmth is the only reason, and this has been shown. The text plainly suggests the first and only by its tone the second. The map entry that decides whether the text 'misleads' therefore rests on the wording of U. Split into 'warmth is the whole reason' and 'this has been demonstrated'.",
+                  "s_warm compares the summit with the usual depth, a kilometre lower. Deep water is generally a little warmer higher up without any volcano, so s_warm could hold with T_warm false. The volcano's contribution is summit or vent water against the surrounding water at the same depth. T_warm as 'supported' needs that comparison (I argue this from general knowledge; the preprint should be checked).",
+                  "s_half is compound: development is faster, and it takes about half as long. The text gives the first at e36 and the second at e39. Because T_half concludes in s_half, mapping it at e36, where 'warmth speeds growth' is plainly stated, also answers q_time there, three units before any figure is given. Split off 'embryos develop faster in warmer water'.",
+                  "s_warm and s_half are about different water: s_warm is the summit, s_half is the warmest water at the summit. T_half joins them as if they were the same. The text blurs this too (the whole peak in e36, one pool in e38), and U can't show it.",
+                  "[quotes the text; see the private copy]",
+                  "Missing: eggs against egg cases. The text says two million eggs; the source has about 0.09 million new cases. U has s_old, but no unsupported claim ('two million developing eggs lie here') to map e29 to, and no question about it.",
+                  "s_old does not follow from the evidence quoted for it: 0.09 of 1.84 million is about one in twenty, not one in seventeen. Either the ratio comes from another passage, which should be cited, or it is an error.",
+                  "s_used is compound: many females, and over a long time. The viewer can get the first from the number and not the second.",
+                  "s_usual is compound: the habitat, and the depth difference from the summit.",
+                  "[quotes the text; see the private copy]",
+                  "Nearly everything rests on one preprint by the people in the sequence, with a co-author from the broadcaster. U says so under limits, but the claims are still 'supported' throughout; for s_seek (an inference about her aim) in particular that is generous."
+                ]
+              }
+            },
             "provenance_ref": null,
             "reviewer_differs": {}
           }
@@ -21934,7 +21924,7 @@
       "language": "en",
       "locator": {},
       "notes": null,
-      "path": "/home/antigravity/qu-reeds/dens/series/blue-planet-iii/s01e05.a.json",
+      "path": "series/blue-planet-iii/s01e05.a.json",
       "repo": "qu-reeds/dens-corpus",
       "rights": "public",
       "sha256": "b8233aa1f00a9b256d3632153cab31f4dcb45c24c6f4ad6f3bbd30e731f541a5",

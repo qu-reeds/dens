@@ -1,18 +1,14 @@
 {
-  "peak_rss_kb": 27056,
   "pipeline_v062": {
     "discourse_agreement_fine_f1": 1.0,
-    "elapsed_ms": 77.09,
     "machine_candidate_dms": 1,
     "map_agreement_kappa": 0.696,
     "matches_migrated_analysis": true,
     "stages_persisted": 16
   },
-  "project_bytes": 409185,
-  "project_digest": "463fc731d5caca5726955594be2d9adc9d45e8f46385c5a0ae43af3440d8f6fd",
+  "project_bytes": 423146,
+  "project_digest": "7de68303a95c0962ebdff3b55ad0dfb61ea581c34f5d3e975483e5e5efca8da9",
   "project_id": "mibz2-post9",
   "renderings": 9,
-  "total_build_ms": 552.19,
-  "total_units": 53,
-  "zero_llm_comparison_ms": 381.78
+  "total_units": 53
 }

@@ -6,7 +6,7 @@
       "forward_delta": -3,
       "inverted_delta": 3,
       "median_lag_s_a": 353.88,
-      "median_lag_s_b": 353.88
+      "median_lag_s_b": null
     },
     "explanations": {
       "gained": [],
@@ -23,8 +23,11 @@
     },
     "objective_diff": {
       "newly_satisfied": [],
-      "preserved_capability_broken": [],
-      "regressed": [],
+      "preserved_capability_regressed": [],
+      "preserved_capability_unsatisfied": [],
+      "regressed": [
+        "obj_skate_retro_reveal"
+      ],
       "still_unsatisfied": [
         "obj_skate_no_overclaim",
         "obj_skate_qualify_model"
@@ -98,7 +101,7 @@
   "from_rendering": "broadcast",
   "from_schedule": "order",
   "kind": "rendering_comparison",
-  "project_digest": "f9103049b68bf36f281cffd37a3960a1974c4f0b6dffee07ddb525800e054aca",
+  "project_digest": "833732087cfcc70e4e240a45acafb4595b55b5df394021925a58223c3898ec24",
   "project_id": "bp3-s01e05",
   "schema_version": "dens.analysis.v1",
   "semantics": {

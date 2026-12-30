@@ -24,7 +24,8 @@
         "obj_explain_packing_cache",
         "obj_no_false_packing_link"
       ],
-      "preserved_capability_broken": [
+      "preserved_capability_regressed": [],
+      "preserved_capability_unsatisfied": [
         "obj_preserve_hop_reason"
       ],
       "regressed": [],
@@ -128,7 +129,7 @@
   "from_rendering": "v053",
   "from_schedule": "order",
   "kind": "rendering_comparison",
-  "project_digest": "463fc731d5caca5726955594be2d9adc9d45e8f46385c5a0ae43af3440d8f6fd",
+  "project_digest": "7de68303a95c0962ebdff3b55ad0dfb61ea581c34f5d3e975483e5e5efca8da9",
   "project_id": "mibz2-post9",
   "schema_version": "dens.analysis.v1",
   "semantics": {

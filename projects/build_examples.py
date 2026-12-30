@@ -227,14 +227,18 @@ def build_mibz2_post9() -> dict:
             "discourse_agreement_fine_f1": d_agree["metrics"]["fine"]["F"],
             "map_agreement_kappa": m_agree["metrics"]["available"]["kappa"],
             "matches_migrated_analysis": True,
-            "elapsed_ms": round(t_pipe_ms, 2),
         },
-        "zero_llm_comparison_ms": round(t_an_ms, 2),
-        "total_build_ms": round((time.perf_counter() - t0) * 1000.0, 2),
-        "peak_rss_kb": _rss_kb(),
     }
     _write_json(out_dir / "benchmark.json", benchmark)
-    return benchmark
+    return {
+        **benchmark,
+        "runtime": {
+            "pipeline_v062_ms": round(t_pipe_ms, 2),
+            "zero_llm_comparison_ms": round(t_an_ms, 2),
+            "total_build_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+            "peak_rss_kb": _rss_kb(),
+        },
+    }
 
 
 def build_mibz2_time() -> dict:
@@ -736,7 +740,9 @@ def build_bp3_s01e05(corpus_dir: Path) -> dict:
     # Run deterministic analyses on the PUBLIC text-free artifact (proving zero corpus dependency post-annotation!)
     t_an = time.perf_counter()
     an_closure = semantics.evaluate_rendering(pub_proj, "broadcast", semantics_id="closure.v1", options={"include_timeline": False})
-    an_sw = semantics.evaluate_rendering(pub_proj, "broadcast", semantics_id="scoped-witness.v1", options={"assume": "all"})
+    an_sw = semantics.evaluate_rendering(
+        pub_proj, "broadcast", semantics_id="scoped-witness.v1", options={"assume": "all", "include_trace": False}
+    )
     sched_diff = semantics.compare_renderings(
         pub_proj, "broadcast", "broadcast", semantics_id="closure.v1", schedule_a="order", schedule_b="rule_deferred"
     )
@@ -764,13 +770,17 @@ def build_bp3_s01e05(corpus_dir: Path) -> dict:
         "public_text_fields_present": sum(1 for u in pub_proj["renderings"][0]["units"] if "text" in u),
         "leakcheck_6gram_hits": len(leaks),
         "pipeline_stages_persisted_in_private_corpus": len(ws_status["stages"]),
-        "pipeline_elapsed_ms": ws_status["total_elapsed_ms"],
-        "deterministic_analysis_ms": round(t_an_ms, 2),
-        "total_build_ms": round((time.perf_counter() - t0) * 1000.0, 2),
-        "peak_rss_kb": _rss_kb(),
     }
     _write_json(public_dir / "benchmark.json", benchmark)
-    return benchmark
+    return {
+        **benchmark,
+        "runtime": {
+            "pipeline_elapsed_ms": ws_status["total_elapsed_ms"],
+            "deterministic_analysis_ms": round(t_an_ms, 2),
+            "total_build_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+            "peak_rss_kb": _rss_kb(),
+        },
+    }
 
 
 def main():

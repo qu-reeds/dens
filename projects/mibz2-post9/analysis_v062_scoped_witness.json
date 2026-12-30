@@ -353,10 +353,11 @@
         }
       }
     ],
+    "trace_length": 7,
     "withheld": []
   },
   "epistemic_limits": "Derived quantities are computed deterministically from the supplied domain model (U), correspondence (M), discourse graph (D), audience prior and objectives. They do not establish human comprehension, verify the truth of ungrounded claims, or define a universal density score.",
-  "project_digest": "463fc731d5caca5726955594be2d9adc9d45e8f46385c5a0ae43af3440d8f6fd",
+  "project_digest": "7de68303a95c0962ebdff3b55ad0dfb61ea581c34f5d3e975483e5e5efca8da9",
   "project_id": "mibz2-post9",
   "rendering_id": "v062",
   "schedule": "order",
@@ -371,6 +372,7 @@
         "c_wait"
       ],
       "budget": 3,
+      "include_trace": true,
       "strict": false,
       "withhold": []
     },

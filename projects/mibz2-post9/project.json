@@ -830,7 +830,7 @@
           "whole_words_without_packing": true,
           "word_is_the_ordinary_walk": true
         },
-        "command": "python /home/antigravity/qu-reeds/dens/cases/mibz2-post9/witness.py",
+        "command": "python cases/mibz2-post9/witness.py",
         "conditions": null,
         "evidence": [
           "ev_wit"
@@ -1169,7 +1169,7 @@
       "id": "prov_mig_domain",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/U.json",
+          "ref": "cases/mibz2-post9/U.json",
           "sha256": "042445d4ae6cc768efc7c9a9eddfb817329a35955c23739541e82f145903bbd2"
         }
       ],
@@ -1199,7 +1199,7 @@
       "id": "prov_mig_posted-with-film_d",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/posted-with-film/D.json",
+          "ref": "cases/mibz2-post9/posted-with-film/D.json",
           "sha256": "121724d6854372aa1de984d8bf3efc6e83814b8ae334154a25076fd00fdd712e"
         }
       ],
@@ -1229,7 +1229,7 @@
       "id": "prov_mig_posted-with-film_m",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/posted-with-film/M.json",
+          "ref": "cases/mibz2-post9/posted-with-film/M.json",
           "sha256": "4a6a47326c916f703f02a1b03e68c7289bb07cebd7f9ef33824a14d39e3f8e9c"
         }
       ],
@@ -1259,7 +1259,7 @@
       "id": "prov_mig_v050_d",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v050/D.json",
+          "ref": "cases/mibz2-post9/v050/D.json",
           "sha256": "3a7e84209b80d3d93091f48fa6a17c59d68ad6a77f96519b3028341b302edd54"
         }
       ],
@@ -1289,7 +1289,7 @@
       "id": "prov_mig_v050_d_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v050/D.a.json",
+          "ref": "cases/mibz2-post9/v050/D.a.json",
           "sha256": "3a7e84209b80d3d93091f48fa6a17c59d68ad6a77f96519b3028341b302edd54"
         }
       ],
@@ -1319,7 +1319,7 @@
       "id": "prov_mig_v050_d_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v050/D.b.json",
+          "ref": "cases/mibz2-post9/v050/D.b.json",
           "sha256": "84eb5480d9a4e03f72f9ebbbc191e76aaa312ee963cc55d562cc0cf0a150837a"
         }
       ],
@@ -1349,7 +1349,7 @@
       "id": "prov_mig_v050_m",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v050/M.json",
+          "ref": "cases/mibz2-post9/v050/M.json",
           "sha256": "5de9b22024ca325a8522dc2bbce01d985b488343a116d53d3653413f740a6cdd"
         }
       ],
@@ -1379,7 +1379,7 @@
       "id": "prov_mig_v050_m_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v050/M.a.json",
+          "ref": "cases/mibz2-post9/v050/M.a.json",
           "sha256": "e566cb62451b5c01ebcfe08d17ea48d630eeebf8d175557531aa9307f55daf8d"
         }
       ],
@@ -1409,7 +1409,7 @@
       "id": "prov_mig_v050_m_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v050/M.b.json",
+          "ref": "cases/mibz2-post9/v050/M.b.json",
           "sha256": "1aa0917e686149e24aeb473a8a61ee5cf399686f7908f4570c215a78f4a6c3c5"
         }
       ],
@@ -1439,7 +1439,7 @@
       "id": "prov_mig_v051b_d",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v051b/D.json",
+          "ref": "cases/mibz2-post9/v051b/D.json",
           "sha256": "8cb99474b7584ce336555463646fe5c7f3d9838d919d50bfde262ce4e83230f0"
         }
       ],
@@ -1469,7 +1469,7 @@
       "id": "prov_mig_v051b_d_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v051b/D.a.json",
+          "ref": "cases/mibz2-post9/v051b/D.a.json",
           "sha256": "4e20478f21865f2fdaf37ea11c4b5e7f34b7fdbee90f518a8797b79bff4533aa"
         }
       ],
@@ -1499,7 +1499,7 @@
       "id": "prov_mig_v051b_d_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v051b/D.b.json",
+          "ref": "cases/mibz2-post9/v051b/D.b.json",
           "sha256": "b6cba762d58639f1806202ff0aa3b2f2b588405ac89336814009cc6043ab91aa"
         }
       ],
@@ -1529,7 +1529,7 @@
       "id": "prov_mig_v051b_m",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v051b/M.json",
+          "ref": "cases/mibz2-post9/v051b/M.json",
           "sha256": "3713edf56be11ea8d16e16f47ed2e6585eb103857c810d3d37ab870d06cb90d8"
         }
       ],
@@ -1559,7 +1559,7 @@
       "id": "prov_mig_v051b_m_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v051b/M.a.json",
+          "ref": "cases/mibz2-post9/v051b/M.a.json",
           "sha256": "8c85f3330d6c6a940c695f548c8cb810847a1c45bf60566dfbfd81c6d78843dc"
         }
       ],
@@ -1589,7 +1589,7 @@
       "id": "prov_mig_v051b_m_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v051b/M.b.json",
+          "ref": "cases/mibz2-post9/v051b/M.b.json",
           "sha256": "cf7717f6548c38815da9b22af0c83a8590072979d10e0c133bdb3d9abc0da97a"
         }
       ],
@@ -1619,7 +1619,7 @@
       "id": "prov_mig_v053_d",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v053/D.json",
+          "ref": "cases/mibz2-post9/v053/D.json",
           "sha256": "b2db0ce2f3fdc68414492a2d04f605a9b9def3c9922633b0cfc9053cde70dffe"
         }
       ],
@@ -1649,7 +1649,7 @@
       "id": "prov_mig_v053_d_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v053/D.a.json",
+          "ref": "cases/mibz2-post9/v053/D.a.json",
           "sha256": "b2db0ce2f3fdc68414492a2d04f605a9b9def3c9922633b0cfc9053cde70dffe"
         }
       ],
@@ -1679,7 +1679,7 @@
       "id": "prov_mig_v053_d_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v053/D.b.json",
+          "ref": "cases/mibz2-post9/v053/D.b.json",
           "sha256": "a6a9dea8b5c1238b9a5d546a5bbfbfa0990a7ee42e85f54f7b1605cfc02f7254"
         }
       ],
@@ -1709,7 +1709,7 @@
       "id": "prov_mig_v053_m",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v053/M.json",
+          "ref": "cases/mibz2-post9/v053/M.json",
           "sha256": "f56aafb1621f89c345091faae9b746578c3029882de6ff6e6c8a828620d39ab5"
         }
       ],
@@ -1739,7 +1739,7 @@
       "id": "prov_mig_v053_m_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v053/M.a.json",
+          "ref": "cases/mibz2-post9/v053/M.a.json",
           "sha256": "24421e178eeea2ac7fbdac50cbf160f5207b92e187c94b2f49f0f4edc3d7c325"
         }
       ],
@@ -1769,7 +1769,7 @@
       "id": "prov_mig_v053_m_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v053/M.b.json",
+          "ref": "cases/mibz2-post9/v053/M.b.json",
           "sha256": "4dbc20f86e2c8f9feecfabd9e293d64201e81ba841a389e96888f5762767a64e"
         }
       ],
@@ -1799,7 +1799,7 @@
       "id": "prov_mig_v054_d",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v054/D.json",
+          "ref": "cases/mibz2-post9/v054/D.json",
           "sha256": "3ef053a9f28f86e354c9fd02c37fe5a044de1e7e4246f6107f484deceed82ad8"
         }
       ],
@@ -1829,7 +1829,7 @@
       "id": "prov_mig_v054_d_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v054/D.a.json",
+          "ref": "cases/mibz2-post9/v054/D.a.json",
           "sha256": "3ef053a9f28f86e354c9fd02c37fe5a044de1e7e4246f6107f484deceed82ad8"
         }
       ],
@@ -1859,7 +1859,7 @@
       "id": "prov_mig_v054_d_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v054/D.b.json",
+          "ref": "cases/mibz2-post9/v054/D.b.json",
           "sha256": "45d93430d66aa6bc8ae8ea51ef2054f72b360e573cc827dcd6fd4ba2af396aff"
         }
       ],
@@ -1889,7 +1889,7 @@
       "id": "prov_mig_v054_m",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v054/M.json",
+          "ref": "cases/mibz2-post9/v054/M.json",
           "sha256": "3c9824ce1118ec5dc06e7270e6726b13be21ee1bcac8418abc7b353c5cd085c9"
         }
       ],
@@ -1919,7 +1919,7 @@
       "id": "prov_mig_v054_m_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v054/M.a.json",
+          "ref": "cases/mibz2-post9/v054/M.a.json",
           "sha256": "e54f22cbd377be5573027cdc4eb3b79fee47c3e97505614b0671d8ff565b56cd"
         }
       ],
@@ -1949,7 +1949,7 @@
       "id": "prov_mig_v054_m_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v054/M.b.json",
+          "ref": "cases/mibz2-post9/v054/M.b.json",
           "sha256": "cadac431fc4d5112c3e5b893cbee28d2d8977c93706e2a21dee6569492a44f17"
         }
       ],
@@ -1979,7 +1979,7 @@
       "id": "prov_mig_v056_d",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v056/D.json",
+          "ref": "cases/mibz2-post9/v056/D.json",
           "sha256": "e17ec80135881d24834ec1251c3d5f10716134fc8bec1735d933b08bf2feb0e5"
         }
       ],
@@ -2009,7 +2009,7 @@
       "id": "prov_mig_v056_d_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v056/D.a.json",
+          "ref": "cases/mibz2-post9/v056/D.a.json",
           "sha256": "e17ec80135881d24834ec1251c3d5f10716134fc8bec1735d933b08bf2feb0e5"
         }
       ],
@@ -2039,7 +2039,7 @@
       "id": "prov_mig_v056_d_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v056/D.b.json",
+          "ref": "cases/mibz2-post9/v056/D.b.json",
           "sha256": "2dfe8c4b9d53007f91989c0df8e88d3f4cdb54b174c8bb1329464b76f294b5dc"
         }
       ],
@@ -2069,7 +2069,7 @@
       "id": "prov_mig_v056_m",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v056/M.json",
+          "ref": "cases/mibz2-post9/v056/M.json",
           "sha256": "03dd4e069076448cd386be838df22a13e618fd08b0a7560240279bdcdeb0fd60"
         }
       ],
@@ -2099,7 +2099,7 @@
       "id": "prov_mig_v056_m_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v056/M.a.json",
+          "ref": "cases/mibz2-post9/v056/M.a.json",
           "sha256": "887e862cb423022a03e61590c85cfbfe1e5bfec7fa7f0bce6f7c25ae6f25b179"
         }
       ],
@@ -2129,7 +2129,7 @@
       "id": "prov_mig_v056_m_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v056/M.b.json",
+          "ref": "cases/mibz2-post9/v056/M.b.json",
           "sha256": "49fbd303a9d39e1c34cae59b6e6a9f5727fe31491a5b393bf7f60d3c7aca33c4"
         }
       ],
@@ -2159,7 +2159,7 @@
       "id": "prov_mig_v058_d",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v058/D.json",
+          "ref": "cases/mibz2-post9/v058/D.json",
           "sha256": "6a0a65e9b23009b9cd1cf34ea9d3f87f34f70c1158d58f23a09025af31b4e6bb"
         }
       ],
@@ -2189,7 +2189,7 @@
       "id": "prov_mig_v058_d_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v058/D.a.json",
+          "ref": "cases/mibz2-post9/v058/D.a.json",
           "sha256": "6a0a65e9b23009b9cd1cf34ea9d3f87f34f70c1158d58f23a09025af31b4e6bb"
         }
       ],
@@ -2219,7 +2219,7 @@
       "id": "prov_mig_v058_d_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v058/D.b.json",
+          "ref": "cases/mibz2-post9/v058/D.b.json",
           "sha256": "ab2cd4e2939ea88fe70b39f47aaef8ca1ac280a2d9ee3221f63a83fe9d2269f9"
         }
       ],
@@ -2249,7 +2249,7 @@
       "id": "prov_mig_v058_m",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v058/M.json",
+          "ref": "cases/mibz2-post9/v058/M.json",
           "sha256": "acf2997f313cba3aea198c39e27676624f2f9d6294f458aea66b6f86c3e9248b"
         }
       ],
@@ -2279,7 +2279,7 @@
       "id": "prov_mig_v058_m_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v058/M.a.json",
+          "ref": "cases/mibz2-post9/v058/M.a.json",
           "sha256": "8d794e932832b3ea2831081a1f69bfd99c621210748fb792a789b8e11279ce49"
         }
       ],
@@ -2309,7 +2309,7 @@
       "id": "prov_mig_v058_m_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v058/M.b.json",
+          "ref": "cases/mibz2-post9/v058/M.b.json",
           "sha256": "601bd353457cf3c909c6d4dcc036937d0836366ac20903f244172c84fac11408"
         }
       ],
@@ -2339,7 +2339,7 @@
       "id": "prov_mig_v060_d",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v060/D.json",
+          "ref": "cases/mibz2-post9/v060/D.json",
           "sha256": "5b31aaffc6a84f23fc14faec9f44a81f33f69af1345abecb3a523e31a3ba85d9"
         }
       ],
@@ -2369,7 +2369,7 @@
       "id": "prov_mig_v060_d_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v060/D.a.json",
+          "ref": "cases/mibz2-post9/v060/D.a.json",
           "sha256": "5b31aaffc6a84f23fc14faec9f44a81f33f69af1345abecb3a523e31a3ba85d9"
         }
       ],
@@ -2399,7 +2399,7 @@
       "id": "prov_mig_v060_d_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v060/D.b.json",
+          "ref": "cases/mibz2-post9/v060/D.b.json",
           "sha256": "2f0e6541d96070a48e4579e1f58fdc42033c045bcb03c1c7d526c66f710f0f86"
         }
       ],
@@ -2429,7 +2429,7 @@
       "id": "prov_mig_v060_m",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v060/M.json",
+          "ref": "cases/mibz2-post9/v060/M.json",
           "sha256": "be087549725183e972c2f72aabf6545a9e8a8c4f44eaa4ec059c019fe7e7921c"
         }
       ],
@@ -2459,7 +2459,7 @@
       "id": "prov_mig_v060_m_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v060/M.a.json",
+          "ref": "cases/mibz2-post9/v060/M.a.json",
           "sha256": "31bd26af474e8d025bcd76187cc1513f223fa255519c7a611649170ac0edb655"
         }
       ],
@@ -2489,7 +2489,7 @@
       "id": "prov_mig_v060_m_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v060/M.b.json",
+          "ref": "cases/mibz2-post9/v060/M.b.json",
           "sha256": "7fb31abb8df70673cb09349734ab703b34d45eeca5147aaeb3ee0a08d45e8d2f"
         }
       ],
@@ -2519,7 +2519,7 @@
       "id": "prov_mig_v062_d",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v062/D.json",
+          "ref": "cases/mibz2-post9/v062/D.json",
           "sha256": "121724d6854372aa1de984d8bf3efc6e83814b8ae334154a25076fd00fdd712e"
         }
       ],
@@ -2549,7 +2549,7 @@
       "id": "prov_mig_v062_d_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v062/D.a.json",
+          "ref": "cases/mibz2-post9/v062/D.a.json",
           "sha256": "121724d6854372aa1de984d8bf3efc6e83814b8ae334154a25076fd00fdd712e"
         }
       ],
@@ -2579,7 +2579,7 @@
       "id": "prov_mig_v062_d_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v062/D.b.json",
+          "ref": "cases/mibz2-post9/v062/D.b.json",
           "sha256": "8b573445023ebf59576729c28a61a7c02aab05235a19731d85c726c6814cf2dc"
         }
       ],
@@ -2609,7 +2609,7 @@
       "id": "prov_mig_v062_m",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v062/M.json",
+          "ref": "cases/mibz2-post9/v062/M.json",
           "sha256": "11c106d87aa7831b9068e4757d96e40c9b5333f52761b7d2b7c8a288d386a609"
         }
       ],
@@ -2639,7 +2639,7 @@
       "id": "prov_mig_v062_m_a",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v062/M.a.json",
+          "ref": "cases/mibz2-post9/v062/M.a.json",
           "sha256": "a70c6bfbb157c2462089d4f9c318c2052919a7ac266f543ca056502052d4a691"
         }
       ],
@@ -2669,7 +2669,7 @@
       "id": "prov_mig_v062_m_b",
       "inputs": [
         {
-          "ref": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/v062/M.b.json",
+          "ref": "cases/mibz2-post9/v062/M.b.json",
           "sha256": "cbc5fb91d9fc1ded96a0107a2addc91bf351988f3f03ab3a8a54c13b805ade31"
         }
       ],
@@ -2700,7 +2700,7 @@
       "inputs": [
         {
           "ref": "project:mibz2-post9",
-          "sha256": "c24829595b4ca80998b05605bb323656207025f90c71b009c551265e8a116594"
+          "sha256": "cb9a4fe09d87163ab83b3ec97c827ab094b74a6f99c36e0d0c916a99206f620f"
         }
       ],
       "metrics": null,
@@ -3048,6 +3048,19 @@
                 "verdict": null
               }
             ],
+            "legacy_extra": {
+              "review": {
+                "against": "The measures will probably call this post thin: a definition, a fact about storage and no reasons. The opposite case is that it is accurate, commits the reader to nothing false, and has the clearest pairing of the two halves of an entry ('both the index of the next retained row and a dictionary code for the corresponding word'). With 'normally' it also marks the word as what the slow walk would have written, which is the contrast a reader needs to see what the table saves.",
+                "closest_calls": [
+                  "R_hop with c_hop (m5), implies. The other choice is omits: the text has the premises and never the conclusion.",
+                  "c_fit (m9), omits. The other choice is implies, from 'pack' and a reader who knows a smaller table is wanted.",
+                  "c_any (m2), implies. The other choice is states: 'from one retained row to the next' names the end point, but not that this is what is returned to."
+                ],
+                "u_problems": [
+                  "As code2. For this text it matters most that U has a claim for one read bringing both halves (c_load) but no question accepts it: 'both ... into a single 32-bit integer' points that way more than towards the cache."
+                ]
+              }
+            },
             "provenance_ref": "prov_mig_v050_m_b",
             "reviewer_differs": {}
           }
@@ -4238,6 +4251,20 @@
                 "verdict": null
               }
             ],
+            "legacy_extra": {
+              "review": {
+                "against": "The measures will probably credit this post for the table and the dictionary, with a stated reason and nothing false. The opposite case: the one reason it states explains the least important thing, why there is a dictionary. It never says that a hop writes a whole word or why the table being small helps, so the point of the design is missing. 'First-return' is used and not explained, and calling the word 'the text' may suggest readable text and not bytes.",
+                "closest_calls": [
+                  "R_hop (m5), implies. The other choice is omits: no hop is mentioned. It is the strongest of the implied R_hop entries, as both premises are stated.",
+                  "c_layout (m10), omits. The other choice is implies: the text says what an entry holds with no layout attached, and a programmer would see that the layout can't matter.",
+                  "c_any (m2), implies. The other choice is states."
+                ],
+                "u_problems": [
+                  "As code2.",
+                  "q_layout and q_pack assume the reader has been told of the 32-bit integer. This text doesn't mention it, so 'open' there means the topic was not raised, not that it was raised and left unexplained."
+                ]
+              }
+            },
             "provenance_ref": "prov_mig_v051b_m_b",
             "reviewer_differs": {}
           }
@@ -5565,6 +5592,20 @@
                 "verdict": null
               }
             ],
+            "legacy_extra": {
+              "review": {
+                "against": "The measures will probably mark this post as the one that misleads, because its only 'so' is contradicted. The strongest opposite case is that 'so' can be taken with the contents of e4 and not with the packing: the integer holds the next retained row's index and a code for the word, so a hop that reads it writes a whole word. Read that way it is the only post that joins what an entry says to what a hop does, which is R_hop, and the posts that score clean (code4, code6) do so by not mentioning the hop. In the packed layout the sentence also describes what happens. A reader asked why one hop can write several bytes would probably say 'because each entry has a code for the whole word', which is right. The false part shows only when someone asks about two separate arrays, which few readers would. I don't find this enough to clear it: the main verb is 'pack', 'one 32-bit integer' is in the stressed position just before 'so', and the real benefit of packing is left out, so the wrong one stands in for it.",
+                "closest_calls": [
+                  "R_hop (m8), implies. The other choice is omits: the text offers a different reason, which takes the place of the right one. I kept it because the same premises are credited in the other posts, and here they stand closer to the result.",
+                  "X_need (m7), implies. The other choice is to leave it out, since 'A, so B' does not strictly say 'without A, not B'.",
+                  "r3 (m6) to X_enable. The other choice is R_hop, if 'so' is taken to follow from what the integer contains and not from its being one integer."
+                ],
+                "u_problems": [
+                  "As code2. The one about X_enable and X_need decides this text: X_enable alone leads to c_hop, which is true, so under the strict reading the text's one false 'so' misleads nobody. The verdict on the edge still shows it; the answers to the questions don't.",
+                  "U has no way to say that a clause contains the true cause along with a false one. e4 states the entry's contents (which do explain c_hop) and their packing (which doesn't), and the edge has to be given to one of them."
+                ]
+              }
+            },
             "provenance_ref": "prov_mig_v053_m_b",
             "reviewer_differs": {}
           }
@@ -6832,6 +6873,29 @@
                 "verdict": null
               }
             ],
+            "legacy_extra": {
+              "review": {
+                "against": "The measures will probably favour this post for saying plainly what a hop now does and asserting nothing false. The opposite case: 'Each hop now gives us a whole word' announces a result with no reason, and the sentence that follows, where a reader looks for one, is about 32-bit packing. That order invites the very error U marks as contradicted, without any 'so' for an audit to catch. 'Now' has nothing to point back to, and 'a whole word' sounds like a large gain when about four hops in five write one byte.",
+                "closest_calls": [
+                  "R_hop (m6), implies. The other choice is omits by test 2: e4 is a result and no reason is marked. I took 'now' and 'a whole word' as joining it to the definition.",
+                  "e4 with e5: I did not map X_enable. A reader could take e5 as how each hop comes to give a word, but D has an elaboration there and the words don't commit anyone to it. The other choice is X_enable as implies.",
+                  "c_fit (m10), omits. The other choice is implies: 'pack into 32 bits', for a reader who knows a smaller table is wanted. I held that the size it is being compared with is not given."
+                ],
+                "u_problems": [
+                  "c_any is compound, and its second half is too strong. 'Any kept row' is right; 'not at the row it left from' should be 'not necessarily'. ev_lean covers any permutation and any subset, and there a kept row with no other kept row on its cycle returns to itself. The two halves also separate these texts: 'reach a retained row again' says the first and not the second.",
+                  "c_name is a relation written as a claim ('that is WHY it is called'), and duplicates R_name. A reason for a name is not an entailment, and a Lean definition is not evidence of why a term was chosen: 'verified' is too strong and 'entails' is the wrong type.",
+                  "c_term is compound (it comes from symbolic dynamics; it is not mibz2's own), and its evidence supports 'return words', not 'first-return word'. w_own is contradicted on ev_lean alone, but a file in mibz2's own repository can't show that a term was not made up for mibz2; that needs ev_lit, which was not reread.",
+                  "X_enable concludes c_hop, which is true, so a text that asserts it leads to no wrong claim. The wrong claim is reached only through X_need, a separate relation the annotator has to add as implied. Whether a text that says 'packed, so each hop writes a whole word' is scored as misleading therefore depends on an implies entry, and under the strict reading the damage disappears.",
+                  "q_pack accepts only R_why, yet U holds R_why2 (one read brings both) at the same grade and lists it as a rival nothing excludes. A reader who answers 'so that one read fetches both' is right by U and scored as not having the answer.",
+                  "R_why and R_fit run in a circle (c_pack gives c_fit gives c_pack), so the effect of packing and the motive for it are easily taken for one another. U records that the motive is not in the commit that introduced the layout, so a text that gives only the effect should not get the motive free.",
+                  "R_fit skips a step: smaller entries are why more fit, but c_small is concluded by R_small and used by nothing. It should be c_pack, c_small, c_fit.",
+                  "Missing: the limit on packing. ev_open shows a second layout (`extra`) for when the code is not packed. The texts' 'can pack' carries that; c_pack, c_load and c_fit don't say when it holds.",
+                  "Missing: that a word per hop means fewer lookups. That is the first reason for having words at all, and it bears on the thread's complaint about waiting on memory. q_wait and R_wait credit only the cache route. q_real's answer also says 'the saving comes from the long ones', for which U has no claim.",
+                  "p_table and p_cache are facts about hardware whose only evidence is the thread itself (ev_post6), which shows what the reader was told and not that it is so.",
+                  "c_entry and c_code are each two claims, and c_word already contains most of c_first ('the next kept row it meets'), so a definition is counted more than once."
+                ]
+              }
+            },
             "provenance_ref": "prov_mig_v054_m_b",
             "reviewer_differs": {}
           }
@@ -8012,6 +8076,20 @@
                 "verdict": null
               }
             ],
+            "legacy_extra": {
+              "review": {
+                "against": "The measures will probably show this post answering few questions, as it says nothing about the table, packing or cache. The opposite case is that it is the only post that leaves a reader understanding something without help: what is returned to, why it is 'first' and what the word contains are all said, and none of it rests on implies. The other posts reach more questions mostly through inferences left to the reader.",
+                "closest_calls": [
+                  "R_name (m4), states. The other choice is implies: 'this is our first return' explains the phrase, and 'that is why the word is called that' is still left to the reader across e5-e7.",
+                  "R_hop (m6), omits. The other choice is implies, for a reader who assumes the smaller table must record the word; but that is a fact neither the text nor the audience file has.",
+                  "c_any (m2), states. The other choice is to split it, which U does not allow."
+                ],
+                "u_problems": [
+                  "As code2. This is the text that says 'another retained row', and so asserts the half of c_any that is too strong in general.",
+                  "The questions weigh the table and its layout at six of ten. A post that sets out only to define the term is scored low for what it does not attempt."
+                ]
+              }
+            },
             "provenance_ref": "prov_mig_v056_m_b",
             "reviewer_differs": {}
           }
@@ -9508,6 +9586,19 @@
                 "verdict": null
               }
             ],
+            "legacy_extra": {
+              "review": {
+                "against": "The measures will probably show this post as good on the term and empty on packing. The opposite case on the first: 'we first reach a retained row again' can still be read as coming back to the same row, and nothing says what is being returned to. On the second: silence about why the two are packed misleads nobody, and 'a single 32-bit integer' lets a programmer supply either benefit, both of which U holds to be real.",
+                "closest_calls": [
+                  "c_any (m2), states. The other choice is implies, because 'again' leaves room for the same row and the second half of c_any is not said.",
+                  "R_name (m4), implies. The other choice is omits: nothing says that this is why it has the name.",
+                  "R_hop with c_hop (m7), implies. The other choice is omits: the text has the premises and never the conclusion."
+                ],
+                "u_problems": [
+                  "As code2. c_any being compound decides this text's score: the first half is stated and the second is not, and one act has to cover both."
+                ]
+              }
+            },
             "provenance_ref": "prov_mig_v058_m_b",
             "reviewer_differs": {}
           }
@@ -10963,6 +11054,19 @@
                 "verdict": null
               }
             ],
+            "legacy_extra": {
+              "review": {
+                "against": "The measures will probably rank this post high: it has the definition, a paraphrase of the name and what packing is for. The opposite case: the word that decides what is returned to is a pronoun, 'one', beside 'again', and a quick reader gets the lure, the row it started from. Like code3 it never says that a hop writes a whole word, so the only stated gain is the cache. Nearly all its reasons are implied; without those entries it answers one question, what a word is.",
+                "closest_calls": [
+                  "c_any (m2), implies. The other choice is states, since 'one' strictly means 'a retained row'.",
+                  "R_why (m10), implies. The other choice is omits by test 2: a result of packing is not the reason for it.",
+                  "R_name (m4), implies. The other choice is omits: the term follows the paraphrase, but nothing says that is why it has the name."
+                ],
+                "u_problems": [
+                  "As code2. In particular c_any: the text says 'one again', which is right about any retained row and silent on whether it can be the same one, and U's 'not at the row it left from' makes that silence look like a gap."
+                ]
+              }
+            },
             "provenance_ref": "prov_mig_v060_m_b",
             "reviewer_differs": {}
           }
@@ -12620,6 +12724,20 @@
                 "verdict": null
               }
             ],
+            "legacy_extra": {
+              "review": {
+                "against": "The measures will probably rank this post at or near the top: it is the only one that says where the term comes from, and one of two that say what packing is for. The opposite case is that it answers the questions about the edges and leaves out the middle. It never says that one hop writes a whole word, which is what the words are for. A reader comes away with a borrowed name and a cache benefit, and could think the point of first-return words is to make entries small. The name is credited to symbolic dynamics but not explained, so 'first return' looks like something one would have to know that field to understand. The definition is the most abstract of the eight: bytes 'written between successive visits', with no walk and nobody walking. 'Its dictionary code' comes straight after 'mibz2 can pack' and can be read as mibz2's. 'Entries' appears with no table. Most of the credit is mine, not the text's: without implies it has c_word, c_term and R_fit, and it answers two questions, what a word is and where the term is from. Even q_pack is reached only by reading an effect as a motive, which U holds as conditional and the text does not qualify.",
+                "closest_calls": [
+                  "R_why (m9), implies. The other choice is omits by test 2: the text gives a result of packing, and a result is not a reason for doing it.",
+                  "R_name (m12), omits. The other choice is implies, since the next of 'successive visits to retained rows' is a first return.",
+                  "R_hop (m6), implies. The other choice is omits: the hop and what it writes are not in the text at all."
+                ],
+                "u_problems": [
+                  "As code2. In particular: R_why (motive) and R_fit (effect) are too easily exchanged, and this text states only the effect; q_pack accepts only one of two motives that U grades the same.",
+                  "c_term: the text says the term is borrowed from symbolic dynamics, and the evidence is for 'return words' and was not reread. If 'first-return word' as such is not the term used there, the text's claim is a little stronger than the evidence."
+                ]
+              }
+            },
             "provenance_ref": "prov_mig_v062_m_b",
             "reviewer_differs": {}
           }
@@ -14351,7 +14469,7 @@
       "language": "python",
       "locator": {},
       "notes": null,
-      "path": "/home/antigravity/qu-reeds/dens/cases/mibz2-post9/witness.py",
+      "path": "cases/mibz2-post9/witness.py",
       "repo": "qu-reeds/dens",
       "rights": "public",
       "sha256": "62d20d9a31786412a3cd816f1fddaa5c9ab9e49ceeec8f8f0895de31ba88c63b",
