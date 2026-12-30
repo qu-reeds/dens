@@ -99,7 +99,7 @@ could be wrong**, which makes any text look honest. Both are now in the guidelin
 In rough order of what each would settle for its cost.
 
 1. **Ten people, two posts.** Give people `v053` or the published post 9 and ask what packing is for. The effect was total in language models. If people don't show it,
-   the instrument's central claim is in trouble. It needs one evening and no new tooling (`experiments/readers/`).
+   the instrument's central claim is in trouble. It needs no new tooling (`experiments/readers/`).
 2. **The complaint about Wend, tested on someone who had it.** Take a reader who found the tutorial empty and ask them the ten questions, then ask where they felt it. The prediction: open questions
    in the overwriting half (`q_same`, `q_never`, `q_all`), few in the other.
 3. **A result where a reason should be.** The specific fault in the Wend passage may be a general pattern in technical prose: a tool's output, then a paraphrase of the output,
