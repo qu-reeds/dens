@@ -80,10 +80,8 @@ features = [
   "search.suggest",
   "toc.follow",
 ]
-favicon = "assets/images/dens.svg"
 font = false
 language = "en"
-logo = "assets/images/dens.svg"
 variant = "modern"
 custom_dir = "docs/overrides"
 

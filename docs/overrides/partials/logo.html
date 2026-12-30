@@ -1,0 +1,5 @@
+{% if config.theme.logo %}
+  <img src="{{ config.theme.logo | url }}" alt="{{ config.site_name }}">
+{% else %}
+  <span class="site-wordmark">{{ config.site_name }}</span>
+{% endif %}

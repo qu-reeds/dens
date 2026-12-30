@@ -33,3 +33,15 @@
   <meta name="twitter:image:alt" content="{{ og_title }}">
   {%- endif %}
 {% endblock %}
+
+{% block content %}
+  {# Use the section index as a running heading. Essays supply their own kicker. #}
+  {% set section = page.ancestors | first %}
+  {% if section and section.title != "Blog" %}
+    {% set index = section.children | first %}
+    {% if index.url is defined and index.url != page.url %}
+      <p class="running-label running-section"><a href="{{ index.url | url }}">{{ section.title }}</a></p>
+    {% endif %}
+  {% endif %}
+  {{ super() }}
+{% endblock %}

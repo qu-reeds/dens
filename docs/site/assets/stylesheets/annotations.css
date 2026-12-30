@@ -1,5 +1,12 @@
 /* Discourse trees (.erst) and grounded graphs (.grounded). Kept apart from extra.css. */
-.md-typeset .erst, .md-typeset .grounded { font-size: .74rem; margin-block: 1em 2em; }
+.md-typeset :is(.erst, .grounded) {
+  font: .79rem/1.5 var(--interface);
+  margin-block: 1em 2em;
+}
+.md-typeset :is(.erst, .grounded) > :first-child {
+  border-top: 1px solid var(--line);
+  padding-top: .45rem;
+}
 .md-typeset :is(.erst, .grounded) :is(ul, li) { margin-block: 0; }
 .md-typeset :is(.erst, .grounded) details {
   background: none;
@@ -41,8 +48,8 @@
 [dir] .md-typeset .erst .erst-tree li { margin: 0; }
 [dir] .md-typeset .erst .erst-tree details > ul:last-child { border-left: 1px solid var(--line); margin-left: .3rem; padding-left: .8rem; }
 .md-typeset .erst-tree .erst-edu { line-height: 1.5; padding: .2rem 0 .2rem 1rem; }
-.md-typeset .erst-edu samp { background: none; color: var(--ink); font: 500 .8rem/1.5 var(--md-text-font); padding: 0; }
-.md-typeset .erst-edu mark { background: var(--md-accent-fg-color--transparent); color: inherit; border-radius: .1rem; }
+.md-typeset .erst-edu samp { background: none; color: var(--ink); font: 450 1rem/1.42 var(--reading); padding: 0; }
+.md-typeset .erst-edu mark { background: var(--md-accent-fg-color--transparent); color: var(--ink); text-decoration: underline; text-decoration-color: var(--oxide); }
 .erst-rel { font-weight: 700; }
 .erst-role {
   color: var(--md-default-fg-color--light);
@@ -61,11 +68,9 @@
 .erst-controls[hidden] { display: none; }
 .erst-controls button {
   border: 1px solid var(--line);
-  border-radius: .3rem;
   color: var(--ink);
   cursor: pointer;
-  font-size: .7rem;
-  font-weight: 600;
+  font: 600 .7rem/1.4 var(--interface);
   min-height: 1.6rem;
   padding: .3rem .7rem;
 }
@@ -77,7 +82,7 @@
 .md-typeset .grounded svg { display: block; max-width: none; fill: none; stroke: var(--md-default-fg-color--light); }
 .grounded svg marker path { fill: var(--md-default-fg-color--light); stroke: none; }
 .grounded svg rect { fill: var(--md-default-bg-color); stroke: var(--ink); }
-.grounded svg .relation rect { fill: var(--paper); stroke: var(--md-primary-fg-color); }
+.grounded svg .relation rect { fill: var(--paper); stroke: var(--line-strong); }
 .grounded svg .weak rect { stroke: var(--oxide); stroke-dasharray: 4 3; }
 .grounded svg path.weak { stroke: var(--oxide); stroke-dasharray: 4 3; }
 .grounded svg path.return { stroke-width: 1.8; }
@@ -88,9 +93,15 @@
 .grounded-if { color: var(--md-default-fg-color--light); }
 .grounded-kind { color: var(--md-default-fg-color--light); }
 .grounded-weak { color: var(--oxide); font-size: .64rem; }
-.status { border: 1px solid var(--line); border-radius: .2rem; font-size: .64rem; padding: 0 .3rem; white-space: nowrap; }
-.status-verified, .status-supported { border-color: var(--md-primary-fg-color); color: var(--md-primary-fg-color); }
-.status-hypothesis, .status-unsupported, .status-contradicted { border-color: var(--oxide); border-style: dashed; color: var(--oxide); }
+.status {
+  color: var(--quiet);
+  font-size: .61rem;
+  font-weight: 650;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.status-hypothesis, .status-unsupported, .status-contradicted { color: var(--oxide); }
 .md-typeset .grounded-map { border-collapse: collapse; font-size: .7rem; width: 100%; }
 .md-typeset .grounded-map :is(th, td) { border-bottom: 1px solid var(--line); padding: .4rem .6rem .4rem 0; text-align: left; vertical-align: top; }
 .md-typeset .grounded-map td:last-child { min-width: 11rem; }
