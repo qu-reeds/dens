@@ -5,7 +5,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import agree, construct, disclose, erst, ground, inventory as I, measures, packets, redact, sequences, signals, stress
+from . import agree, artifact, construct, disclose, erst, ground, inventory as I, measures, packets, pipeline, redact, semantics, sequences, signals, stress
 from .ingest import marked, missing, srt, timed_units
 from .model import Case, CaseError, dumps, read, write
 
@@ -259,15 +259,266 @@ def cmd_sequences(a):
         sys.exit(bool(ps))
 
 
+# --- Versioned Explanation Project (`dens project`) & Pipeline (`dens pipeline`) CLI -------------
+
+
+def _parse_json_options(raw_list):
+    out = {}
+    for item in raw_list or []:
+        k, sep, v = item.partition("=")
+        if not sep:
+            raise CaseError(f"invalid --opt {item!r}; expected key=value")
+        try:
+            out[k] = json.loads(v)
+        except json.JSONDecodeError:
+            out[k] = v
+    return out
+
+
+def cmd_project_migrate(a):
+    proj = artifact.migrate_case(a.case, project_id=a.id, corpus=a.corpus)
+    errs = artifact.validate_project(proj, allow_private_text=bool(a.corpus))
+    if errs:
+        sys.exit("migrated project failed validation:\n" + "\n".join(errs))
+    if a.out:
+        out_path = artifact.save_project(a.out, proj)
+        print(f"wrote {out_path} ({len(proj['renderings'])} rendering(s), digest {artifact.canonical_hash(proj)[:12]})")
+    else:
+        print(artifact.canonical_dumps(proj), end="")
+
+
+def cmd_project_validate(a):
+    proj = artifact.load_project(a.project)
+    errs = artifact.validate_project(proj, strict=a.strict, allow_private_text=a.allow_private_text)
+    if errs:
+        print(f"BAD {proj['project']['id']} ({len(errs)} error(s))")
+        for e in errs:
+            print("  ", e)
+        sys.exit(1)
+    print(f"ok  {proj['project']['id']}  schema={proj['schema_version']}  renderings={len(proj['renderings'])}  digest={artifact.canonical_hash(proj)[:12]}")
+
+
+def cmd_project_export(a):
+    proj = artifact.load_project(a.project)
+    written = artifact.export_legacy_case(proj, a.out, rendering_id=a.rendering)
+    print(f"exported {len(written)} file(s) to {a.out}")
+
+
+def cmd_project_rs4(a):
+    proj = artifact.load_project(a.project)
+    print(artifact.export_rs4(proj, a.rendering, annotator=a.annotator, scene_id=a.scene), end="")
+
+
+def cmd_project_redact(a):
+    proj = artifact.load_project(a.project)
+    pub, sidecar = artifact.redact_project(proj, scrub_n=a.scrub_n)
+    errs = artifact.validate_project(pub, allow_private_text=False)
+    if errs:
+        sys.exit("redacted project failed validation:\n" + "\n".join(errs))
+    pub_path = artifact.save_project(a.out, pub)
+    if a.sidecar:
+        sp = Path(a.sidecar)
+        sp.parent.mkdir(parents=True, exist_ok=True)
+        sp.write_text(artifact.canonical_dumps(sidecar), encoding="utf-8")
+    print(f"wrote redacted public project to {pub_path} (digest {artifact.canonical_hash(pub)[:12]})")
+
+
+def cmd_project_hydrate(a):
+    proj = artifact.load_project(a.project)
+    sidecar = read(a.sidecar)
+    full = artifact.hydrate_project(proj, sidecar)
+    errs = artifact.validate_project(full, allow_private_text=True)
+    if errs:
+        sys.exit("hydrated project failed validation:\n" + "\n".join(errs))
+    out_path = artifact.save_project(a.out, full)
+    print(f"wrote hydrated project to {out_path}")
+
+
+def cmd_project_update(a):
+    proj = artifact.load_project(a.project)
+    ops_raw = read(a.ops)
+    ops = ops_raw if isinstance(ops_raw, list) else ops_raw["operations"]
+    updated = artifact.apply_update(
+        proj,
+        ops,
+        actor_kind=a.actor_kind,
+        actor_id=a.actor_id,
+        model=a.model,
+        notes=a.notes,
+        allow_private_text=a.allow_private_text,
+    )
+    out_path = artifact.save_project(a.out or a.project, updated)
+    print(f"updated {out_path} ({len(ops)} op(s), digest {artifact.canonical_hash(updated)[:12]})")
+
+
+def cmd_project_analyze(a):
+    proj = artifact.load_project(a.project)
+    opts = _parse_json_options(a.opt)
+    receipt = semantics.evaluate_rendering(
+        proj,
+        a.rendering,
+        semantics_id=a.semantics,
+        audience_id=a.audience,
+        schedule=a.schedule,
+        options=opts,
+    )
+    text = artifact.canonical_dumps(receipt)
+    if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(text, encoding="utf-8")
+        print(f"wrote analysis receipt to {a.out}")
+    else:
+        print(text, end="")
+
+
+def cmd_project_compare(a):
+    proj = artifact.load_project(a.project)
+    opts = _parse_json_options(a.opt)
+    diff = semantics.compare_renderings(
+        proj,
+        a.rendering_a,
+        a.rendering_b,
+        semantics_id=a.semantics,
+        audience_id=a.audience,
+        schedule_a=a.schedule_a,
+        schedule_b=a.schedule_b,
+        options=opts,
+    )
+    if a.json:
+        print(artifact.canonical_dumps(diff), end="")
+        return
+    dq = diff["derived_quantities"]
+    print(f"{diff['project_id']}: {a.rendering_a} ({diff['from_schedule']}) -> {a.rendering_b} ({diff['to_schedule']}) [{diff['semantics']['id']}]")
+    q = dq["questions"]
+    for label, key in (("gained", "gained"), ("lost", "lost"), ("newly misled", "newly_misled"), ("resolved misled", "resolved_misled"), ("still implicit", "still_implicit"), ("still open", "still_open")):
+        if q.get(key):
+            print(f"  {label:16}: {', '.join(q[key])}")
+    if dq.get("linkage_diff"):
+        print("  linkage delta   :", ", ".join(f"{k}={v:+d}" for k, v in dq["linkage_diff"].items()))
+    od = dq.get("objective_diff") or {}
+    if od.get("preserved_capability_broken"):
+        print("  CAPABILITY LOST :", ", ".join(od["preserved_capability_broken"]))
+    if od.get("newly_satisfied"):
+        print("  objectives won  :", ", ".join(od["newly_satisfied"]))
+
+
+def cmd_project_sequence(a):
+    proj = artifact.load_project(a.project)
+    opts = _parse_json_options(a.opt)
+    seq = semantics.compare_sequence(proj, a.renderings or None, semantics_id=a.semantics, audience_id=a.audience, options=opts)
+    if a.json:
+        print(artifact.canonical_dumps(seq), end="")
+        return
+    print(f"{'rendering':20} {'EDUs':>4} {'lic':>4} {'strict':>6} {'misled':>6} {'expl':>4} {'cf':>3} {'over':>4} {'obj':>5}")
+    for row in seq["matrix"]:
+        obj = f"{row['objectives_passed']}/{row['objectives_total']}" if row["objectives_total"] else "-"
+        print(
+            f"{row['rendering']:20} {str(row['edus']):>4} {str(row['licensed']):>4} "
+            f"{str(row['licensed_strict']):>6} {str(row['misled']):>6} {str(row['explained']):>4} "
+            f"{str(row['counterfeit']):>3} {str(row['overstated']):>4} {obj:>5}"
+        )
+
+
+def cmd_project_semantics(_a):
+    print(artifact.canonical_dumps(semantics.list_semantics()), end="")
+
+
+def cmd_pipeline_init(a):
+    mf = pipeline.init_workspace(
+        a.workspace,
+        project_id=a.id,
+        title=a.title,
+        source_path=a.source,
+        source_kind=a.kind,
+        protected=a.protected,
+        repo=a.repo,
+        commit=a.commit,
+        rel_path=a.rel_path,
+        rendering_id=a.rendering_id,
+        medium=a.medium,
+        situation=a.situation,
+        start=a.start,
+        end=a.end,
+        edus_file=a.edus,
+        scenes_file=a.scenes,
+    )
+    print(f"initialized pipeline workspace {a.workspace} ({mf['stages']['stages/01_units.json']['summary']})")
+
+
+def cmd_pipeline_machine(a):
+    res = pipeline.run_machine_draft(a.workspace, parser_python=a.parser_python, dm_threshold=a.threshold)
+    print(f"machine draft complete: {res['total_dms']} candidate DMs ({res['total_inferential_dms']} inferential prior)")
+
+
+def cmd_pipeline_packet(a):
+    path = pipeline.build_packet(a.workspace, a.stage, scene_id=a.scene, include_machine_hints=not a.no_hints)
+    print(f"wrote packet {path}")
+
+
+def cmd_pipeline_ingest(a):
+    res = pipeline.ingest_stage(
+        a.workspace,
+        a.stage,
+        a.input,
+        annotator=a.annotator,
+        scene_id=a.scene,
+        actor_kind=a.actor_kind,
+        actor_id=a.actor_id,
+        model=a.model,
+        notes=a.notes,
+    )
+    print(f"ingested & validated {a.stage} ({a.annotator}): {res.get('stage')}")
+
+
+def cmd_pipeline_agree(a):
+    res = pipeline.score_agreement(a.workspace, a.stage, a.a, a.b, scene_id=a.scene)
+    print(artifact.canonical_dumps(res["metrics"]), end="")
+
+
+def cmd_pipeline_assemble(a):
+    proj = pipeline.assemble_project(
+        a.workspace,
+        output_path=a.out,
+        redact_output=a.redact_out,
+        sidecar_output=a.sidecar_out,
+        discourse_annotator=a.discourse_annotator,
+        map_annotator=a.map_annotator,
+    )
+    print(f"assembled {proj['project']['id']} (digest {artifact.canonical_hash(proj)[:12]})")
+
+
+def cmd_pipeline_analyze(a):
+    opts = _parse_json_options(a.opt)
+    receipt = pipeline.analyze_workspace(
+        a.workspace,
+        semantics_id=a.semantics,
+        schedule=a.schedule,
+        options=opts,
+        project_path=a.project,
+    )
+    if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(artifact.canonical_dumps(receipt), encoding="utf-8")
+        print(f"wrote analysis receipt to {a.out}")
+    else:
+        print(artifact.canonical_dumps(receipt), end="")
+
+
+def cmd_pipeline_status(a):
+    print(artifact.canonical_dumps(pipeline.workspace_status(a.workspace)), end="")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="dens", description=__doc__)
     sub = p.add_subparsers(required=True, metavar="command")
 
-    def add(name, fn, text, *args):
-        s = sub.add_parser(name, help=text, description=text)
+    def add(name, fn, text, *args, parent=sub):
+        s = parent.add_parser(name, help=text, description=text)
         for flags, kw in args:
             s.add_argument(*flags, **kw)
         s.set_defaults(fn=fn)
+        return s
+
     one = (("case",), {})
     many = (("case",), {"nargs": "+", "help": "case directories, or a directory holding several"})
     thr = (("--threshold",), {"choices": I.STATUS[:5], "default": I.WARRANTED, "help": "weakest status that still counts as warranted"})
@@ -298,6 +549,67 @@ def main(argv=None):
     add("publish", cmd_publish, "write the text-free half of a private case", (("private",), {}), (("public",), {}))
     add("leakcheck", cmd_leakcheck, "look for protected text in public files", (("public",), {"nargs": "?", "default": "."}),
         (("--corpus",), {}), (("-n",), {"type": int, "default": 6}), (("--allow",), {}))
+
+    # --- `dens project` subcommands ---
+    proj_p = sub.add_parser("project", help="manage versioned dens.project.v1 explanation project artifacts")
+    psub = proj_p.add_subparsers(required=True, metavar="action")
+    add("migrate", cmd_project_migrate, "losslessly migrate a legacy D/U/M/Q case directory to dens.project.v1",
+        (("case",), {}), (("--out",), {}), (("--id",), {}), (("--corpus",), {}), parent=psub)
+    add("validate", cmd_project_validate, "validate a dens.project.v1 artifact",
+        (("project",), {}), (("--strict",), {"action": "store_true"}), (("--allow-private-text",), {"action": "store_true"}), parent=psub)
+    add("export", cmd_project_export, "export a dens.project.v1 artifact back to legacy D/U/M/Q layout",
+        (("project",), {}), (("--out",), {"required": True}), (("--rendering",), {}), parent=psub)
+    add("rs4", cmd_project_rs4, "export eRST discourse graph from a project rendering or scene to rs4",
+        (("project",), {}), (("--rendering",), {}), (("--scene",), {}), (("--annotator",), {}), parent=psub)
+    add("redact", cmd_project_redact, "strip protected text into a public artifact and private sidecar",
+        (("project",), {}), (("--out",), {"required": True}), (("--sidecar",), {}), (("--scrub-n",), {"type": int, "default": 4}), parent=psub)
+    add("hydrate", cmd_project_hydrate, "re-attach verified private text from a sidecar",
+        (("project",), {}), (("--sidecar",), {"required": True}), (("--out",), {"required": True}), parent=psub)
+    add("update", cmd_project_update, "apply incremental annotation updates from a JSON ops file",
+        (("project",), {}), (("--ops",), {"required": True}), (("--out",), {}), (("--actor-kind",), {"default": "tool"}),
+        (("--actor-id",), {"default": "dens.cli"}), (("--model",), {}), (("--notes",), {}),
+        (("--allow-private-text",), {"action": "store_true"}), parent=psub)
+    add("analyze", cmd_project_analyze, "run deterministic analysis under a registered effect semantics",
+        (("project",), {}), (("--rendering",), {}), (("--semantics",), {"default": "closure.v1"}),
+        (("--audience",), {}), (("--schedule",), {}), (("--opt",), {"action": "append", "default": []}), (("--out",), {}), parent=psub)
+    add("compare", cmd_project_compare, "compare two renderings or disclosure schedules deterministically (zero LLM calls)",
+        (("project",), {}), (("rendering_a",), {}), (("rendering_b",), {}), (("--semantics",), {"default": "closure.v1"}),
+        (("--audience",), {}), (("--schedule-a",), {}), (("--schedule-b",), {}), (("--opt",), {"action": "append", "default": []}), js, parent=psub)
+    add("sequence", cmd_project_sequence, "compare an ordered sequence of renderings in a project",
+        (("project",), {}), (("--renderings",), {"nargs": "*"}), (("--semantics",), {"default": "closure.v1"}),
+        (("--audience",), {}), (("--opt",), {"action": "append", "default": []}), js, parent=psub)
+    add("semantics", cmd_project_semantics, "list registered effect semantics evaluators", parent=psub)
+
+    # --- `dens pipeline` subcommands ---
+    pipe_p = sub.add_parser("pipeline", help="run the staged executable annotation pipeline")
+    qsub = pipe_p.add_subparsers(required=True, metavar="step")
+    add("init", cmd_pipeline_init, "run Stage 0 (ingest) and Stage 1 (segmentation/units) into a workspace",
+        (("workspace",), {}), (("--id",), {"required": True}), (("--title",), {"required": True}),
+        (("--source",), {"required": True}), (("--kind",), {}), (("--protected",), {"action": "store_true"}),
+        (("--repo",), {}), (("--commit",), {}), (("--rel-path",), {}), (("--rendering-id",), {"default": "primary"}),
+        (("--medium",), {}), (("--situation",), {"default": ""}), (("--start",), {"type": float}), (("--end",), {"type": float}),
+        (("--edus",), {}), (("--scenes",), {}), parent=qsub)
+    add("machine", cmd_pipeline_machine, "run Stage 2 (connective lexicon + optional isanlp_rst draft)",
+        (("workspace",), {}), (("--parser-python",), {}), (("--threshold",), {"type": float, "default": 0.4}), parent=qsub)
+    add("packet", cmd_pipeline_packet, "generate a self-contained blind annotation packet for Stage 3",
+        (("workspace",), {}), (("--stage",), {"choices": ["discourse", "map", "review"], "required": True}),
+        (("--scene",), {}), (("--no-hints",), {"action": "store_true"}), parent=qsub)
+    add("ingest", cmd_pipeline_ingest, "validate and persist an annotator submission for Stage 3",
+        (("workspace",), {}), (("--stage",), {"choices": ["discourse", "domain", "map", "cross_links"], "required": True}),
+        (("--input",), {"required": True}), (("--annotator",), {"default": "a"}), (("--scene",), {}),
+        (("--actor-kind",), {"default": "model"}), (("--actor-id",), {}), (("--model",), {}), (("--notes",), {}), parent=qsub)
+    add("agree", cmd_pipeline_agree, "compute pre-adjudication agreement between two persisted annotator files",
+        (("workspace",), {}), (("--stage",), {"choices": ["discourse", "map"], "required": True}),
+        (("--a",), {"default": "a"}), (("--b",), {"default": "b"}), (("--scene",), {}), parent=qsub)
+    add("assemble", cmd_pipeline_assemble, "assemble validated pipeline stages into a canonical dens.project.v1 artifact",
+        (("workspace",), {}), (("--out",), {}), (("--redact-out",), {}), (("--sidecar-out",), {}),
+        (("--discourse-annotator",), {}), (("--map-annotator",), {}), parent=qsub)
+    add("analyze", cmd_pipeline_analyze, "run deterministic post-annotation analysis on a workspace",
+        (("workspace",), {}), (("--semantics",), {"default": "closure.v1"}), (("--schedule",), {}),
+        (("--opt",), {"action": "append", "default": []}), (("--project",), {}), (("--out",), {}), parent=qsub)
+    add("status", cmd_pipeline_status, "inspect persisted stages, hashes, and resource usage of a workspace",
+        (("workspace",), {}), parent=qsub)
+
     a = p.parse_args(argv)
     try:
         a.fn(a)
