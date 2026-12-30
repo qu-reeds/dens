@@ -1,5 +1,9 @@
 name = "dens"
-defaultTargets = ["Dens"]
+defaultTargets = ["Dens", "replay"]
 
 [[lean_lib]]
 name = "Dens"
+
+[[lean_exe]]
+name = "replay"
+root = "Main"

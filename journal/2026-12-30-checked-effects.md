@@ -122,3 +122,33 @@ biconditional with executable success, including absence of an output on failure
   `definedness` proves the conflicting and compatible cases. This rules
   out that proposed Gordon algebra, not every possible effect abstraction.
   Union of interpreted alternatives must not pool their premises.
+
+## 4. Bridge and first discrepancies
+
+[Python](../src/dens/effects.py) loads Case including parent-shared U/Q/audience,
+uses the existing validators, M anchors, audit and timeline and retains the original
+answers under `pilot`. Repeated disclosures survive in the event log. At each prefix
+search from givens (height zero) through offered rules. One layer costs one plus
+the maximum prerequisite height, including the conclusion for non-entailments.
+Keep all usable final steps, even when no cheaper proof results. Budget defaults
+to 3, a search parameter. Exhaustion does not mean invalidity. No hypotheses
+are promoted. Requiring every cited source is conservative, even when two papers
+might instead be alternative warrants.
+
+[Lean](../formal/Main.lean) takes JSON data, checks each attempted action from
+the previous successful state and checks the accepted subtrace again from empty.
+A failed probe is reported, never silently taken as proof. A passage **including**
+a rejected attempt fails as a whole under `run`. Python checks every Boolean and
+every prefix's three membership sets against Lean. This is differential checking
+of supplied traces, not a verified compiler, completeness proof for search or
+verification of source files. The case, evidence registry, scope glosses, mappings,
+times, interpretation and question selection remain external inputs.
+
+With all U qualifications explicitly assumed, at height 3 the first 15 tests
+passed. On the charitable readings the four final goal sets agree with the pilot's
+licensed sets. Under strict acts the skate loses q_site and q_used. In the pilot
+T_site alone can establish use of the nursery from faster development. Here
+a conditional history cannot introduce s_used. Its earlier disclosure was
+only implied. This is a real difference in assumptions about reasoning.
+With no scope assumptions even the charitable posted film draft loses q_pack
+and q_wait. The footprint link R_fit remains. See the reproducible examples below.
