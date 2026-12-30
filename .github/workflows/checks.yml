@@ -1,0 +1,121 @@
+# The instrument's tests, the frozen experimental contracts and, where formal/ exists, the Lean
+# proofs (CONTRIBUTING.md). Tools are pinned here and in formal/lean-toolchain. The private corpus
+# isn't needed. Prose-only changes start nothing.
+name: Checks
+run-name: ${{ inputs.ref && format('Checks of {0}', inputs.ref) || '' }}
+
+on:
+  pull_request:
+    paths: &paths
+      - ".github/workflows/checks.yml"
+      - ".github/attribution/**"
+      - "cases/**"
+      - "corpus/**"
+      - "docs/blog-template.md"
+      - "docs/scripts/**"
+      - "docs/site/**"
+      - "examples/**"
+      - "experiments/**"
+      - "formal/**"
+      - "pyproject.toml"
+      - "runbook/**"
+      - "series/**"
+      - "src/**"
+      - "tests/**"
+  push:
+    branches: [master]
+    paths: *paths
+  # Any commit, such as a research branch that conflicts with master and so gets no run of its own
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "the commit or branch to check"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number || inputs.ref || github.sha }}
+  cancel-in-progress: true
+
+env:
+  # Python 3.11 is the oldest that pyproject.toml allows
+  PYTHON: uv run --no-project -p 3.11 python
+  PYTEST: uv run --no-project -p 3.11 --with pytest==9.2.0 python -m pytest
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      lean: ${{ steps.lean.outputs.present }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # The branch's own history, not GitHub's test merge
+          ref: ${{ github.event.pull_request.head.sha || inputs.ref || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Look for the Lean development
+        id: lean
+        run: if [ -f formal/lean-toolchain ]; then echo "present=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: astral-sh/setup-uv@v8.1.0
+        with:
+          version: "0.11.32"
+      - name: Contracts came first and have not changed
+        run: |
+          if [ -f experiments/check_contracts.py ]; then
+            python3 experiments/check_contracts.py
+          elif [ -n "$(git log -1 --format=%H --full-history HEAD -- ':(glob)experiments/**/CONTRACT.md')" ]; then
+            echo "::error::this commit has a contract and no check for it"
+            exit 1
+          else
+            echo "::notice::this commit is older than the contract check, and has no contract"
+          fi
+      - name: Tests
+        if: ${{ !cancelled() }}
+        run: $PYTEST -q -rs
+
+  lean:
+    needs: python
+    if: ${{ !cancelled() && needs.python.outputs.lean == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ELAN: https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz
+      ELAN_SHA256: f81c2e48c1588d4612cd2c8851947898a45ac8d72748a07dff3a5694f1cf589b
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || inputs.ref || github.sha }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v8.1.0
+        with:
+          version: "0.11.32"
+      - name: Install Lean's version manager
+        run: |
+          curl -sSfL "$ELAN" -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "$ELAN_SHA256  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the proofs and audit their axioms
+        working-directory: formal
+        run: |
+          lake build --wfail # a warning, such as an unfinished proof, is a failure
+          lake env lean Audit.lean
+      - name: Compare the instrument with the Lean checker
+        run: |
+          export DENS_REPLAY="$PWD/formal/.lake/build/bin/replay"
+          test -x "$DENS_REPLAY"
+          $PYTEST -q -rs tests/test_effects.py
+      - name: Regenerate the generated files and compare
+        env:
+          PYTHONPATH: src
+          DENS_REPLAY: ${{ github.workspace }}/formal/.lake/build/bin/replay
+        shell: bash # with pipefail, so a generator that crashes fails too
+        run: |
+          $PYTHON experiments/effects/slices.py | diff -u formal/Dens/Slices.lean -
+          $PYTHON experiments/effects/receipt.py | diff -u experiments/effects/RESULTS.md -
