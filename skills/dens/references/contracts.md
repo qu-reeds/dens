@@ -1,30 +1,23 @@
-# `dens` Artifact Contracts & Branch Coordination
+# dens file contracts
 
-Compact schema reference for constructing, repairing, or migrating `dens` artifacts. Do not duplicate `dens` validation logic—always verify files with `dens check-d` and `dens validate`.
+The fields and closed vocabularies of each file, for creating or repairing one. dens is the judge: run `dens check-d` and `dens validate`.
 
 ---
 
-## 1. Case Directory Layout (`master`)
-
-Use a shared parent directory when revising or comparing multiple renderings of the same subject:
+## 1. Folder
 
 ```text
-work/<project>/
-  U.json            # shared grounded domain graph
-  Q.json            # shared frozen questions
-  audience.json     # shared declared audience prior
-  witness.py        # optional executable check script
-  witness.json      # optional structured output with {"checks": {...}}
+<piece>/
+  U.json  Q.json  audience.json    # inherited by every version folder
+  objectives.json                  # operations for `dens project update`
+  witness.py  witness.json         # optional executable checks, output {"checks": {...}}
+  brief/case.json                  # {"id": "brief", "units": []}: lets `plan`, `verify` and `suggest` run before any text exists
+  draft.dens.md
   v1/
-    edus.txt        # one EDU per line; fenced blocks ``` are exhibits
-    case.json       # written by `dens units`; holds units, hashes, optional timecodes
-    D.json          # eRST discourse graph (plus D.a.json / D.b.json if dual-annotated)
-    M.json          # text-to-U map (plus M.a.json / M.b.json if reviewed)
-  v2/
-    edus.txt, case.json, D.json, M.json
+    edus.txt                       # one clause a line; fenced blocks are exhibits
+    case.json                      # written by `dens units`
+    D.json  M.json                 # never inherited; D.<name>.json and M.<name>.json for further annotators
 ```
-
-`dens` automatically inherits `U.json`, `Q.json`, and `audience.json` from the parent folder, never `D.json` or `M.json`. This exact structure migrates losslessly to `dens.project.v1` via `dens project migrate`.
 
 ---
 
@@ -111,6 +104,7 @@ work/<project>/
 ```json
 {
   "annotator": "model-id (single pass; also wrote U)",
+  "graph": {"file": "D.json", "sha256": "…", "edges": {"…": "…"}},   // written by `dens bind`, never by hand
   "map": [
     {"id": "m1", "at": ["e1"], "act": "states", "u": ["count"]},
     {"id": "m2", "edge": "r1", "act": "states", "u": ["switch"], "hedged": true},
@@ -124,6 +118,8 @@ work/<project>/
 - **Never write `verdict` when `u` is non-empty** (`dens` computes `warranted`, `conditional`, `mistyped`, `unsupported`, `contradicted`, `organisational`). When `u` is empty, `verdict` must be `organisational`, `unsupported`, or `indeterminate`.
 - **Every inferential edge in `D`** (`causal-*`, `explanation-*`, `purpose-*`, `mode-means`, `contingency-condition`, `topic-solutionhood`) must have an entry in `M`.
 - **`hedged: false`** on a `modelled`, `conditional`, or `hypothesis` relation flags it as `overstated` in `dens audit`.
+- **`graph`** says which D the edge IDs mean. Run `dens bind <case>` once the map is written. If D changes later, `dens bind <case> --rebind` lists the edges
+  that changed, and `--accept EDGE …` takes those whose entries you have re-read. A mismatched pair is refused.
 
 ### Aligned Prose (`*.dens.md` for `dens verify` and `dens plain`)
 
@@ -139,20 +135,31 @@ code or output exhibit
 
 ---
 
-## 3. Coordination with Parallel Research Branches
+## 3. The project file
 
-Check `dens --help` before calling any branch command:
+`dens project migrate <piece> --out p.json` turns the folder into one `dens.project.v1` file, and `dens project export` writes case folders
+back. While writing, treat the folder as the source and the project file as something you rebuild. The full contract is `docs/ARTIFACT-SPEC.md` in the
+dens repository.
 
-- **`research/explanation-artifact` (PR #9 — `dens.project.v1` / `dens.analysis.v1`):**
-  - Unifies `sources`, `domain` (extending `U` with typed `witnesses[]`, `uncertainty`, `audit_trail`), `audiences`, `objectives` (`questions[]` + `authorial[]`: `answer_question`, `explain_known`, `distinguish_rivals`, `preserve_capability`, `delayed_reveal`, `qualify_scope`, `avoid_misleading`), `renderings[]` (with `scenes[]`, stable unit IDs + `supersedes`, `discourse`, `correspondence`, `disclosure.custom_schedules`, `cross_links[]`), and append-only `provenance[]`.
-  - Use `dens project migrate <case> --out project.json` to lift a legacy case directory; use `dens project update` for incremental edits; use `dens project compare` / `sequence` for zero-LLM rendering and schedule diffs; use `dens pipeline` for persisted stage-by-stage runs.
-- **`research/explanatory-effects` (PR #3):** `dens effects <case> [--focus <claim>] [--at <unit>] [--strict] [--budget N] [--assume ...] [--withhold ...]` checks scoped evidence, reasoning height bounds, and witness gain when accepted facts stay fixed ("how true").
-- **`research/witness-premises`:** `dens suggest <case> [--from-draft] [--at <unit>] [--observer facts|why|premise_basis|exact] [--brief]` surfaces question-independent explanatory opportunities without reading `Q`.
-- **`research/focus-retrieval`:** `dens focus <case> [--model ...] [--cap N] [--retrieval-budget N] [--height-budget N] [--no-lean]` evaluates bounded working-memory focus, retrieval costs, and callbacks.
+**Objectives** (`upsert_objective`): `id`, `kind`, `targets`, and optionally `mode` (`charitable` or `strict`), `min_retro_lag`, `priority`.
+
+| `kind` | `targets` | Holds when |
+|---|---|---|
+| `preserve_capability`, `answer_question` | `questions` | each is licensed; `compare` reports the first kind when it regresses |
+| `explain_known` | `claims` | each has an explanatory relation the reader can reach |
+| `distinguish_rivals` | `rivals` | each is excluded by the end |
+| `delayed_reveal` | `claims` | each is shown first and explained later, by at least `min_retro_lag` if given |
+| `qualify_scope` | `relations` | none is overstated |
+| `avoid_misleading` | `forbid`, `questions` | none is conveyed, and no question is misled |
+
+**Editing a project file directly** suits a project that has no folder. `dens project update` takes a list of operations and validates
+the result: `edit_unit_text`, `upsert_unit`, `upsert_claim`, `upsert_relation`, `upsert_question`, `set_discourse`, `set_correspondence`,
+`rebind_correspondence`, `set_disclosure_schedule` and others. `edit_unit_text` leaves the annotations of that unit alone, so re-read them
+yourself. After `set_discourse`, the same update must rebind each map on that graph.
 
 ---
 
-## 4. Protected Text & Provenance Rules
+## 4. Protected text and provenance
 
 - Protected sources (e.g., documentary subtitles, copyrighted scripts) and any packets containing their wording stay inside `$DENS_CORPUS`.
 - Publish only text-free artifacts (`dens publish <private> <public>` or `dens project redact`) and run `DENS_CORPUS=../dens-corpus dens leakcheck . --allow corpus/leak-allow.json` before pushing.

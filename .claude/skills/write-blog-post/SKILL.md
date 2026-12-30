@@ -11,7 +11,8 @@ that blog's posts and from the simulated-reader protocol of [exegenius](https://
 there.
 
 [compose-with-dens](../compose-with-dens/SKILL.md) comes first when the essay rests on dens's own research: it makes the
-trajectory explicit and tests its links. A short post can start here.
+trajectory explicit and tests its links. A short post can start here. When you revise a post that has a tagged draft, edit that draft and
+run `dens verify` first, so that the check on its arrows costs one command.
 
 ## The trajectory is the specification
 
