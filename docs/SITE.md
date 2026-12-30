@@ -27,6 +27,23 @@ Replace `build --clean --strict` with `serve` for live reload. The site uses its
 
 For a new page, add one H1 and a double-quoted front-matter description. List the page in both `project.nav` and `project.plugins.llmstxt.sections` in [zensical.toml](../zensical.toml), using the same description. Link local Markdown files by relative path. The build generates `llms.txt`, `llms-full.txt` and per-page Markdown copies.
 
+## Blog posts and journal entries
+
+The [blog](site/blog/index.md) holds finished essays for a general reader. The [journal](../journal/README.md) holds dated research records, including conjectures, negative results and competing interpretations. A journal entry never becomes a post by being copied. An essay makes its own argument and links to the records it rests on. Later evidence goes in a new journal entry, and the essay is corrected to match.
+
+To add a post:
+
+1. Copy [blog-template.md](blog-template.md) to `docs/site/blog/YYYY-MM-DD-slug.md`, using the publication date, and replace every `[[placeholder]]`. The dek is one or two sentences on a single line and is repeated as the description.
+2. Add its card at the top of the list in `docs/site/blog/index.md`, on one line in the form below. Remove the `post-none` line when adding the first post.
+3. List it under `Blog` in both `project.nav` (newest first) and `project.plugins.llmstxt.sections` of [zensical.toml](../zensical.toml).
+4. Run `just docs-check`, which checks the dates, titles, deks, order and record links against each other, then `just docs-look`.
+
+```html
+<a class="post-card" href="YYYY-MM-DD-slug.md"><time class="post-card-date" datetime="YYYY-MM-DD">D Month YYYY</time><span class="post-card-title">Title</span><span class="post-card-dek">Dek</span></a>
+```
+
+A draft on a pull request gets a public preview, so treat opening one as publishing. Keep text that quotes protected sources out of the branch altogether.
+
 ## Inspect the rendered result
 
 ```sh
@@ -52,4 +69,4 @@ Relevant pull requests build under `/dens/pr-preview/pr-N/`. Asset URLs carry th
 
 ## Provenance
 
-Adapted from [lmmx/upigz at c743835](https://github.com/lmmx/upigz/tree/c743835), particularly its Zensical configuration, header and mobile layout, theme palettes, Open Graph override, just recipes, site checks, browser inspection and branch deployment. See the [MIT notice](UPIGZ-LICENSE). The dens mark, comparison and guides are specific to this instrument. DM Sans, IBM Plex Mono and Newsreader ship locally with their [font licences](site/assets/fonts/).
+Adapted from [lmmx/upigz at c743835](https://github.com/lmmx/upigz/tree/c743835), particularly its Zensical configuration, header and mobile layout, theme palettes, Open Graph override, just recipes, site checks, browser inspection, blog header and index cards, and branch deployment. The rule that each post repeats its title and dek on its card comes from [lmmx/mibz2](https://github.com/lmmx/mibz2)'s site check. See the [MIT notice](UPIGZ-LICENSE). The dens mark, comparison and guides are specific to this instrument. DM Sans, IBM Plex Mono and Newsreader ship locally with their [font licences](site/assets/fonts/).
