@@ -11,11 +11,17 @@
 - Every nav page has a front-matter description, and is listed once in the llmstxt sections
   of zensical.toml with that same description; the built site has llms.txt, llms-full.txt
   and the page's Markdown copy, and no Markdown copy of any other page.
+- Every blog post follows docs/blog-template.md: its file name, front matter and visible date
+  agree, its title and description repeat on the page and on its index card, it links to the
+  research record behind it, and no placeholder is left. The index and nav list posts newest
+  first.
 
 Exits with 1 and lists every problem found.
 """
 
 import argparse
+import datetime
+import html
 import re
 import sys
 import tomllib
@@ -96,10 +102,10 @@ def check_links(config, site, problems):
     """Every internal link of the built site resolves, with its anchor."""
     base = urlparse(config["project"]["site_url"]).path  # "/dens/"
     parsed = {}
-    for html in site.rglob("*.html"):
+    for path in site.rglob("*.html"):
         p = Links()
-        p.feed(html.read_text(errors="replace"))
-        parsed[html] = p
+        p.feed(path.read_text(errors="replace"))
+        parsed[path] = p
 
     def target(url_path):
         if not url_path.startswith(base):
@@ -111,8 +117,8 @@ def check_links(config, site, problems):
         return path
 
     checked = 0
-    for html, p in sorted(parsed.items()):
-        page_url = base + html.relative_to(site).as_posix()
+    for source, p in sorted(parsed.items()):
+        page_url = base + source.relative_to(site).as_posix()
         if page_url.endswith("index.html"):
             page_url = page_url[: -len("index.html")]
         for link in p.links:
@@ -130,7 +136,7 @@ def check_links(config, site, problems):
                 continue
             path = target(url.path)
             checked += 1
-            where = html.relative_to(site).as_posix()
+            where = source.relative_to(site).as_posix()
             if path is None:
                 problems.append(f"{where}: {link} leaves the base path {base}")
             elif not path.exists():
@@ -173,6 +179,98 @@ def check_llms(config, site, problems):
             problems.append(f"Markdown copy of a page not in the llmstxt sections: {page}")
 
 
+def plain(text):
+    """Text as read: tags dropped, entities decoded, whitespace collapsed."""
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", text)).split())
+
+
+CARD = re.compile(
+    r'<a class="post-card" href="(?P<post>[^"]+)">'
+    r'<time class="post-card-date" datetime="(?P<date>[^"]+)">(?P<shown>[^<]+)</time>'
+    r'<span class="post-card-title">(?P<title>.*?)</span>'
+    r'<span class="post-card-dek">(?P<dek>.*?)</span></a>'
+)
+PLACEHOLDER = re.compile(r"\[\[[A-Z][A-Za-z -]*\]\]")
+# Where the research record lives; a post must link to at least one file of it.
+RECORD = re.compile(
+    r"https://github\.com/qu-reeds/dens/(?:blob|tree)/[^/]+/"
+    r"(?:journal/|experiments/|cases/|formal/|docs/(?:JOURNAL|FINDINGS|METHODOLOGY|PREREGISTRATION)\.md)"
+)
+
+
+def check_post(post, card, problems):
+    """One post against docs/blog-template.md and its index card."""
+    where, text = f"blog/{post.name}", post.read_text()
+    if PLACEHOLDER.search(text):
+        problems.append(f"{where}: a template placeholder ([[...]]) is left")
+    named = re.fullmatch(r"(\d{4}-\d\d-\d\d)-[a-z0-9-]+\.md", post.name)
+    try:
+        day = datetime.date.fromisoformat(named.group(1)) if named else None
+    except ValueError:
+        day = None
+    if not day:
+        problems.append(f"{where}: not named YYYY-MM-DD-slug.md")
+        return
+    date, shown = day.isoformat(), f"{day.day} {day:%B %Y}"
+
+    front = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    meta = dict(re.findall(r'^(\w+): "(.*)"$', front.group(1), re.M)) if front else {}
+    h1 = re.search(r"^# (.+)$", text, re.M)
+    dek = re.search(r"^(.+)\n\{: \.post-dek \}$", text, re.M)
+    title, description = plain(meta.get("title", "")), plain(meta.get("description", ""))
+    if not title or not h1 or plain(h1.group(1)) != title:
+        problems.append(f"{where}: the H1 differs from the front-matter title")
+    if not description or not dek or plain(dek.group(1)) != description:
+        problems.append(f"{where}: the dek differs from the front-matter description")
+    if meta.get("date") != date:
+        problems.append(f"{where}: the front-matter date is not the file name's {date}")
+    if f'<time datetime="{date}">{shown}</time>\n{{: .post-meta }}' not in text:
+        problems.append(f"{where}: the header does not show the date {shown}")
+    seen = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    record = re.search(r'<div class="post-record" markdown>(.*?)</div>', seen, re.S)
+    if not record or not RECORD.search(record.group(1)):
+        problems.append(f"{where}: no link to the research record in its post-record block")
+
+    if card is None:
+        problems.append(f"blog/index.md: no card for {post.name}")
+        return
+    if (card["date"], card["shown"]) != (date, shown):
+        problems.append(f"blog/index.md: the card date for {post.name} is not {shown}")
+    if plain(card["title"]) != title:
+        problems.append(f"blog/index.md: the card title for {post.name} differs from its title")
+    if plain(card["dek"]) != description:
+        problems.append(f"blog/index.md: the card dek for {post.name} differs from its dek")
+
+
+def check_posts(config, problems):
+    """Every post follows the template, and the index and nav list posts newest first."""
+    blog = ROOT / config["project"]["docs_dir"] / "blog"
+    posts = [p for p in sorted(blog.glob("*.md")) if p.name != "index.md"]
+    index = (blog / "index.md").read_text()
+    cards = [m.groupdict() for m in CARD.finditer(index)]
+    if len(cards) != index.count('class="post-card"'):
+        problems.append("blog/index.md: a card is not in the form docs/SITE.md gives")
+    by_post = {card["post"]: card for card in cards}
+    if len(by_post) != len(cards):
+        problems.append("blog/index.md: a post has more than one card")
+    for post in sorted(set(blog.rglob("*.md")) - set(blog.glob("*.md"))):
+        problems.append(f"{post.relative_to(blog.parent).as_posix()}: posts go directly in blog/")
+    for post in posts:
+        check_post(post, by_post.get(post.name), problems)
+    if posts and "post-none" in index:
+        problems.append("blog/index.md: remove the post-none line now that there are posts")
+    nav = [p for p in nav_pages(config["project"]["nav"]) if p.startswith("blog/")]
+    if nav[:1] != ["blog/index.md"]:
+        problems.append("zensical.toml: blog/index.md is not first in the Blog nav")
+    for place, listed in (
+        ("blog/index.md", [card["post"] for card in cards]),
+        ("the Blog nav", [Path(p).name for p in nav[1:]]),
+    ):
+        days = [name[:10] for name in listed]
+        if days != sorted(days, reverse=True):
+            problems.append(f"{place}: posts are not newest first")
+
+
 def md_copy(site, page):
     """Where the llmstxt plugin writes the Markdown copy of a page."""
     if page == "index.md" or page.endswith("/index.md"):
@@ -195,6 +293,7 @@ def main():
     else:
         problems.append(f"no built site at {site} (zensical build)")
     check_llms(config, site, problems)
+    check_posts(config, problems)
     for problem in problems:
         print(problem)
     sys.exit(1 if problems else 0)
