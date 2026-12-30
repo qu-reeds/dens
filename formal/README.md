@@ -94,6 +94,11 @@ Only structural data is needed for the documentary.
 | Does the denotation describe execution? | [Effects](Dens/Effects.lean) · `adequacy`, `compose`, quantale laws and failed joins |
 | Which stronger laws hold for deterministic passages? | [Replay](Dens/Replay.lean) · `leftRegular`, `idempotent` |
 | What do these proofs say about the examples? | [Domain](Dens/Domain.lean), [Examples](Dens/Examples.lean), [TaxiModel](Dens/TaxiModel.lean) |
+| Are witnesses inert in the PR #3 kernel? | [InertWitness](Dens/InertWitness.lean) · `run_erase`, `coreEquiv_run`, `inertHowTrue`, `inertNonEntailsBound` |
+| How can witnesses serve as typed premises? | [WitnessKernel](Dens/WitnessKernel.lean), [WitnessBound](Dens/WitnessBound.lean) · `wChecked`, `wSound`, `wLeftRegular`, `wBounded`, `embed_run` |
+| When does fixed-fact witness gain enrich capability? | [ObsEquiv](Dens/ObsEquiv.lean) · `factoring_behavEq`, `coarse_behavEq`, `capEnrichedAtFixedFacts`, `coarseObserverSeparation`, `nonMonotoneBreaksLeftRegular` |
+| What do the banana FD and Wend pub-year probes prove? | [ProbeModels](Dens/ProbeModels.lean) · `wordDoesNotDetermineNext`, `separates_iff_injective`, `pubYearCollides`, `bananaCapEnriched`, `wendPubYearCapEnriched` |
 
-See the [dated research record](../journal/2026-12-30-checked-effects.md)
-for the source readings, rejected designs, scope and trust boundary.
+See the [PR #3 research record](../journal/2026-12-30-checked-effects.md) and the
+[witness-premises research record](../journal/2026-12-30-witness-premises.md)
+for the source readings, counterexamples, blinded comparison, scope and trust boundary.

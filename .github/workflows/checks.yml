@@ -109,13 +109,17 @@ jobs:
       - name: Compare the instrument with the Lean checker
         run: |
           export DENS_REPLAY="$PWD/formal/.lake/build/bin/replay"
+          export DENS_WREPLAY="$PWD/formal/.lake/build/bin/wreplay"
           test -x "$DENS_REPLAY"
-          $PYTEST -q -rs tests/test_effects.py
+          test -x "$DENS_WREPLAY"
+          $PYTEST -q -rs tests/test_effects.py tests/test_witness.py
       - name: Regenerate the generated files and compare
         env:
           PYTHONPATH: src
           DENS_REPLAY: ${{ github.workspace }}/formal/.lake/build/bin/replay
+          DENS_WREPLAY: ${{ github.workspace }}/formal/.lake/build/bin/wreplay
         shell: bash # with pipefail, so a generator that crashes fails too
         run: |
           $PYTHON experiments/effects/slices.py | diff -u formal/Dens/Slices.lean -
           $PYTHON experiments/effects/receipt.py | diff -u experiments/effects/RESULTS.md -
+          $PYTHON experiments/witness-premises/compare.py | diff -u experiments/witness-premises/RESULTS.md -
