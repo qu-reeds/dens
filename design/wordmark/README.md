@@ -1,6 +1,22 @@
 # dens Wordmark Design Exploration (Deplume Single-Trajectory)
 
-Design branch workspace for three visually distinct single-trajectory `dens` wordmark candidates built directly on `lmmx/deplume` (`research/contour-first`, pinned at `e6c7b2d1175871f46fc722e23036122ee1c69304`). The live site (`docs/site/`) and `master` are untouched pending selection.
+Design branch workspace for single-trajectory `dens` wordmark explorations. The live site (`docs/site/`) and `master` remain untouched pending selection.
+
+## Current Line: Off-Hand Ornamental Compositional Family (`offhand_family/`, Deplume `018245ad`)
+
+Six single-continuous-trajectory `dens` wordmarks composed directly from `corpus/profiles/offhand_ornamental_v1.style.json` loops, sweeps, and transitions, systematically varying topology, slant, elliptical aspect, bimodal off-hand nib axis, contrast, and sweep scale:
+
+- **[`offhand_family/outputs/family_large_scale.png`](offhand_family/outputs/family_large_scale.png)** — Large-scale comparison sheet (black ink `#141414` on warm white `#fdfdfc`).
+- **[`offhand_family/outputs/family_diagnostics.png`](offhand_family/outputs/family_diagnostics.png)** — Single-trajectory direction, $C^2$ width/asymmetry, continuity checks, and `offhand_ornamental_v1` profile conformance.
+- **[`offhand_family/outputs/family_magnification_audit.png`](offhand_family/outputs/family_magnification_audit.png)** — High-magnification outline audit across `d`, `d → e`, `n`, and `s`.
+- **[`offhand_family/JOURNAL.md`](offhand_family/JOURNAL.md)** — Compositional grammar, parameter matrix, iteration notes, and verification summary.
+- **[`offhand_family/specs/`](offhand_family/specs/)** & **[`offhand_family/outputs/`](offhand_family/outputs/)** — Editable `.deplume.json` specs, standalone SVGs, and `audit.json`.
+
+---
+
+## Earlier Checkpoint (Preserved): Hand-Plotted Italic/Flourish Pass (Deplume `e6c7b2d`)
+
+Preserved intact for comparison (`specs/`, `outputs/`, `JOURNAL.md`).
 
 ## Key Files
 

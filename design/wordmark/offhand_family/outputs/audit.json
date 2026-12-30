@@ -1,0 +1,1541 @@
+{
+  "dens_oh_a1_whorl_under_blade": {
+    "name": "dens_oh_a1_whorl_under_blade",
+    "single_open_stroke": true,
+    "knot_count": 53,
+    "arc_length_px": 2927.1,
+    "ink_width_px": 613.6,
+    "ink_height_px": 315.6,
+    "aspect_ratio": 1.944,
+    "max_pos_jump_px": 0.0,
+    "max_tangent_jump_deg": 0.0,
+    "median_kappa_jump": 0.001945,
+    "max_abs_dw_ds": 0.5654,
+    "width_min_px": 1.1,
+    "width_p10_px": 2.69,
+    "width_p90_px": 12.36,
+    "width_max_px": 15.17,
+    "width_contrast_p90_p10": 4.6,
+    "max_inner_rho": 0.5569,
+    "clamped_samples": 0,
+    "boundary_kink_count": 0,
+    "boundary_kinks": [],
+    "crossing_count": 4,
+    "median_crossing_angle_deg": 35.2,
+    "min_crossing_angle_deg": 31.8,
+    "crossings": [
+      {
+        "x": 263.33,
+        "y": 301.89,
+        "angle_deg": 31.8,
+        "width_contrast": 1.01
+      },
+      {
+        "x": 356.28,
+        "y": 318.97,
+        "angle_deg": 71.0,
+        "width_contrast": 1.11
+      },
+      {
+        "x": 567.92,
+        "y": 248.13,
+        "angle_deg": 34.7,
+        "width_contrast": 1.53
+      },
+      {
+        "x": 548.25,
+        "y": 271.69,
+        "angle_deg": 35.8,
+        "width_contrast": 2.45
+      }
+    ],
+    "tagged_transitions": [
+      {
+        "tag": "d_asc_apex",
+        "u": 0.18882,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.00349
+      },
+      {
+        "tag": "d_foot",
+        "u": 0.29695,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.001833
+      },
+      {
+        "tag": "d_to_e",
+        "u": 0.32683,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.004297
+      },
+      {
+        "tag": "e_exit",
+        "u": 0.44359,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000538
+      },
+      {
+        "tag": "e_to_n",
+        "u": 0.4684,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000174
+      },
+      {
+        "tag": "n_rebound",
+        "u": 0.55893,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.077941
+      },
+      {
+        "tag": "n_to_s",
+        "u": 0.66616,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.013926
+      },
+      {
+        "tag": "s_inflection",
+        "u": 0.79149,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.002019
+      },
+      {
+        "tag": "s_base",
+        "u": 0.82588,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.003361
+      },
+      {
+        "tag": "whip_blade",
+        "u": 0.92996,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.0
+      }
+    ],
+    "profile_whole_score": 0.7538,
+    "profile_whole_passed": false,
+    "profile_whole_checks": [
+      {
+        "name": "kinematic_envelope_inlier_rate",
+        "status": "fail",
+        "observed": 0.0,
+        "expected_range": [
+          0.7,
+          1.0
+        ],
+        "score": 0.0,
+        "detail": "median Mahalanobis=3.36 vs q95=2.20"
+      },
+      {
+        "name": "log_mvc_energy",
+        "status": "warn",
+        "observed": 6.0481,
+        "expected_range": [
+          0.0,
+          5.0308
+        ],
+        "score": 0.7689,
+        "detail": "scale-normalized curvature-derivative smoothness"
+      },
+      {
+        "name": "nib_directional_width_coupling_r",
+        "status": "pass",
+        "observed": 0.7928,
+        "expected_range": [
+          0.15,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "correlation with profile nib axis -82.0 deg"
+      },
+      {
+        "name": "width_contrast_ratio",
+        "status": "pass",
+        "observed": 5.1223,
+        "expected_range": [
+          1.2,
+          6.0735
+        ],
+        "score": 1.0,
+        "detail": "p95/p10 dynamic width contrast"
+      },
+      {
+        "name": "terminal_tip_ratio",
+        "status": "pass",
+        "observed": 0.073,
+        "expected_range": [
+          0.05,
+          0.85
+        ],
+        "score": 1.0,
+        "detail": "entry/exit taper relative to peak width"
+      }
+    ],
+    "profile_primitives_score": 1.0,
+    "profile_primitives_passed": true,
+    "profile_primitives_checks": [
+      {
+        "name": "kinematic_envelope_inlier_rate",
+        "status": "pass",
+        "observed": 0.9286,
+        "expected_range": [
+          0.7,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "median Mahalanobis=1.58 vs q95=2.20"
+      },
+      {
+        "name": "log_mvc_energy",
+        "status": "pass",
+        "observed": 1.6869,
+        "expected_range": [
+          0.0,
+          5.0308
+        ],
+        "score": 1.0,
+        "detail": "scale-normalized curvature-derivative smoothness"
+      },
+      {
+        "name": "nib_directional_width_coupling_r",
+        "status": "pass",
+        "observed": 0.6031,
+        "expected_range": [
+          0.15,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "correlation with profile nib axis -82.0 deg"
+      },
+      {
+        "name": "width_contrast_ratio",
+        "status": "pass",
+        "observed": 2.8221,
+        "expected_range": [
+          1.2,
+          6.0735
+        ],
+        "score": 1.0,
+        "detail": "p95/p10 dynamic width contrast"
+      },
+      {
+        "name": "terminal_tip_ratio",
+        "status": "pass",
+        "observed": 0.1109,
+        "expected_range": [
+          0.05,
+          0.85
+        ],
+        "score": 1.0,
+        "detail": "entry/exit taper relative to peak width"
+      }
+    ],
+    "pass_continuity_and_outline": true
+  },
+  "dens_oh_a2_whorl_dennis_whip": {
+    "name": "dens_oh_a2_whorl_dennis_whip",
+    "single_open_stroke": true,
+    "knot_count": 54,
+    "arc_length_px": 2862.8,
+    "ink_width_px": 730.5,
+    "ink_height_px": 263.0,
+    "aspect_ratio": 2.777,
+    "max_pos_jump_px": 0.0,
+    "max_tangent_jump_deg": 0.0,
+    "median_kappa_jump": 0.002308,
+    "max_abs_dw_ds": 0.6826,
+    "width_min_px": 1.01,
+    "width_p10_px": 2.33,
+    "width_p90_px": 11.15,
+    "width_max_px": 14.24,
+    "width_contrast_p90_p10": 4.78,
+    "max_inner_rho": 0.5484,
+    "clamped_samples": 0,
+    "boundary_kink_count": 0,
+    "boundary_kinks": [],
+    "crossing_count": 8,
+    "median_crossing_angle_deg": 39.0,
+    "min_crossing_angle_deg": 32.3,
+    "crossings": [
+      {
+        "x": 268.12,
+        "y": 291.21,
+        "angle_deg": 32.3,
+        "width_contrast": 1.62
+      },
+      {
+        "x": 361.91,
+        "y": 318.65,
+        "angle_deg": 65.3,
+        "width_contrast": 2.68
+      },
+      {
+        "x": 601.78,
+        "y": 248.48,
+        "angle_deg": 40.9,
+        "width_contrast": 1.51
+      },
+      {
+        "x": 571.64,
+        "y": 276.62,
+        "angle_deg": 34.6,
+        "width_contrast": 1.61
+      },
+      {
+        "x": 664.0,
+        "y": 340.9,
+        "angle_deg": 53.9,
+        "width_contrast": 1.11
+      },
+      {
+        "x": 679.18,
+        "y": 328.53,
+        "angle_deg": 40.6,
+        "width_contrast": 2.35
+      },
+      {
+        "x": 763.05,
+        "y": 321.08,
+        "angle_deg": 33.7,
+        "width_contrast": 1.35
+      },
+      {
+        "x": 728.6,
+        "y": 347.87,
+        "angle_deg": 37.4,
+        "width_contrast": 2.6
+      }
+    ],
+    "tagged_transitions": [
+      {
+        "tag": "d_asc_apex",
+        "u": 0.19696,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.005102
+      },
+      {
+        "tag": "d_foot",
+        "u": 0.31144,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.001872
+      },
+      {
+        "tag": "d_to_e",
+        "u": 0.34338,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.003311
+      },
+      {
+        "tag": "e_exit",
+        "u": 0.46253,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000561
+      },
+      {
+        "tag": "e_to_n",
+        "u": 0.49271,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000352
+      },
+      {
+        "tag": "n_rebound",
+        "u": 0.59619,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.071233
+      },
+      {
+        "tag": "n_to_s",
+        "u": 0.70964,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.014647
+      },
+      {
+        "tag": "s_inflection",
+        "u": 0.84531,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000252
+      },
+      {
+        "tag": "s_base",
+        "u": 0.88228,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.002246
+      },
+      {
+        "tag": "s_to_whip",
+        "u": 0.91703,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.001796
+      },
+      {
+        "tag": "whip_blade",
+        "u": 0.95876,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 7.7e-05
+      }
+    ],
+    "profile_whole_score": 0.7501,
+    "profile_whole_passed": false,
+    "profile_whole_checks": [
+      {
+        "name": "kinematic_envelope_inlier_rate",
+        "status": "fail",
+        "observed": 0.0,
+        "expected_range": [
+          0.7,
+          1.0
+        ],
+        "score": 0.0,
+        "detail": "median Mahalanobis=3.39 vs q95=2.20"
+      },
+      {
+        "name": "log_mvc_energy",
+        "status": "warn",
+        "observed": 6.1294,
+        "expected_range": [
+          0.0,
+          5.0308
+        ],
+        "score": 0.7504,
+        "detail": "scale-normalized curvature-derivative smoothness"
+      },
+      {
+        "name": "nib_directional_width_coupling_r",
+        "status": "pass",
+        "observed": 0.4171,
+        "expected_range": [
+          0.15,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "correlation with profile nib axis -82.0 deg"
+      },
+      {
+        "name": "width_contrast_ratio",
+        "status": "pass",
+        "observed": 4.5975,
+        "expected_range": [
+          1.2,
+          6.0735
+        ],
+        "score": 1.0,
+        "detail": "p95/p10 dynamic width contrast"
+      },
+      {
+        "name": "terminal_tip_ratio",
+        "status": "pass",
+        "observed": 0.0756,
+        "expected_range": [
+          0.05,
+          0.85
+        ],
+        "score": 1.0,
+        "detail": "entry/exit taper relative to peak width"
+      }
+    ],
+    "profile_primitives_score": 1.0,
+    "profile_primitives_passed": true,
+    "profile_primitives_checks": [
+      {
+        "name": "kinematic_envelope_inlier_rate",
+        "status": "pass",
+        "observed": 0.9333,
+        "expected_range": [
+          0.7,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "median Mahalanobis=1.62 vs q95=2.20"
+      },
+      {
+        "name": "log_mvc_energy",
+        "status": "pass",
+        "observed": 1.4571,
+        "expected_range": [
+          0.0,
+          5.0308
+        ],
+        "score": 1.0,
+        "detail": "scale-normalized curvature-derivative smoothness"
+      },
+      {
+        "name": "nib_directional_width_coupling_r",
+        "status": "pass",
+        "observed": 0.4232,
+        "expected_range": [
+          0.15,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "correlation with profile nib axis -82.0 deg"
+      },
+      {
+        "name": "width_contrast_ratio",
+        "status": "pass",
+        "observed": 3.3752,
+        "expected_range": [
+          1.2,
+          6.0735
+        ],
+        "score": 1.0,
+        "detail": "p95/p10 dynamic width contrast"
+      },
+      {
+        "name": "terminal_tip_ratio",
+        "status": "pass",
+        "observed": 0.0978,
+        "expected_range": [
+          0.05,
+          0.85
+        ],
+        "score": 1.0,
+        "detail": "entry/exit taper relative to peak width"
+      }
+    ],
+    "pass_continuity_and_outline": true
+  },
+  "dens_oh_b1_canopy_horiz_blade": {
+    "name": "dens_oh_b1_canopy_horiz_blade",
+    "single_open_stroke": true,
+    "knot_count": 50,
+    "arc_length_px": 2688.7,
+    "ink_width_px": 660.3,
+    "ink_height_px": 262.5,
+    "aspect_ratio": 2.515,
+    "max_pos_jump_px": 0.0,
+    "max_tangent_jump_deg": 0.0,
+    "median_kappa_jump": 0.001603,
+    "max_abs_dw_ds": 0.5002,
+    "width_min_px": 1.14,
+    "width_p10_px": 2.78,
+    "width_p90_px": 12.77,
+    "width_max_px": 15.11,
+    "width_contrast_p90_p10": 4.59,
+    "max_inner_rho": 0.4944,
+    "clamped_samples": 0,
+    "boundary_kink_count": 0,
+    "boundary_kinks": [],
+    "crossing_count": 5,
+    "median_crossing_angle_deg": 33.3,
+    "min_crossing_angle_deg": 18.4,
+    "crossings": [
+      {
+        "x": 266.34,
+        "y": 318.49,
+        "angle_deg": 33.3,
+        "width_contrast": 1.86
+      },
+      {
+        "x": 351.89,
+        "y": 313.94,
+        "angle_deg": 69.9,
+        "width_contrast": 1.02
+      },
+      {
+        "x": 542.33,
+        "y": 248.05,
+        "angle_deg": 28.0,
+        "width_contrast": 1.19
+      },
+      {
+        "x": 530.35,
+        "y": 266.84,
+        "angle_deg": 18.4,
+        "width_contrast": 1.42
+      },
+      {
+        "x": 627.18,
+        "y": 325.3,
+        "angle_deg": 84.4,
+        "width_contrast": 2.88
+      }
+    ],
+    "tagged_transitions": [
+      {
+        "tag": "canopy_crest",
+        "u": 0.0992,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000106
+      },
+      {
+        "tag": "canopy_to_d",
+        "u": 0.203,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.00012
+      },
+      {
+        "tag": "d_foot",
+        "u": 0.42458,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.007869
+      },
+      {
+        "tag": "d_to_e",
+        "u": 0.45654,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.006359
+      },
+      {
+        "tag": "e_exit",
+        "u": 0.58609,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000532
+      },
+      {
+        "tag": "e_to_n",
+        "u": 0.60883,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 3.4e-05
+      },
+      {
+        "tag": "n_rebound",
+        "u": 0.69833,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.083565
+      },
+      {
+        "tag": "n_to_s",
+        "u": 0.81321,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.012837
+      },
+      {
+        "tag": "s_inflection",
+        "u": 0.94447,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.002914
+      },
+      {
+        "tag": "s_base",
+        "u": 0.98422,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.001591
+      }
+    ],
+    "profile_whole_score": 0.7517,
+    "profile_whole_passed": false,
+    "profile_whole_checks": [
+      {
+        "name": "kinematic_envelope_inlier_rate",
+        "status": "fail",
+        "observed": 0.0,
+        "expected_range": [
+          0.7,
+          1.0
+        ],
+        "score": 0.0,
+        "detail": "median Mahalanobis=3.46 vs q95=2.20"
+      },
+      {
+        "name": "log_mvc_energy",
+        "status": "warn",
+        "observed": 6.0945,
+        "expected_range": [
+          0.0,
+          5.0308
+        ],
+        "score": 0.7584,
+        "detail": "scale-normalized curvature-derivative smoothness"
+      },
+      {
+        "name": "nib_directional_width_coupling_r",
+        "status": "pass",
+        "observed": 0.8191,
+        "expected_range": [
+          0.15,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "correlation with profile nib axis -82.0 deg"
+      },
+      {
+        "name": "width_contrast_ratio",
+        "status": "pass",
+        "observed": 5.3821,
+        "expected_range": [
+          1.2,
+          6.0735
+        ],
+        "score": 1.0,
+        "detail": "p95/p10 dynamic width contrast"
+      },
+      {
+        "name": "terminal_tip_ratio",
+        "status": "pass",
+        "observed": 0.0758,
+        "expected_range": [
+          0.05,
+          0.85
+        ],
+        "score": 1.0,
+        "detail": "entry/exit taper relative to peak width"
+      }
+    ],
+    "profile_primitives_score": 1.0,
+    "profile_primitives_passed": true,
+    "profile_primitives_checks": [
+      {
+        "name": "kinematic_envelope_inlier_rate",
+        "status": "pass",
+        "observed": 0.8462,
+        "expected_range": [
+          0.7,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "median Mahalanobis=1.52 vs q95=2.20"
+      },
+      {
+        "name": "log_mvc_energy",
+        "status": "pass",
+        "observed": 2.7147,
+        "expected_range": [
+          0.0,
+          5.0308
+        ],
+        "score": 1.0,
+        "detail": "scale-normalized curvature-derivative smoothness"
+      },
+      {
+        "name": "nib_directional_width_coupling_r",
+        "status": "pass",
+        "observed": 0.6933,
+        "expected_range": [
+          0.15,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "correlation with profile nib axis -82.0 deg"
+      },
+      {
+        "name": "width_contrast_ratio",
+        "status": "pass",
+        "observed": 2.7536,
+        "expected_range": [
+          1.2,
+          6.0735
+        ],
+        "score": 1.0,
+        "detail": "p95/p10 dynamic width contrast"
+      },
+      {
+        "name": "terminal_tip_ratio",
+        "status": "pass",
+        "observed": 0.1258,
+        "expected_range": [
+          0.05,
+          0.85
+        ],
+        "score": 1.0,
+        "detail": "entry/exit taper relative to peak width"
+      }
+    ],
+    "pass_continuity_and_outline": true
+  },
+  "dens_oh_b2_canopy_oblique_sweep": {
+    "name": "dens_oh_b2_canopy_oblique_sweep",
+    "single_open_stroke": true,
+    "knot_count": 50,
+    "arc_length_px": 2898.2,
+    "ink_width_px": 751.1,
+    "ink_height_px": 286.8,
+    "aspect_ratio": 2.619,
+    "max_pos_jump_px": 0.0,
+    "max_tangent_jump_deg": 0.0,
+    "median_kappa_jump": 0.002276,
+    "max_abs_dw_ds": 0.6516,
+    "width_min_px": 1.06,
+    "width_p10_px": 2.46,
+    "width_p90_px": 12.57,
+    "width_max_px": 15.71,
+    "width_contrast_p90_p10": 5.12,
+    "max_inner_rho": 0.4976,
+    "clamped_samples": 0,
+    "boundary_kink_count": 0,
+    "boundary_kinks": [],
+    "crossing_count": 5,
+    "median_crossing_angle_deg": 40.5,
+    "min_crossing_angle_deg": 31.3,
+    "crossings": [
+      {
+        "x": 268.62,
+        "y": 315.2,
+        "angle_deg": 31.3,
+        "width_contrast": 1.11
+      },
+      {
+        "x": 361.87,
+        "y": 313.26,
+        "angle_deg": 64.7,
+        "width_contrast": 2.29
+      },
+      {
+        "x": 593.86,
+        "y": 249.34,
+        "angle_deg": 40.5,
+        "width_contrast": 1.66
+      },
+      {
+        "x": 568.05,
+        "y": 274.9,
+        "angle_deg": 34.1,
+        "width_contrast": 1.34
+      },
+      {
+        "x": 675.3,
+        "y": 327.84,
+        "angle_deg": 89.2,
+        "width_contrast": 2.27
+      }
+    ],
+    "tagged_transitions": [
+      {
+        "tag": "canopy_crest",
+        "u": 0.10402,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000125
+      },
+      {
+        "tag": "canopy_to_d",
+        "u": 0.21368,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 9e-06
+      },
+      {
+        "tag": "d_foot",
+        "u": 0.42922,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.010058
+      },
+      {
+        "tag": "d_to_e",
+        "u": 0.46105,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.004203
+      },
+      {
+        "tag": "e_exit",
+        "u": 0.5799,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000528
+      },
+      {
+        "tag": "e_to_n",
+        "u": 0.60838,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000311
+      },
+      {
+        "tag": "n_rebound",
+        "u": 0.70705,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.074165
+      },
+      {
+        "tag": "n_to_s",
+        "u": 0.81791,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.014602
+      },
+      {
+        "tag": "s_inflection",
+        "u": 0.94978,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.00064
+      },
+      {
+        "tag": "s_base",
+        "u": 0.98526,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000202
+      }
+    ],
+    "profile_whole_score": 0.7544,
+    "profile_whole_passed": false,
+    "profile_whole_checks": [
+      {
+        "name": "kinematic_envelope_inlier_rate",
+        "status": "fail",
+        "observed": 0.0,
+        "expected_range": [
+          0.7,
+          1.0
+        ],
+        "score": 0.0,
+        "detail": "median Mahalanobis=3.28 vs q95=2.20"
+      },
+      {
+        "name": "log_mvc_energy",
+        "status": "warn",
+        "observed": 6.0338,
+        "expected_range": [
+          0.0,
+          5.0308
+        ],
+        "score": 0.7721,
+        "detail": "scale-normalized curvature-derivative smoothness"
+      },
+      {
+        "name": "nib_directional_width_coupling_r",
+        "status": "pass",
+        "observed": 0.548,
+        "expected_range": [
+          0.15,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "correlation with profile nib axis -82.0 deg"
+      },
+      {
+        "name": "width_contrast_ratio",
+        "status": "pass",
+        "observed": 5.8421,
+        "expected_range": [
+          1.2,
+          6.0735
+        ],
+        "score": 1.0,
+        "detail": "p95/p10 dynamic width contrast"
+      },
+      {
+        "name": "terminal_tip_ratio",
+        "status": "pass",
+        "observed": 0.0673,
+        "expected_range": [
+          0.05,
+          0.85
+        ],
+        "score": 1.0,
+        "detail": "entry/exit taper relative to peak width"
+      }
+    ],
+    "profile_primitives_score": 1.0,
+    "profile_primitives_passed": true,
+    "profile_primitives_checks": [
+      {
+        "name": "kinematic_envelope_inlier_rate",
+        "status": "pass",
+        "observed": 1.0,
+        "expected_range": [
+          0.7,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "median Mahalanobis=1.52 vs q95=2.20"
+      },
+      {
+        "name": "log_mvc_energy",
+        "status": "pass",
+        "observed": 2.7147,
+        "expected_range": [
+          0.0,
+          5.0308
+        ],
+        "score": 1.0,
+        "detail": "scale-normalized curvature-derivative smoothness"
+      },
+      {
+        "name": "nib_directional_width_coupling_r",
+        "status": "pass",
+        "observed": 0.4288,
+        "expected_range": [
+          0.15,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "correlation with profile nib axis -82.0 deg"
+      },
+      {
+        "name": "width_contrast_ratio",
+        "status": "pass",
+        "observed": 3.3202,
+        "expected_range": [
+          1.2,
+          6.0735
+        ],
+        "score": 1.0,
+        "detail": "p95/p10 dynamic width contrast"
+      },
+      {
+        "name": "terminal_tip_ratio",
+        "status": "pass",
+        "observed": 0.1138,
+        "expected_range": [
+          0.05,
+          0.85
+        ],
+        "score": 1.0,
+        "detail": "entry/exit taper relative to peak width"
+      }
+    ],
+    "pass_continuity_and_outline": true
+  },
+  "dens_oh_c1_framing_oval_horiz": {
+    "name": "dens_oh_c1_framing_oval_horiz",
+    "single_open_stroke": true,
+    "knot_count": 59,
+    "arc_length_px": 3575.4,
+    "ink_width_px": 694.3,
+    "ink_height_px": 324.9,
+    "aspect_ratio": 2.137,
+    "max_pos_jump_px": 0.0,
+    "max_tangent_jump_deg": 0.0,
+    "median_kappa_jump": 0.00188,
+    "max_abs_dw_ds": 0.4795,
+    "width_min_px": 1.1,
+    "width_p10_px": 2.55,
+    "width_p90_px": 12.23,
+    "width_max_px": 14.97,
+    "width_contrast_p90_p10": 4.79,
+    "max_inner_rho": 0.5427,
+    "clamped_samples": 0,
+    "boundary_kink_count": 0,
+    "boundary_kinks": [],
+    "crossing_count": 7,
+    "median_crossing_angle_deg": 35.5,
+    "min_crossing_angle_deg": 26.2,
+    "crossings": [
+      {
+        "x": 277.81,
+        "y": 223.75,
+        "angle_deg": 67.9,
+        "width_contrast": 2.33
+      },
+      {
+        "x": 262.8,
+        "y": 303.0,
+        "angle_deg": 35.6,
+        "width_contrast": 1.22
+      },
+      {
+        "x": 357.04,
+        "y": 317.69,
+        "angle_deg": 65.1,
+        "width_contrast": 1.04
+      },
+      {
+        "x": 561.75,
+        "y": 250.28,
+        "angle_deg": 26.2,
+        "width_contrast": 1.59
+      },
+      {
+        "x": 546.33,
+        "y": 269.65,
+        "angle_deg": 32.4,
+        "width_contrast": 2.24
+      },
+      {
+        "x": 637.18,
+        "y": 335.56,
+        "angle_deg": 35.5,
+        "width_contrast": 1.35
+      },
+      {
+        "x": 645.06,
+        "y": 327.86,
+        "angle_deg": 29.4,
+        "width_contrast": 1.61
+      }
+    ],
+    "tagged_transitions": [
+      {
+        "tag": "d_asc_apex",
+        "u": 0.15333,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.003487
+      },
+      {
+        "tag": "d_foot",
+        "u": 0.24109,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.001866
+      },
+      {
+        "tag": "d_to_e",
+        "u": 0.26556,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.004519
+      },
+      {
+        "tag": "e_exit",
+        "u": 0.36119,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000501
+      },
+      {
+        "tag": "e_to_n",
+        "u": 0.38068,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000143
+      },
+      {
+        "tag": "n_rebound",
+        "u": 0.45266,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.081325
+      },
+      {
+        "tag": "n_to_s",
+        "u": 0.53963,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.013824
+      },
+      {
+        "tag": "s_inflection",
+        "u": 0.6412,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.001278
+      },
+      {
+        "tag": "s_base",
+        "u": 0.67166,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.00605
+      },
+      {
+        "tag": "s_to_frame",
+        "u": 0.71473,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.00111
+      },
+      {
+        "tag": "frame_crest",
+        "u": 0.83426,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 7.5e-05
+      }
+    ],
+    "profile_whole_score": 0.7566,
+    "profile_whole_passed": false,
+    "profile_whole_checks": [
+      {
+        "name": "kinematic_envelope_inlier_rate",
+        "status": "fail",
+        "observed": 0.0,
+        "expected_range": [
+          0.7,
+          1.0
+        ],
+        "score": 0.0,
+        "detail": "median Mahalanobis=3.33 vs q95=2.20"
+      },
+      {
+        "name": "log_mvc_energy",
+        "status": "warn",
+        "observed": 5.986,
+        "expected_range": [
+          0.0,
+          5.0308
+        ],
+        "score": 0.783,
+        "detail": "scale-normalized curvature-derivative smoothness"
+      },
+      {
+        "name": "nib_directional_width_coupling_r",
+        "status": "pass",
+        "observed": 0.8575,
+        "expected_range": [
+          0.15,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "correlation with profile nib axis -82.0 deg"
+      },
+      {
+        "name": "width_contrast_ratio",
+        "status": "pass",
+        "observed": 5.5948,
+        "expected_range": [
+          1.2,
+          6.0735
+        ],
+        "score": 1.0,
+        "detail": "p95/p10 dynamic width contrast"
+      },
+      {
+        "name": "terminal_tip_ratio",
+        "status": "pass",
+        "observed": 0.0735,
+        "expected_range": [
+          0.05,
+          0.85
+        ],
+        "score": 1.0,
+        "detail": "entry/exit taper relative to peak width"
+      }
+    ],
+    "profile_primitives_score": 1.0,
+    "profile_primitives_passed": true,
+    "profile_primitives_checks": [
+      {
+        "name": "kinematic_envelope_inlier_rate",
+        "status": "pass",
+        "observed": 0.8571,
+        "expected_range": [
+          0.7,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "median Mahalanobis=1.58 vs q95=2.20"
+      },
+      {
+        "name": "log_mvc_energy",
+        "status": "pass",
+        "observed": 2.8553,
+        "expected_range": [
+          0.0,
+          5.0308
+        ],
+        "score": 1.0,
+        "detail": "scale-normalized curvature-derivative smoothness"
+      },
+      {
+        "name": "nib_directional_width_coupling_r",
+        "status": "pass",
+        "observed": 0.6968,
+        "expected_range": [
+          0.15,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "correlation with profile nib axis -82.0 deg"
+      },
+      {
+        "name": "width_contrast_ratio",
+        "status": "pass",
+        "observed": 3.2923,
+        "expected_range": [
+          1.2,
+          6.0735
+        ],
+        "score": 1.0,
+        "detail": "p95/p10 dynamic width contrast"
+      },
+      {
+        "name": "terminal_tip_ratio",
+        "status": "pass",
+        "observed": 0.1091,
+        "expected_range": [
+          0.05,
+          0.85
+        ],
+        "score": 1.0,
+        "detail": "entry/exit taper relative to peak width"
+      }
+    ],
+    "pass_continuity_and_outline": true
+  },
+  "dens_oh_c2_framing_oval_dramatic": {
+    "name": "dens_oh_c2_framing_oval_dramatic",
+    "single_open_stroke": true,
+    "knot_count": 59,
+    "arc_length_px": 3819.1,
+    "ink_width_px": 787.0,
+    "ink_height_px": 322.9,
+    "aspect_ratio": 2.437,
+    "max_pos_jump_px": 0.0,
+    "max_tangent_jump_deg": 0.0,
+    "median_kappa_jump": 0.002184,
+    "max_abs_dw_ds": 0.5888,
+    "width_min_px": 1.01,
+    "width_p10_px": 2.32,
+    "width_p90_px": 12.4,
+    "width_max_px": 16.58,
+    "width_contrast_p90_p10": 5.35,
+    "max_inner_rho": 0.497,
+    "clamped_samples": 0,
+    "boundary_kink_count": 0,
+    "boundary_kinks": [],
+    "crossing_count": 6,
+    "median_crossing_angle_deg": 52.5,
+    "min_crossing_angle_deg": 36.1,
+    "crossings": [
+      {
+        "x": 267.63,
+        "y": 291.78,
+        "angle_deg": 36.1,
+        "width_contrast": 2.15
+      },
+      {
+        "x": 363.4,
+        "y": 318.02,
+        "angle_deg": 69.0,
+        "width_contrast": 3.45
+      },
+      {
+        "x": 604.21,
+        "y": 248.76,
+        "angle_deg": 53.3,
+        "width_contrast": 2.9
+      },
+      {
+        "x": 574.44,
+        "y": 276.09,
+        "angle_deg": 42.3,
+        "width_contrast": 1.36
+      },
+      {
+        "x": 684.32,
+        "y": 327.38,
+        "angle_deg": 51.6,
+        "width_contrast": 2.64
+      },
+      {
+        "x": 670.04,
+        "y": 339.62,
+        "angle_deg": 56.4,
+        "width_contrast": 1.74
+      }
+    ],
+    "tagged_transitions": [
+      {
+        "tag": "d_asc_apex",
+        "u": 0.14793,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.005071
+      },
+      {
+        "tag": "d_foot",
+        "u": 0.23407,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.00185
+      },
+      {
+        "tag": "d_to_e",
+        "u": 0.25819,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.003354
+      },
+      {
+        "tag": "e_exit",
+        "u": 0.3477,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000556
+      },
+      {
+        "tag": "e_to_n",
+        "u": 0.37043,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000358
+      },
+      {
+        "tag": "n_rebound",
+        "u": 0.44812,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.071365
+      },
+      {
+        "tag": "n_to_s",
+        "u": 0.53336,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.014693
+      },
+      {
+        "tag": "s_inflection",
+        "u": 0.63533,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000236
+      },
+      {
+        "tag": "s_base",
+        "u": 0.66317,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.00355
+      },
+      {
+        "tag": "s_to_frame",
+        "u": 0.70603,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 0.000558
+      },
+      {
+        "tag": "frame_crest",
+        "u": 0.82584,
+        "pos_jump_px": 0.0,
+        "tangent_jump_deg": 0.0,
+        "kappa_jump": 7.6e-05
+      }
+    ],
+    "profile_whole_score": 0.759,
+    "profile_whole_passed": false,
+    "profile_whole_checks": [
+      {
+        "name": "kinematic_envelope_inlier_rate",
+        "status": "fail",
+        "observed": 0.0,
+        "expected_range": [
+          0.7,
+          1.0
+        ],
+        "score": 0.0,
+        "detail": "median Mahalanobis=3.21 vs q95=2.20"
+      },
+      {
+        "name": "log_mvc_energy",
+        "status": "warn",
+        "observed": 5.9331,
+        "expected_range": [
+          0.0,
+          5.0308
+        ],
+        "score": 0.795,
+        "detail": "scale-normalized curvature-derivative smoothness"
+      },
+      {
+        "name": "nib_directional_width_coupling_r",
+        "status": "pass",
+        "observed": 0.503,
+        "expected_range": [
+          0.15,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "correlation with profile nib axis -82.0 deg"
+      },
+      {
+        "name": "width_contrast_ratio",
+        "status": "pass",
+        "observed": 5.8561,
+        "expected_range": [
+          1.2,
+          6.0735
+        ],
+        "score": 1.0,
+        "detail": "p95/p10 dynamic width contrast"
+      },
+      {
+        "name": "terminal_tip_ratio",
+        "status": "pass",
+        "observed": 0.0612,
+        "expected_range": [
+          0.05,
+          0.85
+        ],
+        "score": 1.0,
+        "detail": "entry/exit taper relative to peak width"
+      }
+    ],
+    "profile_primitives_score": 1.0,
+    "profile_primitives_passed": true,
+    "profile_primitives_checks": [
+      {
+        "name": "kinematic_envelope_inlier_rate",
+        "status": "pass",
+        "observed": 0.9286,
+        "expected_range": [
+          0.7,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "median Mahalanobis=1.57 vs q95=2.20"
+      },
+      {
+        "name": "log_mvc_energy",
+        "status": "pass",
+        "observed": 2.7858,
+        "expected_range": [
+          0.0,
+          5.0308
+        ],
+        "score": 1.0,
+        "detail": "scale-normalized curvature-derivative smoothness"
+      },
+      {
+        "name": "nib_directional_width_coupling_r",
+        "status": "pass",
+        "observed": 0.3899,
+        "expected_range": [
+          0.15,
+          1.0
+        ],
+        "score": 1.0,
+        "detail": "correlation with profile nib axis -82.0 deg"
+      },
+      {
+        "name": "width_contrast_ratio",
+        "status": "pass",
+        "observed": 3.4754,
+        "expected_range": [
+          1.2,
+          6.0735
+        ],
+        "score": 1.0,
+        "detail": "p95/p10 dynamic width contrast"
+      },
+      {
+        "name": "terminal_tip_ratio",
+        "status": "pass",
+        "observed": 0.0909,
+        "expected_range": [
+          0.05,
+          0.85
+        ],
+        "score": 1.0,
+        "detail": "entry/exit taper relative to peak width"
+      }
+    ],
+    "pass_continuity_and_outline": true
+  }
+}
