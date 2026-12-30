@@ -32,7 +32,7 @@ For a new page, add one H1 and a double-quoted front-matter description. List th
 
 ## Type and wordmark
 
-The site uses EB Garamond for display text, Newsreader for prose, DM Sans for controls and IBM Plex Mono for code and identifiers. The light and dark colour roles live in [extra.css](site/assets/stylesheets/extra.css). The header and drawer use the same [logo partial](overrides/partials/logo.html). To install the final ligature, put its SVG under `docs/site/assets/` and set `project.theme.logo` in [zensical.toml](../zensical.toml).
+The site uses EB Garamond for display text, Newsreader for prose, DM Sans for controls and IBM Plex Mono for code and identifiers. The light and dark colour roles live in [extra.css](site/assets/stylesheets/extra.css). The header and drawer use the same [logo partial](overrides/partials/logo.html). To install the final ligature, put its SVG under `docs/site/assets/` and set `project.theme.logo` in [zensical.toml](../zensical.toml). The right-hand column of the [homepage](site/index.md) can display the same asset in place of the annotated sentence.
 
 ## Annotation pages
 
@@ -74,7 +74,7 @@ This checks committed changes relative to the base, including all pages for shar
 uv run --no-project -p 3.13 --with playwright==1.56.0 python docs/scripts/look_pages.py --all
 ```
 
-Read `site-shots/report.md` and inspect the desktop and phone screenshots in both themes. Also try Tab, Enter and Escape in the mobile menu, use the arrow keys to compare drafts, search for “lamp”, copy a code block and reload after switching themes. Check the shortest layout at 320 px and confirm tables can scroll by keyboard.
+Read `site-shots/report.md` and inspect the desktop and phone screenshots in both themes. Also try Tab, Enter and Escape in the mobile menu, use the arrow keys to compare drafts on the [proof sheet](site/cases/proof-sheet.md), search for “lamp”, copy a code block and reload after switching themes. Check the shortest layout at 320 px and confirm tables can scroll by keyboard.
 
 ## GitHub Pages
 

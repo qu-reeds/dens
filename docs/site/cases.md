@@ -31,6 +31,8 @@ The annotators were sessions of one language model, working separately. Where tw
 
 ## mibz2 · One word, two verdicts
 
+[Compare the marked sentences on the proof sheet.](cases/proof-sheet.md)
+
 ```bash
 dens audit cases/mibz2-post9/v053
 dens audit cases/mibz2-post9/v062

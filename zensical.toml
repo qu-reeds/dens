@@ -18,6 +18,7 @@ nav = [
   { "Construction" = "construct.md" },
   { "Cases" = [
     "cases.md",
+    { "Proof sheet" = "cases/proof-sheet.md" },
     { "Wend tutorial" = "cases/wend-catch.md" },
     { "mibz2 post 9" = "cases/mibz2-post9.md" },
     { "mibz2 post 14" = "cases/mibz2-time.md" },
@@ -121,6 +122,7 @@ markdown_description = "dens compares eRST discourse graphs with evidence-backed
   { "getting-started/index.md" = "Segment a sentence, prepare an eRST packet, check JSON, ground and map claims, then run the analysis." },
   { "construct.md" = "Plan a passage, verify tagged prose and commission an independent reading." },
   { "cases.md" = "Run the Wend, mibz2 and Blue Planet III cases and interpret their limits." },
+  { "cases/proof-sheet.md" = "Compare two instances of “so” in the mibz2 pilot and audit the claims they connect." },
   { "cases/wend-catch.md" = "Inspect the eRST tree and grounded graph of the Wend taxi tutorial section." },
   { "cases/mibz2-post9.md" = "Inspect the eRST trees of nine versions of mibz2 post 9 and the grounded graph they share." },
   { "cases/mibz2-time.md" = "Inspect the eRST trees of three drafts of mibz2 post 14 and the grounded graph they share." },

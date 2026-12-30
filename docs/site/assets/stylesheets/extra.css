@@ -318,66 +318,131 @@ body[data-md-color-scheme] {
 }
 .md-typeset .katex-display { max-width: 100%; overflow: auto hidden; padding-block: .15em; }
 
-/* The proof has a version gutter, a line of type and an outer margin for notes. */
+/* The homepage keeps one focal point beside the name and action. */
+.md-main__inner:has(.editorial-home) {
+  max-width: none;
+  margin-top: 0;
+  overflow-x: clip;
+}
+.md-content__inner:has(.editorial-home, .proof) {
+  max-width: min(calc(100% - 2 * var(--gutter)), 52rem);
+}
 .md-content__inner:has(.editorial-home) {
   position: relative;
-  max-width: min(calc(100% - 2 * var(--gutter)), 52rem);
-  padding-top: clamp(1rem, 2.9vw, 1.8rem);
-  padding-bottom: 3rem;
+  padding-top: 0;
+  padding-bottom: 2.75rem;
 }
 .md-content__inner:has(.editorial-home) > .md-content__button {
   position: absolute;
-  inset: auto 0 1.2rem auto;
+  inset: auto 0 .65rem auto;
 }
 .md-content__inner:has(.editorial-home) > [rel="edit"] { margin-right: 1.75rem; }
-.editorial-home {
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  gap: clamp(1.3rem, 6vw, 4.2rem);
+  align-items: center;
+  min-height: 17.8rem;
+  padding-block: 2.5rem;
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+}
+.md-typeset .home-intro h1 {
+  margin: 0;
+  font-size: clamp(3.55rem, 7.2vw, 5.25rem);
+  font-weight: 460;
+  line-height: .98;
+  letter-spacing: -.035em;
+}
+.home-intro h1 .headerlink { display: none; }
+.md-typeset .home-intro p {
+  max-width: 20.5rem;
+  margin: .65rem 0 0;
+  font-size: clamp(1.06rem, 2.15vw, 1.3rem);
+  line-height: 1.37;
+}
+.md-typeset .home-intro p:last-child { margin-block-start: 1.02rem; }
+.md-typeset .home-action {
+  display: inline-block;
+  padding: .62rem .94rem;
+  background: var(--oxide);
+  color: var(--md-default-bg-color);
+  font: 650 .76rem/1.4 var(--interface);
+  text-decoration: none;
+}
+.md-typeset .home-action:hover { color: var(--md-default-bg-color); background: var(--ink); }
+.md-typeset .home-action:focus-visible { color: var(--md-default-bg-color); outline-color: var(--ink); }
+.home-visual {
+  display: grid;
+  place-items: center;
+  min-height: 11rem;
+}
+[dir] .md-typeset .home-visual blockquote {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  font: 450 clamp(1.45rem, 3.2vw, 2.12rem)/1.24 var(--display);
+}
+.md-typeset .home-visual p { margin: 0; }
+.home-visual .proof-word { margin-inline: 0 .06em; }
+
+.md-typeset .editorial-home h2 { margin: 1.2rem 0 .7rem; }
+[dir] .md-typeset .home-workflow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .65rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+[dir] .md-typeset .home-workflow li { position: relative; margin: 0; }
+.home-workflow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: .44rem .18rem auto 1.55rem;
+  border-top: 1px solid var(--line);
+  pointer-events: none;
+}
+.md-typeset .home-workflow a {
+  display: block;
+  padding-block-end: .2rem;
+  font: 600 .78rem/1.4 var(--interface);
+  text-decoration: none;
+}
+.home-step-label { text-decoration: underline; text-decoration-color: var(--line-strong); }
+.home-workflow a:hover .home-step-label { text-decoration-color: var(--oxide); }
+.home-step-number {
+  display: block;
+  width: fit-content;
+  margin-bottom: .42rem;
+  color: var(--oxide);
+  font: 400 .68rem/1.2 var(--md-code-font), monospace;
+}
+.home-reading {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.12rem;
+  row-gap: .4rem;
+  margin-block-start: 1.2rem;
+  padding-block-start: .8rem;
+  border-top: 1px solid var(--line);
+  font: .78rem/1.4 var(--interface);
+}
+
+/* The proof has a version gutter, a line of type and an outer margin for notes. */
+.md-typeset .proof {
   --folio: 2.9rem;
   --outer-margin: clamp(8.4rem, 18vw, 10rem);
   --column-gap: clamp(.65rem, 2.2vw, 1.35rem);
+  padding-top: .4rem;
+  border-top: 1px solid var(--ink);
 }
-.opening, .proof-line {
+.proof-line {
   display: grid;
   grid-template-columns: var(--folio) minmax(0, 1fr) var(--outer-margin);
   column-gap: var(--column-gap);
-}
-.opening {
-  align-items: start;
-  margin-bottom: clamp(1.25rem, 3vw, 2rem);
-}
-.opening-text { grid-column: 2; }
-.md-typeset .opening h1 {
-  margin: 0 0 .25em;
-  font-size: clamp(2.25rem, 4.2vw, 3rem);
-  line-height: 1.02;
-}
-.opening h1 .headerlink { display: none; }
-.md-typeset .opening-text p { margin-block: .55em; max-width: 29rem; }
-.md-typeset .opening-text p:last-child { margin-bottom: 0; }
-.md-typeset .reading-margin {
-  grid-column: 3;
-  margin-top: .45rem;
-  border-top: 1px solid var(--line-strong);
-  padding-top: .65rem;
-  color: var(--quiet);
-  font: .74rem/1.45 var(--interface);
-}
-.md-typeset .reading-margin p { margin: 0; }
-.md-typeset .reading-margin p:nth-child(3) { margin-top: .65rem; }
-.md-typeset .reading-margin a { font-weight: 650; }
-
-.md-typeset .proof {
-  position: relative;
-  padding-top: .75rem;
-  border-top: 1px solid var(--ink);
-}
-.md-typeset .proof h2 {
-  margin: 0 0 .15em calc(var(--folio) + var(--column-gap));
-  font-size: 1.6rem;
-  font-weight: 530;
-  line-height: 1.05;
-}
-.md-typeset .proof > .running-label {
-  margin: 0 0 .75rem calc(var(--folio) + var(--column-gap));
 }
 .proof-editions { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
 .proof-editions legend {
@@ -404,9 +469,6 @@ body[data-md-color-scheme] {
 }
 .proof-choices label:has(:checked) { color: var(--ink); font-weight: 670; }
 .proof-choices input { accent-color: var(--oxide); margin: 0; }
-@media (min-width: 44.0625em) {
-  .proof-choices { position: absolute; inset: .7rem 0 auto auto; }
-}
 .proof-editions:has([value="v053"]:checked) .proof-v062,
 .proof-editions:has([value="v062"]:checked) .proof-v053 { display: none; }
 
@@ -476,43 +538,26 @@ body[data-md-color-scheme] {
   font: .76rem/1.5 var(--interface);
 }
 .md-typeset .proof-caption p { margin: .65rem 0 .15rem; }
-.reading-section {
-  display: grid;
-  grid-template-columns: minmax(10rem, 1fr) minmax(0, 1.7fr);
-  gap: .75rem clamp(1.2rem, 5vw, 3.5rem);
-  border-top: 1px solid var(--line);
-  padding-top: 1.2rem;
-  margin-top: 1.75rem;
-}
-.md-typeset .reading-section h2 { margin-top: 0; }
-.md-typeset .reading-section ol { margin-block: 0; padding-inline-start: .3rem; }
-.md-typeset .reading-steps li::marker { color: var(--oxide); font-variant-numeric: tabular-nums; }
-.md-typeset .reading-steps li p { margin: 0; }
-.md-typeset .reading-section .highlight pre { margin-block: 0; }
-
 @media (max-width: 44em) {
   .md-content__inner { --gutter: clamp(.85rem, 4.5vw, 1.35rem); }
   .md-typeset { font-size: 1rem; line-height: 1.51; }
-  .editorial-home { --folio: 1.8rem; --column-gap: .42rem; }
-  .opening, .reading-section { grid-template-columns: minmax(0, 1fr); }
-  .opening-text, .md-typeset .reading-margin { grid-column: 1; }
-  .md-typeset .reading-margin {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: .65rem;
-    margin-top: .85rem;
-    padding: .5rem 0 0;
-    border-color: var(--line);
-  }
-  .md-typeset .reading-margin p:nth-child(3) { grid-area: 1 / 2; margin-top: 0; }
-  .md-typeset .reading-margin p:nth-child(even) { margin-top: .12rem; }
-  .md-typeset .proof :is(h2, .running-label) { margin-inline-start: 0; }
+  .home-hero { gap: .75rem; }
+  .md-typeset .proof { --folio: 1.8rem; --column-gap: .42rem; }
   .proof-line { grid-template-columns: var(--folio) minmax(0, 1fr); row-gap: .4rem; }
   .proof-note { grid-column: 2; }
   .md-typeset .proof-caption { padding-inline-start: 0; }
-  .md-typeset .reading-section { gap: .35rem; }
-  .md-typeset .reading-section .highlight { min-width: 0; }
   .md-typeset .formula { font-size: clamp(.92rem, 5vw, 1.2rem); }
+}
+@media (max-width: 40em) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    min-height: 0;
+    padding-block: 1.65rem 1.35rem;
+  }
+  .home-visual { min-height: 5rem; justify-items: start; }
+  [dir] .md-typeset .home-workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-workflow li:nth-child(2)::after { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
