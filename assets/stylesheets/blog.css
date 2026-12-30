@@ -1,68 +1,61 @@
-/* The blog (blog/*.md): a post's header, the index's cards and a post's closing links to
-   the research record. Adapted from lmmx/upigz's blog.css; colours are extra.css's. */
+/* The existing essay template and figure classes share the site’s reading measure. */
 .md-typeset .post-hero {
-  margin: 0 0 2rem;
-  padding: 1.5rem 1.6rem 1.3rem;
-  border-bottom: 4px solid var(--md-primary-fg-color);
-  border-radius: .7rem;
-  background: var(--paper);
+  margin: 0 0 1.55rem;
+  padding: 0 0 1.05rem;
+  border-bottom: 1px solid var(--line-strong);
 }
-.md-typeset .post-kicker { margin: 0 0 .7rem; font-size: .72rem; font-weight: 600; }
+.md-typeset .post-kicker, .md-typeset .post-meta, .post-card-date {
+  color: var(--quiet);
+  font: 620 .66rem/1.45 var(--interface);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.md-typeset .post-kicker { margin: 0 0 .75rem; }
 .md-typeset .post-hero h1 { margin: 0; text-wrap: balance; }
 .md-typeset .post-hero h1 .headerlink { display: none; }
 .md-typeset .post-dek {
-  max-width: 34rem;
-  margin: .9rem 0 0;
-  color: var(--md-default-fg-color--light);
-  font-size: .92rem;
-  line-height: 1.5;
+  max-width: 29rem;
+  margin: .6rem 0 0;
+  color: var(--ink);
+  font: italic clamp(1.14rem, 2.2vw, 1.42rem)/1.3 var(--display);
 }
-.md-typeset .post-meta { margin: 1.1rem 0 0; }
-.md-typeset .post-meta, .post-card-date {
-  color: var(--md-default-fg-color--light);
-  font-size: .68rem;
-}
+.md-typeset .post-meta { margin: .9rem 0 0; }
 
-/* The index: one card per essay, newest first. */
-.md-typeset .post-list { display: grid; gap: 1rem; margin: 1.6rem 0; }
+/* The index reads as a list of titles, dates and deks. */
+.md-typeset .post-list { margin: 1.6rem 0; border-bottom: 1px solid var(--line); }
 .md-typeset .post-card {
   display: grid;
-  gap: .35rem;
-  padding: 1rem 1.2rem;
-  border: 1px solid var(--line);
-  border-radius: .7rem;
+  gap: .22rem;
+  padding-block: .8rem;
+  border-top: 1px solid var(--line);
   color: var(--md-default-fg-color);
   text-decoration: none;
 }
-.md-typeset .post-card:hover .post-card-title { text-decoration: underline; text-decoration-thickness: 1px; }
-.md-typeset .post-card:hover, .md-typeset .post-card:focus-visible {
-  border-color: var(--md-primary-fg-color);
-  color: var(--md-default-fg-color);
+.md-typeset .post-card:is(:hover, :focus-visible) { color: var(--ink); }
+.md-typeset .post-card:is(:hover, :focus-visible) .post-card-title {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
 }
 .post-card-title {
   color: var(--ink);
-  font: 520 1.25rem/1.2 Newsreader, Georgia, serif;
-  letter-spacing: -.02em;
+  font: 530 1.4rem/1.18 var(--display);
 }
-.post-card-dek { color: var(--md-default-fg-color--light); font-size: .78rem; line-height: 1.5; }
+.post-card-dek { color: var(--quiet); font: 1rem/1.5 var(--reading); }
 .md-typeset .post-none {
   margin: 0;
-  padding: 1rem 1.2rem;
-  border: 1px dashed var(--line);
-  border-radius: .7rem;
-  color: var(--md-default-fg-color--light);
+  padding-block: .7rem;
+  border-top: 1px solid var(--line);
+  color: var(--quiet);
+  font-style: italic;
 }
-
 .md-typeset .post-record {
   margin-top: 2.5rem;
   padding-top: .2rem;
   border-top: 1px solid var(--line);
-  font-size: .76rem;
+  font-size: .9rem;
 }
-.md-typeset .post-record h2 { margin-top: 1rem; font-size: 1.15rem; }
-@media (max-width: 44em) {
-  .md-typeset .post-hero { padding: 1.1rem 1rem; }
-}
+.md-typeset .post-record h2 { margin-top: .85rem; font-size: 1.4rem; }
 
 /* Figures: a frame holding a title, an inline SVG and a caption. From lmmx/mibz2's blog.css, with
    its class names, in this site's colours. A colour is a role with a light and a dark value, so a
@@ -72,7 +65,7 @@
   --bf-muted: var(--md-default-fg-color--light);
   --bf-frame: var(--line);
   --bf-surface: var(--paper);
-  --bf-track: #e3e8e0;
+  --bf-track: var(--paper);
   --bf-green: #1c8577;
   --bf-green-ink: #10645b;
   --bf-green-tint: #d9ece6;
@@ -80,11 +73,11 @@
   --bf-blue-tint: #dfe8f7;
   --bf-amber: #8f5a00;
   --bf-amber-tint: #f8ead0;
-  --bf-oxide: #a63e24;
-  --bf-oxide-tint: #f8e4dc;
+  --bf-oxide: var(--accent-ink);
+  --bf-oxide-tint: var(--mark-tint);
 }
 [data-md-color-scheme="slate"] .bf-fig {
-  --bf-track: #2c4649;
+  --bf-track: var(--paper);
   --bf-green: #3fae9a;
   --bf-green-ink: #83ddc5;
   --bf-green-tint: #1b4540;
@@ -92,20 +85,17 @@
   --bf-blue-tint: #22375a;
   --bf-amber: #f2b544;
   --bf-amber-tint: #40351f;
-  --bf-oxide: #ffa487;
-  --bf-oxide-tint: #472c25;
 }
 .md-typeset .bf-fig {
   display: block;
   width: auto;
   max-width: 100%;
   margin: 1.4rem 0;
-  padding: .8rem .9rem .7rem;
-  border: 1px solid var(--bf-frame);
-  border-radius: .6rem;
+  padding-block: .8rem .7rem;
+  border-block: 1px solid var(--bf-frame);
   text-align: left;
 }
-.md-typeset .bf-fig .bf-title { margin: 0 0 .7rem; font-size: .72rem; font-weight: 600; }
+.md-typeset .bf-fig .bf-title { margin: 0 0 .7rem; font: 620 .75rem/1.4 var(--interface); }
 .md-typeset .bf-fig svg {
   display: block;
   width: 100%;
@@ -117,8 +107,7 @@
   max-width: none;
   margin: .7rem 0 0;
   color: var(--bf-muted);
-  font-size: .64rem;
-  font-style: normal;
+  font: .76rem/1.45 var(--interface);
 }
 /* text */
 .bf-fig .bf-t { fill: var(--bf-ink); font-size: 13px; }
@@ -152,22 +141,19 @@
   padding: .75rem 0;
   border-top: 1px solid var(--bf-frame);
 }
-.md-typeset .bf-formal .bf-fbody { font-size: .74rem; line-height: 1.6; }
+.md-typeset .bf-formal .bf-fbody { font-size: .97rem; line-height: 1.5; }
 .md-typeset .bf-formal .bf-fbody p { margin: 0 0 .4rem; }
 .md-typeset .bf-formal .bf-fbody .arithmatex { overflow: auto hidden; }
 .md-typeset .bf-formal .bf-fnote {
   --c: var(--bf-blue);
   padding: .45rem .65rem;
-  border-left: 3px solid var(--c);
-  border-radius: .3rem;
-  background: var(--c-tint, var(--bf-blue-tint));
-  font-size: .68rem;
-  line-height: 1.5;
+  border-inline-start: 1px solid var(--c);
+  font: .76rem/1.5 var(--interface);
 }
 .md-typeset .bf-formal .bf-fnote p { margin: 0; }
-.md-typeset .bf-formal .bf-c-green { --c: var(--bf-green-ink); --c-tint: var(--bf-green-tint); }
-.md-typeset .bf-formal .bf-c-amber { --c: var(--bf-amber); --c-tint: var(--bf-amber-tint); }
-.md-typeset .bf-formal .bf-c-oxide { --c: var(--bf-oxide); --c-tint: var(--bf-oxide-tint); }
+.md-typeset .bf-formal .bf-c-green { --c: var(--bf-green-ink); }
+.md-typeset .bf-formal .bf-c-amber { --c: var(--bf-amber); }
+.md-typeset .bf-formal .bf-c-oxide { --c: var(--bf-oxide); }
 
 /* A process shown one step at a time (blog.js). Without JavaScript the static summary shows. */
 .bf-stepper [hidden] { display: none !important; }
@@ -177,9 +163,8 @@
 .bf-stepper .bf-btn {
   padding: .45rem 1rem;
   border: 1px solid var(--bf-frame);
-  border-radius: 999px;
   color: var(--bf-ink);
-  font-size: .68rem;
+  font: .76rem/1.4 var(--interface);
   cursor: pointer;
 }
 .bf-stepper .bf-btn:hover { background: var(--bf-track); }
