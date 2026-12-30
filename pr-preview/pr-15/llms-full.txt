@@ -77,11 +77,11 @@ dens audit cases/mibz2-post9/v062
 
 > The counter reached 8, so the lamp lit.
 
-Does the word “so” give a reason we can check? We’ll record what this sentence says, run the little program it describes and compare the two. The [example files](<https://github.com/qu-reeds/dens/tree/4e6b5e980e95b9649bdf8dc7737322103b9d6885/examples/lamp>) let you replay every annotation offline. For your own text, use a fresh directory and replace each example decision.
+Does the word “so” give a reason we can check? We’ll record what this sentence says, run the little program it describes and compare the two. The [example files](<https://github.com/qu-reeds/dens/tree/b71436591bd7efa95293253358bb22d64b65f02a/examples/lamp>) let you replay every annotation offline. For your own text, use a fresh directory and replace each example decision.
 
 ## Install from the checkout
 
-Use a POSIX shell and Python 3.11 or newer. The editable install keeps the [runbook](<https://github.com/qu-reeds/dens/tree/4e6b5e980e95b9649bdf8dc7737322103b9d6885/runbook>) beside the code that reads it. The command line has no runtime dependencies.
+Use a POSIX shell and Python 3.11 or newer. The editable install keeps the [runbook](<https://github.com/qu-reeds/dens/tree/b71436591bd7efa95293253358bb22d64b65f02a/runbook>) beside the code that reads it. The command line has no runtime dependencies.
 
 ```bash
 git clone https://github.com/qu-reeds/dens.git
@@ -112,7 +112,7 @@ dens packet discourse work/lamp > work/discourse.md
 
 ## 2\. Get the discourse graph
 
-**dens assembles a prompt.** Open `work/discourse.md`. It contains the [eRST instructions](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/runbook/discourse.md>), relation inventory, output format and numbered passage. No model has been called.
+**dens assembles a prompt.** Open `work/discourse.md`. It contains the [eRST instructions](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/runbook/discourse.md>), relation inventory, output format and numbered passage. No model has been called.
 
 ```text
 [1] e1: The counter reached 8,
@@ -152,11 +152,11 @@ dens check-d work/lamp work/D.a.json &&
   cp work/D.a.json work/lamp/D.json
 ```
 
-That copy adopts one reading for this tutorial. In a study, obtain a second independent response, check it too, then run `dens agree work/D.a.json work/D.b.json --list`. Keep both first submissions. Resolve differences using the [adjudication rules](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/runbook/README.md#adjudication>) and write the final `D.json` with reasons.
+That copy adopts one reading for this tutorial. In a study, obtain a second independent response, check it too, then run `dens agree work/D.a.json work/D.b.json --list`. Keep both first submissions. Resolve differences using the [adjudication rules](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/runbook/README.md#adjudication>) and write the final `D.json` with reasons.
 
 ## 3\. Ground the account
 
-**You check independent sources.** Work without D. Read [circuit.py](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/examples/lamp/circuit.py>) and run it.
+**You check independent sources.** Work without D. Read [circuit.py](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/examples/lamp/circuit.py>) and run it.
 
 ```bash
 python examples/lamp/circuit.py
@@ -171,13 +171,13 @@ print(count, lit)
 
 The output `8 True` establishes the two observations. To check the connection, look at the assignment `lit = count >= 8`. That rule explains why the lamp is on in this simulation. The output alone could equally come from a lamp that is always on.
 
-Write three files following the [grounding guide](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/runbook/ground.md>). These copies supply the worked decisions.
+Write three files following the [grounding guide](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/runbook/ground.md>). These copies supply the worked decisions.
 
 | File | Decision in this example |
 | --- | --- |
-| [audience.json](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/examples/lamp/audience.json>) | The observer has no prior claims or rules about this circuit. |
-| [U.json](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/examples/lamp/U.json>) | Claims `count` and `lamp` are joined by a verified mechanism `switch`. Cite the code, location and scope. |
-| [Q.json](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/examples/lamp/Q.json>) | Freeze “Why did the lamp light?” before mapping. The goal is the relation `switch`, so naming the outcome alone won’t answer it. |
+| [audience.json](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/examples/lamp/audience.json>) | The observer has no prior claims or rules about this circuit. |
+| [U.json](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/examples/lamp/U.json>) | Claims `count` and `lamp` are joined by a verified mechanism `switch`. Cite the code, location and scope. |
+| [Q.json](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/examples/lamp/Q.json>) | Freeze “Why did the lamp light?” before mapping. The goal is the relation `switch`, so naming the outcome alone won’t answer it. |
 
 > [!NOTE]
 >
@@ -236,7 +236,7 @@ Validation checks the layers present. An `ok` here still leaves the map to do. F
 
 ## 4\. Map wording to evidence
 
-**An annotator reads the map packet.** Save their JSON as `M.a.json` in the case. In the [worked map](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/examples/lamp/M.json>), `e1` states `count`, `e2` states `lamp`, and the edge `r1` states `switch`. This treats “so” as explicitly crediting the count. The sentence never tells us exactly where the threshold is.
+**An annotator reads the map packet.** Save their JSON as `M.a.json` in the case. In the [worked map](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/examples/lamp/M.json>), `e1` states `count`, `e2` states `lamp`, and the edge `r1` states `switch`. This treats “so” as explicitly crediting the count. The sentence never tells us exactly where the threshold is.
 
 ```json
 {
@@ -294,7 +294,7 @@ The default direct plan places prerequisites first. A reveal can show an outcome
 
 ## Write and verify
 
-Tag every line with the IDs it carries. Use `{}` for a line that carries nothing. For example, `{c_same R_same} so both can be given one path,` commits the writer to expressing both a claim and its reason. Inspect the [first draft](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/experiments/construct/wend-catch.dens.md>) and [revision](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/experiments/construct/wend-catch.v2.dens.md>).
+Tag every line with the IDs it carries. Use `{}` for a line that carries nothing. For example, `{c_same R_same} so both can be given one path,` commits the writer to expressing both a claim and its reason. Inspect the [first draft](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/experiments/construct/wend-catch.dens.md>) and [revision](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/experiments/construct/wend-catch.v2.dens.md>).
 
 ```bash
 mkdir -p work
@@ -323,7 +323,7 @@ Seven of the first draft’s 41 tags were only implied on independent reading. T
 
 # Read the cases
 
-The [public case folders](<https://github.com/qu-reeds/dens/tree/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases>) let you start with the analysis. Run these commands from an [installed checkout](<https://qu-reeds.github.io/dens/pr-preview/pr-15/getting-started/#install-from-the-checkout>).
+The [public case folders](<https://github.com/qu-reeds/dens/tree/b71436591bd7efa95293253358bb22d64b65f02a/cases>) let you start with the analysis. Run these commands from an [installed checkout](<https://qu-reeds.github.io/dens/pr-preview/pr-15/getting-started/#install-from-the-checkout>).
 
 ```bash
 dens validate cases
@@ -347,7 +347,7 @@ Each page draws the pilot’s own JSON records.
 
 **The grounded graph** records what is so, from sources outside the text. Its relations run from premises to a conclusion and each carries a status, from verified to contradicted. The table after it says where the text makes each item available.
 
-The annotators were sessions of one language model, working separately. Where two of them annotated a text, the tree shown is adjudicated and the page links to both first submissions. [Agreement and its limits](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/docs/METHODOLOGY.md>) are in the methods.
+The annotators were sessions of one language model, working separately. Where two of them annotated a text, the tree shown is adjudicated and the page links to both first submissions. [Agreement and its limits](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/docs/METHODOLOGY.md>) are in the methods.
 
 ## mibz2 · One word, two verdicts
 
@@ -360,12 +360,12 @@ Read the first row of each audit. Both drafts pack a dictionary code and a row i
 
 | Draft | Claimed effect | Audit |
 | --- | --- | --- |
-| [v053](<https://github.com/qu-reeds/dens/tree/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v053>) | Each hop writes a whole word | r3 · contradicted · X\_enable |
-| [v062](<https://github.com/qu-reeds/dens/tree/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v062>) | More entries fit in cache | r4 · warranted · R\_fit |
+| [v053](<https://github.com/qu-reeds/dens/tree/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v053>) | Each hop writes a whole word | r3 · contradicted · X\_enable |
+| [v062](<https://github.com/qu-reeds/dens/tree/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v062>) | More entries fit in cache | r4 · warranted · R\_fit |
 
-Both halves of the first claim are true. The [witness](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/witness.py>) produces the same bytes unpacked. A hop writes a whole word because each entry represents a whole journey between retained rows. Packing saves space.
+Both halves of the first claim are true. The [witness](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/witness.py>) produces the same bytes unpacked. A hop writes a whole word because each entry represents a whole journey between retained rows. Packing saves space.
 
-[Post 9](<https://github.com/qu-reeds/dens/tree/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9>) has eight text versions plus a version with film. Three of seven revisions lost a connection. [Post 14](<https://github.com/qu-reeds/dens/tree/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time>) compares three drafts about why ten times fewer hops needn’t mean ten times the speed. The published draft introduces two misleading readings. A separate [ledger](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-thread/ledger.json>) traces 69 claims and 59 links across all 18 published posts.
+[Post 9](<https://github.com/qu-reeds/dens/tree/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9>) has eight text versions plus a version with film. Three of seven revisions lost a connection. [Post 14](<https://github.com/qu-reeds/dens/tree/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time>) compares three drafts about why ten times fewer hops needn’t mean ten times the speed. The published draft introduces two misleading readings. A separate [ledger](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-thread/ledger.json>) traces 69 claims and 59 links across all 18 published posts.
 
 ## Wend · A missing reason
 
@@ -375,7 +375,7 @@ dens timeline cases/wend-catch --strict
 dens why cases/wend-catch q_pickup
 ```
 
-The [taxi tutorial](<https://github.com/qu-reeds/dens/tree/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/wend-catch>) gives the tool’s verdict about overwriting. To recover why two files can collide, join two facts. The name depends only on pickup month and two files can share that month. Later the tutorial gives the reason for delaying a join explicitly. Across the section, crediting implications licenses eight of ten answers. Requiring statements or exhibits leaves three. Compare [two constructed versions](<https://qu-reeds.github.io/dens/pr-preview/pr-15/construct/index.md>).
+The [taxi tutorial](<https://github.com/qu-reeds/dens/tree/b71436591bd7efa95293253358bb22d64b65f02a/cases/wend-catch>) gives the tool’s verdict about overwriting. To recover why two files can collide, join two facts. The name depends only on pickup month and two files can share that month. Later the tutorial gives the reason for delaying a join explicitly. Across the section, crediting implications licenses eight of ten answers. Requiring statements or exhibits leaves three. Compare [two constructed versions](<https://qu-reeds.github.io/dens/pr-preview/pr-15/construct/index.md>).
 
 ## Blue Planet III · Delayed explanations
 
@@ -385,13 +385,13 @@ dens why cases/bp3-e01-clownfish
 dens sequences series/blue-planet-iii/s01e05.a.json --summary
 ```
 
-The skate sequence eventually supplies one mechanism for several observations. Three rivals remain live. The clownfish sequence leaves a missing premise between coral and anemone bleaching. The eelpout sequence has no independent grounding, so only D is available. The [series inventory](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/series/README.md>) uses a lighter protocol across 104 sequences in six episodes.
+The skate sequence eventually supplies one mechanism for several observations. Three rivals remain live. The clownfish sequence leaves a missing premise between coral and anemone bleaching. The eelpout sequence has no independent grounding, so only D is available. The [series inventory](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/series/README.md>) uses a lighter protocol across 104 sequences in six episodes.
 
 ### Keep the words private
 
 The public records retain IDs, timing, lengths, hashes and structure. Documentary narration and text-bearing annotations stay in the private corpus. The commands above work without it. A discourse packet needs the words and cannot be regenerated from a redacted case alone.
 
-For authorised work, annotate inside the private checkout. Keep prompts, responses and exports there too. Follow the [publication procedure](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/docs/EXTENDING.md#subtitles-and-protected-text>). Use `dens publish` into a fresh directory, inspect the redaction and run `dens leakcheck` against the protected sources before sharing. Never point the site build at the corpus.
+For authorised work, annotate inside the private checkout. Keep prompts, responses and exports there too. Follow the [publication procedure](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/docs/EXTENDING.md#subtitles-and-protected-text>). Use `dens publish` into a fresh directory, inspect the redaction and run `dens leakcheck` against the protected sources before sharing. Never point the site build at the corpus.
 
 # Wend · A missing reason
 
@@ -798,7 +798,7 @@ The [taxi tutorial section](<https://qu-reeds.github.io/dens/pr-preview/pr-15/ca
   ['partition 2024-02', 'partition 2024-03']
   ```
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/wend-catch/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/wend-catch/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/wend-catch/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/wend-catch/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/wend-catch/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/wend-catch/D.b.json>)
 
 ## Grounded graph
 
@@ -871,7 +871,7 @@ Boxes are claims and rounded labels are relations. Lines run from premises to co
 - `ev_wit` run: cases/wend-catch/witness.py (witness.json). Supports: runs the tutorial's code on wend 0.6.1, and the changed cases it doesn't cover. Limits: the nine-trip example.
 - `ev_z3` code: lmmx/wend@b009db4 (v0.6.1) (relate\_runs). Supports: the solver's answer covers every value of the declared types. Limits: taken from the documentation and the results; the solver was not audited.
 
-Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/wend-catch/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/wend-catch/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/wend-catch/audience.json>). The first also keeps the annotators’ gap and review notes
+Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/wend-catch/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/wend-catch/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/wend-catch/audience.json>). The first also keeps the annotators’ gap and review notes
 
 ## What the text conveys
 
@@ -930,7 +930,7 @@ Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b96
 - [`p_descr`](<#wend-catch-p_descr>): first annotator no entry, reviewer states
 - [`p_pub`](<#wend-catch-p_pub>): first annotator no entry, reviewer states
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/wend-catch/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/wend-catch/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/wend-catch/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/wend-catch/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/wend-catch/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/wend-catch/M.b.json>)
 
 # mibz2 · Post 9 in nine versions
 
@@ -971,7 +971,7 @@ Compare what follows “so” in [v053](<#v053>) and [v062](<#v062-published-wor
     - part 2 of 2 e4 <mark>is called</mark> a “first-return word”
   - nucleus e5 mibz2 can pack both the index of the next retained row and a dictionary code for <mark>the corresponding word</mark> into a single 32-bit integer
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v050/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v050/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v050/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v050/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v050/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v050/D.b.json>)
 
 ## v051b, pasted alternative
 
@@ -1009,7 +1009,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
       - nucleus e4 <mark>The words</mark> go in a dictionary,
       - satellite e5 <mark>since</mark> lots of rows share the same one
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v051b/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v051b/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v051b/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v051b/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v051b/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v051b/D.b.json>)
 
 ## v053
 
@@ -1046,7 +1046,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
     - nucleus e4 mibz2 can pack the next retained row’s index and a dictionary code for <mark>the word</mark> into one 32-bit integer,
     - satellite e5 <mark>so</mark> each hop writes a whole word
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v053/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v053/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v053/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v053/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v053/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v053/D.b.json>)
 
 ## v054
 
@@ -1083,7 +1083,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
     - nucleus e4 Each hop now gives us a whole <mark>word</mark>.
     - satellite e5 mibz2 can pack the next retained row’s index and a dictionary code for <mark>the word</mark> into 32 bits
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v054/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v054/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v054/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v054/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v054/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v054/D.b.json>)
 
 ## v056
 
@@ -1134,7 +1134,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
       - satellite e6 <mark>we’ve written along the way</mark>
     - part 2 of 2 e7 <mark>is called</mark> a “<mark>first-return</mark> word”
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v056/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v056/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v056/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v056/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v056/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v056/D.b.json>)
 
 ## v058
 
@@ -1176,7 +1176,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
       - part 2 of 2 e5 <mark>form</mark> a “first-return word”
   - nucleus e6 mibz2 can pack the next retained row’s index and a dictionary code for <mark>the word</mark> into a single 32-bit integer
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v058/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v058/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v058/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v058/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v058/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v058/D.b.json>)
 
 ## v060
 
@@ -1225,7 +1225,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
     - nucleus e6 mibz2 can pack the next row’s index and a dictionary code for <mark>the word</mark> into 32 bits
     - satellite e7 <mark>so</mark> more entries fit in cache
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v060/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v060/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v060/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v060/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v060/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v060/D.b.json>)
 
 ## v062, published wording
 
@@ -1268,7 +1268,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
     - nucleus e5 mibz2 can pack <mark>its</mark> dictionary code and the next row’s index into 32 bits
     - satellite e6 <mark>so</mark> more entries fit in cache
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v062/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v062/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v062/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v062/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v062/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v062/D.b.json>)
 
 ## As published, with film
 
@@ -1319,7 +1319,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
   Starting from gold row 14, a dot follows the lines through the ribbons, writing “a banana,” before it reaches another gold row, row 2. A caption reads “A first-return word: the text from one gold row to the next.” This becomes a table entry: row 14, go to row 2, write “a banana,”. A second entry is much shorter: from row 2, go to row 13 and write a single space.
   ```
 
-Records: [one annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/posted-with-film/D.json>)
+Records: [one annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/posted-with-film/D.json>)
 
 ## Grounded graph
 
@@ -1384,7 +1384,7 @@ Boxes are claims and rounded labels are relations. Lines run from premises to co
 - `ev_lit81` document: lmmx/mibz2@29ce1ebc82:docs/journal/2026-11-27-explore/w4-v3-mlp-layout-probe.md ('81.58% 1B literals'). Supports: 26.57 million hops over 233 blocks. Limits: the blocks this decoder is used for.
 - `ev_post6` document: lmmx/mibz2@29ce1ebc82:research/explainer-film/SOCIAL.md (posts 4, 6 and 8). Supports: what a reader who followed the thread has been told.
 
-Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/audience.json>). The first also keeps the annotators’ gap and review notes
+Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/audience.json>). The first also keeps the annotators’ gap and review notes
 
 ## What each version conveys
 
@@ -1404,7 +1404,7 @@ Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b96
 - [`c_code`](<#mibz2-post9-c_code>): first annotator states, reviewer implies
 - [`c_hop`](<#mibz2-post9-c_hop>): first annotator omits, reviewer implies
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v050/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v050/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v050/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v050/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v050/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v050/M.b.json>)
 
 ### Map of v051b
 
@@ -1423,7 +1423,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
 
 - [`c_hop`](<#mibz2-post9-c_hop>): first annotator no entry, reviewer implies
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v051b/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v051b/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v051b/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v051b/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v051b/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v051b/M.b.json>)
 
 ### Map of v053
 
@@ -1443,7 +1443,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
 - [`R_hop`](<#mibz2-post9-R_hop>): first annotator omits, reviewer implies
 - [`c_code`](<#mibz2-post9-c_code>): first annotator states, reviewer implies
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v053/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v053/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v053/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v053/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v053/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v053/M.b.json>)
 
 ### Map of v054
 
@@ -1461,7 +1461,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
 
 - [`c_code`](<#mibz2-post9-c_code>): first annotator states, reviewer implies
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v054/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v054/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v054/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v054/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v054/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v054/M.b.json>)
 
 ### Map of v056
 
@@ -1473,7 +1473,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
 | [e5](<#mibz2-post9-v056-e5>), [e6](<#mibz2-post9-v056-e6>) | states | [`c_word`](<#mibz2-post9-c_word>) |  |
 | nowhere | omits | [`c_entry`](<#mibz2-post9-c_entry>), [`c_code`](<#mibz2-post9-c_code>), [`c_pack`](<#mibz2-post9-c_pack>), [`c_hop`](<#mibz2-post9-c_hop>), [`R_hop`](<#mibz2-post9-R_hop>), [`c_term`](<#mibz2-post9-c_term>), [`c_fit`](<#mibz2-post9-c_fit>), [`R_why`](<#mibz2-post9-R_why>), [`c_share`](<#mibz2-post9-c_share>) | the table entry has gone |
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v056/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v056/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v056/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v056/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v056/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v056/M.b.json>)
 
 ### Map of v058
 
@@ -1492,7 +1492,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
 - [`c_code`](<#mibz2-post9-c_code>): first annotator states, reviewer implies
 - [`c_hop`](<#mibz2-post9-c_hop>): first annotator omits, reviewer implies
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v058/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v058/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v058/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v058/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v058/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v058/M.b.json>)
 
 ### Map of v060
 
@@ -1517,7 +1517,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
 - [`c_hop`](<#mibz2-post9-c_hop>): first annotator omits, reviewer implies
 - [`c_layout`](<#mibz2-post9-c_layout>): first annotator no entry, reviewer implies
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v060/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v060/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v060/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v060/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v060/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v060/M.b.json>)
 
 ### Map of v062
 
@@ -1541,7 +1541,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
 - [`c_hop`](<#mibz2-post9-c_hop>): first annotator omits, reviewer implies
 - [`c_layout`](<#mibz2-post9-c_layout>): first annotator no entry, reviewer implies
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v062/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v062/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/v062/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v062/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v062/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/v062/M.b.json>)
 
 ### Map of the version with film
 
@@ -1560,7 +1560,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
 | [x1](<#mibz2-post9-posted-with-film-x1>) | implies | [`R_hop`](<#mibz2-post9-R_hop>) | the entry shown says 'go to row 2, write "a banana,"' |
 | nowhere | omits | [`c_name`](<#mibz2-post9-c_name>), [`R_name`](<#mibz2-post9-R_name>), [`c_share`](<#mibz2-post9-c_share>), [`c_load`](<#mibz2-post9-c_load>) |  |
 
-Records: [one annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-post9/posted-with-film/M.json>)
+Records: [one annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-post9/posted-with-film/M.json>)
 
 # mibz2 · Post 14 in three drafts
 
@@ -1606,7 +1606,7 @@ Three drafts explain why ten times fewer hops needn’t mean ten times the speed
       - satellite e4 In prose the <mark>runs</mark> are often <mark>so</mark> short
       - nucleus e5 <mark>it’s</mark> cheaper to interleave 32 walks over the full table
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/first/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/first/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/first/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/first/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/first/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/first/D.b.json>)
 
 ## Rejected draft, message 098
 
@@ -1656,7 +1656,7 @@ Secondary edges, outside the tree
   - Signal: orphan at e6: instead
   - Alternative: **adversative-antithesis** — shortcuts could be set aside in favour of the 32 walks
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/rejected/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/rejected/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/rejected/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/rejected/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/rejected/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/rejected/D.b.json>)
 
 ## Published draft, message 107
 
@@ -1711,7 +1711,7 @@ Secondary edges, outside the tree
   - Signal: orphan at e6: instead
   - Alternative: **adversative-antithesis** — the hops could be set aside in favour of the 32 walks
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/last/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/last/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/last/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/last/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/last/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/last/D.b.json>)
 
 ## Grounded graph
 
@@ -1771,7 +1771,7 @@ Boxes are claims and rounded labels are relations. Lines run from premises to co
 - `ev_post13` document: lmmx/mibz2@8c7a3476f5:research/explainer-film/SOCIAL.md (line 210). Supports: what a reader of the thread was told in post 13.
 - `ev_wit` run: cases/mibz2-time/witness.py (witness.json). Supports: adds up the shares, the means and the counts from the files above; ten times fewer hops gives at most 3 times the speed under the stated assumption. Limits: arithmetic on the repository's records, not a new measurement.
 
-Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/audience.json>). The first also keeps the annotators’ gap and review notes
+Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/audience.json>). The first also keeps the annotators’ gap and review notes
 
 ## What each draft conveys
 
@@ -1798,7 +1798,7 @@ Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b96
 - [`R_rule`](<#mibz2-time-R_rule>): first annotator no entry, reviewer implies
 - [`c_more`](<#mibz2-time-c_more>): first annotator no entry, reviewer states
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/first/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/first/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/first/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/first/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/first/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/first/M.b.json>)
 
 ### Rejected draft
 
@@ -1831,7 +1831,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
 
 - w\_32: left out; possible, not the readier reading (test 1, wrong readings)
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/rejected/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/rejected/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/rejected/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/rejected/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/rejected/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/rejected/M.b.json>)
 
 ### Published draft
 
@@ -1866,7 +1866,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
 - w\_walk: left out, since a walk is made of hops, which write (test 1, wrong readings)
 - w\_allids: states (test 2)
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/last/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/last/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/mibz2-time/last/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/last/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/last/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/mibz2-time/last/M.b.json>)
 
 # Blue Planet III · Structure without the words
 
@@ -2130,7 +2130,7 @@ Secondary edges, outside the tree
 - **joint-sequence** over e26–e31 — a node only annotator b built
 - **elaboration-additional** (nucleus first) over e30–e31 — a node only annotator b built
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e01-clownfish/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e01-clownfish/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e01-clownfish/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e01-clownfish/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e01-clownfish/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e01-clownfish/D.b.json>)
 
 ## Eelpout, episode 3
 
@@ -2346,7 +2346,7 @@ Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649b
         - nucleus e30 6 words, 25:50–25:53 · text private
       - part 5 of 5 e31 7 words, 25:59–26:03 · text private
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e03-eelpout/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e03-eelpout/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e03-eelpout/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e03-eelpout/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e03-eelpout/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e03-eelpout/D.b.json>)
 
 ## Skate, episode 5
 
@@ -2704,7 +2704,7 @@ Secondary edges, outside the tree
 - **elaboration-additional** (nucleus first) over e27–e30 — a node only annotator b built
 - **causal-cause** (nucleus first) over e39–e41 — a node only annotator b built
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e05-skate/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e05-skate/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e05-skate/D.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e05-skate/D.json>), [annotator a](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e05-skate/D.a.json>), [annotator b](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e05-skate/D.b.json>)
 
 ## Grounded graph, clownfish
 
@@ -2765,7 +2765,7 @@ Boxes are claims and rounded labels are relations. Lines run from premises to co
 - `ev_red` paper: 2023 Red Sea heatwave, PMC12432162 (abstract). Supports: all anemones bleached, 94-100% of anemonefish and 66-94% of anemones died. Limits: a more severe event; read as abstract and search extract.
 - `ev_film` broadcast: blue-planet-iii/s01e01 (42:40-48:00). Supports: that the event was filmed. Limits: the text under study: used only for the existence of what it shows.
 
-Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e01-clownfish/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e01-clownfish/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e01-clownfish/audience.json>). The first also keeps the annotators’ gap and review notes
+Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e01-clownfish/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e01-clownfish/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e01-clownfish/audience.json>). The first also keeps the annotators’ gap and review notes
 
 ### What the clownfish sequence conveys
 
@@ -2814,7 +2814,7 @@ Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b96
 - [`K_wind`](<#bp3-e01-clownfish-K_wind>): first annotator states, reviewer no entry
 - [`k_wind`](<#bp3-e01-clownfish-k_wind>): first annotator states, reviewer no entry
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e01-clownfish/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e01-clownfish/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e01-clownfish/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e01-clownfish/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e01-clownfish/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e01-clownfish/M.b.json>)
 
 ## Grounded graph, skate
 
@@ -2878,7 +2878,7 @@ Boxes are claims and rounded labels are relations. Lines run from premises to co
 - `ev_gal` paper: Salinas-de-León et al. (2018), Sci. Rep., doi:10.1038/s41598-018-20046-4 (abstract). Supports: 58% of 157 egg cases within about 20 m of smokers, 89% in water above the background temperature; 'We hypothesize that this behavior is directly targeted to accelerate embryo development'. Limits: proximity, and a hypothesis; another species.
 - `ev_oct` paper: Barry et al. (2023), Sci. Adv., doi:10.1126/sciadv.adg3247 (octopus nursery at warm seeps). Supports: shorter brooding in warm water, argued to reduce losses. Limits: octopus, which guard their eggs.
 
-Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e05-skate/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e05-skate/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e05-skate/audience.json>). The first also keeps the annotators’ gap and review notes
+Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e05-skate/U.json>), [questions](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e05-skate/Q.json>), [audience](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e05-skate/audience.json>). The first also keeps the annotators’ gap and review notes
 
 ### What the skate sequence conveys
 
@@ -2916,7 +2916,7 @@ Records: [grounded graph](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b96
 - [`T_warm`](<#bp3-e05-skate-T_warm>): first annotator states, reviewer implies
 - [`w_only`](<#bp3-e05-skate-w_only>): first annotator implies, reviewer no entry
 
-Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e05-skate/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e05-skate/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/cases/bp3-e05-skate/M.b.json>)
+Records: [adjudicated](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e05-skate/M.json>), [first annotator](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e05-skate/M.a.json>), [reviewer](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/cases/bp3-e05-skate/M.b.json>)
 
 # What follows from the text?
 
@@ -2939,7 +2939,7 @@ The claims available to the reader are the **least fixed point** of this rule.
 S₀ = Gₜ  
 Sᵢ₊₁ = Sᵢ ∪ { cᵣ | r ∈ Rₜ, Pᵣ ⊆ Sᵢ }
 
-Repeat until nothing changes. A cycle without a starting premise supplies nothing. A derivation is only as strong as its weakest premise or relation. If two paths reach a claim, keep the stronger derivation. The [closure implementation](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/src/dens/ground.py>) orders statuses from strongest to weakest.
+Repeat until nothing changes. A cycle without a starting premise supplies nothing. A derivation is only as strong as its weakest premise or relation. If two paths reach a claim, keep the stronger derivation. The [closure implementation](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/src/dens/ground.py>) orders statuses from strongest to weakest.
 
 1. verified
 2. supported
@@ -2966,7 +2966,7 @@ A disclosed outcome counts as explained when a qualifying explanatory relation a
 
 ## Audit a connection
 
-The [correspondence rules](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/src/dens/inventory.py>) compare the relation presented in D with the mapped type and status in U. A causal result backed by a supported mechanism can be warranted. A mere co-occurrence cannot supply that mechanism. The audit counts mistyped, unsupported and contradicted links as counterfeit and tracks unhedged conditional links separately.
+The [correspondence rules](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/src/dens/inventory.py>) compare the relation presented in D with the mapped type and status in U. A causal result backed by a supported mechanism can be warranted. A mere co-occurrence cannot supply that mechanism. The audit counts mistyped, unsupported and contradicted links as counterfeit and tracks unhedged conditional links separately.
 
 The audit and the question test answer different questions. A conditional relation can contribute to an answer at the default threshold while still needing a hedge. Try varying one assumption at a time.
 
@@ -2975,7 +2975,7 @@ dens timeline cases/bp3-e05-skate --threshold supported
 dens timeline cases/bp3-e05-skate --strict
 ```
 
-Density is relative to an audience, evidence and questions. A profile separates surface counts, linkage, answerability and the effect of removing a relation. There is no single score or prediction of human understanding. See the [technical methodology](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/docs/METHODOLOGY.md>) and [limits of the pilot](<https://qu-reeds.github.io/dens/pr-preview/pr-15/research/index.md>).
+Density is relative to an audience, evidence and questions. A profile separates surface counts, linkage, answerability and the effect of removing a relation. There is no single score or prediction of human understanding. See the [technical methodology](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/docs/METHODOLOGY.md>) and [limits of the pilot](<https://qu-reeds.github.io/dens/pr-preview/pr-15/research/index.md>).
 
 # Research record
 
@@ -2983,13 +2983,13 @@ The project began with a question about reveals. What changes when a passage let
 
 ## Journal and proposals
 
-- **29 December 2026** · [Manifest density](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/journal/2026-12-29-manifest-density.md>) preserves the originating brief, hypotheses and research plan.
-- **30 December 2026** · [Inferential effects and “how true”](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/journal/2026-12-30-inferential-effects.md>) proposes a type-and-effect calculus. This is a research direction. The executable currently uses evidence statuses and forward closure.
-- [Dated journal index](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/journal/README.md>) follows the evolving programme. The separate [pilot journal](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/docs/JOURNAL.md>) records implementation changes, reviewer corrections and unresolved questions.
+- **29 December 2026** · [Manifest density](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/journal/2026-12-29-manifest-density.md>) preserves the originating brief, hypotheses and research plan.
+- **30 December 2026** · [Inferential effects and “how true”](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/journal/2026-12-30-inferential-effects.md>) proposes a type-and-effect calculus. This is a research direction. The executable currently uses evidence statuses and forward closure.
+- [Dated journal index](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/journal/README.md>) follows the evolving programme. The separate [pilot journal](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/docs/JOURNAL.md>) records implementation changes, reviewer corrections and unresolved questions.
 
 ## Evidence from the pilot
 
-Read the [preregistration](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/docs/PREREGISTRATION.md>) alongside the [complete findings](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/docs/FINDINGS.md>). The [case guide](<https://qu-reeds.github.io/dens/pr-preview/pr-15/cases/index.md>) gives commands for inspecting individual results.
+Read the [preregistration](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/docs/PREREGISTRATION.md>) alongside the [complete findings](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/docs/FINDINGS.md>). The [case guide](<https://qu-reeds.github.io/dens/pr-preview/pr-15/cases/index.md>) gives commands for inspecting individual results.
 
 **A false reason travelled.** All three model readers shown post 9’s false “so” repeated the error. None of the other nine did. The annotators and experimental readers were language models. There has been no human annotation or reader trial. Shared training also limits what agreement between sessions can establish.
 
@@ -3003,14 +3003,14 @@ Read the [preregistration](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9
 
 | Resource | What to use it for |
 | --- | --- |
-| [Technical methodology](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/docs/METHODOLOGY.md>) | Layer definitions, correspondence rules, measures and stress tests |
-| [Annotation runbook](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/runbook/README.md>) | Blinding, individual prompts, gap pass, review and adjudication |
-| [Parser evaluation](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/docs/PARSERS.md>) | Why automatic drafts still need review. The best tested parser scored .52 on full labelled structure given correct segmentation. |
-| [Replication instructions](<https://github.com/qu-reeds/dens/blob/4e6b5e980e95b9649bdf8dc7737322103b9d6885/docs/EXTENDING.md#rerun-the-experiments>) | External dependencies, source checkouts and witnesses |
+| [Technical methodology](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/docs/METHODOLOGY.md>) | Layer definitions, correspondence rules, measures and stress tests |
+| [Annotation runbook](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/runbook/README.md>) | Blinding, individual prompts, gap pass, review and adjudication |
+| [Parser evaluation](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/docs/PARSERS.md>) | Why automatic drafts still need review. The best tested parser scored .52 on full labelled structure given correct segmentation. |
+| [Replication instructions](<https://github.com/qu-reeds/dens/blob/b71436591bd7efa95293253358bb22d64b65f02a/docs/EXTENDING.md#rerun-the-experiments>) | External dependencies, source checkouts and witnesses |
 
 Essays written for a general reader are on the [blog](<https://qu-reeds.github.io/dens/pr-preview/pr-15/blog/index.md>). They argue from this record and link back to it.
 
-Explore the [experiments](<https://github.com/qu-reeds/dens/tree/4e6b5e980e95b9649bdf8dc7737322103b9d6885/experiments>) by question. The [parser](<https://github.com/qu-reeds/dens/tree/4e6b5e980e95b9649bdf8dc7737322103b9d6885/experiments/parser_eval>) and [connective](<https://github.com/qu-reeds/dens/tree/4e6b5e980e95b9649bdf8dc7737322103b9d6885/experiments/signals_eval>) evaluations use GUM. The [series analysis](<https://github.com/qu-reeds/dens/tree/4e6b5e980e95b9649bdf8dc7737322103b9d6885/experiments/series>) needs protected sources. The [robustness checks](<https://github.com/qu-reeds/dens/tree/4e6b5e980e95b9649bdf8dc7737322103b9d6885/experiments/pilot>), [blinded readers](<https://github.com/qu-reeds/dens/tree/4e6b5e980e95b9649bdf8dc7737322103b9d6885/experiments/readers>) and [construction drafts](<https://github.com/qu-reeds/dens/tree/4e6b5e980e95b9649bdf8dc7737322103b9d6885/experiments/construct>) address different limits of the pilot.
+Explore the [experiments](<https://github.com/qu-reeds/dens/tree/b71436591bd7efa95293253358bb22d64b65f02a/experiments>) by question. The [parser](<https://github.com/qu-reeds/dens/tree/b71436591bd7efa95293253358bb22d64b65f02a/experiments/parser_eval>) and [connective](<https://github.com/qu-reeds/dens/tree/b71436591bd7efa95293253358bb22d64b65f02a/experiments/signals_eval>) evaluations use GUM. The [series analysis](<https://github.com/qu-reeds/dens/tree/b71436591bd7efa95293253358bb22d64b65f02a/experiments/series>) needs protected sources. The [robustness checks](<https://github.com/qu-reeds/dens/tree/b71436591bd7efa95293253358bb22d64b65f02a/experiments/pilot>), [blinded readers](<https://github.com/qu-reeds/dens/tree/b71436591bd7efa95293253358bb22d64b65f02a/experiments/readers>) and [construction drafts](<https://github.com/qu-reeds/dens/tree/b71436591bd7efa95293253358bb22d64b65f02a/experiments/construct>) address different limits of the pilot.
 
 # Blog
 
