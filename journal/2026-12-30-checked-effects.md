@@ -258,3 +258,22 @@ previous checkpoint. At budget one, delaying R_pickup to a later unit after
 R_rule still fails to license the transfer. Giving c_rule explicitly succeeds.
 This is a useful distinction between the effect of time and the effect of
 exposing an intermediate premise.
+
+## 8. When another proof changes nothing
+
+[Questions](../formal/Dens/Questions.lean) exposes a distinction hidden by
+a proof count. For any observation key k, compare the image of Exp_Q under
+k. `visibleUse` gives the exact update. `redundant` proves equality when
+the class was already visible. For the very step where `Film.richer` proves
+strict gain, `Film.sameAnsweredWhy` proves equality when observing only
+which claim has a reason. Projecting to the conclusion would thus be too
+coarse as the *only* observation. A key may ignore IDs, retain distinct
+premises and warrants, or be tailored to a question. No universal paraphrase
+classifier is supplied. `Film.newConsequence` shows the outgoing case for
+packing and capacity, both already known.
+
+The CLI's `--focus` returns the direct record view. It separates the
+pilot's explanatory kinds from other links such as evidence. It expands
+shortest proofs of derived premises by decreasing height. For a given,
+the shortest proof is just its disclosure, even when the reasons list is rich.
+Thus the shortest proof can stay exactly the same across a reveal.

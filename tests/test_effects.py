@@ -215,3 +215,27 @@ def test_zero_budget_does_not_hide_the_fact(binary):
     assert "c_same" in row["state"]["facts"]
     assert "R_same" in row["state"]["offers"]
     assert not row["witnesses"]
+
+
+def test_positive_gain_and_evidence_are_different():
+    report = effects.evaluate(case(SKATE), assume="all")
+    before = effects.focus(report, "s_used", "e29")
+    after = effects.focus(report, "s_used", "e36")
+    assert before["accepted"] == after["accepted"]
+    assert before["reasons"] == []
+    assert before["other"][0]["kind"] == "evidences"
+    assert after["reasons"][0]["kind"] == "history"
+    assert after["reasons"][0]["accessible"] == "e36"
+    assert "T_site" in after["scope"]
+    assert {e["id"] for e in after["evidence"]} >= {"ev_pre", "ev_gal"}
+    shared = effects.focus(report, "s_fast", "e36")
+    assert {x["rule"]["id"] for x in shared["consequences"]} == {"T_many", "T_site"}
+
+
+def test_derivation_tree_and_offer_time():
+    report = effects.project(case(TAXI), frames("R_pickup", "p_two p_mix R_rule"))
+    proof = effects.focus(report, "c_pickup")["accepted"]
+    assert proof["height"] == 2
+    root = proof["via"][0]
+    assert (root["offered"], root["accessible"]) == ("0", "1")
+    assert root["premises"][0]["via"][0]["rule"]["id"] == "R_rule"

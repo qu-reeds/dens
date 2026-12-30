@@ -267,9 +267,81 @@ def check(report, binary=None):
     return report
 
 
+def focus(report, claim, unit=None):
+    """Expand incoming and outgoing witnesses, with shortest premise proofs.
+
+    The slice contains direct links only. Proof height strictly decreases
+    down derived premises. No composition of causal or evidential arrows.
+    """
+    trace = report["trace"]
+    row = trace[-1] if unit is None else next((t for t in trace if t["unit"] == unit), None)
+    facts = {f["id"]: f for f in report["theory"]["facts"]}
+    rules = {r["cert"]["id"]: r for r in report["theory"]["rules"]}
+    if row is None or claim not in facts:
+        raise CaseError("unknown focus claim or unit")
+    depths, witnesses = row["depths"], row["witnesses"]
+    cited = set()
+    scopes = {}
+
+    def record(c):
+        cited.update(c["evidence"])
+        scopes.update({k: report["scope"][k] for k in c["scope"]})
+        return c
+
+    def first(x, field):
+        return next(t["unit"] for t in trace if x in t[field])
+
+    def proof(p):
+        d = depths[p]
+        result = {"claim": record(facts[p]), "height": d, "available": first(p, "depths")}
+        if d == 0:
+            result["given"] = first(p, "ids")
+        else:
+            result["via"] = [
+                link(x)
+                for x, n in witnesses.items()
+                if n == d and rules[x]["kind"] == "entails" and rules[x]["conclusion"] == p
+            ]
+        return result
+
+    def link(x):
+        r = rules[x]
+        return {
+            "rule": record(r["cert"]),
+            "kind": r["kind"],
+            "conclusion": record(facts[r["conclusion"]]),
+            "offered": first(x, "ids"),
+            "accessible": first(x, "witnesses"),
+            "height": witnesses[x],
+            "premises": [proof(p) for p in r["premises"]],
+        }
+
+    related = [x for x in witnesses if claim in rules[x]["premises"] or claim == rules[x]["conclusion"]]
+    explaining = [x for x in related if rules[x]["kind"] in I.EXPLANATORY]
+    return {
+        "case": report["case"],
+        "unit": row["unit"],
+        "claim": claim,
+        "accepted": proof(claim) if claim in depths else None,
+        "reasons": [link(x) for x in explaining if rules[x]["conclusion"] == claim],
+        "consequences": [link(x) for x in explaining if claim in rules[x]["premises"]],
+        "other": [link(x) for x in related if x not in explaining],
+        "blocked": {
+            x: reason
+            for x, reason in row["blocked"].items()
+            if x == claim
+            or (x in rules and (claim == rules[x]["conclusion"] or claim in rules[x]["premises"]))
+        },
+        "scope": scopes,
+        "evidence": [e for e in report["evidence"] if e["id"] in cited],
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case")
+    parser.add_argument("--focus", help="show witnesses for a claim id")
+    parser.add_argument("--at", help="focus at this unit (default: last)")
     parser.add_argument("--strict", action="store_true")
     parser.add_argument("--budget", type=int, default=3)
     parser.add_argument("--assume", action="append", default=[], help="qualified U id, or all")
@@ -279,7 +351,10 @@ def main():
     report = evaluate(
         Case(args.case), strict=args.strict, budget=args.budget, assume=assume, withhold=args.withhold
     )
-    print(json.dumps(check(report), indent=2))
+    if args.at and not args.focus:
+        parser.error("--at requires --focus")
+    check(report)
+    print(json.dumps(focus(report, args.focus, args.at) if args.focus else report, indent=2))
 
 
 if __name__ == "__main__":
