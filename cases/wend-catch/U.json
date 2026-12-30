@@ -1,0 +1,363 @@
+{
+ "claims": [
+  {
+   "id": "p_two",
+   "gloss": "two different input files were always published for different months",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "p_mix",
+   "gloss": "files published for different months can hold trips from the same pickup month",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {"id": "p_replace", "gloss": "writing a file to a path that has one replaces it", "kind": "fact", "status": "verified", "evidence": ["ev_wit"]},
+  {
+   "id": "p_fixed",
+   "gloss": "with the fixed name, the path a part is written to contains the pickup month and nothing about the input file",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "p_pub",
+   "gloss": "in the good version, the path also contains the month the input file was published for",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "p_blank",
+   "gloss": "splitting a file is described with its pickup month left blank, since the months in a file aren't known until it is opened",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "p_dir",
+   "gloss": "joining a month reads whatever is in that month's directory",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "p_loop",
+   "gloss": "the month-by-month loop splits a file, joins that month, then goes on to the next file",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "p_descr",
+   "gloss": "wend compares descriptions of paths, before any data is read",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {"id": "c_free", "gloss": "the two files may have a pickup month in common, or not", "kind": "fact", "status": "verified", "evidence": ["ev_wit"]},
+  {
+   "id": "c_same",
+   "gloss": "with the fixed name, two input files can be given one path to write",
+   "kind": "derived",
+   "status": "verified",
+   "evidence": ["ev_wit", "ev_z3"]
+  },
+  {
+   "id": "c_when",
+   "gloss": "they collide exactly when they hold trips from the same pickup month",
+   "kind": "derived",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {"id": "c_over", "gloss": "one file's part can overwrite the other's", "kind": "fact", "status": "verified", "evidence": ["ev_wit"]},
+  {
+   "id": "c_never",
+   "gloss": "with the published month in the name, no two input files are ever given one path",
+   "kind": "derived",
+   "status": "verified",
+   "evidence": ["ev_wit", "ev_z3"]
+  },
+  {
+   "id": "c_all",
+   "gloss": "that holds for every possible month, and not only the three in the example",
+   "kind": "fact",
+   "status": "supported",
+   "evidence": ["ev_wit", "ev_z3"],
+   "conditions": "the blanks take ordinary values of Python's builtin types"
+  },
+  {
+   "id": "c_rule",
+   "gloss": "a part's name prevents overwriting only if it contains something that must differ between two input files",
+   "kind": "derived",
+   "status": "supported",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "c_pickup",
+   "gloss": "naming each part by its pickup month would not stop the overwriting",
+   "kind": "derived",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "c_may",
+   "gloss": "any of the three files may add a part to January's directory",
+   "kind": "derived",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "c_needs",
+   "gloss": "joining January has to wait until all three files are split",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "c_late",
+   "gloss": "in the loop, February's and March's files are split after January is joined",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {"id": "c_early", "gloss": "the loop joins January too early", "kind": "derived", "status": "verified", "evidence": ["ev_wit"]},
+  {"id": "c_miss", "gloss": "January's output would be missing a trip", "kind": "fact", "status": "verified", "evidence": ["ev_wit"]},
+  {
+   "id": "c_march",
+   "gloss": "March's file is on the list because it might hold January trips, whether or not it does",
+   "kind": "derived",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "c_declared",
+   "gloss": "wend knows only what each step says it writes; code that writes elsewhere is not noticed",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "w_sees",
+   "gloss": "wend would notice code that writes somewhere other than the path its step gives",
+   "kind": "fact",
+   "status": "contradicted",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "w_pickup",
+   "gloss": "naming each part by its pickup month would stop the overwriting",
+   "kind": "fact",
+   "status": "contradicted",
+   "evidence": ["ev_wit"]
+  },
+  {"id": "w_march", "gloss": "March's file holds a trip picked up in January", "kind": "fact", "status": "contradicted", "evidence": ["ev_wit"]},
+  {
+   "id": "p_unsaid",
+   "gloss": "a blank that the question doesn't mention may take any value in either run",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {"id": "c_right", "gloss": "the question is right to leave the pickup month open", "kind": "fact", "status": "verified", "evidence": ["ev_wit"]},
+  {"id": "c_root", "gloss": "the dataset's own directory already exists", "kind": "fact", "status": "verified", "evidence": ["ev_wit"]},
+  {"id": "c_nowait", "gloss": "no step has to wait for another to make that directory", "kind": "fact", "status": "verified", "evidence": ["ev_wit"]},
+  {
+   "id": "c_order",
+   "gloss": "the order you mean to run things in is not part of any description",
+   "kind": "fact",
+   "status": "verified",
+   "evidence": ["ev_wit"]
+  },
+  {"id": "c_tell", "gloss": "to have an order checked you have to write it down", "kind": "fact", "status": "verified", "evidence": ["ev_wit"]},
+  {"id": "p_stray", "gloss": "February's file holds a trip picked up in January", "kind": "fact", "status": "verified", "evidence": ["ev_wit"]}
+ ],
+ "relations": [
+  {
+   "id": "R_same",
+   "type": "entails",
+   "premises": ["p_fixed", "p_mix", "c_free"],
+   "conclusion": "c_same",
+   "status": "verified",
+   "gloss": "the path depends on the pickup month alone, and two files can have a pickup month in common, so both can be given one path",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_when",
+   "type": "entails",
+   "premises": ["p_fixed"],
+   "conclusion": "c_when",
+   "status": "verified",
+   "gloss": "nothing else in the path varies",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_over",
+   "type": "causes",
+   "premises": ["c_same", "p_replace"],
+   "conclusion": "c_over",
+   "status": "verified",
+   "gloss": "the second write to a shared path replaces the first",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_never",
+   "type": "entails",
+   "premises": ["p_pub", "p_two"],
+   "conclusion": "c_never",
+   "status": "verified",
+   "gloss": "the published month is part of the path and differs between the two files, so the paths differ",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_all",
+   "type": "entails",
+   "premises": ["p_descr", "c_never"],
+   "conclusion": "c_all",
+   "status": "supported",
+   "gloss": "the comparison is of descriptions with the months left blank, so it is about every month",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_rule",
+   "type": "entails",
+   "premises": ["p_two", "p_mix"],
+   "conclusion": "c_rule",
+   "status": "supported",
+   "gloss": "published months must differ and pickup months need not, so only the first can keep names apart",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_pickup",
+   "type": "entails",
+   "premises": ["c_rule", "p_mix"],
+   "conclusion": "c_pickup",
+   "status": "verified",
+   "gloss": "two files can have the same pickup month, so they could still get one name",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_may",
+   "type": "entails",
+   "premises": ["p_blank"],
+   "conclusion": "c_may",
+   "status": "verified",
+   "gloss": "each split may write into any month's directory, so any of the three may add to January",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_needs",
+   "type": "constrains",
+   "premises": ["p_dir", "c_may"],
+   "conclusion": "c_needs",
+   "status": "verified",
+   "gloss": "the join reads the directory, and any of the three may add to it, so it must wait for all three",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_early",
+   "type": "entails",
+   "premises": ["c_needs", "c_late"],
+   "conclusion": "c_early",
+   "status": "verified",
+   "gloss": "steps January's join needs come after it",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_miss",
+   "type": "causes",
+   "premises": ["c_early", "p_stray"],
+   "conclusion": "c_miss",
+   "status": "verified",
+   "gloss": "a January trip in a later file arrives after the output was written",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_march",
+   "type": "entails",
+   "premises": ["p_blank", "p_descr"],
+   "conclusion": "c_march",
+   "status": "verified",
+   "gloss": "wend goes by what a split may write, not by what March's file holds",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_declared",
+   "type": "entails",
+   "premises": ["p_descr"],
+   "conclusion": "c_declared",
+   "status": "verified",
+   "gloss": "it compares descriptions, so it can't see what the code does",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_free",
+   "type": "entails",
+   "premises": ["p_unsaid"],
+   "conclusion": "c_free",
+   "status": "verified",
+   "gloss": "the pickup month isn't mentioned, so it may be the same or not",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_right",
+   "type": "entails",
+   "premises": ["p_mix"],
+   "conclusion": "c_right",
+   "status": "verified",
+   "gloss": "files really can have a pickup month in common",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_root",
+   "type": "entails",
+   "premises": ["c_root"],
+   "conclusion": "c_nowait",
+   "status": "verified",
+   "gloss": "the directory is there, so nothing has to make it first",
+   "evidence": ["ev_wit"]
+  },
+  {
+   "id": "R_tell",
+   "type": "constrains",
+   "premises": ["c_order"],
+   "conclusion": "c_tell",
+   "status": "verified",
+   "gloss": "wend can't check an order it hasn't been given",
+   "evidence": ["ev_wit"]
+  }
+ ],
+ "rivals": [
+  {"id": "v_data", "gloss": "wend found these answers by looking at the nine trips", "excluded_by": [["p_descr"], ["c_all"]]},
+  {"id": "v_order", "gloss": "the overwriting comes from doing things in the wrong order", "excluded_by": [["c_when"]]}
+ ],
+ "evidence": [
+  {
+   "id": "ev_wit",
+   "kind": "run",
+   "source": "cases/wend-catch/witness.py",
+   "anchor": "witness.json",
+   "supports": "runs the tutorial's code on wend 0.6.1, and the changed cases it doesn't cover",
+   "limits": "the nine-trip example"
+  },
+  {
+   "id": "ev_z3",
+   "kind": "code",
+   "source": "lmmx/wend@b009db4 (v0.6.1)",
+   "anchor": "relate_runs",
+   "supports": "the solver's answer covers every value of the declared types",
+   "limits": "taken from the documentation and the results; the solver was not audited"
+  }
+ ],
+ "gap_pass": ["p_unsaid", "c_right", "c_root", "c_nowait", "c_order", "c_tell", "R_free", "R_right", "R_root", "R_tell"],
+ "review_pass": [
+  "c_free held its own reason; the reason is p_unsaid/R_free",
+  "p_two was about one pair, and c_never about any pair",
+  "c_all was graded higher than an unaudited solver allows, and lacked the text's own condition",
+  "R_miss needed the fact that February's file has a January trip, which the reader has been shown",
+  "R_rule generalises from two instances",
+  "left alone, and noted: c_march repeats R_may for one file; c_declared and p_blank each hold two things; shared=False is not in U"
+ ]
+}

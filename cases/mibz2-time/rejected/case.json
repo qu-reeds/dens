@@ -1,0 +1,44 @@
+{
+ "id": "mibz2-time-rejected",
+ "title": "Post 14, message 098 (rejected)",
+ "source": {
+  "repo": "lmmx/mibz2",
+  "commit": "cd9d5c51fcde14a1a34f096ae3f1b96729369d67",
+  "file": "research/explainer-film/SOCIAL-DRAFTING.md",
+  "message": "098",
+  "wording": "ChatGPT; turned down by Louis in 099 as \"overcompressed\""
+ },
+ "situation": "One post in a social-media thread about how a decompression library works. A link that followed it is left out.",
+ "units": [
+  {
+   "id": "e1",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "82b3ba8f5d9161d1db311e826f4f0bfdbe1e6e7050386a276394ca6dced1c3e3",
+   "text": "10× fewer hops ≠ 10× faster."
+  },
+  {
+   "id": "e2",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "8aae8b7d2426cf51ec60850c1681a8687560c043aec0863694af9409acd3bd5a",
+   "text": "Building shortcuts took 29% of CPU cycles"
+  },
+  {"id": "e3", "kind": "edu", "n": 5, "sha256": "9a44edaa045313d0cdb0ec08abab88b6cc7e279806a4db3cc48c7a9ba9760479", "text": "vs 26% to use them"},
+  {
+   "id": "e4",
+   "kind": "edu",
+   "n": 12,
+   "sha256": "af455f0fe89323588af5d5cbca42eb9a5297643e01739746759bee19e54b4d1f",
+   "text": "In 6 Wikidata blocks, statement IDs made up 5% of the text"
+  },
+  {"id": "e5", "kind": "edu", "n": 5, "sha256": "a9cb722df7dd8e5a8c49a7e16f16609fb81df67f52445e488ce5c44fbb8fc3ec", "text": "but 62% of 1-row runs"},
+  {
+   "id": "e6",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "66530c79ace1ea6fa48fcfa1bd4bc02719caffa46a5907b75e47ea6082aed57c",
+   "text": "For prose we often interleave 32 walks instead"
+  }
+ ]
+}

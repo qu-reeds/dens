@@ -1,0 +1,5 @@
+A “first-return word” is the text
+we write on the way from one kept row to the next
+In the smaller table, each kept row stores where to go next and a code for its word.
+The words go in a dictionary,
+since lots of rows share the same one

@@ -1,0 +1,54 @@
+{
+ "frozen": "2026-12-29, before any map",
+ "questions": [
+  {
+   "id": "q_starve",
+   "text": "Why does a coral starve when the sea is too warm?",
+   "kind": "why",
+   "goal": ["K_starve"],
+   "wrong": [],
+   "answer": "It loses the algae inside it, which make most of its food."
+  },
+  {
+   "id": "q_eject",
+   "text": "Why does it lose them?",
+   "kind": "why",
+   "goal": ["K_eject"],
+   "wrong": [],
+   "answer": "In the heat the algae become harmful, and the coral throws them out (the leading account, still argued over)."
+  },
+  {
+   "id": "q_anem",
+   "text": "An anemone is not a coral. Why does it bleach too?",
+   "kind": "why",
+   "goal": ["K_anem"],
+   "wrong": [],
+   "answer": "It has the same kind of algae living in it."
+  },
+  {
+   "id": "q_fan",
+   "text": "How does the fishes' fanning help?",
+   "kind": "why",
+   "goal": ["K_oxy"],
+   "wrong": [],
+   "answer": "It brings oxygen-rich water to the anemone."
+  },
+  {
+   "id": "q_waste",
+   "text": "Do the fish help in any way besides cleaning and fanning?",
+   "kind": "transfer",
+   "goal": ["K_waste"],
+   "wrong": [],
+   "answer": "Yes: their waste feeds the algae and speeds their return."
+  },
+  {"id": "q_recover", "text": "What let the anemones recover?", "kind": "why", "goal": ["K_cool"], "wrong": [], "answer": "The water cooled."},
+  {
+   "id": "q_which",
+   "text": "Can we tell from this event how much the fish did?",
+   "kind": "limit",
+   "goal": ["k_both"],
+   "wrong": ["w_care"],
+   "answer": "No: the water cooled as well."
+  }
+ ]
+}

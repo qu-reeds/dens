@@ -1,0 +1,96 @@
+{
+ "annotator": "adjudicated",
+ "map": [
+  {"id": "m1", "at": ["e7"], "act": "states", "u": ["p_two"]},
+  {"id": "m2", "at": ["e11"], "act": "states", "u": ["p_mix"]},
+  {"id": "m3", "edge": "r3", "act": "states", "u": ["R_free"]},
+  {"id": "m4", "at": ["e9"], "act": "states", "u": ["c_free"]},
+  {"id": "m5", "edge": "r4", "act": "states", "u": ["R_right", "c_right"]},
+  {"id": "m6", "at": ["x1"], "act": "exhibits", "u": ["c_same", "c_never"], "note": "the outputs, before they are explained"},
+  {"id": "m7", "at": ["e12"], "act": "states", "u": ["c_same"]},
+  {
+   "id": "m8",
+   "at": ["e8", "e11", "e12"],
+   "act": "implies",
+   "u": ["R_same"],
+   "note": "that the pickup month is the only thing in the path that varies is left to the reader, who saw the path 100 lines earlier"
+  },
+  {"id": "m9", "edge": "r9", "act": "states", "u": ["R_over"]},
+  {"id": "m10", "at": ["e13"], "act": "states", "u": ["c_over"]},
+  {"id": "m11", "at": ["e14"], "act": "states", "u": ["c_never"]},
+  {
+   "id": "m12",
+   "at": ["e7", "e14"],
+   "act": "implies",
+   "u": ["R_never"],
+   "note": "'with the published month in the name' gives the ingredient; that it always differs has to be fetched from the definition of Differ"
+  },
+  {"id": "m13", "at": ["e15"], "act": "states", "u": ["c_all"]},
+  {
+   "id": "m14",
+   "at": ["e3", "e15"],
+   "act": "implies",
+   "u": ["R_all"],
+   "note": "'from the descriptions' is ten lines away from 'every possible month'"
+  },
+  {
+   "id": "m15",
+   "act": "omits",
+   "u": ["c_when", "R_when", "c_rule", "R_rule", "c_pickup", "R_pickup"],
+   "note": "nothing prompts the reader to ask what a name must contain to be safe"
+  },
+  {"id": "m16", "edge": "r26", "act": "states", "u": ["R_root", "c_root", "c_nowait"]},
+  {"id": "m17", "edge": "r25", "act": "states", "u": [], "verdict": "organisational", "note": "the purpose of a wait that doesn't happen"},
+  {"id": "m18", "at": ["x3"], "act": "exhibits", "u": ["c_needs"]},
+  {"id": "m19", "at": ["e34"], "act": "states", "u": ["c_needs"]},
+  {"id": "m20", "at": ["e35"], "act": "states", "u": ["p_dir"]},
+  {"id": "m21", "at": ["e36"], "act": "states", "u": ["p_blank"]},
+  {"id": "m22", "edge": "r31", "act": "states", "u": ["R_may", "c_may"]},
+  {"id": "m23", "edge": "r32", "act": "states", "u": ["R_needs"]},
+  {
+   "id": "m24",
+   "at": ["e34", "e36"],
+   "act": "implies",
+   "u": ["R_march", "c_march"],
+   "note": "'may write' carries it; the text does not say that March's file holds no January trips"
+  },
+  {"id": "m25", "edge": "r34", "act": "states", "u": ["R_tell", "c_order"]},
+  {"id": "m26", "edge": "r37", "act": "states", "u": ["R_tell", "c_tell"]},
+  {"id": "m27", "at": ["x4"], "act": "exhibits", "u": ["c_late"]},
+  {"id": "m28", "at": ["e44", "e45"], "act": "states", "u": ["c_late"]},
+  {"id": "m29", "at": ["e46"], "act": "states", "u": ["c_early"]},
+  {"id": "m30", "at": ["e43", "e45", "e46"], "act": "states", "u": ["R_early"]},
+  {
+   "id": "m31",
+   "at": ["e46"],
+   "act": "implies",
+   "u": ["c_miss", "R_miss"],
+   "note": "'the first mistake' points back to a section that says what is lost"
+  },
+  {
+   "id": "m32",
+   "act": "omits",
+   "u": ["c_declared", "R_declared"],
+   "note": "wend 'doesn't see' the loop's order is said; that it doesn't see the writing code is not"
+  }
+ ],
+ "reviewer_differs": {
+  "R_all": {"first": "implies", "reviewer": "omits"},
+  "R_free": {"first": "states", "reviewer": "-"},
+  "R_miss": {"first": "implies", "reviewer": "-"},
+  "R_right": {"first": "states", "reviewer": "-"},
+  "R_root": {"first": "states", "reviewer": "-"},
+  "R_rule": {"first": "omits", "reviewer": "implies"},
+  "R_tell": {"first": "states", "reviewer": "-"},
+  "c_nowait": {"first": "states", "reviewer": "-"},
+  "c_order": {"first": "states", "reviewer": "-"},
+  "c_pickup": {"first": "omits", "reviewer": "implies"},
+  "c_right": {"first": "states", "reviewer": "-"},
+  "c_root": {"first": "states", "reviewer": "-"},
+  "c_rule": {"first": "omits", "reviewer": "implies"},
+  "c_tell": {"first": "states", "reviewer": "-"},
+  "c_when": {"first": "omits", "reviewer": "implies"},
+  "p_descr": {"first": "-", "reviewer": "states"},
+  "p_pub": {"first": "-", "reviewer": "states"}
+ }
+}

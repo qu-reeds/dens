@@ -1,0 +1,6 @@
+{
+ "id": "thread-reader",
+ "description": "A programmer who has read posts 1 to 8 of the thread: they know the walk chases pointers and waits on memory, that a smaller table is wanted, and that only some rows are kept.",
+ "claims": ["p_walk", "p_table", "p_kept", "p_cache"],
+ "relations": []
+}

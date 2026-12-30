@@ -1,7 +1,8 @@
 # Stage 2: what is so (U), and what to ask (Q)
 
-Record what is established about the subject, from evidence, without looking at how the text puts it. Work from
-papers, code, runs and proofs. The text under study is never evidence for its own claims.
+Record what is established about the subject, from evidence. Work from papers, code, runs and proofs. You need to know *what*
+the text asserts, so that each assertion can be checked. Leave aside *how* it argues, which is what the next stage compares with
+your graph. The text under study is never evidence for its own claims.
 
 ```json
 {"claims": [{"id": "c_warm", "gloss": "…", "kind": "observation", "status": "supported", "evidence": ["ev1"]}],
@@ -26,7 +27,8 @@ papers, code, runs and proofs. The text under study is never evidence for its ow
    them), `hypothesis` (proposed, not tested), `unsupported` (looked for, not found), `contradicted` (evidence
    against). Everything but `hypothesis` and `unsupported` needs evidence.
 6. **Record what the text gets wrong** as a claim or relation that is `contradicted` or `unsupported`, so that
-   the map can point at it. If nothing in U can be wrong, no text can be caught misleading.
+   the map can point at it. If nothing in U can be wrong, no text can be caught misleading. The measures can only find the
+   mistakes you wrote down, so no `misled` answer means "none of these mistakes" and not "no mistakes".
 7. **Rivals.** For each explanation, at least one live alternative and what would exclude it. If nothing in the
    evidence does, leave `excluded_by` empty.
 
@@ -37,6 +39,9 @@ results. Cover: what follows from what (a relation id as `goal`), a changed case
 expect the text to leave out. `wrong` lists claims or relations that would show the reader was misled; each must be
 `unsupported` or `contradicted` in U. If a false link leads to something true, list the link itself. A goal can be a list
 of alternatives, `[["R1", "R2"]]`, when more than one answer is right.
+
+**Several versions of one text** share one set of questions, so draw them from what *all* the versions are about. When a revision
+changes the subject, the totals mostly reflect your choice of questions. Compare versions question by question.
 
 ```json
 {"questions": [{"id": "q1", "text": "…", "kind": "why|what|transfer|limit", "goal": ["R1"], "wrong": [], "answer": "…"}]}

@@ -56,6 +56,14 @@
   "words": {
    "rho": 0.533,
    "p": 0.0002
+  },
+  "why_dm_count, words held constant": {
+   "rho": -0.028,
+   "p": 0.7712
+  },
+  "links, words held constant": {
+   "rho": 0.864,
+   "p": 0.0002
   }
  },
  "spearman_with_links_per_100_words": {

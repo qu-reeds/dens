@@ -1,0 +1,31 @@
+{
+ "relations": [
+  {"id": "r1", "rel": "context-circumstance", "nucleus": [2, 2], "satellite": [3, 3]},
+  {"id": "r2", "rel": "elaboration-attribute", "nucleus": [1, 1], "satellite": [2, 3]},
+  {"id": "r3", "rel": "causal-result", "nucleus": [4, 4], "satellite": [5, 5]},
+  {"id": "r4", "rel": "context-background", "nucleus": [4, 5], "satellite": [1, 3]}
+ ],
+ "secondary": [],
+ "signals": [
+  {
+   "id": "g1",
+   "on": "r1",
+   "type": "syntactic",
+   "subtype": "present_participial_clause",
+   "edu": "e3",
+   "text": "walking from one retained row to the next"
+  },
+  {"id": "g2", "on": "r2", "type": "syntactic", "subtype": "relative_clause", "edu": "e2", "text": "we’d write"},
+  {"id": "g3", "on": "r3", "type": "dm", "subtype": "dm", "edu": "e5", "text": "so"},
+  {"id": "g4", "on": "r4", "type": "semantic", "subtype": "repetition", "edu": "e4", "text": "the word"}
+ ],
+ "notes": [
+  {"on": "r1", "alt": "mode-manner", "why": "the participle could say how the bytes get written rather than when"},
+  {"on": "r3", "alt": "causal-cause", "why": "nuclearity: the whole-word hop could be the point and the packing its cause"},
+  {
+   "on": "r4",
+   "alt": "elaboration-additional",
+   "why": "the definition could be the main point and the rest elaboration on it; read here as preparing the reader for the packing statement"
+  }
+ ]
+}

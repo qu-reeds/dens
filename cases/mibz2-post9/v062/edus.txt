@@ -1,0 +1,6 @@
+Borrowing from symbolic dynamics,
+we call the bytes
+written between successive visits to retained BWT rows
+a first-return word
+mibz2 can pack its dictionary code and the next row’s index into 32 bits
+so more entries fit in cache

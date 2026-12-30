@@ -64,6 +64,25 @@ def test_injected_links_are_counted_as_counterfeit():
     assert s["linkage"]["counterfeit"] == 2 and s["manifest"]["licensed"] == profile(t)["manifest"]["licensed"]
 
 
+def test_a_false_link_counts_wherever_the_text_was_cut(toy):
+    """Splitting a unit in two moves a link onto an edge of D. The count must not notice."""
+    toy.M["map"].append({"id": "m9", "at": ["e1"], "act": "states", "u": ["X"], "hedged": False})
+    whole = profile(toy)["linkage"]
+    toy.D["relations"][1]["parts"][0] = [1, 2]
+    toy.D["relations"] = [{"id": "r2", "rel": "joint-sequence", "parts": [[1, 3], [4, 4]]},
+                          {"id": "r3", "rel": "causal-result", "nucleus": [1, 1], "satellite": [2, 3]}, toy.D["relations"][0]]
+    toy.M["map"][-1] = {"id": "m9", "edge": "r3", "act": "states", "u": ["X"], "hedged": False}
+    cut = profile(toy)["linkage"]
+    assert whole["counterfeit"] == cut["counterfeit"] == 1 and whole["presented"] == cut["presented"] == 2
+    assert (whole["in_discourse"], cut["in_discourse"]) == (1, 2)
+
+
+def test_a_false_link_that_is_only_implied_is_kept_apart(toy):
+    toy.M["map"].append({"id": "m9", "at": ["e1", "e2"], "act": "implies", "u": ["X"]})
+    k = profile(toy)["linkage"]
+    assert (k["counterfeit"], k["implied_false"]) == (0, 1)
+
+
 def test_inert_true_claims_are_named(toy):
     toy.U["claims"].append(claim("blue"))
     toy.M["map"].append({"id": "m9", "at": ["e1"], "act": "states", "u": ["blue"]})

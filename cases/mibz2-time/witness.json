@@ -1,0 +1,99 @@
+{
+ "commit": "8c7a3476f5b373cc31d70acfc487cc373b538bf3",
+ "cycle_shares": {
+  "10t_direct": {
+   "build": 29.2,
+   "follow": 11.5,
+   "write": 30.0,
+   "rest": 29.3,
+   "write_includes_settling": false
+  },
+  "10t_stream": {
+   "build": 34.8,
+   "follow": 14.2,
+   "write": 22.4,
+   "rest": 28.7,
+   "write_includes_settling": true
+  },
+  "1t": {
+   "build": 29.2,
+   "follow": 12.6,
+   "write": 13.3,
+   "rest": 44.8,
+   "write_includes_settling": false
+  }
+ },
+ "largest_gain_if_a_step_costs_no_more_than_a_hop": {
+  "build_and_use_only": 4.7,
+  "use_and_rest_only": 4.3,
+  "all": 3.0
+ },
+ "first_release_gain": {
+  "8": 1.1078,
+  "10": 1.0728,
+  "12": 1.0813,
+  "16": 1.0743,
+  "20": 1.0913
+ },
+ "statement_ids": {
+  "blocks": [
+   0,
+   2,
+   85,
+   143,
+   207,
+   210
+  ],
+  "text_mean": 4.8,
+  "one_row_runs_mean": 61.9,
+  "text_range": [
+   2.8,
+   8.5
+  ],
+  "one_row_runs_range": [
+   53.6,
+   67.1
+  ]
+ },
+ "blocks": {
+  "wikidata": {
+   "full_blocks": 233,
+   "took_shortcuts": 233,
+   "rows_in_short_runs": [
+    0.072347,
+    0.257333
+   ],
+   "rows_per_hop": 7.9
+  },
+  "text": {
+   "full_blocks": 8,
+   "took_shortcuts": 0,
+   "rows_in_short_runs": [
+    0.441088,
+    0.568729
+   ],
+   "rows_per_hop": null
+  }
+ },
+ "block_of_post_13": {
+  "rows": 899931,
+  "hops": 89874
+ },
+ "code": {
+  "LIMIT": "16",
+  "OPEN_OUTRIGHT": "(1, 10)",
+  "OPEN_BAND": "(21, 100)",
+  "DENSE_M_RATIO": "(27, 100)",
+  "FLAGGED_LANES": "32"
+ },
+ "checks": {
+  "one_thread_shares_are_29_and_26": true,
+  "using_is_half_following_and_half_writing": true,
+  "building_costs_more_than_using_only_in_some_modes": true,
+  "ids_are_5_percent_of_text_and_62_of_one_row_runs": true,
+  "every_full_wikidata_block_takes_the_shortcuts": true,
+  "no_full_prose_block_does": true,
+  "about_ten_rows_per_hop_in_post_13s_block": true,
+  "prose_uses_32_walks": true
+ }
+}

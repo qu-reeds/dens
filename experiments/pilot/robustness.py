@@ -48,7 +48,7 @@ for path in map(Path, sys.argv[1:]):
     for d, m, c in variants(path):
         assert not validate(c), (c.id, d, m, validate(c))
         p = profile(c)
-        rows[f"{d} {m}"] = {k: p["linkage"].get(k, 0) for k in ("presented", "counterfeit", "overstated")} | {
+        rows[f"{d} {m}"] = {k: p["linkage"].get(k, 0) for k in ("presented", "in_discourse", "counterfeit", "overstated", "implied_false")} | {
             k: p["manifest"][k] for k in ("licensed", "licensed_strict", "misled", "explained", "retro")} | {
             "inferential_per_edu": p["surface"].get("inferential_per_edu")}
     c = Case(path)

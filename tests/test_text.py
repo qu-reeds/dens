@@ -96,6 +96,15 @@ def test_redaction_keeps_no_text():
     assert "secret" not in json.dumps([redact.redact_case(meta), redact.redact_D(D)])
 
 
+def test_versions_share_the_world_and_not_the_reading(tmp_path):
+    (tmp_path / "v1").mkdir()
+    for name in ("U", "Q", "D", "M"):
+        (tmp_path / f"{name}.json").write_text('{"from": "parent"}')
+    (tmp_path / "v1/case.json").write_text('{"id": "v1", "units": []}')
+    c = Case(tmp_path / "v1")
+    assert c.U and c.Q and c.D is None and c.M is None
+
+
 def test_publishing_withholds_notes_that_quote(tmp_path):
     (tmp_path / "in").mkdir()
     (tmp_path / "in/case.json").write_text(json.dumps({"id": "a", "units": [{"id": "e1", "text": "Every winter the bay turns white."}]}))

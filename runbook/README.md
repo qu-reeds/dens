@@ -7,7 +7,7 @@ accepts or refuses.
 | Stage | Packet | Annotator sees | Returns | Checked by |
 |---|---|---|---|---|
 | 1. Discourse | [discourse.md](discourse.md) | the numbered text only | `D.<name>.json` | `dens check-d` |
-| 2. Ground | [ground.md](ground.md) | sources, code, papers; not D | `U.json`, `Q.json` | `dens validate` |
+| 2. Ground | [ground.md](ground.md) | sources, code, papers, and a bare list of what the text asserts; not D | `U.json`, `Q.json` | `dens validate` |
 | 3. Map | [map.md](map.md) | text, D, U, Q, audience | `M.a.json` | `dens validate` |
 | 4. Gap pass | below | D, M and U | additions to `U.json` | `dens validate` |
 | 5. Review | [review.md](review.md) | text, D, U, Q, audience; not M | `M.b.json` | `dens validate`, `dens agree-m` |
@@ -15,7 +15,17 @@ accepts or refuses.
 
 A case is a folder: `edus.txt` (one unit a line, see `dens units --help`), `case.json` (its units and where they
 come from), `audience.json`, `U.json`, `Q.json`, the annotators' files, and the final `D.json` and `M.json`. A folder of
-versions of one text may keep one shared `U.json`, `Q.json` and `audience.json` beside them.
+versions of one text may keep one shared `U.json`, `Q.json` and `audience.json` beside them. `case.json` also takes `title`,
+`situation` (what an annotator is told about where the text appeared) and `source`: the file, its commit, and the lines or
+message. A `witness.py` that runs the code or recomputes the figures behind U is the best evidence there is. Its output goes in
+`witness.json`, with a `checks` object of true-or-false results that the tests read.
+
+**Cutting the text.** One clause is one unit. A phrase with no verb of its own ("with short runs", "in 2024") stays with its
+clause. A reported clause, a relative clause and a purpose clause are units. Cut all versions of a text by the same rule. Link
+verdicts don't depend on the cut, since a link inside a unit counts as well; the figures per unit do.
+
+**With one annotator**, copy `D.a.json` to `D.json` before the map, and `M.a.json` to `M.json` after it, and say so. Anyone who does
+more than one stage has seen what the later stages are meant to be blind to. Record it: `"annotator": "a, who also wrote U"`.
 
 ```bash
 dens packet discourse cases/wend-catch > work/wend.D.md     # give this to annotators a and b, separately
@@ -38,9 +48,9 @@ dens agree work/D.a.json work/D.b.json                      # report this before
 
 ## The gap pass
 
-U is written without the text in view, so the text will present things U has nothing for. After the map, and before
+U is written from evidence and not from the text's reasoning, so the text will present links U has nothing for. After the map, and before
 the review, go once through the inferential edges that map to nothing. For each, find the evidence and add the claim or
-relation to U with its status. List what you added under `gap_pass` in `U.json`. Change nothing else, and do it once:
+relation to U with its status. List what you added under `gap_pass` in `U.json` (`[]` if nothing). Change nothing else, and do it once:
 U is not there to be fitted to the text. **Finish it before the review packets are made.** In the first pilot it was done
 while the reviewers were working, and they had to be scored on an older U.
 

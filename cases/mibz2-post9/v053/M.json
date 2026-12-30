@@ -1,0 +1,19 @@
+{
+ "annotator": "adjudicated",
+ "map": [
+  {"id": "m1", "at": ["e1", "e3"], "act": "states", "u": ["c_word"]},
+  {"id": "m2", "at": ["e3"], "act": "implies", "u": ["c_any", "c_first"]},
+  {"id": "m3", "at": ["e4"], "act": "states", "u": ["c_code", "c_pack"]},
+  {"id": "m4", "at": ["e4"], "act": "implies", "u": ["c_entry"]},
+  {"id": "m5", "at": ["e5"], "act": "states", "u": ["c_hop"]},
+  {"id": "m6", "edge": "r3", "act": "states", "u": ["X_enable"], "note": "'so' makes the packing the reason"},
+  {"id": "m7", "at": ["e5"], "act": "implies", "u": ["X_need"], "note": "if packing is the reason, no packing means no whole words"},
+  {
+   "id": "m8",
+   "act": "omits",
+   "u": ["c_name", "R_name", "c_term", "R_hop", "c_fit", "R_why", "c_share"],
+   "note": "the reason that is true, that an entry stands for the whole journey, is displaced by one that is not"
+  }
+ ],
+ "reviewer_differs": {"R_hop": {"first": "omits", "reviewer": "implies"}, "c_code": {"first": "states", "reviewer": "implies"}}
+}

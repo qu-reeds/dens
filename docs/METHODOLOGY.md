@@ -70,6 +70,9 @@ history. It can't be made good by a co-occurrence, or by evidence. The verdict o
 
 **Counterfeit** = mistyped + unsupported + contradicted. **Overstated** = a conditional link stated without a hedge.
 
+A link inside a single unit, or in a layout, has no edge in D and counts all the same. Otherwise the result would depend on how
+finely the text was cut. A false link that is only `implied` is reported apart (`implied_false`).
+
 The mapping is many to many, and both failures of correspondence are informative: links with nothing behind them, and
 relations in U that no edge of D marks. The second is common in narration, which puts a causal chain in plain sequence.
 

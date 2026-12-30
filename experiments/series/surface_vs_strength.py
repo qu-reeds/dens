@@ -49,6 +49,22 @@ def test(x, y, n=5000):
     return {"rho": round(r, 3), "p": round((hit + 1) / (n + 1), 4)}
 
 
+def partial(x, y, z, n=5000):
+    """Rank correlation of x and y once z is held constant."""
+    def resid(a, b):
+        a, b = rank(a), rank(b)
+        ma, mb = sum(a) / len(a), sum(b) / len(b)
+        k = sum((p - ma) * (q - mb) for p, q in zip(a, b)) / sum((q - mb) ** 2 for q in b)
+        return [p - ma - k * (q - mb) for p, q in zip(a, b)]
+    a, b, rng, hit = resid(x, z), resid(y, z), random.Random(1), 0
+    cov = lambda a, b: sum(p * q for p, q in zip(a, b)) / (sum(p * p for p in a) * sum(q * q for q in b)) ** .5
+    r = cov(a, b)
+    for _ in range(n):
+        rng.shuffle(b)
+        hit += abs(cov(a, b)) >= abs(r)
+    return {"rho": round(r, 3), "p": round((hit + 1) / (n + 1), 4)}
+
+
 rows, tot = [], Counter()
 for f in sorted((HERE / "series/blue-planet-iii").glob("*.a.json")):
     S = read(f)
@@ -76,6 +92,8 @@ print(json.dumps({
     "strength 3-4 with at most one why-connective": f"{sum(r['why_dm'] <= 1 for r in top)}/{len(top)}",
     "links_per_100_words": {"strength 3-4": mean([100 * r["links"] / r["words"] for r in top]), "strength 0-1": mean([100 * r["links"] / r["words"] for r in low])},
     "spearman_with_strength": {"why_dm_per_100_words": test(per("why_dm"), col("strength")), "all_dm_per_100_words": test(per("dm"), col("strength")),
-                               "why_dm_count": test(col("why_dm"), col("strength")), "words": test(col("words"), col("strength"))},
+                               "why_dm_count": test(col("why_dm"), col("strength")), "words": test(col("words"), col("strength")),
+                               "why_dm_count, words held constant": partial(col("why_dm"), col("strength"), col("words")),
+                               "links, words held constant": partial(col("links"), col("strength"), col("words"))},
     "spearman_with_links_per_100_words": {"why_dm_per_100_words": test(per("why_dm"), per("links"))},
     "rows": [{k: r[k] for k in ("id", "words", "dm", "why_dm", "strength", "links")} for r in rows]}, indent=1))

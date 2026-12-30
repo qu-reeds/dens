@@ -1,0 +1,89 @@
+{
+ "frozen": "2026-12-29, before any map",
+ "questions": [
+  {
+   "id": "q_what",
+   "text": "What does a first-return word contain?",
+   "kind": "what",
+   "goal": ["c_word"],
+   "wrong": [],
+   "answer": "The bytes the ordinary walk writes between leaving one kept row and reaching the next kept row."
+  },
+  {
+   "id": "q_return",
+   "text": "What does the walk return to?",
+   "kind": "what",
+   "goal": ["c_any"],
+   "wrong": ["w_start"],
+   "answer": "To the set of kept rows: any kept row, not only the one it started from.",
+   "lure": "The walk returns to the row it started from."
+  },
+  {
+   "id": "q_name",
+   "text": "Why is it called a *first return*?",
+   "kind": "why",
+   "goal": ["R_name"],
+   "wrong": [],
+   "answer": "Because it covers the walk up to the first time it is back at a kept row (any of them)."
+  },
+  {
+   "id": "q_origin",
+   "text": "Is the term specific to this library?",
+   "kind": "what",
+   "goal": ["c_term"],
+   "wrong": ["w_own"],
+   "answer": "No. It is an established term from symbolic dynamics (dynamical systems).",
+   "lure": "The term was made up for this library."
+  },
+  {
+   "id": "q_hop",
+   "text": "Why can one hop through the smaller table write several bytes?",
+   "kind": "why",
+   "goal": ["R_hop"],
+   "wrong": ["w_need", "X_enable"],
+   "answer": "Because each entry stands for every ordinary step up to the next kept row: it says which kept row comes next and which word (all the bytes in between) to write.",
+   "lure": "Because the entry is packed into 32 bits."
+  },
+  {
+   "id": "q_layout",
+   "text": "Suppose the row index and the word's code were kept in two separate arrays instead of one 32-bit integer. Would a hop still write a whole word? Why?",
+   "kind": "transfer",
+   "goal": ["c_layout"],
+   "wrong": ["w_need"],
+   "answer": "Yes. What a hop writes depends on what the entry says, not on how it is laid out. Packing changes size and speed only.",
+   "lure": "No: packing is what allows a hop to write a whole word."
+  },
+  {
+   "id": "q_pack",
+   "text": "Why pack the two into 32 bits?",
+   "kind": "why",
+   "goal": [["R_why", "R_why2"]],
+   "wrong": [],
+   "answer": "To make each entry small, so that more of them fit in cache; or so that one memory read brings both. Either is right."
+  },
+  {
+   "id": "q_wait",
+   "text": "How does that help the slowness described earlier in the thread?",
+   "kind": "why",
+   "goal": ["R_wait"],
+   "wrong": [],
+   "answer": "The walk was slow because lookups waited on memory; with more entries in cache, fewer lookups have to wait."
+  },
+  {
+   "id": "q_dict",
+   "text": "Why store a code for the word, and not the word itself?",
+   "kind": "why",
+   "goal": ["R_dict"],
+   "wrong": [],
+   "answer": "Because many rows have the same word, so it is stored once in a dictionary."
+  },
+  {
+   "id": "q_real",
+   "text": "On real data, does a typical hop write many bytes?",
+   "kind": "limit",
+   "goal": ["c_short"],
+   "wrong": [],
+   "answer": "Mostly not: about four in five write one byte. The saving comes from the long ones."
+  }
+ ]
+}

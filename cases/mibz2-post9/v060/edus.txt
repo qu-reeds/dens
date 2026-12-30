@@ -1,0 +1,7 @@
+Starting at a retained row,
+the bytes
+we write
+until we first reach one again
+form a “first-return word”
+mibz2 can pack the next row’s index and a dictionary code for the word into 32 bits
+so more entries fit in cache

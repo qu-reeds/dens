@@ -1,0 +1,268 @@
+{
+ "id": "wend-catch-built",
+ "title": "The same section, constructed from the graph (experimental)",
+ "source": {"file": "experiments/construct/wend-catch.dens.md", "note": "written for this project; not a proposal for the wend docs"},
+ "situation": "Two sections from the middle of an online programming tutorial. Exhibits are code and its output.",
+ "units": [
+  {
+   "id": "e1",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "13b2e7d3825e6ccd99e1ea0cbff9dfa16019eb77b7ad9a5fc7833341a4c140ae",
+   "text": "## Catch the overwriting"
+  },
+  {
+   "id": "e2",
+   "kind": "edu",
+   "n": 20,
+   "sha256": "246e215af29692e046d4df4c722b44c248bcd25d6cd84e23ca33467a0591648b",
+   "text": "Fill in both names for a part that goes in January's directory, once from January's file and once from February's:"
+  },
+  {
+   "id": "x1",
+   "kind": "exhibit",
+   "n": 32,
+   "sha256": "09eedf20dafb2d129b07bdffd2b25dd5ed7faf0213385aa7ee80314dba68c747",
+   "text": ">>> january = {\"lake\": \"data\", \"year\": 2024, \"month\": 1}\n>>> for file_month in 1, 2:\n...     names = {**january, \"file_year\": 2024, \"file_month\": file_month}\n...     print(fixed_name.paths[\"out\"].render(january), \" \", partition.paths[\"out\"].render(names))\ndata/trips/year=2024/month=01/part-0.csv   data/trips/year=2024/month=01/from-2024-01.csv\ndata/trips/year=2024/month=01/part-0.csv   data/trips/year=2024/month=01/from-2024-02.csv"
+  },
+  {
+   "id": "e3",
+   "kind": "edu",
+   "n": 18,
+   "sha256": "c4e2f8a45d145a299ee45658fdb97be0471cb4fd23bbb0fed8a19278185f0015",
+   "text": "The fixed name says when the trips were picked up, and nothing about the file they came from."
+  },
+  {
+   "id": "e4",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "a556c07ac6e6b45f25592a207b51a6b1c4f092548eb19233baa3bb5d742056b0",
+   "text": "Two files can hold trips from the same pickup month,"
+  },
+  {
+   "id": "e5",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "4bd60cba38e73cf10ccdbd89a9dd3346c7ab75a191bb1959a4e58aced22fbe9b",
+   "text": "so both can be given one path,"
+  },
+  {
+   "id": "e6",
+   "kind": "edu",
+   "n": 9,
+   "sha256": "d37e72789c17968469c8eec1c37f7f720f6410647b5b58a502405fda83c25491",
+   "text": "and the second part written there replaces the first."
+  },
+  {
+   "id": "e7",
+   "kind": "edu",
+   "n": 18,
+   "sha256": "1c85cf2fcbc4eae4592e731da4eceeadb98da16332c5857e10bc202cae1a1c2c",
+   "text": "The other name also has the month the file was published for, which is different for every file."
+  },
+  {
+   "id": "e8",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "8db8b5762a84d0788038f440bb2d5676676d90d406f2bea0e6e53d125a7504c1",
+   "text": "So no two files can share a path."
+  },
+  {
+   "id": "e9",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "a346af5d953b238f5635513d06e16027fd04f2ca22fe71470e1c566a5efdaf14",
+   "text": "[`relate_runs`][wend.relate_runs] works this out from the descriptions:"
+  },
+  {
+   "id": "x2",
+   "kind": "exhibit",
+   "n": 23,
+   "sha256": "d7dfffbe47c04be142ffba54929806fea3553771e2b7463f4ae279bbdac362ec",
+   "text": ">>> from wend import Differ, Same, relate_runs\n>>> two_files = Same(\"lake\"), Differ(\"file_year\", \"file_month\")\n>>> relate_runs(fixed_name.paths[\"out\"], fixed_name.paths[\"out\"], *two_files).same\n'sometimes'\n>>> relate_runs(partition.paths[\"out\"], partition.paths[\"out\"], *two_files).same\n'never'"
+  },
+  {
+   "id": "e10",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "5b1eea03088a7cb4c1a29b21cda7131c2b0b7c25277d0708ab6bc5935547264f",
+   "text": "`two_files` says that both runs use one dataset and that their published months differ."
+  },
+  {
+   "id": "e11",
+   "kind": "edu",
+   "n": 13,
+   "sha256": "1a11daccc6ed4672e7aeba732305af8ed42d6ff6949e3ed6a85319d5d888fad7",
+   "text": "It says nothing about the pickup month, so that may be the same."
+  },
+  {
+   "id": "e12",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "66da8f07d9a8f8892ec5dff36dd90fa7bea838ee416b9dbfd6b634e12bd3e6c7",
+   "text": "The months are still blanks in these descriptions,"
+  },
+  {
+   "id": "e13",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "3d0dd44a1909b98862548114d40256759f3b0dda92a8725414f97f2f38497666",
+   "text": "so `'never'` is about every month there could be, and not only our three."
+  },
+  {
+   "id": "e14",
+   "kind": "edu",
+   "n": 17,
+   "sha256": "b1fe7ec4d9b51802cc361f296c31254036046d553fcc290cf5185e4119178589",
+   "text": "What keeps two parts apart is something in the name that must differ from file to file."
+  },
+  {
+   "id": "e15",
+   "kind": "edu",
+   "n": 14,
+   "sha256": "84f75ff2541d772ae2efe8e15ef38251d079641a33be19c3da9c3838705047b8",
+   "text": "The pickup month wouldn't do: two files with January trips would both write `part-01.csv`."
+  },
+  {
+   "id": "e16",
+   "kind": "edu",
+   "n": 15,
+   "sha256": "29568a417ea5c52756d0fe1ed6a23ef580a6df0f97a4666047dc3ba1bef95bce",
+   "text": "wend compares what you described, so it won't notice if your code writes somewhere else."
+  },
+  {
+   "id": "e17",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "486fbfd9ff5b8ab9f4fccf848a5512c4cf4946a911f2fe14be52188a9acf82d8",
+   "text": "## Catch the early join"
+  },
+  {
+   "id": "e18",
+   "kind": "edu",
+   "n": 5,
+   "sha256": "0c4f9d2cb8e231278930025c2c4cf4cc449a44965931f9352bd38cce781043d9",
+   "text": "Now list the whole job:"
+  },
+  {
+   "id": "e19",
+   "kind": "edu",
+   "n": 13,
+   "sha256": "346c6120dc511222135e8a7c0d8505c7b7b9c0d9914b966d65bec3ca6aa81549",
+   "text": "three files to split, three months to join and three files to delete."
+  },
+  {
+   "id": "e20",
+   "kind": "edu",
+   "n": 20,
+   "sha256": "066dd8f4e1fe532dff5ce23af2a216b294b673b60bbbf80d4741851464506b89",
+   "text": "[`Step.bind`][wend.conditions.Step.bind] fills in the blanks that are known in advance, and an [`EffectGraph`][wend.effects.EffectGraph] compares every step's paths with every other's:"
+  },
+  {
+   "id": "x3",
+   "kind": "exhibit",
+   "n": 44,
+   "sha256": "61ac869a156f0fbd0af5f89af2a9d07a129f73b00b0565ed7ec3a5088da95606",
+   "text": "from wend.effects import EffectGraph\n\n\ndef plan(root, partition=partition):\n    runs = {}\n    for y, m in RAW:\n        source = {\"lake\": root, \"file_year\": y, \"file_month\": m}\n        runs[f\"compact {y}-{m:02d}\"] = compact.bind(lake=root, year=y, month=m)\n        runs[f\"purge {y}-{m:02d}\"] = purge.bind(source)\n        runs[f\"partition {y}-{m:02d}\"] = partition.bind(source)\n    return EffectGraph(runs, shared=False, existing=[root])\n\n\ngraph = plan(\"planned\")"
+  },
+  {
+   "id": "e21",
+   "kind": "edu",
+   "n": 29,
+   "sha256": "429a32c247123ccb7872409ab6f4180422307d101b5b66bc0f7e1b0ee29582c1",
+   "text": "`partition` still has `year` and `month` blank, and `shared=False` says that each run fills them in for itself: February's file can write to January while March's writes to February."
+  },
+  {
+   "id": "e22",
+   "kind": "edu",
+   "n": 20,
+   "sha256": "170ddfab8922207618a060e8279358671e578f1f96a4e7e372be7b346674a82c",
+   "text": "`existing=[root]` says that the dataset's directory is there already, so no step has to wait for another to make it."
+  },
+  {
+   "id": "e23",
+   "kind": "edu",
+   "n": 8,
+   "sha256": "8fcbc44de5d9a659b597bee8b1ada0efdc59e73ddb9dfef0cb28998207546d04",
+   "text": "What does joining January have to wait for?"
+  },
+  {
+   "id": "x4",
+   "kind": "exhibit",
+   "n": 13,
+   "sha256": "519e63e161e0b60393a05e943a19ffae83120cf4c6c7195ff4e3a4fca7ec2ea6",
+   "text": ">>> needs = graph.dependencies()\n>>> sorted(needs[\"compact 2024-01\"])\n['partition 2024-01', 'partition 2024-02', 'partition 2024-03']"
+  },
+  {
+   "id": "e24",
+   "kind": "edu",
+   "n": 6,
+   "sha256": "5b09fe61942baa576b8f25158a16db707d1f27c34490b0734ba60ebd3a58b310",
+   "text": "All three files, not only January's."
+  },
+  {
+   "id": "e25",
+   "kind": "edu",
+   "n": 4,
+   "sha256": "1d848748f2d40402b6f3295db575397e86292ce769a88237d259c5e469922761",
+   "text": "`compact` reads January's *directory*,"
+  },
+  {
+   "id": "e26",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "6bcd3370cfc5676c0733b5466a50e04193239fd7f71eb9902bc1c7d233ed003f",
+   "text": "each `partition` may write a file inside any month's directory,"
+  },
+  {
+   "id": "e27",
+   "kind": "edu",
+   "n": 10,
+   "sha256": "2539d4abaad0117e7ded451447f4a5d566adb9e0604b88aae725b2f52c1dbffb",
+   "text": "and so any of the three may add to January."
+  },
+  {
+   "id": "e28",
+   "kind": "edu",
+   "n": 23,
+   "sha256": "e5ad8537e1e2c3d7eb9939803cd5cb3c09d7db823b6461a99d1b427981a1d04e",
+   "text": "March's file has no January trips, but wend can't know that without opening it, so it goes by what the step may write."
+  },
+  {
+   "id": "e29",
+   "kind": "edu",
+   "n": 7,
+   "sha256": "de8b994f5cc62530bc31df49d905673058f364181e833b52a1a4fd62097f20a6",
+   "text": "Now hold your own plan against that."
+  },
+  {
+   "id": "e30",
+   "kind": "edu",
+   "n": 25,
+   "sha256": "cf0ec75f43300ad1b9548dc75142f9b0442e5b6a3cc5afb8d495a95c66c2e8e9",
+   "text": "wend doesn't see the month-by-month loop unless you show it, so write down its order and ask which of the needed steps come too late:"
+  },
+  {
+   "id": "x5",
+   "kind": "exhibit",
+   "n": 40,
+   "sha256": "64c939611d2f1d31ed239338a829f3a39dc332fc9d6b64e630f6581d23855cff",
+   "text": ">>> loop = [\n...     f\"{kind} {y}-{m:02d}\" for y, m in RAW for kind in (\"partition\", \"compact\", \"purge\")\n... ]\n>>> joined = loop.index(\"compact 2024-01\")\n>>> [step for step in loop[joined:] if step in needs[\"compact 2024-01\"]]\n['partition 2024-02', 'partition 2024-03']"
+  },
+  {
+   "id": "e31",
+   "kind": "edu",
+   "n": 11,
+   "sha256": "554b9c8579e6dfb61b4a7d1166fbc45b47b1620d927428628d3a867ec368619f",
+   "text": "February's and March's files would be split after January is joined."
+  },
+  {
+   "id": "e32",
+   "kind": "edu",
+   "n": 20,
+   "sha256": "2f7a0714d27563047cf1587b4ed1d319bca8532491a79d7ceddcdcc27b8657da",
+   "text": "That is the first mistake: February's file has a January trip, and it would arrive after January's output was written."
+  },
+  {"id": "e33", "kind": "edu", "n": 4, "sha256": "b46f20e3b7c95ddde43f7f87c02e5ce388e97d5e00f4c0d25b3b8db3b82ae94e", "text": "Nothing has run yet."}
+ ]
+}

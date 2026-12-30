@@ -18,6 +18,11 @@ def cases(paths):
 
 def problems(case):
     n, bad = len(case.edus), []
+    if case.U and case.D and not case.M:
+        for f in sorted(case.path.glob("M.*.json")):
+            case.M = read(f)
+            bad += [f"{f.name}: {b}" for b in disclose.validate(case)]
+        case.M = None
     if case.D:
         bad += [f"D: {b}" for b in erst.check(case.D, n)]
         if case.has_text:
@@ -118,7 +123,8 @@ def cmd_timeline(a):
 def cmd_audit(a):
     c = Case(a.case, annotator=a.annotator)
     for r in disclose.audit(c):
-        print(f"{r['edge']:5} {r['rel']:26} {r['verdict']:14}{'overstated ' if r['overstated'] else ''}{','.join(r['u']) or '-':24} {r['note']}")
+        tag = "overstated " if r["overstated"] else "" if r["presented"] else "implied only "
+        print(f"{r['edge']:8} {r['rel']:24} {r['verdict']:14}{tag}{','.join(r['u']) or '-':24} {r['note']}")
 
 
 def cmd_profile(a):
@@ -150,6 +156,10 @@ def cmd_why(a):
         if a.question and q["id"] != a.question:
             continue
         print(f"\n{q['id']} {s.answers[q['id']]}: {q['text']}")
+        for w in q.get("wrong", []):
+            if w in s.apparent or w in s.rels:
+                acts = sorted({f"{m['act']} it at {m.get('edge') or '+'.join(m['at'])}" for m in c.M["map"] if w in m.get("u", []) and m["act"] in I.DISCLOSING})
+                print(f"  misled by {w}: {(C.get(w) or R[w]).get('gloss', '')} ({', '.join(acts) or 'follows from what the text gives'})")
         for g in disclose.options(q["goal"]):
             if g in R:
                 print(f"  {g} {'disclosed' if g in s.rels else 'NOT disclosed'}: {R[g].get('gloss', '')}")

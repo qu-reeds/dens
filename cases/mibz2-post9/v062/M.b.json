@@ -1,0 +1,28 @@
+{"map": [
+ {"id": "m1", "at": ["e1", "e2", "e4"], "act": "states", "u": ["c_term"], "note": "'Borrowing from symbolic dynamics, we call'"},
+ {"id": "m2", "at": ["e2", "e3", "e4"], "act": "states", "u": ["c_word"]},
+ {"id": "m3", "at": ["e3", "e4"], "act": "implies", "u": ["c_any", "c_first"], "note": "'successive visits to retained rows': the next visit is to whichever retained row comes next"},
+ {"id": "m4", "at": ["e5"], "act": "states", "u": ["c_pack"]},
+ {"id": "m5", "at": ["e5"], "act": "implies", "u": ["c_entry", "c_code"], "note": "'its' has to be resolved to the word and 'the next row' to the next kept row; 'entries' at e6 helps"},
+ {"id": "m6", "at": ["e3", "e4", "e5"], "act": "implies", "u": ["c_hop", "R_hop"], "note": "missing sentence: 'so following one entry writes the whole word'. No new fact is needed, but the text never mentions a hop"},
+ {"id": "m7", "at": ["e6"], "act": "states", "u": ["c_fit"]},
+ {"id": "m8", "edge": "r4", "act": "states", "u": ["R_fit"]},
+ {"id": "m9", "at": ["e5", "e6"], "act": "implies", "u": ["R_why"], "hedged": false, "note": "the text gives the effect of packing, not the motive; it is the only benefit named and the audience knows a smaller table is wanted"},
+ {"id": "m10", "at": ["e6"], "act": "implies", "u": ["c_wait", "R_wait"], "hedged": false, "note": "from 'fit in cache' and p_cache"},
+ {"id": "m11", "at": ["e5", "e6"], "act": "implies", "u": ["c_layout"], "note": "packing is given a job of its own, fitting more in cache, so undoing it undoes that and not what an entry says"},
+ {"id": "m12", "act": "omits", "u": ["c_name", "R_name"], "note": "'successive visits' is close to 'return', but why it is a FIRST return is not said, and the reader is sent to a field they may not know"},
+ {"id": "m13", "act": "omits", "u": ["c_share", "R_dict"]},
+ {"id": "m14", "act": "omits", "u": ["c_short"]}
+],
+"review": {
+ "u_problems": [
+  "As code2. In particular: R_why (motive) and R_fit (effect) are too easily exchanged, and this text states only the effect; q_pack accepts only one of two motives that U grades the same.",
+  "c_term: the text says the term is borrowed from symbolic dynamics, and the evidence is for 'return words' and was not reread. If 'first-return word' as such is not the term used there, the text's claim is a little stronger than the evidence."
+ ],
+ "closest_calls": [
+  "R_why (m9), implies. The other choice is omits by test 2: the text gives a result of packing, and a result is not a reason for doing it.",
+  "R_name (m12), omits. The other choice is implies, since the next of 'successive visits to retained rows' is a first return.",
+  "R_hop (m6), implies. The other choice is omits: the hop and what it writes are not in the text at all."
+ ],
+ "against": "The measures will probably rank this post at or near the top: it is the only one that says where the term comes from, and one of two that say what packing is for. The opposite case is that it answers the questions about the edges and leaves out the middle. It never says that one hop writes a whole word, which is what the words are for. A reader comes away with a borrowed name and a cache benefit, and could think the point of first-return words is to make entries small. The name is credited to symbolic dynamics but not explained, so 'first return' looks like something one would have to know that field to understand. The definition is the most abstract of the eight: bytes 'written between successive visits', with no walk and nobody walking. 'Its dictionary code' comes straight after 'mibz2 can pack' and can be read as mibz2's. 'Entries' appears with no table. Most of the credit is mine, not the text's: without implies it has c_word, c_term and R_fit, and it answers two questions, what a word is and where the term is from. Even q_pack is reached only by reading an effect as a motive, which U holds as conditional and the text does not qualify."
+}}

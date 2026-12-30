@@ -1,0 +1,266 @@
+{
+ "claims": [
+  {"id": "p_heat", "gloss": "an active volcano gives off heat", "kind": "fact", "status": "verified", "evidence": ["ev_pre"]},
+  {
+   "id": "s_usual",
+   "gloss": "white skates mostly live near the sea floor, about a kilometre deeper than the summit",
+   "kind": "observation",
+   "status": "supported",
+   "evidence": ["ev_pre"]
+  },
+  {"id": "s_climb", "gloss": "[quotes the text; see the private copy]", "kind": "observation", "status": "supported", "evidence": ["ev_pre"]},
+  {"id": "s_odd", "gloss": "that is not what a white skate normally does", "kind": "fact", "status": "supported", "evidence": ["ev_pre"]},
+  {"id": "s_case", "gloss": "she is carrying an egg case", "kind": "observation", "status": "supported", "evidence": ["ev_pre"]},
+  {"id": "s_seek", "gloss": "she is looking for somewhere to leave it", "kind": "fact", "status": "supported", "evidence": ["ev_pre"]},
+  {"id": "s_lay", "gloss": "she lays it at the summit", "kind": "observation", "status": "supported", "evidence": ["ev_pre"]},
+  {
+   "id": "s_many",
+   "gloss": "about two million egg cases lie on the summit (the estimate is 1.84 ± 3.23 million)",
+   "kind": "observation",
+   "status": "modelled",
+   "evidence": ["ev_pre"]
+  },
+  {"id": "s_used", "gloss": "many females have laid here, over a long time", "kind": "derived", "status": "supported", "evidence": ["ev_pre"]},
+  {"id": "s_volc", "gloss": "[quotes the text; see the private copy]", "kind": "fact", "status": "supported", "evidence": ["ev_pre"]},
+  {
+   "id": "s_warm",
+   "gloss": "the water at the summit is warmer than at the usual depth",
+   "kind": "fact",
+   "status": "supported",
+   "evidence": ["ev_pre"]
+  },
+  {
+   "id": "s_ten",
+   "gloss": "[quotes the text; see the private copy]",
+   "kind": "fact",
+   "status": "modelled",
+   "evidence": ["ev_pre", "ev_hoff"],
+   "note": "the preprint's ten years is for the nursery's own ambient temperature, 2.24 °C; the text puts it on the seafloor below"
+  },
+  {
+   "id": "s_half",
+   "gloss": "in the vents' warmest water it would take about half as long",
+   "kind": "derived",
+   "status": "modelled",
+   "evidence": ["ev_pre", "ev_hoff"]
+  },
+  {"id": "s_risk", "gloss": "fewer eggs are lost where they hatch sooner", "kind": "fact", "status": "hypothesis", "evidence": ["ev_oct"]},
+  {
+   "id": "s_oxy",
+   "gloss": "the currents over the summit bring oxygen to the eggs",
+   "kind": "derived",
+   "status": "conditional",
+   "evidence": ["ev_pre"]
+  },
+  {
+   "id": "s_open",
+   "gloss": "other features of the summit might explain the choice as well, and have not been ruled out",
+   "kind": "fact",
+   "status": "supported",
+   "evidence": ["ev_pre"]
+  },
+  {"id": "s_old", "gloss": "most of the egg cases are old: about one in twenty is new", "kind": "fact", "status": "supported", "evidence": ["ev_pre"]},
+  {"id": "w_only", "gloss": "warmth has been shown to be the reason she chose this summit", "kind": "fact", "status": "unsupported", "evidence": []},
+  {"id": "s_current", "gloss": "strong currents run over the slope and the summit", "kind": "fact", "status": "supported", "evidence": ["ev_pre"]},
+  {
+   "id": "s_vent",
+   "gloss": "around the vents the water is about a degree warmer than the rest of the summit",
+   "kind": "fact",
+   "status": "supported",
+   "evidence": ["ev_pre"]
+  },
+  {
+   "id": "s_fast",
+   "gloss": "the young grow faster in the vents' warmer water",
+   "kind": "derived",
+   "status": "modelled",
+   "evidence": ["ev_pre", "ev_hoff"]
+  },
+  {"id": "s_short", "gloss": "an egg that hatches sooner is exposed for less time", "kind": "derived", "status": "modelled", "evidence": ["ev_pre"]},
+  {"id": "s_eggs", "gloss": "[quotes the text; see the private copy]", "kind": "fact", "status": "unsupported", "evidence": []}
+ ],
+ "relations": [
+  {
+   "id": "T_odd",
+   "type": "entails",
+   "premises": ["s_usual", "s_climb"],
+   "conclusion": "s_odd",
+   "status": "supported",
+   "gloss": "she is far above where white skates live",
+   "evidence": ["ev_pre"]
+  },
+  {
+   "id": "T_climb",
+   "type": "motivates",
+   "premises": ["s_case", "s_seek"],
+   "conclusion": "s_climb",
+   "status": "supported",
+   "gloss": "she climbs because she is carrying an egg to lay at the top",
+   "evidence": ["ev_pre"]
+  },
+  {
+   "id": "T_warm",
+   "type": "causes",
+   "premises": ["s_volc", "p_heat"],
+   "conclusion": "s_vent",
+   "status": "supported",
+   "gloss": "the volcano's heat warms the water round its vents",
+   "evidence": ["ev_pre"]
+  },
+  {
+   "id": "T_half",
+   "type": "causes",
+   "premises": ["s_vent"],
+   "conclusion": "s_fast",
+   "status": "modelled",
+   "gloss": "embryos grow faster in warmer water",
+   "evidence": ["ev_pre", "ev_hoff"]
+  },
+  {
+   "id": "T_site",
+   "type": "history",
+   "premises": ["s_fast"],
+   "conclusion": "s_used",
+   "status": "conditional",
+   "gloss": "laying where eggs develop faster is why this site is used",
+   "evidence": ["ev_pre", "ev_gal"],
+   "conditions": "in part: depth, oxygen-bearing currents, terrain that holds the cases, little sediment and few predators are proposed as well, and not separated from heat"
+  },
+  {
+   "id": "T_many",
+   "type": "history",
+   "premises": ["s_fast"],
+   "conclusion": "s_many",
+   "status": "conditional",
+   "gloss": "faster development at this site is why so many eggs are here",
+   "evidence": ["ev_pre", "ev_gal"],
+   "conditions": "in part: depth, oxygen-bearing currents, terrain that holds the cases, little sediment and few predators are proposed as well, and not separated from heat"
+  },
+  {
+   "id": "T_risk",
+   "type": "enables",
+   "premises": ["s_short"],
+   "conclusion": "s_risk",
+   "status": "hypothesis",
+   "gloss": "less time in the open means fewer losses",
+   "evidence": ["ev_oct"]
+  },
+  {
+   "id": "T_used",
+   "type": "evidences",
+   "premises": ["s_many"],
+   "conclusion": "s_used",
+   "status": "supported",
+   "gloss": "so many cases can't be one female's",
+   "evidence": ["ev_pre"]
+  },
+  {
+   "id": "T_oxy",
+   "type": "causes",
+   "premises": ["s_current"],
+   "conclusion": "s_oxy",
+   "status": "conditional",
+   "gloss": "the strong currents she swims against also bring oxygen to the eggs and carry waste away",
+   "evidence": ["ev_pre"],
+   "conditions": "proposed for skate nurseries in general; not measured on these eggs"
+  },
+  {
+   "id": "T_site2",
+   "type": "history",
+   "premises": ["s_oxy"],
+   "conclusion": "s_used",
+   "status": "conditional",
+   "gloss": "well-oxygenated water is a reason to lay here",
+   "evidence": ["ev_pre"],
+   "conditions": "in part: depth, oxygen-bearing currents, terrain that holds the cases, little sediment and few predators are proposed as well, and not separated from heat"
+  },
+  {
+   "id": "T_only",
+   "type": "evidences",
+   "premises": ["s_fast"],
+   "conclusion": "w_only",
+   "status": "unsupported",
+   "gloss": "that eggs develop faster here shows that warmth is why she came",
+   "evidence": []
+  },
+  {
+   "id": "T_fig",
+   "type": "entails",
+   "premises": ["s_ten", "s_fast"],
+   "conclusion": "s_half",
+   "status": "modelled",
+   "evidence": ["ev_pre", "ev_hoff"],
+   "gloss": "a degree of warming, by Hoff's equation, turns about ten years into about five and a half"
+  },
+  {
+   "id": "T_short",
+   "type": "entails",
+   "premises": ["s_half"],
+   "conclusion": "s_short",
+   "status": "modelled",
+   "evidence": ["ev_pre"],
+   "gloss": "half the time to hatch is half the time in which something can happen"
+  },
+  {
+   "id": "T_shallow",
+   "type": "causes",
+   "premises": ["s_usual"],
+   "conclusion": "s_warm",
+   "status": "supported",
+   "evidence": ["ev_pre"],
+   "gloss": "the summit is also about a degree warmer than her usual depth without any vent"
+  }
+ ],
+ "rivals": [
+  {"id": "v_lost", "gloss": "she is lost, or hunting", "excluded_by": [["s_case", "s_lay"], ["s_case", "s_seek"]]},
+  {"id": "v_once", "gloss": "this female happened to stop here", "excluded_by": [["s_many"]]},
+  {"id": "v_current", "gloss": "the summit is chosen for its oxygen-bearing currents", "excluded_by": []},
+  {"id": "v_terrain", "gloss": "egg cases collect here because the terrain holds them and little sediment buries them", "excluded_by": []},
+  {"id": "v_safe", "gloss": "the summit is chosen because few predators reach it", "excluded_by": []}
+ ],
+ "evidence": [
+  {
+   "id": "ev_pre",
+   "kind": "paper",
+   "source": "Du Preez et al., 'Millions of eggs on volcanic summits reveal extraordinary deep-sea reproductive strategies', preprint, 1 November 2026, doi:10.21203/rs.3.rs-11247248/v1",
+   "anchor": "abstract; 'The specificity of these egg-case nurseries'; Hoff Eq. passage",
+   "supports": "the site, the behaviour, 1.84 ± 3.23 million cases (0.09 ± 0.16 million new), and 'could nearly halve incubation from ~10 to 5.5 years'",
+   "limits": "a preprint by the scientists in the sequence, with a co-author from the BBC Natural History Unit, so it is not independent of the film. The halving uses the ~1 °C mean warming at vents, and an equation fitted to another species"
+  },
+  {
+   "id": "ev_hoff",
+   "kind": "paper",
+   "source": "Hoff (2008), Fish. Bull. 106, 233-244",
+   "anchor": "temperature and incubation in the Alaska skate",
+   "supports": "incubation shortens as temperature rises",
+   "limits": "cited through the preprint"
+  },
+  {
+   "id": "ev_gal",
+   "kind": "paper",
+   "source": "Salinas-de-León et al. (2018), Sci. Rep., doi:10.1038/s41598-018-20046-4",
+   "anchor": "abstract",
+   "supports": "58% of 157 egg cases within about 20 m of smokers, 89% in water above the background temperature; 'We hypothesize that this behavior is directly targeted to accelerate embryo development'",
+   "limits": "proximity, and a hypothesis; another species"
+  },
+  {
+   "id": "ev_oct",
+   "kind": "paper",
+   "source": "Barry et al. (2023), Sci. Adv., doi:10.1126/sciadv.adg3247",
+   "anchor": "octopus nursery at warm seeps",
+   "supports": "shorter brooding in warm water, argued to reduce losses",
+   "limits": "octopus, which guard their eggs"
+  }
+ ],
+ "gap_pass": ["T_climb.premises"],
+ "review_pass": [
+  "s_climb held the currents too, and T_oxy started from her swimming",
+  "the vents' warmth and the summit's are different, and the volcano explains only the first",
+  "s_half held both 'faster' and 'half'",
+  "T_site is about the species' use of the place and concluded in one female's laying",
+  "s_risk held an entailment (less time) and a hypothesis (fewer losses)",
+  "s_many is an estimate whose error exceeds it",
+  "s_old was miscounted",
+  "left alone, and noted: w_only says both 'the only reason' and 'has been shown'; almost everything rests on one preprint that shares an author with the programme"
+ ]
+}

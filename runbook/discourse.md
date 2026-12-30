@@ -70,6 +70,8 @@ interrupted by another: join the interruption to its piece first, then join the 
 - **Cause or justify?** Cause is about things in the world. Justify is about why the writer may say it.
 - **`so`** can mark a result, a purpose ("so that"), or a mere continuation. Ask which one the clause can be
   paraphrased as.
+- **"So short that it's cheaper"**: `causal-result`, with the *that* part as satellite, unless that part is plainly the point.
+- **Symbols and short forms** that join parts ("+", "vs", "→") count as connectives.
 - **A question answered later**: `topic-question`, with the question as satellite of the whole answer.
 - **`joint-other` or `joint-list`** is right when the text only puts things side by side. It is not a failure.
 - **Same-sentence first.** Finish each sentence, then each paragraph or beat, then join those.
@@ -86,12 +88,14 @@ interrupted by another: join the interruption to its piece first, then join the 
 | `numerical` | `same_count` |
 | `reference` | `comparative_reference` `demonstrative_reference` `personal_reference` `propositional_reference` |
 | `semantic` | `antonymy` `attribution_source` `lexical_chain` `meronymy` `negation` `repetition` `synonymy` |
-| `syntactic` | `infinitival_clause` `interrupted_matrix_clause` `modified_head` `nominal_modifier` `parallel_syntactic_construction` `past_participial_clause` `present_participial_clause` `relative_clause` `reported_speech` `subject_auxiliary_inversion` |
+| `syntactic` | `causal_excess` ("so short that…") `infinitival_clause` `interrupted_matrix_clause` `modified_head` `nominal_modifier` `parallel_syntactic_construction` `past_participial_clause` `present_participial_clause` `relative_clause` `reported_speech` `subject_auxiliary_inversion` |
 
 `text` must be copied exactly from the EDU. Every connective in the text should end up as a `dm` on a primary
 relation or an `orphan` on a secondary edge.
 
 ## Secondary edges
+
+An edge runs from `source`, the part that would be the satellite, to `target`, the part it bears on.
 
 Add one only if all of these hold, and otherwise leave the relation out:
 

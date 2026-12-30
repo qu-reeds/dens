@@ -1,0 +1,36 @@
+{"map": [
+ {"id": "m1", "at": ["e1", "e2", "e3"], "act": "states", "u": ["c_word"]},
+ {"id": "m2", "at": ["e1", "e3"], "act": "implies", "u": ["c_any", "c_first"], "note": "'from one retained row to the next': the stop is the next retained row, whichever it is. What 'return' refers to is not said"},
+ {"id": "m3", "at": ["e4"], "act": "states", "u": ["c_hop"]},
+ {"id": "m4", "at": ["e5"], "act": "states", "u": ["c_pack"]},
+ {"id": "m5", "at": ["e4", "e5"], "act": "implies", "u": ["c_entry", "c_code"], "note": "the two parts are named; that they are what the smaller table holds for each kept row comes from p_kept and p_walk"},
+ {"id": "m6", "at": ["e3", "e4", "e5"], "act": "implies", "u": ["R_hop"], "note": "'now' and 'a whole word' tie the hop to the definition; that the entry covers all the steps to the next kept row is left to the reader. No causal word"},
+ {"id": "m7", "act": "omits", "u": ["c_name", "R_name"], "note": "needs the fact that the return is to the set of kept rows"},
+ {"id": "m8", "act": "omits", "u": ["c_term"]},
+ {"id": "m9", "act": "omits", "u": ["c_layout", "R_layout"], "note": "nothing says what packing changes and what it leaves alone"},
+ {"id": "m10", "act": "omits", "u": ["c_fit", "R_why"], "note": "no purpose or effect of packing is given; one read for both halves is as good a guess"},
+ {"id": "m11", "act": "omits", "u": ["c_wait", "R_wait"]},
+ {"id": "m12", "act": "omits", "u": ["c_share", "R_dict"]},
+ {"id": "m13", "act": "omits", "u": ["c_short"]}
+],
+"review": {
+ "u_problems": [
+  "c_any is compound, and its second half is too strong. 'Any kept row' is right; 'not at the row it left from' should be 'not necessarily'. ev_lean covers any permutation and any subset, and there a kept row with no other kept row on its cycle returns to itself. The two halves also separate these texts: 'reach a retained row again' says the first and not the second.",
+  "c_name is a relation written as a claim ('that is WHY it is called'), and duplicates R_name. A reason for a name is not an entailment, and a Lean definition is not evidence of why a term was chosen: 'verified' is too strong and 'entails' is the wrong type.",
+  "c_term is compound (it comes from symbolic dynamics; it is not mibz2's own), and its evidence supports 'return words', not 'first-return word'. w_own is contradicted on ev_lean alone, but a file in mibz2's own repository can't show that a term was not made up for mibz2; that needs ev_lit, which was not reread.",
+  "X_enable concludes c_hop, which is true, so a text that asserts it leads to no wrong claim. The wrong claim is reached only through X_need, a separate relation the annotator has to add as implied. Whether a text that says 'packed, so each hop writes a whole word' is scored as misleading therefore depends on an implies entry, and under the strict reading the damage disappears.",
+  "q_pack accepts only R_why, yet U holds R_why2 (one read brings both) at the same grade and lists it as a rival nothing excludes. A reader who answers 'so that one read fetches both' is right by U and scored as not having the answer.",
+  "R_why and R_fit run in a circle (c_pack gives c_fit gives c_pack), so the effect of packing and the motive for it are easily taken for one another. U records that the motive is not in the commit that introduced the layout, so a text that gives only the effect should not get the motive free.",
+  "R_fit skips a step: smaller entries are why more fit, but c_small is concluded by R_small and used by nothing. It should be c_pack, c_small, c_fit.",
+  "Missing: the limit on packing. ev_open shows a second layout (`extra`) for when the code is not packed. The texts' 'can pack' carries that; c_pack, c_load and c_fit don't say when it holds.",
+  "Missing: that a word per hop means fewer lookups. That is the first reason for having words at all, and it bears on the thread's complaint about waiting on memory. q_wait and R_wait credit only the cache route. q_real's answer also says 'the saving comes from the long ones', for which U has no claim.",
+  "p_table and p_cache are facts about hardware whose only evidence is the thread itself (ev_post6), which shows what the reader was told and not that it is so.",
+  "c_entry and c_code are each two claims, and c_word already contains most of c_first ('the next kept row it meets'), so a definition is counted more than once."
+ ],
+ "closest_calls": [
+  "R_hop (m6), implies. The other choice is omits by test 2: e4 is a result and no reason is marked. I took 'now' and 'a whole word' as joining it to the definition.",
+  "e4 with e5: I did not map X_enable. A reader could take e5 as how each hop comes to give a word, but D has an elaboration there and the words don't commit anyone to it. The other choice is X_enable as implies.",
+  "c_fit (m10), omits. The other choice is implies: 'pack into 32 bits', for a reader who knows a smaller table is wanted. I held that the size it is being compared with is not given."
+ ],
+ "against": "The measures will probably favour this post for saying plainly what a hop now does and asserting nothing false. The opposite case: 'Each hop now gives us a whole word' announces a result with no reason, and the sentence that follows, where a reader looks for one, is about 32-bit packing. That order invites the very error U marks as contradicted, without any 'so' for an audit to catch. 'Now' has nothing to point back to, and 'a whole word' sounds like a large gain when about four hops in five write one byte."
+}}

@@ -161,21 +161,27 @@ def verdict(case, m):
 
 
 def audit(case):
-    """Every D relation that presents a dependency, with its verdict. Unmapped ones are reported."""
-    by, (_, R) = {}, index(case.U)
+    """Every link the text presents, with its verdict. A link is an inferential relation in D, or a relation of U that
+    the text gives without one: inside a unit, in a layout, or across a join D calls neutral. Counting both keeps the
+    result from depending on how finely the text was cut. A link the text only `implies` is listed and not counted as
+    presented. Inferential relations with no map entry are reported as unmapped."""
+    by, seen, (_, R) = {}, set(), index(case.U)
+    E = edges(case)
     for m in case.M["map"]:
-        if "edge" in m:
-            by.setdefault(m["edge"], []).append(m)
+        if m["act"] in I.DISCLOSING and ("edge" in m or any(x in R for x in m.get("u", []))):
+            by.setdefault(m.get("edge") or "+".join(m["at"]), []).append(m)
     rows = []
-    for eid, e in edges(case).items():
-        if e["rel"] not in I.PRESENTS and eid not in by:
+    for at in sorted({*(e for e in E if E[e]["rel"] in I.INFERENTIAL), *by}, key=lambda k: (k not in E, E.get(k, {}).get("rel") not in I.INFERENTIAL)):
+        ms, rel = by.get(at, []), E.get(at, {}).get("rel")
+        inferential = rel in I.INFERENTIAL
+        us = sorted({x for m in ms for x in m.get("u", [])})
+        if not inferential and not (set(us) & set(R)) - seen:
             continue
-        ms = by.get(eid)
-        v = max((verdict(case, m) for m in ms), key=I.VERDICTS.index) if ms else "unmapped"
-        soft = [R[x]["status"] for m in ms or [] if m.get("hedged") is False for x in m.get("u", [])
+        seen |= set(us) & set(R)
+        soft = [x for m in ms if m.get("hedged") is False for x in m.get("u", [])
                 if x in R and I.RANK["supported"] < I.RANK[R[x]["status"]] < I.RANK["unsupported"]]
-        rows.append({"edge": eid, "rel": e["rel"], "verdict": v, "overstated": bool(soft),
-                     "u": sorted({x for m in ms or [] for x in m.get("u", [])}),
-                     "inferential": e["rel"] in I.INFERENTIAL,
-                     "note": "; ".join(m["note"] for m in ms or [] if m.get("note"))})
+        rows.append({"edge": at, "rel": rel or "(no relation in D)", "u": us, "overstated": bool(soft),
+                     "verdict": max((verdict(case, m) for m in ms), key=I.VERDICTS.index) if ms else "unmapped",
+                     "inferential": inferential, "presented": inferential or any(m["act"] in I.STRICT for m in ms),
+                     "note": "; ".join(m["note"] for m in ms if m.get("note"))})
     return rows

@@ -1,0 +1,43 @@
+{
+ "map": [
+  {"id": "m1", "at": ["e1"], "act": "states", "u": ["c_not10"]},
+  {"id": "m2", "at": ["e2"], "act": "states", "u": ["c_build"]},
+  {"id": "m3", "at": ["e3"], "act": "states", "u": ["c_use"], "note": "'to use them'"},
+  {
+   "id": "m4",
+   "edge": "r1",
+   "act": "states",
+   "u": ["R_more"],
+   "hedged": false,
+   "note": "'vs' sets one cost against the other, and nothing says that this is one test on one thread"
+  },
+  {
+   "id": "m5",
+   "edge": "r2",
+   "act": "implies",
+   "u": ["R_costs"],
+   "hedged": false,
+   "note": "missing sentence: the building costs too much for a tenfold gain; the two sentences only stand side by side"
+  },
+  {"id": "m6", "at": ["e4", "e5"], "act": "states", "u": ["c_ids"], "note": "'statement IDs'"},
+  {
+   "id": "m7",
+   "at": ["e6"],
+   "act": "implies",
+   "u": ["c_full", "c_32"],
+   "note": "if 'instead' means instead of shortcuts, what is left is the full table; the text does not name it"
+  },
+  {
+   "id": "m8",
+   "at": ["e6"],
+   "act": "implies",
+   "u": ["w_32"],
+   "note": "post 13 has 12 walks on the shortcuts, so '32 walks instead' can be read as 32 in place of 12"
+  },
+  {"id": "m9", "act": "omits", "u": ["c_vary"], "note": "the test is not described, and nothing hints that the shares change"},
+  {"id": "m10", "act": "omits", "u": ["c_rest", "R_rest"], "note": "the other 45% is not mentioned"},
+  {"id": "m11", "act": "omits", "u": ["R_hard", "c_hard"], "note": "it does not say why one-row runs matter"},
+  {"id": "m12", "act": "omits", "u": ["c_prose", "R_slow", "c_slow"], "note": "no reason is given for prose"},
+  {"id": "m13", "act": "omits", "u": ["c_block"], "note": "'often' is all there is about how the choice is made"}
+ ]
+}

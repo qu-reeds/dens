@@ -22,13 +22,20 @@ Say where the text makes each thing in U available, and what each presented depe
    never `states`. The measures are computed with and without `implies`.
    *The text has to bring the reader to it.* A conclusion that could be proved from the page, but which nothing on the
    page raises, is `omits`. (Added after the first pilot, where this was the main disagreement: see the journal.)
-2. **A result is not its reason.** A text that states both ends of a dependency has not thereby disclosed the
+   *For a wrong reading, ask more.* Record a false element as `implies` only if this audience would take it that way more
+   readily than the true way, and quote in the note the words that lead there. A reading that is merely possible is not
+   recorded.
+2. **A partial match is still `states`** if the text would be false were the claim false. A dropped number, name or condition
+   goes in the note. If dropping it makes the text say something wider that U holds as false, map that as well.
+3. **A result is not its reason.** A text that states both ends of a dependency has not thereby disclosed the
    dependency. Map the claims, and map the relation only if the text joins them.
-3. **Every inferential edge in D** (`causal-*`, `explanation-*`, `purpose-*`, `mode-means`, `contingency-*`,
+4. **Every inferential edge in D** (`causal-*`, `explanation-*`, `purpose-*`, `mode-means`, `contingency-*`,
    `topic-solutionhood`) needs an entry. Ask what it would commit a trusting reader to believing, and map it to
    the U relation that says that, *including one that is contradicted*. If it commits them to nothing about the
    subject, use `u: []` with `organisational`. If it commits them to something U has no element for, use
    `unsupported` when U's author looked for it and `indeterminate` when they did not, and say which.
-4. **A relation can be disclosed with no edge in D**, by a layout, a table or a clause inside an EDU. Use `at`.
-5. **`hedged`** on a relation that U holds as `modelled`, `conditional` or `hypothesis`: does the wording say so?
-6. Do not record a verdict on anything that maps to U. It is computed.
+5. **A relation can be disclosed with no edge in D**, by a layout, a table or a clause inside an EDU. Use `at`.
+   It counts as a presented link like any other when the act is `states` or `exhibits`.
+6. **`hedged`** on a relation that U holds as `modelled`, `conditional` or `hypothesis`: does the wording say that *the link* is
+   uncertain or limited? A hedge on a figure inside it ("can take 29%") is not a hedge on the link.
+7. Do not record a verdict on anything that maps to U. It is computed.

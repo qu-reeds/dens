@@ -30,6 +30,8 @@ def discourse(case):
 
 
 def mapping(case, stage="map"):
+    if not case.D:
+        raise ValueError(f"{case.id} has no D.json yet. Adjudicate the discourse first, or copy D.a.json to D.json if there is only one.")
     parts = [guide("map")] if stage == "map" else [guide("map"), guide("review")]
     E = [f"{e['id']}: {e['rel']} " + (f"parts {e['parts']}" if "parts" in e else f"nucleus {e.get('nucleus', e.get('target'))} "
          f"satellite {e.get('satellite', e.get('source'))}") for e in edges(case).values()]

@@ -1,0 +1,47 @@
+{
+ "annotator": "adjudicated",
+ "map": [
+  {"id": "m1", "at": ["e10"], "act": "states", "u": ["s_usual"]},
+  {"id": "m2", "at": ["e11"], "act": "states", "u": ["s_climb"]},
+  {"at": ["e14"], "act": "states", "u": ["s_current"], "id": "m3"},
+  {"id": "m4", "at": ["e12"], "act": "states", "u": ["s_odd"]},
+  {"id": "m5", "at": ["e10", "e11", "e12"], "act": "states", "u": ["T_odd"]},
+  {"id": "m6", "at": ["e18"], "act": "states", "u": ["s_case"]},
+  {"id": "m7", "at": ["e19"], "act": "states", "u": ["s_seek"]},
+  {"id": "m8", "edge": "r14", "act": "states", "u": ["s_seek"]},
+  {"id": "m9", "at": ["e16", "e18", "e19"], "act": "implies", "u": ["T_climb"], "note": "'on a mission', then the egg, then the search"},
+  {"id": "m10", "at": ["e24"], "act": "states", "u": ["s_lay"]},
+  {"id": "m11", "at": ["e29"], "act": "states", "u": ["s_many"]},
+  {"id": "m12", "at": ["e28", "e29"], "act": "implies", "u": ["s_used", "T_used"], "note": "'nursery'"},
+  {"id": "m13", "at": ["e33"], "act": "states", "u": ["s_volc"]},
+  {"id": "m14", "at": ["e34"], "act": "states", "u": ["s_ten"]},
+  {"id": "m15", "at": ["e36"], "act": "states", "u": ["s_vent", "T_half", "s_fast"], "hedged": false},
+  {"id": "m16", "at": ["e39"], "act": "states", "u": ["s_half", "T_fig"], "hedged": false},
+  {"id": "m17", "edge": "r33", "act": "states", "u": ["T_half"], "hedged": false},
+  {"id": "m18", "edge": "r35", "act": "states", "u": ["T_warm", "T_half"], "hedged": false, "note": "'because' ties the time saved to the volcano"},
+  {"id": "m19", "edge": "r34", "act": "states", "u": [], "verdict": "organisational", "note": "purpose of a noun: what the volcano is used as"},
+  {"id": "m20", "at": ["e31", "e33", "e36"], "act": "states", "u": ["T_site"], "hedged": false, "note": "the question is asked and answered"},
+  {
+   "id": "m21",
+   "at": ["e29", "e31", "e36"],
+   "act": "implies",
+   "u": ["T_many"],
+   "note": "the question is about one mother; the answer covers all of them"
+  },
+  {"id": "m22", "at": ["e37", "e39", "e42"], "act": "implies", "u": ["T_short", "T_risk", "s_short", "s_risk"]},
+  {
+   "id": "m23",
+   "at": ["e31", "e42", "e44"],
+   "act": "implies",
+   "u": ["T_only", "w_only"],
+   "note": "asked as an open question, and answered with one reason and no reservation"
+  },
+  {"id": "m24", "act": "omits", "u": ["s_open", "s_old", "s_oxy", "T_oxy", "T_site2"], "note": "the currents appear only as something she fights"},
+  {"at": ["e29"], "act": "states", "u": ["s_eggs"], "hedged": false, "note": "'eggs', where the count is of egg cases, most of them old", "id": "m25"}
+ ],
+ "reviewer_differs": {
+  "T_climb": {"first": "implies", "reviewer": "states"},
+  "T_warm": {"first": "states", "reviewer": "implies"},
+  "w_only": {"first": "implies", "reviewer": "-"}
+ }
+}

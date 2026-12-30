@@ -2,9 +2,11 @@
  "wend-catch": {
   "variants": {
    "D M": {
-    "presented": 8,
+    "presented": 9,
+    "in_discourse": 8,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 8,
     "licensed_strict": 3,
     "misled": 0,
@@ -13,9 +15,11 @@
     "inferential_per_edu": 0.191
    },
    "D M.a": {
-    "presented": 8,
+    "presented": 9,
+    "in_discourse": 8,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 8,
     "licensed_strict": 3,
     "misled": 0,
@@ -24,9 +28,11 @@
     "inferential_per_edu": 0.191
    },
    "D M.b": {
-    "presented": 3,
+    "presented": 4,
+    "in_discourse": 3,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 8,
     "licensed_strict": 3,
     "misled": 0,
@@ -35,9 +41,11 @@
     "inferential_per_edu": 0.191
    },
    "D.b M": {
-    "presented": 8,
+    "presented": 9,
+    "in_discourse": 8,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 8,
     "licensed_strict": 3,
     "misled": 0,
@@ -46,9 +54,11 @@
     "inferential_per_edu": 0.191
    },
    "D.b M.a": {
-    "presented": 8,
+    "presented": 9,
+    "in_discourse": 8,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 8,
     "licensed_strict": 3,
     "misled": 0,
@@ -57,9 +67,11 @@
     "inferential_per_edu": 0.191
    },
    "D.b M.b": {
-    "presented": 3,
+    "presented": 4,
+    "in_discourse": 3,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 8,
     "licensed_strict": 3,
     "misled": 0,
@@ -105,8 +117,10 @@
   "variants": {
    "D M": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 2,
     "licensed_strict": 1,
     "misled": 0,
@@ -116,8 +130,10 @@
    },
    "D M.a": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 2,
     "licensed_strict": 1,
     "misled": 0,
@@ -127,8 +143,10 @@
    },
    "D M.b": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 1,
     "misled": 0,
@@ -138,8 +156,10 @@
    },
    "D.b M": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 2,
     "licensed_strict": 1,
     "misled": 0,
@@ -149,8 +169,10 @@
    },
    "D.b M.a": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 2,
     "licensed_strict": 1,
     "misled": 0,
@@ -160,8 +182,10 @@
    },
    "D.b M.b": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 1,
     "misled": 0,
@@ -206,8 +230,10 @@
   "variants": {
    "D M": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 4,
     "licensed_strict": 2,
     "misled": 0,
@@ -217,8 +243,10 @@
    },
    "D M.a": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 4,
     "licensed_strict": 2,
     "misled": 0,
@@ -228,8 +256,10 @@
    },
    "D M.b": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 4,
     "licensed_strict": 2,
     "misled": 0,
@@ -239,8 +269,10 @@
    },
    "D.b M": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 4,
     "licensed_strict": 2,
     "misled": 0,
@@ -250,8 +282,10 @@
    },
    "D.b M.a": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 4,
     "licensed_strict": 2,
     "misled": 0,
@@ -261,8 +295,10 @@
    },
    "D.b M.b": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 4,
     "licensed_strict": 2,
     "misled": 0,
@@ -308,8 +344,10 @@
   "variants": {
    "D M": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 1,
     "overstated": 0,
+    "implied_false": 1,
     "licensed": 2,
     "licensed_strict": 1,
     "misled": 2,
@@ -319,8 +357,10 @@
    },
    "D M.a": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 1,
     "overstated": 0,
+    "implied_false": 1,
     "licensed": 2,
     "licensed_strict": 1,
     "misled": 2,
@@ -330,8 +370,10 @@
    },
    "D M.b": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 1,
     "overstated": 0,
+    "implied_false": 1,
     "licensed": 2,
     "licensed_strict": 1,
     "misled": 2,
@@ -341,8 +383,10 @@
    },
    "D.b M": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 1,
     "overstated": 0,
+    "implied_false": 1,
     "licensed": 2,
     "licensed_strict": 1,
     "misled": 2,
@@ -352,8 +396,10 @@
    },
    "D.b M.a": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 1,
     "overstated": 0,
+    "implied_false": 1,
     "licensed": 2,
     "licensed_strict": 1,
     "misled": 2,
@@ -363,8 +409,10 @@
    },
    "D.b M.b": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 1,
     "overstated": 0,
+    "implied_false": 1,
     "licensed": 2,
     "licensed_strict": 1,
     "misled": 2,
@@ -409,8 +457,10 @@
   "variants": {
    "D M": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 1,
     "misled": 0,
@@ -420,8 +470,10 @@
    },
    "D M.a": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 1,
     "misled": 0,
@@ -431,8 +483,10 @@
    },
    "D M.b": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 1,
     "misled": 0,
@@ -442,8 +496,10 @@
    },
    "D.b M": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 1,
     "misled": 0,
@@ -453,8 +509,10 @@
    },
    "D.b M.a": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 1,
     "misled": 0,
@@ -464,8 +522,10 @@
    },
    "D.b M.b": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 1,
     "misled": 0,
@@ -510,9 +570,11 @@
  "mibz2-v056": {
   "variants": {
    "D M": {
-    "presented": 0,
+    "presented": 1,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 3,
     "misled": 0,
@@ -521,9 +583,11 @@
     "inferential_per_edu": 0.0
    },
    "D M.a": {
-    "presented": 0,
+    "presented": 1,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 3,
     "misled": 0,
@@ -532,9 +596,11 @@
     "inferential_per_edu": 0.0
    },
    "D M.b": {
-    "presented": 0,
+    "presented": 1,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 3,
     "misled": 0,
@@ -543,9 +609,11 @@
     "inferential_per_edu": 0.0
    },
    "D.b M": {
-    "presented": 0,
+    "presented": 1,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 3,
     "misled": 0,
@@ -554,9 +622,11 @@
     "inferential_per_edu": 0.0
    },
    "D.b M.a": {
-    "presented": 0,
+    "presented": 1,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 3,
     "misled": 0,
@@ -565,9 +635,11 @@
     "inferential_per_edu": 0.0
    },
    "D.b M.b": {
-    "presented": 0,
+    "presented": 1,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 3,
     "misled": 0,
@@ -613,8 +685,10 @@
   "variants": {
    "D M": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 2,
     "misled": 0,
@@ -624,8 +698,10 @@
    },
    "D M.a": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 2,
     "misled": 0,
@@ -635,8 +711,10 @@
    },
    "D M.b": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 4,
     "licensed_strict": 2,
     "misled": 0,
@@ -646,8 +724,10 @@
    },
    "D.b M": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 2,
     "misled": 0,
@@ -657,8 +737,10 @@
    },
    "D.b M.a": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 3,
     "licensed_strict": 2,
     "misled": 0,
@@ -668,8 +750,10 @@
    },
    "D.b M.b": {
     "presented": 0,
+    "in_discourse": 0,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 4,
     "licensed_strict": 2,
     "misled": 0,
@@ -715,8 +799,10 @@
   "variants": {
    "D M": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 5,
     "licensed_strict": 2,
     "misled": 0,
@@ -726,8 +812,10 @@
    },
    "D M.a": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 5,
     "licensed_strict": 2,
     "misled": 0,
@@ -737,8 +825,10 @@
    },
    "D M.b": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 7,
     "licensed_strict": 1,
     "misled": 0,
@@ -748,8 +838,10 @@
    },
    "D.b M": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 5,
     "licensed_strict": 2,
     "misled": 0,
@@ -759,8 +851,10 @@
    },
    "D.b M.a": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 5,
     "licensed_strict": 2,
     "misled": 0,
@@ -770,8 +864,10 @@
    },
    "D.b M.b": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 7,
     "licensed_strict": 1,
     "misled": 0,
@@ -817,8 +913,10 @@
   "variants": {
    "D M": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 5,
     "licensed_strict": 2,
     "misled": 0,
@@ -828,8 +926,10 @@
    },
    "D M.a": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 5,
     "licensed_strict": 2,
     "misled": 0,
@@ -839,8 +939,10 @@
    },
    "D M.b": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 7,
     "licensed_strict": 2,
     "misled": 0,
@@ -850,8 +952,10 @@
    },
    "D.b M": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 5,
     "licensed_strict": 2,
     "misled": 0,
@@ -861,8 +965,10 @@
    },
    "D.b M.a": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 5,
     "licensed_strict": 2,
     "misled": 0,
@@ -872,8 +978,10 @@
    },
    "D.b M.b": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 7,
     "licensed_strict": 2,
     "misled": 0,
@@ -919,8 +1027,10 @@
   "variants": {
    "D M": {
     "presented": 1,
+    "in_discourse": 1,
     "counterfeit": 0,
     "overstated": 0,
+    "implied_false": 0,
     "licensed": 6,
     "licensed_strict": 3,
     "misled": 0,
@@ -965,9 +1075,11 @@
  "bp3-e05-skate": {
   "variants": {
    "D M": {
-    "presented": 2,
+    "presented": 5,
+    "in_discourse": 2,
     "counterfeit": 0,
-    "overstated": 2,
+    "overstated": 4,
+    "implied_false": 1,
     "licensed": 7,
     "licensed_strict": 4,
     "misled": 1,
@@ -976,9 +1088,11 @@
     "inferential_per_edu": 0.091
    },
    "D M.a": {
-    "presented": 2,
+    "presented": 4,
+    "in_discourse": 2,
     "counterfeit": 0,
-    "overstated": 2,
+    "overstated": 3,
+    "implied_false": 1,
     "licensed": 6,
     "licensed_strict": 4,
     "misled": 1,
@@ -987,9 +1101,11 @@
     "inferential_per_edu": 0.091
    },
    "D M.b": {
-    "presented": 4,
+    "presented": 5,
+    "in_discourse": 4,
     "counterfeit": 1,
     "overstated": 3,
+    "implied_false": 1,
     "licensed": 6,
     "licensed_strict": 2,
     "misled": 1,
@@ -998,9 +1114,11 @@
     "inferential_per_edu": 0.091
    },
    "D.b M": {
-    "presented": 0,
+    "presented": 4,
+    "in_discourse": 0,
     "counterfeit": 0,
-    "overstated": 0,
+    "overstated": 3,
+    "implied_false": 1,
     "licensed": 7,
     "licensed_strict": 4,
     "misled": 1,
@@ -1009,9 +1127,11 @@
     "inferential_per_edu": 0.091
    },
    "D.b M.a": {
-    "presented": 0,
+    "presented": 4,
+    "in_discourse": 0,
     "counterfeit": 0,
-    "overstated": 0,
+    "overstated": 3,
+    "implied_false": 1,
     "licensed": 6,
     "licensed_strict": 4,
     "misled": 1,
@@ -1020,9 +1140,11 @@
     "inferential_per_edu": 0.091
    },
    "D.b M.b": {
-    "presented": 2,
+    "presented": 4,
+    "in_discourse": 2,
     "counterfeit": 1,
-    "overstated": 1,
+    "overstated": 2,
+    "implied_false": 1,
     "licensed": 6,
     "licensed_strict": 2,
     "misled": 1,
@@ -1065,9 +1187,11 @@
  "bp3-e01-clownfish": {
   "variants": {
    "D M": {
-    "presented": 6,
+    "presented": 7,
+    "in_discourse": 6,
     "counterfeit": 0,
-    "overstated": 2,
+    "overstated": 3,
+    "implied_false": 0,
     "licensed": 5,
     "licensed_strict": 2,
     "misled": 0,
@@ -1076,9 +1200,11 @@
     "inferential_per_edu": 0.188
    },
    "D M.a": {
-    "presented": 6,
+    "presented": 7,
+    "in_discourse": 6,
     "counterfeit": 0,
-    "overstated": 2,
+    "overstated": 3,
+    "implied_false": 0,
     "licensed": 5,
     "licensed_strict": 2,
     "misled": 0,
@@ -1087,9 +1213,11 @@
     "inferential_per_edu": 0.188
    },
    "D M.b": {
-    "presented": 5,
+    "presented": 6,
+    "in_discourse": 5,
     "counterfeit": 0,
-    "overstated": 4,
+    "overstated": 5,
+    "implied_false": 0,
     "licensed": 5,
     "licensed_strict": 2,
     "misled": 0,
@@ -1098,9 +1226,11 @@
     "inferential_per_edu": 0.188
    },
    "D.b M": {
-    "presented": 5,
+    "presented": 7,
+    "in_discourse": 5,
     "counterfeit": 0,
-    "overstated": 1,
+    "overstated": 3,
+    "implied_false": 0,
     "licensed": 5,
     "licensed_strict": 2,
     "misled": 0,
@@ -1109,9 +1239,11 @@
     "inferential_per_edu": 0.219
    },
    "D.b M.a": {
-    "presented": 5,
+    "presented": 7,
+    "in_discourse": 5,
     "counterfeit": 0,
-    "overstated": 1,
+    "overstated": 3,
+    "implied_false": 0,
     "licensed": 5,
     "licensed_strict": 2,
     "misled": 0,
@@ -1120,9 +1252,11 @@
     "inferential_per_edu": 0.219
    },
    "D.b M.b": {
-    "presented": 4,
+    "presented": 6,
+    "in_discourse": 4,
     "counterfeit": 0,
-    "overstated": 3,
+    "overstated": 5,
+    "implied_false": 0,
     "licensed": 5,
     "licensed_strict": 2,
     "misled": 0,

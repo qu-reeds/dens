@@ -10,6 +10,8 @@ from .disclose import audit, edges, met, timeline, options
 from .ground import closure, index
 from .signals import detect
 
+LINKS = ("warranted", "conditional", "mistyped", "unsupported", "contradicted")
+
 
 def surface(case):
     n, w = len(case.edus), max(case.words(), 1)
@@ -109,9 +111,10 @@ def reveals(case, threshold=I.WARRANTED):
 def profile(case, threshold=I.WARRANTED):
     T = timeline(case, threshold)
     s0, s = T[0], T[-1]
-    rows = [r for r in audit(case) if r["inferential"]] if case.D else []
+    every = audit(case)
+    rows = [r for r in every if r["presented"]]
     v = {k: sum(r["verdict"] == k for r in rows) for k in [*I.VERDICTS, "unmapped"]}
-    claims = sum(v[k] for k in ("warranted", "conditional", "mistyped", "unsupported", "contradicted"))
+    claims = sum(v[k] for k in LINKS)
     lev = leverage(case, threshold)
     _, R = index(case.U)
     g = gain(s0, s)
@@ -122,18 +125,21 @@ def profile(case, threshold=I.WARRANTED):
     return {
         "case": case.id,
         "surface": {k: round(x, 3) for k, x in surface(case).items()},
-        "linkage": {"presented": claims, **{k: n for k, n in v.items() if n},
+        "linkage": {"presented": claims, "in_discourse": sum(r["inferential"] for r in rows if r["verdict"] in LINKS),
+                    **{k: n for k, n in v.items() if n},
                     "counterfeit": v["mistyped"] + v["unsupported"] + v["contradicted"],
-                    "overstated": sum(r["overstated"] for r in rows)},
+                    "overstated": sum(r["overstated"] for r in rows),
+                    "implied_false": sum(not r["presented"] and r["verdict"] in LINKS[3:] for r in every)},
         "manifest": {
             "questions": len(q), "prior": sum(x == "licensed" for x in s0.answers.values()),
             "licensed": sum(x == "licensed" for x in q.values()),
             "licensed_strict": sum(x == "licensed" for x in strict.answers.values()),
             "misled": sum(x in ("misled", "conflicted") for x in q.values()),
+            "misled_strict": sum(x in ("misled", "conflicted") for x in strict.answers.values()),
             "explained": len(s.explained), "retro": sum(len(r["retro"]) for r in rv),
             "rivals_excluded": len(s0.live) - len(s.live), "rivals_live": s.live,
             "gain": len(g), "gain_per_100_words": round(100 * len(g) / max(case.words(), 1), 2)},
         "leverage": {"load_bearing": sorted(x for x in lev if lev[x] and x in R),
-                     "inert": sorted(x for x in lev if not lev[x] and x in R)},
+                     "inert": sorted(x for x in lev if not lev[x] and x in R and I.RANK[R[x]["status"]] <= I.RANK[threshold])},
         "peak": peak, "answers": q,
     }

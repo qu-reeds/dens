@@ -40,8 +40,9 @@ def dumps(obj, width=150):
 
 
 class Case:
-    """One text. Files missing from the directory are looked up in its parent, so successive
+    """One text. What is shared between versions is looked up in the parent directory, so successive
     revisions of one passage can share U and Q."""
+    SHARED = ("U.json", "Q.json", "audience.json")          # never D or M: those belong to one text
 
     def __init__(self, path, corpus=None, annotator=None):
         self.path = Path(path)
@@ -64,7 +65,7 @@ class Case:
         self.edu_no = {u["id"]: i + 1 for i, u in enumerate(self.edus)}
 
     def _get(self, name, default="required"):
-        for base in (self.path, self.path.parent):
+        for base in (self.path, self.path.parent) if name in self.SHARED else (self.path,):
             if (base / name).exists():
                 return read(base / name)
         if default == "required":

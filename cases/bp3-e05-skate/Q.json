@@ -1,0 +1,78 @@
+{
+ "frozen": "2026-12-29, before any map",
+ "questions": [
+  {
+   "id": "q_climb",
+   "text": "Why is she swimming up the mountain?",
+   "kind": "why",
+   "goal": ["T_climb"],
+   "wrong": [],
+   "answer": "She is carrying an egg and is on her way to lay it at the top."
+  },
+  {
+   "id": "q_heat",
+   "text": "What does the volcano do for an egg?",
+   "kind": "why",
+   "goal": ["T_warm", "T_half"],
+   "wrong": [],
+   "answer": "It warms the water, and embryos grow faster in warmer water."
+  },
+  {
+   "id": "q_time",
+   "text": "How much sooner does an egg hatch there?",
+   "kind": "what",
+   "goal": ["s_half"],
+   "wrong": [],
+   "answer": "In about half the time (an estimate from a model)."
+  },
+  {
+   "id": "q_site",
+   "text": "Why would skates lay on this mountain?",
+   "kind": "why",
+   "goal": ["T_site"],
+   "wrong": [],
+   "answer": "Because eggs develop faster in its warm water."
+  },
+  {
+   "id": "q_many",
+   "text": "Why are there so many eggs up there?",
+   "kind": "why",
+   "goal": ["T_many"],
+   "wrong": [],
+   "answer": "Many females lay there, for the same reason."
+  },
+  {
+   "id": "q_used",
+   "text": "Is she the only skate that uses the place?",
+   "kind": "what",
+   "goal": ["s_used"],
+   "wrong": [],
+   "answer": "No: there are about two million egg cases."
+  },
+  {
+   "id": "q_risk",
+   "text": "What is gained by hatching sooner?",
+   "kind": "why",
+   "goal": ["T_short"],
+   "wrong": [],
+   "answer": "It spends half as long exposed to whatever might happen to it. (That fewer are lost is a hypothesis.)"
+  },
+  {
+   "id": "q_sure",
+   "text": "Has it been shown that warmth is the reason, and not something else about the summit?",
+   "kind": "limit",
+   "goal": ["s_open"],
+   "wrong": ["w_only"],
+   "answer": "No. Currents, terrain, depth and few predators might matter as well.",
+   "lure": "Yes, it has been shown."
+  },
+  {
+   "id": "q_current",
+   "text": "Could the strong currents she fights be good for the eggs?",
+   "kind": "transfer",
+   "goal": ["s_oxy"],
+   "wrong": [],
+   "answer": "Yes: they bring oxygen and carry waste away."
+  }
+ ]
+}

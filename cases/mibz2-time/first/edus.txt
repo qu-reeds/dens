@@ -1,0 +1,5 @@
+On Wikidata, building shortcuts took 29% of CPU cycles
+vs 26% to follow them and write the words (v0.5.33, 1 thread)
+mibz2 chooses per block.
+In prose the runs are often so short
+it’s cheaper to interleave 32 walks over the full table

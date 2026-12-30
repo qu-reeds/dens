@@ -50,7 +50,7 @@ reader can work out.
 
 ```bash
 export DENS_CORPUS=/path/to/dens-corpus
-dens units --srt $DENS_CORPUS/blue-planet-iii/s01e05.en.srt --start 32:06 --end 37:12 --edus lines.txt \
+dens units --srt $DENS_CORPUS/blue-planet-iii/s01e05.en.srt --start 32:06 --end 37:07 --edus lines.txt \
     --case $DENS_CORPUS/annotations/my-scene      # cue times are kept, and the words are checked against the cues
 
 dens publish $DENS_CORPUS/annotations/my-scene cases/my-scene     # ids, times, lengths, hashes and structure; no text

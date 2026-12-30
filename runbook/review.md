@@ -1,4 +1,4 @@
-# Stage 4: independent review of the map
+# Stage 5: independent review of the map
 
 You have the text, D, U, the questions and the audience. You do **not** have the first annotator's map. Make your
 own, by [map.md](map.md). Then answer, in `review`:
