@@ -51,12 +51,16 @@ repository. Keep them apart.
 Exploratory work needs no contract. Label it exploratory, and don't report it as a test. A confirmatory claim needs one.
 
 1. Copy [experiments/CONTRACT-TEMPLATE.md](experiments/CONTRACT-TEMPLATE.md) to `experiments/<name>/CONTRACT.md` and fill it in.
+   It is the first file in that folder: shared materials and scripts that already exist stay where they are.
 2. **Commit that file alone and push it, before any data it judges exists.** Its commit is the evidence that it came first.
 3. Run the experiment. Cite the contract's commit beside the results, and report every outcome it named.
 4. **Never edit the contract.** Record a departure in `AMENDMENTS.md` beside it, dated, with what had been seen by then. Results
    that depend on an amendment are exploratory.
 
-Land a contract with a merge commit, since a squash erases the order. [The pilot's predictions](docs/PREREGISTRATION.md) were
+[check_contracts.py](experiments/check_contracts.py) reads this from the history. The contract must be the first file in its
+folder, committed alone and never changed, not even for a while. It can't see data kept elsewhere, or who had looked. A contract
+that breaks the rule can't be repaired, so list it with the reason in `experiments/contract-exceptions.json` and call the
+experiment exploratory. Land a contract with a merge commit, since a squash erases the order. [The pilot's predictions](docs/PREREGISTRATION.md) were
 committed together with later work, so Git can't show they came first. This procedure fixes that.
 
 ## Protected text
@@ -95,7 +99,7 @@ Corrections to prose don't need one.
 2. Open the pull request. Say what can now be inferred or edited that couldn't before, how to reproduce it and what it doesn't
    establish. Leave out any footer your tool wants to add.
 3. Wait for the checks and the review **at the head you will merge**. A red check holds the merge, and so does a missing
-   `attribution` check. The site's checks run only when a change touches what the site is built from.
+   `attribution` check. The others start only when a change touches what they read (below).
 4. Merge that exact commit, with a message you wrote. Never let GitHub compose a squash message from the commits. No check sees
    the message before it lands, so test it first: `python3 .github/attribution/check.py message < message.txt`
 
@@ -107,6 +111,19 @@ Corrections to prose don't need one.
 5. Look at the checks on `master` afterwards.
 
 Push when there is something to check, since every push runs CI. Re-run a failed job rather than pushing an empty commit.
+
+| Check | What it runs | When |
+|---|---|---|
+| [Attribution](.github/workflows/attribution.yml) | identities, trailers and footers | always |
+| [Checks](.github/workflows/checks.yml) | contracts and the whole of `tests/`. Where `formal/` exists: the Lean build with no warnings, its axiom audit, the comparison with Python and the generated files | code, cases, experiments, proofs or tests change |
+| [Documentation site](.github/workflows/site.yml) | the strict build, links and walkthrough, then a preview | what the site is built from changes |
+
+A branch that conflicts with `master` gets no run of its own. Ask for one at any commit, and link it in the pull request, since GitHub
+won't show it there:
+
+```bash
+gh api -X POST repos/qu-reeds/dens/actions/workflows/checks.yml/dispatches -f ref=master -f 'inputs[ref]=FULL_SHA'
+```
 
 ## The attribution check
 

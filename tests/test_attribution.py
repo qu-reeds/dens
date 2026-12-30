@@ -6,6 +6,7 @@ import io
 import os
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -81,6 +82,11 @@ class Text(unittest.TestCase):
         for line in PROVENANCE:
             with self.subTest(line):
                 self.assertEqual(check.message_problems(line), [])
+
+    def test_a_long_line_is_read_in_linear_time(self):
+        start = time.monotonic()
+        check.message_problems("Generated with Claude" + "-1" * 5000 + " zebra")
+        self.assertLess(time.monotonic() - start, 5)
 
     def test_skipping_ci_is_refused(self):
         self.assertTrue(check.message_problems("Add a case [skip ci]"))

@@ -43,7 +43,7 @@ def test_text_in_a_protected_case_stops_the_build(skate, file, edit):
         build.fragments(skate.parent)
 
 
-@pytest.mark.parametrize("rights", ["Protected: private", "private corpus only", "ask first"])
+@pytest.mark.parametrize("rights", ["Protected: private", "private corpus only", "ask first", ""])
 def test_any_statement_of_rights_protects_a_case(skate, rights):
     change(skate / "case.json", lambda c: (c.update(rights=rights, source={}), c["units"][4].update(text="invented words")))
     with pytest.raises(build.Protected):

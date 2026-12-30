@@ -34,7 +34,7 @@ GITHUB = ("GitHub", "noreply@github.com")  # commits a merge or a web edit, neve
 AI = (
     r"(?:(?:openai|google|github|anthropic)\s+)?"
     r"(?:claude|chatgpt|gpt|codex|copilot|gemini|antigravity|cursor|devin|aider|(?:google-labs-)?jules|opus|sonnet|haiku)"
-    r"(?:[\s-](?:code|cli|agent|ai|chat|codex|opus|sonnet|haiku|fable|pro|flash|v?\d[\w.-]*))*(?:\s*\[bot\]|:[\w.-]+|\s*\([^)]*\))?"
+    r"(?:[\s-](?:code|cli|agent|ai|chat|codex|opus|sonnet|haiku|fable|pro|flash|v?\d[\w.]*))*(?:\s*\[bot\]|:[\w.-]+|\s*\([^)]*\))?"
 )
 AI_NAME = re.compile(rf"{AI}|openai|anthropic", re.I)
 BOT = r"[\w-]*(?:claude|codex|copilot|cursor|devin|gemini|jules)[\w-]*\[bot\]"

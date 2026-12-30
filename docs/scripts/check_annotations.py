@@ -145,7 +145,7 @@ def check_tree(doc, name, folder, meta, problems):
     for rid in sorted(want.keys() | built.keys()):
         if want.get(rid) != built.get(rid):
             problems.append(f"{name}: {rid} shown as {built.get(rid)}, not {want.get(rid)}")
-    protected = bool(meta.get("rights"))
+    protected = "rights" in meta
 
     def words(span):
         a, b = edus[span[0] - 1], edus[span[1] - 1]
@@ -233,7 +233,7 @@ def check_graph(doc, name, folder, protected, problems):
 
 def check_map(doc, name, folder, meta, problems):
     M = json.loads((folder / "M.json").read_text())
-    protected = bool(meta.get("rights"))
+    protected = "rights" in meta
     title = f"What {meta['title']} conveys"
     found = list(doc.root.all(lambda e: e.attrs.get("aria-label") == title))
     if len(found) != 1:
@@ -249,6 +249,11 @@ def check_map(doc, name, folder, meta, problems):
         note = said(m["note"], protected).removesuffix(" here") if m.get("note") else ""
         same(problems, f"{name} {m.get('id')}", shown,
              [m.get("edge") or ", ".join(m.get("at", [])) or "nowhere", m["act"] + hedge, m["u"] or m.get("verdict", ""), note])
+    U = json.loads(next(p for p in (folder / "U.json", folder.parent / "U.json") if p.exists()).read_text())
+    status = {x["id"]: x["status"] for x in [*U["claims"], *U["relations"]]}
+    weak = {"hypothesis", "unsupported", "contradicted"}
+    same(problems, f"{name} weak statuses", [e.text() for e in found[0].all(lambda e: "grounded-weak" in e.classes)],
+         [status[x] for m in M["map"] for x in m["u"] if status.get(x) in weak])
     listed = [squash(li.text()) for li in found[0].parent.all(lambda e: e.tag == "li")]
     want = []
     for x, d in (M.get("reviewer_differs") or {}).items():
@@ -279,7 +284,7 @@ def main():
             home = folder if (folder / "U.json").exists() else folder.parent
             if home not in graphs:
                 graphs.add(home)
-                check_graph(pages[0], "-".join(home.relative_to(ROOT / "cases").parts), home, bool(meta.get("rights")), problems)
+                check_graph(pages[0], "-".join(home.relative_to(ROOT / "cases").parts), home, "rights" in meta, problems)
     print(f"{trees} trees and {len(graphs)} grounded graphs read back and compared", file=sys.stderr)
     for problem in problems:
         print(problem)

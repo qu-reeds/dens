@@ -71,7 +71,7 @@ def load(path):
 
 def is_protected(meta):
     """Any statement of rights protects a case, however worded, and so does its source."""
-    return (bool(meta.get("rights"))
+    return ("rights" in meta
             or "dens-corpus" in str(meta.get("source", {}).get("repo", "")))
 
 
